@@ -17,6 +17,8 @@ dotnet test -c Release -f net11.0 tests/BenchmarkDotNet.Tests
 
 You should be able to run all of tests from your IDE as well.
 
+From the repo root, use `build.cmd in-tests-core` on Windows or `./build/build.sh in-tests-core` on Linux and macOS to run the .NET integration tests through the build.
+
 ## Verify Tests
 
 For some unit tests (e.g. for exporter tests) BenchmarkDotNet uses [Verify](https://github.com/VerifyTests/Verify).
