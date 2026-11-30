@@ -135,6 +135,33 @@ internal static class AnalyzerHelper
         => compilation.GetTypeByMetadataName("BenchmarkDotNet.Attributes.BenchmarkAttribute");
 
     /// <summary>
+    /// Whether <paramref name="type"/> or one of its base types declares an ordinary method annotated with
+    /// <paramref name="benchmarkAttributeType"/> (or an attribute derived from it). Benchmark discovery treats an
+    /// inherited [Benchmark] method as part of the derived class. Callers walk base types themselves, because
+    /// GetMembers does not return inherited members.
+    /// </summary>
+    public static bool HasBenchmarkMethod(INamedTypeSymbol type, INamedTypeSymbol benchmarkAttributeType)
+    {
+        var current = type;
+
+        while (current != null && current.SpecialType != SpecialType.System_Object)
+        {
+            foreach (var member in current.GetMembers())
+            {
+                if (member is IMethodSymbol { MethodKind: MethodKind.Ordinary }
+                    && AttributeListContainsAttribute(benchmarkAttributeType, member.GetAttributes()))
+                {
+                    return true;
+                }
+            }
+
+            current = current.OriginalDefinition.BaseType;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// Whether a value of this type can be by-ref-like: one that is, or a type parameter whose constraint admits
     /// one. An open declaration is judged on what every substitution guarantees, so a constraint that admits a ref
     /// struct is answered like a ref struct. A compiler that cannot express the constraint cannot be given a
