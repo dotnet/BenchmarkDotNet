@@ -151,6 +151,27 @@ public class MyConfig : ManualConfig
 }
 ```
 
+## Reusing the build between runs
+
+BenchmarkDotNet gives every build partition a directory of its own under `.bdn/<partition>` and empties it before every build, so each run rebuilds the benchmark project and every project it references.
+
+If builds of the referenced projects are expensive and you run the same benchmarks repeatedly, set `ArtifactsPath` in the job. BenchmarkDotNet then leaves that path alone and the SDK keeps the referenced projects' output there, so a later run reuses it instead of rebuilding:
+
+```cs
+public class MyConfig : ManualConfig
+{
+    public MyConfig()
+    {
+        string cacheDirectory = Path.Combine(Directory.GetCurrentDirectory(), ".bdn-cache");
+
+        AddJob(Job.Default
+            .WithArguments([new MsBuildArgument($"/p:ArtifactsPath={cacheDirectory}")]));
+    }
+}
+```
+
+The path is shared by the whole run, so its build partitions are built one at a time, and it is left on disk after the run, including when `--keepFiles` is not passed. Remove it yourself when it is no longer wanted.
+
 ## Custom dotnet cli path
 
 We internally use dotnet cli to build and run .NET Core executables. Sometimes it might be mandatory to use non-default dotnet cli path. An example scenario could be a comparison of RyuJit 32bit vs 64 bit. It required due this [limitation](https://github.com/dotnet/cli/issues/7532) of dotnet cli

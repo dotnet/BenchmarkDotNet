@@ -49,8 +49,10 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
         // .Net SDK 8+ supports ArtifactsPath for proper parallel builds.
         // Older SDKs may produce builds with incorrect bindings if more than 1 partition is built concurrently.
+        // A job that sets ArtifactsPath itself keeps its builds between runs, and that path is shared by every partition of the run, so they are built one at a time too. #3359
         public override bool GetSupportsConcurrency(BuildPartition buildPartition)
-            => buildPartition.RepresentativeBenchmarkCase.GetRuntime().Version?.Major >= 8;
+            => buildPartition.RepresentativeBenchmarkCase.GetRuntime().Version?.Major >= 8
+                && !DotNetCliCommand.HasCustomArtifactsPath(buildPartition);
 
         protected override async ValueTask<BuildResult> BuildAsync(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, ILogger logger, CancellationToken cancellationToken)
         {

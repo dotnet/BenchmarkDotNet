@@ -197,6 +197,12 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             if (buildPartition.ForcedNoDependenciesForIntegrationTests)
                 return "";
 
+            // A job that sets ArtifactsPath itself wants its builds to outlive the run, which is the only way to get
+            // an incremental build of the referenced projects: ours points inside the folder that is emptied before
+            // every build. #3359
+            if (HasCustomArtifactsPath(buildPartition))
+                return "";
+
             // Absolute normalized path, because a relative one is resolved against each project's own directory rather than the working directory.
             // A subdirectory, so that DefaultItemExcludes (which the SDK sets to $(ArtifactsPath)/**) doesn't cover project-level files like wwwroot/.
             var artifactsPath = Path.GetFullPath(Path.Combine(artifactsPaths.BuildArtifactsDirectoryPath, CsProjBuilder.ArtifactsFolderName));
@@ -226,6 +232,44 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             return string.Join(" ", msBuildArguments.Select(arg => arg.TextRepresentation));
         }
+
+        /// <summary>
+        /// Whether the job sets an ArtifactsPath of its own. It is passed to the cli as an ordinary MSBuild argument,
+        /// in any of the forms the cli accepts: <c>/p:Name=Value</c>, <c>-p:Name=Value</c>, <c>/property:Name=Value</c>,
+        /// <c>-property:Name=Value</c> and <c>--property:Name=Value</c>. Property names are case-insensitive.
+        /// </summary>
+        internal static bool HasCustomArtifactsPath(BuildPartition buildPartition)
+            => buildPartition.RepresentativeBenchmarkCase.Job.HasValue(InfrastructureMode.ArgumentsCharacteristic)
+                && buildPartition.RepresentativeBenchmarkCase.Job
+                    .ResolveValue(InfrastructureMode.ArgumentsCharacteristic, buildPartition.Resolver)!
+                    .OfType<MsBuildArgument>()
+                    .Any(argument => string.Equals(GetPropertyName(argument.TextRepresentation), ArtifactsPathPropertyName, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>
+        /// The property an argument sets, or null when the argument is not one. The switch is looked for at the start
+        /// only: an unquoted path may well hold a colon, but an argument only sets a property when it begins with the
+        /// switch that names it.
+        /// </summary>
+        private static string? GetPropertyName(string argument)
+        {
+            string switchValue = argument.TrimStart();
+            foreach (string prefix in PropertySwitchPrefixes)
+            {
+                // The longer switches are listed first, so that "/p:" does not claim what "/property:" introduces.
+                if (!switchValue.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                switchValue = switchValue.Substring(prefix.Length);
+                int separateAt = switchValue.IndexOf('=');
+                return separateAt <= 0 ? null : switchValue.Substring(0, separateAt).Trim();
+            }
+
+            return null;
+        }
+
+        private static readonly string[] PropertySwitchPrefixes = ["/property:", "-property:", "--property:", "/p:", "-p:"];
+
+        internal const string ArtifactsPathPropertyName = "ArtifactsPath";
 
         private static string GetMandatoryMsBuildSettings(string buildConfiguration)
         {
