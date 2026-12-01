@@ -87,6 +87,92 @@ public class Ca1001SuppressorTests
         }
 
         [Fact]
+        public async Task Base_class_that_owns_a_disposable_field_has_ca1001_suppressed_when_derived_is_a_benchmark_class()
+        {
+            TestCode = /* lang=c#-test */ """
+                using System.IO;
+                using BenchmarkDotNet.Attributes;
+
+                public class {|#0:BenchmarkBaseWithDisposable|}
+                {
+                    private MemoryStream _memoryStream = new MemoryStream();
+                }
+
+                public class DerivedBenchmarks : BenchmarkBaseWithDisposable
+                {
+                    [Benchmark]
+                    public void Bench()
+                    {
+                    }
+                }
+                """;
+
+            ExpectCa1001(suppressed: true, "BenchmarkBaseWithDisposable", "_memoryStream");
+
+            await RunAsync();
+        }
+
+        [Fact]
+        public async Task Class_with_global_setup_and_cleanup_but_no_benchmark_method_has_ca1001_suppressed()
+        {
+            TestCode = /* lang=c#-test */ """
+                using System.IO;
+                using BenchmarkDotNet.Attributes;
+
+                public class {|#0:SetupOnly|}
+                {
+                    private MemoryStream _memoryStream;
+
+                    [GlobalSetup]
+                    public void GlobalSetup()
+                    {
+                        _memoryStream = new MemoryStream();
+                    }
+
+                    [GlobalCleanup]
+                    public void GlobalCleanup()
+                    {
+                        _memoryStream?.Dispose();
+                    }
+                }
+                """;
+
+            ExpectCa1001(suppressed: true, "SetupOnly", "_memoryStream");
+
+            await RunAsync();
+        }
+
+        [Fact]
+        public async Task Class_with_iteration_setup_and_cleanup_but_no_benchmark_method_has_ca1001_suppressed()
+        {
+            TestCode = /* lang=c#-test */ """
+                using System.IO;
+                using BenchmarkDotNet.Attributes;
+
+                public class {|#0:IterationSetupOnly|}
+                {
+                    private MemoryStream _memoryStream;
+
+                    [IterationSetup]
+                    public void IterationSetup()
+                    {
+                        _memoryStream = new MemoryStream();
+                    }
+
+                    [IterationCleanup]
+                    public void IterationCleanup()
+                    {
+                        _memoryStream?.Dispose();
+                    }
+                }
+                """;
+
+            ExpectCa1001(suppressed: true, "IterationSetupOnly", "_memoryStream");
+
+            await RunAsync();
+        }
+
+        [Fact]
         public async Task Only_the_benchmark_class_is_suppressed_when_another_class_also_owns_a_disposable_field()
         {
             TestCode = /* lang=c#-test */ """
@@ -131,36 +217,6 @@ public class Ca1001SuppressorTests
                 """;
 
             ExpectCa1001(suppressed: false, "NotABenchmark", "_memoryStream");
-
-            await RunAsync();
-        }
-
-        [Fact]
-        public async Task Class_with_setup_and_cleanup_but_no_benchmark_method_is_not_suppressed()
-        {
-            TestCode = /* lang=c#-test */ """
-                using System.IO;
-                using BenchmarkDotNet.Attributes;
-
-                public class {|#0:SetupOnly|}
-                {
-                    private MemoryStream _memoryStream;
-
-                    [GlobalSetup]
-                    public void GlobalSetup()
-                    {
-                        _memoryStream = new MemoryStream();
-                    }
-
-                    [GlobalCleanup]
-                    public void GlobalCleanup()
-                    {
-                        _memoryStream?.Dispose();
-                    }
-                }
-                """;
-
-            ExpectCa1001(suppressed: false, "SetupOnly", "_memoryStream");
 
             await RunAsync();
         }

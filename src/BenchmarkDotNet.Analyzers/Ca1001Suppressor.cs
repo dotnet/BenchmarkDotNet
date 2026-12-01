@@ -30,10 +30,21 @@ public class Ca1001Suppressor : DiagnosticSuppressor
             return;
         }
 
+        var setupCleanupAttributeTypes = AnalyzerHelper.GetSetupCleanupAttributeTypeSymbols(context.Compilation);
+        var baseTypesOfBenchmarkClasses =
+            AnalyzerHelper.GetBaseTypesOfBenchmarkClasses(context.Compilation, benchmarkAttributeTypeSymbol);
+
         foreach (var diagnostic in context.ReportedDiagnostics)
         {
             var typeSymbol = GetDeclaredType(context, diagnostic);
-            if (typeSymbol != null && AnalyzerHelper.HasBenchmarkMethod(typeSymbol, benchmarkAttributeTypeSymbol))
+            if (typeSymbol == null)
+            {
+                continue;
+            }
+
+            if (AnalyzerHelper.HasBenchmarkMethod(typeSymbol, benchmarkAttributeTypeSymbol)
+                || AnalyzerHelper.HasSetupOrCleanupMethod(typeSymbol, setupCleanupAttributeTypes)
+                || baseTypesOfBenchmarkClasses.Contains(typeSymbol.OriginalDefinition))
             {
                 context.ReportSuppression(Suppression.Create(Rule, diagnostic));
             }

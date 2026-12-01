@@ -1,6 +1,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics;
 
@@ -159,6 +160,137 @@ internal static class AnalyzerHelper
         }
 
         return false;
+    }
+
+    private static readonly string[] SetupCleanupAttributeMetadataNames =
+    [
+        "BenchmarkDotNet.Attributes.GlobalSetupAttribute",
+        "BenchmarkDotNet.Attributes.GlobalCleanupAttribute",
+        "BenchmarkDotNet.Attributes.IterationSetupAttribute",
+        "BenchmarkDotNet.Attributes.IterationCleanupAttribute",
+    ];
+
+    public static ImmutableArray<INamedTypeSymbol> GetSetupCleanupAttributeTypeSymbols(Compilation compilation)
+    {
+        var builder = ImmutableArray.CreateBuilder<INamedTypeSymbol>(SetupCleanupAttributeMetadataNames.Length);
+        foreach (var metadataName in SetupCleanupAttributeMetadataNames)
+        {
+            var symbol = compilation.GetTypeByMetadataName(metadataName);
+            if (symbol != null)
+            {
+                builder.Add(symbol);
+            }
+        }
+
+        return builder.ToImmutable();
+    }
+
+    /// <summary>
+    /// Whether <paramref name="type"/> or one of its base types declares an ordinary method annotated with a
+    /// BenchmarkDotNet setup or cleanup attribute (or a type derived from one).
+    /// </summary>
+    public static bool HasSetupOrCleanupMethod(INamedTypeSymbol type, ImmutableArray<INamedTypeSymbol> setupCleanupAttributeTypes)
+    {
+        if (setupCleanupAttributeTypes.IsDefaultOrEmpty)
+        {
+            return false;
+        }
+
+        for (var current = type; current != null && current.SpecialType != SpecialType.System_Object; current = current.OriginalDefinition.BaseType)
+        {
+            foreach (var member in current.GetMembers())
+            {
+                if (member is IMethodSymbol { MethodKind: MethodKind.Ordinary } method)
+                {
+                    foreach (var setupCleanupAttributeType in setupCleanupAttributeTypes)
+                    {
+                        if (AttributeListContainsAttribute(setupCleanupAttributeType, method.GetAttributes()))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Every named type declared in <paramref name="compilation"/> (including nested types), in no particular order.
+    /// </summary>
+    public static IEnumerable<INamedTypeSymbol> EnumerateNamedTypesInCompilation(Compilation compilation)
+    {
+        foreach (var type in EnumerateNamedTypesInNamespace(compilation.Assembly.GlobalNamespace))
+        {
+            yield return type;
+        }
+
+        foreach (var referencedAssembly in compilation.SourceModule.ReferencedAssemblySymbols)
+        {
+            foreach (var type in EnumerateNamedTypesInNamespace(referencedAssembly.GlobalNamespace))
+            {
+                yield return type;
+            }
+        }
+    }
+
+    private static IEnumerable<INamedTypeSymbol> EnumerateNamedTypesInNamespace(INamespaceSymbol namespaceSymbol)
+    {
+        foreach (var member in namespaceSymbol.GetMembers())
+        {
+            if (member is INamespaceSymbol childNamespace)
+            {
+                foreach (var type in EnumerateNamedTypesInNamespace(childNamespace))
+                {
+                    yield return type;
+                }
+            }
+            else if (member is INamedTypeSymbol namedType)
+            {
+                foreach (var type in EnumerateNamedTypesAndNested(namedType))
+                {
+                    yield return type;
+                }
+            }
+        }
+    }
+
+    private static IEnumerable<INamedTypeSymbol> EnumerateNamedTypesAndNested(INamedTypeSymbol namedType)
+    {
+        yield return namedType;
+
+        foreach (var nestedType in namedType.GetTypeMembers())
+        {
+            foreach (var type in EnumerateNamedTypesAndNested(nestedType))
+            {
+                yield return type;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Base types of any class in <paramref name="compilation"/> that has a [Benchmark] method (on itself or a base).
+    /// CA1001 on such a base is not actionable: BenchmarkDotNet runs the benchmark on the derived type.
+    /// </summary>
+    public static HashSet<INamedTypeSymbol> GetBaseTypesOfBenchmarkClasses(Compilation compilation, INamedTypeSymbol benchmarkAttributeType)
+    {
+        var baseTypes = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+
+        foreach (var type in EnumerateNamedTypesInCompilation(compilation))
+        {
+            if (type.TypeKind != TypeKind.Class || !HasBenchmarkMethod(type, benchmarkAttributeType))
+            {
+                continue;
+            }
+
+            for (var baseType = type.BaseType; baseType != null && baseType.SpecialType != SpecialType.System_Object; baseType = baseType.BaseType)
+            {
+                baseTypes.Add(baseType.OriginalDefinition);
+            }
+        }
+
+        return baseTypes;
     }
 
     /// <summary>
