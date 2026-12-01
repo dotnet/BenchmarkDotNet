@@ -1,5 +1,6 @@
 using BenchmarkDotNet.Detectors.Cpu.Windows;
 using BenchmarkDotNet.Detectors.Smbios;
+using BenchmarkDotNet.Extensions;
 using Perfolizer.Models;
 using System.Diagnostics.CodeAnalysis;
 
@@ -28,13 +29,38 @@ internal abstract class CpuDetectorBase : ICpuDetector
     internal static CpuInfo ApplySmbiosNameAndFrequency(CpuInfo cpuInfo, CpuInfo smbiosCpuInfo)
     {
         // Only the name and the frequencies come from SMBIOS.
-        if (smbiosCpuInfo.ProcessorName is not null)
+        if (IsValidProcessorName(smbiosCpuInfo.ProcessorName))
             cpuInfo.ProcessorName = smbiosCpuInfo.ProcessorName;
-        if (smbiosCpuInfo.MaxFrequencyHz is not null)
+
+        if (IsValidFrequency(smbiosCpuInfo.MaxFrequencyHz))
             cpuInfo.MaxFrequencyHz = smbiosCpuInfo.MaxFrequencyHz;
-        if (smbiosCpuInfo.NominalFrequencyHz is not null)
+
+        if (IsValidFrequency(smbiosCpuInfo.NominalFrequencyHz))
             cpuInfo.NominalFrequencyHz = smbiosCpuInfo.NominalFrequencyHz;
 
         return cpuInfo;
+    }
+
+    private static bool IsValidProcessorName(string? value)
+    {
+        if (value == null)
+            return false;
+
+        // Virtual machine identifiers
+        if (value.StartsWith("pc-i440fx-", StringComparison.OrdinalIgnoreCase)
+         || value.StartsWith("pc-q35-", StringComparison.OrdinalIgnoreCase)
+         || value.StartsWith("Not Specified", StringComparison.OrdinalIgnoreCase)
+         || value.StartsWith("To Be Filled By O.E.M.", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        return false;
+    }
+
+    private static bool IsValidFrequency(long? value)
+    {
+        if (value == null)
+            return false;
+
+        return value > 0;
     }
 }
