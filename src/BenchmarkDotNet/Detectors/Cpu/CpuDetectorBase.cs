@@ -23,7 +23,17 @@ internal abstract class CpuDetectorBase : ICpuDetector
         var processors = SmbiosDataParser.ParseProcessorInfoTable(smbiosData);
         cpuInfo = SmbiosCpuDetector.FromProcessorInfo(processors);
 
-        return cpuInfo != null;
+        if (cpuInfo == null)
+            return false;
+
+        // On some virtualized environment(e.g. macos(x64)) frequency information is not available.
+        if (cpuInfo.MaxFrequencyHz <= 0 || cpuInfo.NominalFrequencyHz <= 0)
+        {
+            cpuInfo = null;
+            return false;
+        }
+
+        return true;
     }
 
     internal static CpuInfo ApplySmbiosNameAndFrequency(CpuInfo cpuInfo, CpuInfo smbiosCpuInfo)

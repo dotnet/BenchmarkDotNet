@@ -90,8 +90,14 @@ internal class DefaultCpuDetector : ICpuDetector
                 nominalFrequency = Math.Max(nominalFrequency, processor.CurrentSpeedMHz);
             }
 
-            // On some virtualized environment(e.g.`macos(x64`). these information is not available.
-            return names.Count > 0 && maxFrequency > 0 && nominalFrequency > 0;
+            if (names.Count > 0 && maxFrequency > 0 && nominalFrequency > 0)
+                return true;
+
+            // Fallback to the registry if SMBIOS data is incomplete.
+            names.Clear();
+            maxFrequency = 0;
+            nominalFrequency = 0;
+            return false;
         }
 
         private static bool TryGetProcessorInfoFromRegistry(HashSet<string> names, ref double maxFrequency, ref double nominalFrequency)
