@@ -62,12 +62,17 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
         {
             DotNetCliCommandExecutor.LogEnvVars(WithArguments(""));
 
+            // Add extra name to avoid overwrite binlog when running BenchmarkDotNetGatherReferences target. 
+            string extraBinLogPrefix = Arguments?.Contains($"{CsProjBuilder.GatherReferencesProperty}=true", StringComparison.OrdinalIgnoreCase) == true
+                ? "gather-"
+                : "";
+
             // there is no way to tell dotnet restore which configuration to use (https://github.com/NuGet/Home/issues/5119)
             // so when users go with custom build configuration, we must perform full build
             // which will internally restore for the right configuration
             if (BuildPartition.IsCustomBuildConfiguration)
             {
-                return await BuildAsync(cancellationToken).ConfigureAwait(false);
+                return await BuildAsync(extraBinLogPrefix, cancellationToken).ConfigureAwait(false);
             }
 
             if (BuildPartition.ForcedNoDependenciesForIntegrationTests)
@@ -75,31 +80,34 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 // On our CI, Integration tests take too much time, because each benchmark run rebuilds BenchmarkDotNet itself.
                 // To reduce the total duration of the CI workflows, we build all the projects without dependencies
                 var restoreNoDependenciesResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, $"{Arguments} --no-dependencies", "restore-no-deps")),
+                    WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, $"{Arguments} --no-dependencies", $"{extraBinLogPrefix}restore-no-deps")),
                     cancellationToken).ConfigureAwait(false);
                 if (!restoreNoDependenciesResult.IsSuccess)
                     return BuildResult.Failure(ArtifactsPaths, restoreNoDependenciesResult.AllInformation);
 
                 var buildNoDependenciesResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore --no-dependencies", "build-no-restore-no-deps")),
+                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore --no-dependencies", $"{extraBinLogPrefix}build-no-restore-no-deps")),
                     cancellationToken).ConfigureAwait(false);
                 return buildNoDependenciesResult.ToBuildResult(ArtifactsPaths);
             }
 
             var restoreResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, Arguments, "restore")),
+                WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, Arguments, $"{extraBinLogPrefix}restore")),
                 cancellationToken).ConfigureAwait(false);
             if (!restoreResult.IsSuccess)
                 return BuildResult.Failure(ArtifactsPaths, restoreResult.AllInformation);
 
             var buildNoRestoreResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore", "build-no-restore")),
+                WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore", $"{extraBinLogPrefix}build-no-restore")),
                 cancellationToken).ConfigureAwait(false);
             return buildNoRestoreResult.ToBuildResult(ArtifactsPaths);
         }
 
         [PublicAPI]
         public async Task<BuildResult> BuildAsync(CancellationToken cancellationToken = default)
+            => await BuildAsync(extraBinLogPrefix: "", cancellationToken).ConfigureAwait(false);
+
+        internal async Task<BuildResult> BuildAsync(string extraBinLogPrefix = "", CancellationToken cancellationToken = default)
         {
             DotNetCliCommandExecutor.LogEnvVars(WithArguments(""));
 
@@ -108,14 +116,14 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 // On our CI, Integration tests take too much time, because each benchmark run rebuilds BenchmarkDotNet itself.
                 // To reduce the total duration of the CI workflows, we build all the projects without dependencies
                 var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-dependencies", "build-no-deps")),
+                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-dependencies", $"{extraBinLogPrefix}build-no-deps")),
                     cancellationToken).ConfigureAwait(false);
                 return result.ToBuildResult(ArtifactsPaths);
             }
             else
             {
                 var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, Arguments, "build")),
+                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, Arguments, $"{extraBinLogPrefix}build")),
                     cancellationToken).ConfigureAwait(false);
                 return result.ToBuildResult(ArtifactsPaths);
             }

@@ -153,7 +153,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         }
 
         /// <summary>
-        /// Mirrors <see cref="DotNetCliCommand.BuildAsync"/>, which restores in the same invocation.
+        /// Mirrors <see cref="DotNetCliCommand.BuildAsync(System.Threading.CancellationToken)"/>, which restores in the same invocation.
         /// </summary>
         private void AppendBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths)
             => AppendCall(content, buildPartition.ForcedNoDependenciesForIntegrationTests
@@ -376,7 +376,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
             }
         }
 
-        private const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
+        internal const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
 
         /// <summary>
         /// Builds the project far enough for the SDK to resolve its references, then turns what it reported into a props file the real build imports.
