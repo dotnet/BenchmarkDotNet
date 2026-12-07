@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Code;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -48,9 +49,12 @@ public abstract class BuilderBase : IBuilder
 
     private async ValueTask GenerateAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken)
     {
-        // Cleanup artifact files/directories before generating project files.
-        foreach (var path in GetArtifactsToCleanup(artifactsPaths))
-            FileCleanupHelper.Cleanup(path);
+        if (!IsKeepFilesEnabled(buildPartition))
+        {
+            // Cleanup artifact files/directories before generating project files.
+            foreach (var path in GetArtifactsToCleanup(artifactsPaths))
+                FileCleanupHelper.Cleanup(path);
+        }
 
         // There is no async file copy API, so we just do it synchronously. We are likely on a ThreadPool thread here anyway if this builder is ran in parallel.
         CopyAllRequiredFiles(artifactsPaths);
@@ -201,5 +205,11 @@ public abstract class BuilderBase : IBuilder
             executablePath: executablePath,
             programName: programName,
             packagesDirectoryName: GetPackagesDirectoryPath(buildArtifactsDirectoryPath));
+    }
+
+    protected static bool IsKeepFilesEnabled(BuildPartition buildPartition)
+    {
+        var config = buildPartition.RepresentativeBenchmarkCase.Config;
+        return config.Options.IsSet(ConfigOptions.KeepBenchmarkFiles);
     }
 }
