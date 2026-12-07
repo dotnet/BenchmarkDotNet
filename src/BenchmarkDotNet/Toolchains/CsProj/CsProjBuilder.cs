@@ -216,6 +216,14 @@ namespace BenchmarkDotNet.Toolchains.CsProj
 
         protected static async ValueTask SaveXmlAsync(XDocument document, string path, CancellationToken cancellationToken)
         {
+            // Skip overwrite file if the content is the same.
+            if (File.Exists(path))
+            {
+                var existingXml = XDocument.Load(path);
+                if (XNode.DeepEquals(document, existingXml))
+                    return;
+            }
+
             using var stream = File.Create(path);
             await document.SaveAsync(stream, SaveOptions.None, cancellationToken).ConfigureAwait(false);
         }
@@ -363,7 +371,8 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 new XElement("WriteLinesToFile",
                     new XAttribute("File", GatheredReferencesListName),
                     new XAttribute("Lines", ReferencePathTransform),
-                    new XAttribute("Overwrite", "true"))));
+                    new XAttribute("Overwrite", "true"),
+                    new XAttribute("WriteOnlyWhenDifferent", "true"))));
 
             project.Add(new XElement("Import",
                 new XAttribute("Project", GatheredReferencesPropsName),

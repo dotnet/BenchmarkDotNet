@@ -170,11 +170,19 @@ public abstract class BuilderBase : IBuilder
     /// </summary>
     [PublicAPI]
     protected virtual async ValueTask GenerateCodeAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, CancellationToken cancellationToken)
-        => await File.WriteAllTextAsync(
-            artifactsPaths.ProgramCodePath,
-            await CodeGenerator.GenerateAsync(buildPartition, EntryPointType, BenchmarkRunCallType, cancellationToken).ConfigureAwait(false),
-            cancellationToken)
-            .ConfigureAwait(false);
+    {
+        var path = artifactsPaths.ProgramCodePath;
+        var content = await CodeGenerator.GenerateAsync(buildPartition, EntryPointType, BenchmarkRunCallType, cancellationToken).ConfigureAwait(false);
+
+        if (File.Exists(path))
+        {
+            var oldContent = File.ReadAllText(path);
+            if (oldContent == content)
+                return;
+        }
+
+        await File.WriteAllTextAsync(path, content, cancellationToken).ConfigureAwait(false);
+    }
 
     /// <summary>
     /// returns the name of the program the build produces, which names its executable
