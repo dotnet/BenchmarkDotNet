@@ -55,18 +55,19 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
         protected override async ValueTask<BuildResult> BuildAsync(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, ILogger logger, CancellationToken cancellationToken)
         {
             var buildResult = await RunDotNetCliAsync(
-                new DotNetCliCommand(
-                    Settings.CliPath,
-                    GetBuildFilePath(artifactsPaths),
-                    Settings.TargetFrameworkMoniker,
-                    ExtraArguments,
-                    artifactsPaths,
-                    logger,
-                    buildPartition,
-                    EnvironmentVariables,
-                    buildPartition.Timeout,
-                    logOutput: LogOutput
-                ),
+                new DotNetCliCommand
+                {
+                    CliPath = Settings.CliPath,
+                    FilePath = GetBuildFilePath(artifactsPaths),
+                    TargetFrameworkMoniker = Settings.TargetFrameworkMoniker,
+                    Arguments = ExtraArguments,
+                    ArtifactsPaths = artifactsPaths,
+                    Logger = logger,
+                    BuildPartition = buildPartition,
+                    EnvironmentVariables = EnvironmentVariables,
+                    Timeout = buildPartition.Timeout,
+                    LogOutput = this.LogOutput || buildPartition.LogBuildOutput
+                },
                 cancellationToken
             ).ConfigureAwait(false);
 
@@ -161,9 +162,11 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             string cli = Settings.CliPath?.FullName ?? DotNetCliCommandExecutor.DefaultDotNetCliPath.Value;
             string file = GetBuildFilePath(artifactsPaths);
             string tfm = Settings.TargetFrameworkMoniker;
+
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, file, tfm);
             string command = PublishesOutput
-                ? DotNetCliCommand.GetPublishCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments)
-                : DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments);
+                ? baseCommand.GetPublishCommand(ExtraArguments, binLogSuffix: "publish")
+                : baseCommand.GetBuildCommand(ExtraArguments, binLogSuffix: "build");
 
             var content = new StringBuilder(300).AppendLine($"call {cli} {command}").ToString();
 

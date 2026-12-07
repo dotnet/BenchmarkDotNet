@@ -190,17 +190,19 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
         internal static async Task<string> GetSdkPathAsync(FileInfo? cliPath, CancellationToken cancellationToken)
         {
-            DotNetCliCommand cliCommand = new(
-                cliPath: cliPath,
-                filePath: string.Empty,
-                tfm: string.Empty,
-                arguments: "--info",
-                artifactsPaths: ArtifactsPaths.Empty,
-                logger: NullLogger.Instance,
-                buildPartition: BuildPartition.Empty,
-                environmentVariables: [],
-                timeout: TimeSpan.FromMinutes(1),
-                logOutput: false);
+            DotNetCliCommand cliCommand = new()
+            {
+                CliPath = cliPath,
+                FilePath = string.Empty,
+                TargetFrameworkMoniker = string.Empty,
+                Arguments = "--info",
+                ArtifactsPaths = ArtifactsPaths.Empty,
+                Logger = NullLogger.Instance,
+                BuildPartition = BuildPartition.Empty,
+                EnvironmentVariables = [],
+                Timeout = TimeSpan.FromMinutes(1),
+                LogOutput = false
+            };
 
             string sdkPath = (await ExecuteAsync(cliCommand, cancellationToken).ConfigureAwait(false))
                 .StandardOutput.Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)

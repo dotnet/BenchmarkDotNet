@@ -234,17 +234,19 @@ namespace BenchmarkDotNet.Diagnosers
             ILogger logger = parameters.Config.GetCompositeLogger();
             // We install the tool in a dedicated directory in order to always use latest version and avoid issues with broken existing configs.
             string toolPath = Path.Combine(Path.GetTempPath(), "BenchmarkDotNet", "symbols");
-            DotNetCliCommand cliCommand = new(
-                cliPath: cliPath,
-                filePath: string.Empty,
-                tfm: string.Empty,
-                arguments: $"tool install dotnet-symbol --tool-path \"{toolPath}\"",
-                artifactsPaths: ArtifactsPaths.Empty,
-                logger: logger,
-                buildPartition: BuildPartition.Empty,
-                environmentVariables: [],
-                timeout: TimeSpan.FromMinutes(3),
-                logOutput: true); // the following commands might take a while and fail, let's log them
+            DotNetCliCommand cliCommand = new()
+            {
+                CliPath = cliPath,
+                FilePath = string.Empty,
+                TargetFrameworkMoniker = string.Empty,
+                Arguments = $"tool install dotnet-symbol --tool-path \"{toolPath}\"",
+                ArtifactsPaths = ArtifactsPaths.Empty,
+                Logger = logger,
+                BuildPartition = BuildPartition.Empty,
+                EnvironmentVariables = [],
+                Timeout = TimeSpan.FromMinutes(3),
+                LogOutput = true // the following commands might take a while and fail, let's log them
+            };
 
             var installResult = await DotNetCliCommandExecutor.ExecuteAsync(cliCommand, cancellationToken).ConfigureAwait(false);
             if (!installResult.IsSuccess)
