@@ -130,6 +130,8 @@ namespace BenchmarkDotNet.Toolchains.CsProj
             else
                 AppendBuild(content, buildPartition, artifactsPaths);
 
+            AppendKeepWindowOpen(content);
+
             return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content.ToString(), cancellationToken));
         }
 

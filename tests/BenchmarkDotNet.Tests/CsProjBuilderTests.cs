@@ -1,15 +1,20 @@
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Mocks;
+using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.CsProj;
+using BenchmarkDotNet.Toolchains.DotNetCli;
 using BenchmarkDotNet.Toolchains.NetCoreApp;
 using JetBrains.Annotations;
+using System.Diagnostics;
 using System.Reflection;
+using System.Text;
 using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Tests
@@ -307,6 +312,83 @@ namespace BenchmarkDotNet.Tests
             }
         }
 
+        [Fact]
+        public async Task OnlyTheWindowsBuildScriptPauses()
+        {
+            var temporaryDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(temporaryDirectory);
+
+            try
+            {
+                var target = new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo);
+                var config = ManualConfig.CreateEmpty().CreateImmutableConfig();
+                var benchmarkCase = BenchmarkCase.Create(target, Job.Default, ParameterInstances.Empty, config);
+                var buildPartition = new BuildPartition([new BenchmarkBuildInfo(benchmarkCase, config, 0, new([]))], BenchmarkRunnerClean.DefaultResolver);
+                var scriptPath = Path.Combine(temporaryDirectory, "build" + OsDetector.ScriptFileExtension);
+                var artifactsPaths = new ArtifactsPaths("", temporaryDirectory, "", "", "", "", "", Path.Combine(temporaryDirectory, "testProgram.csproj"), scriptPath, "", "testProgram", "");
+
+                await new SteamLoadedBuildPartition(new NetCoreAppSettings { TargetFrameworkMoniker = "netcoreapp3.1" }).GenerateScriptAsync(buildPartition, artifactsPaths);
+
+                string script = File.ReadAllText(scriptPath);
+                Assert.StartsWith("call ", script);
+                Assert.Equal(OsDetector.IsWindows(), script.Contains("pause"));
+            }
+            finally
+            {
+                Directory.Delete(temporaryDirectory, recursive: true);
+            }
+        }
+
+        [FactEnvSpecific("The script is run by cmd.exe", EnvRequirement.WindowsOnly)]
+        public void BuildScriptPausesOnlyWhenStartedByItsFullPathAndKeepsTheExitCode()
+        {
+            // Not the temp folder, which can be an 8.3 short path that %~f0 might not match.
+            var scriptDirectory = Path.Combine(TestAssemblyFileInfo.DirectoryName!, Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(scriptDirectory);
+
+            try
+            {
+                var content = new StringBuilder().AppendLine("@cmd /c exit 3");
+                DotNetCliBuilder.AppendKeepWindowOpen(content);
+                var scriptPath = Path.Combine(scriptDirectory, "build.bat");
+                File.WriteAllText(scriptPath, content.ToString());
+
+                // An interactive cmd session runs the script by name, without its full path in %cmdcmdline%.
+                var (exitCode, output) = RunCmd(scriptDirectory, "/c build.bat");
+                Assert.Equal(3, exitCode);
+                Assert.Equal("", output);
+
+                // This is how Explorer starts a script that is double-clicked. Pause prints its prompt, and returns once stdin is closed.
+                (exitCode, output) = RunCmd(scriptDirectory, $"/c \"\"{scriptPath}\" \"");
+                Assert.Equal(3, exitCode);
+                Assert.NotEqual("", output.Trim());
+            }
+            finally
+            {
+                Directory.Delete(scriptDirectory, recursive: true);
+            }
+        }
+
+        private static (int exitCode, string output) RunCmd(string workingDirectory, string arguments)
+        {
+            using var process = Process.Start(new ProcessStartInfo("cmd.exe", arguments)
+            {
+                WorkingDirectory = workingDirectory,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardInput = true,
+                RedirectStandardOutput = true,
+            })!;
+            process.StandardInput.Close();
+
+            bool exited = process.WaitForExit(30_000);
+            if (!exited)
+                process.Kill();
+
+            Assert.True(exited, "The build script did not exit.");
+            return (process.ExitCode, process.StandardOutput.ReadToEnd());
+        }
+
         private class SteamLoadedBuildPartition : CsProjBuilder
         {
             internal string ResolvePathForBinaries(BuildPartition buildPartition, string programName)
@@ -317,6 +399,9 @@ namespace BenchmarkDotNet.Tests
             internal void CopyRequiredFiles(ArtifactsPaths artifactsPaths) => CopyAllRequiredFiles(artifactsPaths);
 
             internal string ResolvePackagesPath(string buildArtifactsDirectoryPath) => GetPackagesDirectoryPath(buildArtifactsDirectoryPath);
+
+            internal ValueTask GenerateScriptAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths)
+                => GenerateBuildScriptAsync(buildPartition, artifactsPaths, CancellationToken.None);
 
             public SteamLoadedBuildPartition(NetCoreAppSettings settings)
                 : base(settings) { }
