@@ -11,7 +11,7 @@ type BenchmarkConfig() as self =
     inherit ManualConfig() 
     do
         self
-            .With(MemoryDiagnoser.Default)
-            .With(MarkdownExporter.GitHub)
-            .With(ExecutionValidator.FailOnError)
+            .AddDiagnoser(MemoryDiagnoser.Default)
+            .AddExporter(MarkdownExporter.GitHub)
+            .AddValidator(ExecutionValidator.FailOnError)
             |> ignore
