@@ -183,8 +183,10 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             // %ERRORLEVEL% is expanded before setlocal runs, which would otherwise reset it to 0.
             content.AppendLine("@setlocal EnableDelayedExpansion & set \"BDN_EXIT_CODE=%ERRORLEVEL%\"");
+            // The quotes in %cmdcmdline% would break the comparison below, so they are removed first.
+            content.AppendLine("@set \"BDN_CMDLINE=!cmdcmdline:\"=!\"");
             // Explorer (and PowerShell) start a script with its full path in %cmdcmdline%, an interactive cmd session does not.
-            content.AppendLine("@if /i \"!cmdcmdline:%~f0=!\" neq \"!cmdcmdline!\" pause");
+            content.AppendLine("@if /i not \"!BDN_CMDLINE:%~f0=!\" == \"!BDN_CMDLINE!\" pause");
             content.AppendLine("@exit /b %BDN_EXIT_CODE%");
         }
 
