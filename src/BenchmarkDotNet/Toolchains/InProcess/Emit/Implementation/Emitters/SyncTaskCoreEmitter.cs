@@ -9,7 +9,7 @@ using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     // Used when Job.Run.ConsumeTasksSynchronously is enabled for (Value)Task(<T>)-returning workloads.
     // Emits the same shape as SyncCoreEmitter but routes the workload return value through AwaitHelper.GetResult

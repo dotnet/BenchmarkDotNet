@@ -10,7 +10,7 @@ using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     private sealed class AsyncEnumerableCoreEmitter : AsyncCoreEmitterBase
     {

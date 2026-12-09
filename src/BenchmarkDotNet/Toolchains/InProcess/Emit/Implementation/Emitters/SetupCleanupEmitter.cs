@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     private enum SetupCleanupKind { Other, GlobalSetup, GlobalCleanup }
 
