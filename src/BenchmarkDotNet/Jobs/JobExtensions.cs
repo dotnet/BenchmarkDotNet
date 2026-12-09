@@ -33,16 +33,16 @@ namespace BenchmarkDotNet.Jobs
         /// <summary>
         /// Affinitizes the benchmark process to the performance cores (P-cores) of CPUs with heterogeneous cores
         /// (e.g. Intel hybrid architectures or Arm big.LITTLE). Windows and Linux only.
-        /// The performance cores are detected once per process; if they can't be detected (the CPU has homogeneous cores,
-        /// the OS is not supported or none of them is available to the process), a warning is written to the console
-        /// and the job is returned unchanged.
+        /// The performance cores are detected once per process. When they can't be applied the job is returned unchanged:
+        /// silently for a homogeneous CPU (every core is a performance core) or an unsupported OS, and with a one-time
+        /// console warning when the CPU has efficiency cores but the performance cores aren't available to the process.
         /// </summary>
         public static Job WithPerformanceCoresAffinity(this Job job)
         {
             if (PerformanceCoresDetector.TryGetPerformanceCoresAffinity(out var affinity))
                 return job.WithAffinity(affinity);
 
-            PerformanceCoresDetector.WarnNotDetectedOnce(ConsoleLogger.Default);
+            PerformanceCoresDetector.WarnIfUnavailableOnce(ConsoleLogger.Default);
             return job;
         }
 
