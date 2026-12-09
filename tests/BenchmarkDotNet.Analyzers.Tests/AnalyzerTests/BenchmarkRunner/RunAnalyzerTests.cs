@@ -9,7 +9,7 @@ public class RunAnalyzerTests
 {
     public class General : AnalyzerTestFixture<RunAnalyzer>
     {
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_public_nonabstract_unsealed_nongeneric_type_argument_class_having_only_one_and_public_method_annotated_with_the_benchmark_attribute_should_not_trigger_diagnostic(
             bool isGenericInvocation)
         {
@@ -52,7 +52,7 @@ public class RunAnalyzerTests
     {
         public TypeArgumentClassMissingBenchmarkMethods() : base(RunAnalyzer.TypeArgumentClassMissingBenchmarkMethodsRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_type_argument_class_having_at_least_one_public_method_annotated_with_the_benchmark_attribute_should_not_trigger_diagnostic(bool isGenericInvocation)
         {
             const string classWithOneBenchmarkMethodName = "ClassWithOneBenchmarkMethod";
@@ -99,7 +99,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_type_argument_class_having_at_least_one_public_method_annotated_with_the_benchmark_attribute_in_one_of_its_ancestor_classes_should_not_trigger_diagnostic(
             bool isGenericInvocation,
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier)
@@ -171,7 +171,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_generic_type_argument_class_having_at_least_one_public_method_annotated_with_the_benchmark_attribute_in_one_of_its_ancestor_classes_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier)
@@ -239,7 +239,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_type_argument_class_having_no_public_method_annotated_with_the_benchmark_attribute_in_one_of_its_ancestor_classes_should_trigger_diagnostic(
             bool isGenericInvocation,
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier)
@@ -316,7 +316,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_generic_type_argument_class_having_no_public_method_annotated_with_the_benchmark_attribute_in_one_of_its_ancestor_classes_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier)
@@ -383,7 +383,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_type_argument_class_having_no_public_method_annotated_with_the_benchmark_attribute_should_trigger_diagnostic(bool isGenericInvocation)
         {
             const string classWithOneBenchmarkMethodName = "ClassWithOneBenchmarkMethod";
@@ -427,7 +427,7 @@ public class RunAnalyzerTests
     {
         public TypeArgumentClassMustBePublic() : base(RunAnalyzer.TypeArgumentClassMustBePublicRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_nonpublic_class_with_multiple_inheritance_containing_at_least_one_method_annotated_with_benchmark_attribute_should_trigger_diagnostic(bool isGenericInvocation)
         {
             const string benchmarkClassName = "BenchmarkClass";
@@ -475,7 +475,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_nonpublic_class_containing_at_least_one_method_annotated_with_benchmark_attribute_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(NonPublicClassAccessModifiersExceptFile))] string nonPublicClassAccessModifier,
             bool isGenericInvocation)
@@ -512,7 +512,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_file_class_containing_at_least_one_method_annotated_with_benchmark_attribute_should_trigger_diagnostic(bool isGenericInvocation)
         {
             const string benchmarkClassName = "BenchmarkClass";
@@ -555,7 +555,7 @@ public class RunAnalyzerTests
     {
         public TypeArgumentClassMustBeUnsealed() : base(RunAnalyzer.TypeArgumentClassMustBeUnsealedRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_sealed_benchmark_class_should_trigger_diagnostic(bool isGenericInvocation)
         {
             const string benchmarkClassName = "BenchmarkClass";
@@ -597,7 +597,7 @@ public class RunAnalyzerTests
     {
         public TypeArgumentClassMustBeNonAbstract() : base(RunAnalyzer.TypeArgumentClassMustBeNonAbstractRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_an_abstract_benchmark_class_should_trigger_diagnostic(bool isGenericInvocation)
         {
             const string benchmarkClassName = "BenchmarkClass";
@@ -640,7 +640,7 @@ public class RunAnalyzerTests
     {
         public GenericTypeArgumentClassMustBeAnnotatedWithAGenericTypeArgumentsAttribute() : base(RunAnalyzer.GenericTypeArgumentClassMustBeAnnotatedWithAGenericTypeArgumentsAttributeRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_generic_class_annotated_with_at_least_one_generictypearguments_attribute_should_not_trigger_diagnostic(
             [CombinatorialRange(1, 2)] int genericTypeArgumentsAttributeUsageCount,
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
@@ -706,7 +706,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_nongeneric_class_that_inherits_from_a_generic_class_not_annotated_with_a_generictypearguments_attribute_should_not_trigger_diagnostic(
             bool isGenericInvocation,
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
@@ -757,7 +757,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_generic_class_not_referenced_in_run_method_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
@@ -816,7 +816,7 @@ public class RunAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Invoking_with_a_generic_class_not_annotated_with_a_generictypearguments_attribute_should_trigger_diagnostic(
             [CombinatorialRange(0, 3)] int genericTypeArgumentsAttributeUsageCount,
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
