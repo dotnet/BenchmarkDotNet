@@ -31,4 +31,3 @@ public class MsBuildArgumentTests
         Assert.Equal("/p:DefineConstants=TEST1;TEST2", argument.ToString());
     }
 }
-
