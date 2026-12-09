@@ -561,8 +561,8 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
         private MethodBuilder EmitOverheadImplementation(string methodName)
         {
             /*
-                .method private hidebysig 
-	                instance void Overhead (int64 arg0) cil managed noinlining flags(0200) 
+                .method private hidebysig
+                    instance void Overhead (int64 arg0) cil managed noinlining flags(0200)
              */
             // Replace arg names
             var parameters = Descriptor.WorkloadMethod.GetParameters()

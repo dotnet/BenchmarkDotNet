@@ -45,7 +45,7 @@ public partial class Arm64RegisterValueAccumulatorTests
         };
         PrintInstructions(instructions);
 
-        // Act        
+        // Act
         accumulator.Feed(instructions[0]);
         accumulator.Feed(instructions[1]);
 

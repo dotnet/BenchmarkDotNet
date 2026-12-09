@@ -24,11 +24,11 @@ partial class RunnableEmitter
         private MethodBuilder EmitAction(string methodName, MethodInfo methodToCall, int unrollFactor)
         {
             /*
-                .method private hidebysig 
-	                instance valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan> OverheadActionNoUnroll (
-		                int64 invokeCount,
-		                class [Perfolizer]Perfolizer.Horology.IClock clock
-	                ) cil managed flags(0200)
+                .method private hidebysig
+                    instance valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan> OverheadActionNoUnroll (
+                        int64 invokeCount,
+                        class [Perfolizer]Perfolizer.Horology.IClock clock
+                    ) cil managed flags(0200)
              */
             var invokeCountArg = new EmitParameterInfo(0, InvokeCountParamName, typeof(long));
             var actionMethodBuilder = runnableBuilder

@@ -21,7 +21,7 @@ partial class RunnableEmitter
         // AsyncVoidMethodBuilder for `async void` has no Task property.
         var taskGetMethod = asyncMethodBuilderType.GetProperty(nameof(AsyncTaskMethodBuilder.Task), BindingFlags.Public | BindingFlags.Instance)?.GetMethod;
         /*
-            .method private hidebysig 
+            .method private hidebysig
                instance valuetype [System.Runtime]System.Threading.Tasks.ValueTask GlobalSetup () cil managed flags(0200)
         */
         var methodBuilder = runnableBuilder
@@ -168,8 +168,8 @@ partial class RunnableEmitter
         AsyncStateMachineMoveNextInfo BeginEmitMoveNext()
         {
             /*
-                .method private final hidebysig newslot virtual 
-                    instance void MoveNext () cil managed flags(0200) 
+                .method private final hidebysig newslot virtual
+                    instance void MoveNext () cil managed flags(0200)
              */
             var methodBuilder = asyncStateMachineTypeBuilder
                 .DefineMethod(
@@ -235,10 +235,10 @@ partial class RunnableEmitter
         void EmitSetStateMachine()
         {
             /*
-                .method private final hidebysig newslot virtual 
+                .method private final hidebysig newslot virtual
                     instance void SetStateMachine (
                         class [System.Runtime]System.Runtime.CompilerServices.IAsyncStateMachine stateMachine
-                    ) cil managed flags(0200) 
+                    ) cil managed flags(0200)
              */
             var methodBuilder = asyncStateMachineTypeBuilder
                 .DefineMethod(
