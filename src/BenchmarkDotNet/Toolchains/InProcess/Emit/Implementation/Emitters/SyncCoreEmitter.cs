@@ -91,10 +91,10 @@ partial class RunnableEmitter
 
             /*
                 // return new ValueTask<ClockSpan>(startedClock.GetElapsed());
-	            IL_0034: ldloca.s 2
-	            IL_0036: call instance valuetype [Perfolizer]Perfolizer.Horology.ClockSpan [Perfolizer]Perfolizer.Horology.StartedClock::GetElapsed()
-	            IL_003b: newobj instance void valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan>::.ctor(!0)
-	            IL_0040: ret
+                IL_0034: ldloca.s 2
+                IL_0036: call instance valuetype [Perfolizer]Perfolizer.Horology.ClockSpan [Perfolizer]Perfolizer.Horology.StartedClock::GetElapsed()
+                IL_003b: newobj instance void valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan>::.ctor(!0)
+                IL_0040: ret
              */
             ilBuilder.EmitLdloca(startedClockLocal);
             ilBuilder.Emit(OpCodes.Call, typeof(StartedClock).GetMethod(nameof(StartedClock.GetElapsed), BindingFlags.Public | BindingFlags.Instance)!);
