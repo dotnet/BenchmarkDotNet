@@ -35,12 +35,16 @@ namespace BenchmarkDotNet.Extensions
 
         private static IntPtr FixAffinity(IntPtr processorAffinity)
         {
-            // Max supported affinity without CPU groups is 64
-            long cpuMask = Environment.ProcessorCount >= 64 ? unchecked((long) 0xFFFF_FFFF_FFFF_FFFF) : (1L << Environment.ProcessorCount) - 1;
+            // ProcessorCount isn't a bit-index bound: the affinity can have gaps (cpuset, taskset)
+            // and a CPU quota lowers the count without removing processors.
+            using var current = Process.GetCurrentProcess();
+            long available = current.TryGetAffinity() is IntPtr hostAffinity
+                ? hostAffinity.ToInt64()
+                : Environment.ProcessorCount >= 64 ? -1L : (1L << Environment.ProcessorCount) - 1; // Max supported affinity without CPU groups is 64
 
             return RuntimeInformation.Is64BitPlatform()
-                ? new IntPtr(processorAffinity.ToInt64() & cpuMask)
-                : new IntPtr(processorAffinity.ToInt32() & cpuMask);
+                ? new IntPtr(processorAffinity.ToInt64() & available)
+                : new IntPtr(processorAffinity.ToInt32() & unchecked((int) available));
         }
 
         // a 32 bit process only reaches the first 32 processors and new IntPtr(long) throws there instead of truncating

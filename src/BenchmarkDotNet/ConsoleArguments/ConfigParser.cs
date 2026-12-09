@@ -133,7 +133,18 @@ namespace BenchmarkDotNet.ConsoleArguments
             {
                 parser
                     .ParseArguments<CommandLineOptions>(args)
-                    .WithParsed(options => result = Validate(options, logger) ? (true, CreateConfig(options, globalConfig, args), options) : (false, default, default))
+                    .WithParsed(options =>
+                    {
+                        if (!Validate(options, logger))
+                        {
+                            result = (false, default, default);
+                            return;
+                        }
+
+                        // Logged here and not in Validate, so Validate (which also runs in TryUpdateArgs) stays free of side effects.
+                        LogPerformanceCores(options, logger);
+                        result = (true, CreateConfig(options, globalConfig, args), options);
+                    })
                     .WithNotParsed(errors => result = (false, default, default));
             }
 
@@ -277,6 +288,18 @@ namespace BenchmarkDotNet.ConsoleArguments
                 settings.MaximumDisplayWidth = Math.Max(MinimumDisplayWidth, GetMaximumDisplayWidth());
             });
 
+        private static void LogPerformanceCores(CommandLineOptions options, ILogger logger)
+        {
+            if (!options.PerformanceCores)
+                return;
+
+            var result = PerformanceCoresDetector.Detect();
+            if (result.Status == PerformanceCoresStatus.Detected)
+                logger.WriteLineInfo($"// Affinitizing the benchmark process to the performance cores (mask 0x{result.Mask:X}).");
+            else if (result.Status == PerformanceCoresStatus.Unavailable)
+                logger.WriteLineWarning(PerformanceCoresDetector.GetUnavailableMessage(result));
+        }
+
         private static bool Validate(CommandLineOptions options, ILogger logger)
         {
             if (options.BaseJob.IsBlank() || !AvailableJobs.ContainsKey(options.BaseJob))
@@ -405,21 +428,10 @@ namespace BenchmarkDotNet.ConsoleArguments
                 return false;
             }
 
-            if (options.PerformanceCores)
+            if (options.PerformanceCores && options.Affinity.HasValue)
             {
-                if (options.Affinity.HasValue)
-                {
-                    logger.WriteLineError("--performanceCores can't be combined with --affinity.");
-                    return false;
-                }
-
-                // Don't write the mask to options.Affinity: TryUpdateArgs re-serializes the options and the result
-                // would combine --affinity with --performanceCores. The mask is applied in GetBaseJob.
-                ulong? performanceCoresMask = PerformanceCoresDetector.TryGetPerformanceCoresMask();
-                if (performanceCoresMask.HasValue)
-                    logger.WriteLineInfo($"// Affinitizing the benchmark process to the performance cores (mask 0x{performanceCoresMask.Value:X}).");
-                else
-                    logger.WriteLineWarning("--performanceCores was provided, but performance cores could not be detected (the CPU has homogeneous cores, the OS is not supported or none of them is available to the process). No affinity is going to be set.");
+                logger.WriteLineError("--performanceCores can't be combined with --affinity.");
+                return false;
             }
 
             if (options.Affinity.HasValue && !ProcessExtensions.TryConvertAffinity(options.Affinity.Value, IntPtr.Size, out _))

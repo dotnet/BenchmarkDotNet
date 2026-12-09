@@ -5,49 +5,107 @@ namespace BenchmarkDotNet.Tests.Detectors.Cpu;
 
 public class PerformanceCoresDetectorTests
 {
-    [Fact]
-    public void MaskExcludesTheProcessorsWithTheLowestRank()
+    private static (int Group, int Processor, int Rank)[] Cores(params (int Processor, int Rank)[] cores)
+        => cores.Select(c => (0, c.Processor, c.Rank)).ToArray();
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TwoTierCpuKeepsOnlyThePerformanceCores(bool topRankOnly)
     {
         // 4 P-cores with hyper-threading (0-7) and 4 E-cores (8-11), like an Intel hybrid CPU
-        var processors = Enumerable.Range(0, 8).Select(cpu => (cpu, 1))
-            .Concat(Enumerable.Range(8, 4).Select(cpu => (cpu, 0)));
+        var cores = Cores([.. Enumerable.Range(0, 8).Select(cpu => (cpu, 1)), .. Enumerable.Range(8, 4).Select(cpu => (cpu, 0))]);
 
-        Assert.Equal(0xFFUL, PerformanceCoresDetector.BuildMask(processors));
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly, processAffinity: null, pointerSize: 8);
+
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0xFFUL), result);
     }
 
     [Fact]
-    public void MaskKeepsAllTheNonEfficiencyCoresOfCpusWithMoreThanTwoCoreTypes()
+    public void ThreeTierX86CpuKeepsOnlyTheTopRank()
+    {
+        // Intel Meteor Lake: P-cores (0-3), E-cores (4-7) and LP-E-cores (8-9)
+        var cores = Cores((0, 2), (1, 2), (2, 2), (3, 2), (4, 1), (5, 1), (6, 1), (7, 1), (8, 0), (9, 0));
+
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8);
+
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0b1111UL), result);
+    }
+
+    [Fact]
+    public void ThreeTierArmCpuExcludesOnlyTheLowestRank()
     {
         // Arm DynamIQ: little (0-3), big (4-6) and prime (7) cores
-        (int, int)[] processors = [(0, 160), (1, 160), (2, 160), (3, 160), (4, 768), (5, 768), (6, 768), (7, 1024)];
+        var cores = Cores((0, 160), (1, 160), (2, 160), (3, 160), (4, 768), (5, 768), (6, 768), (7, 1024));
 
-        Assert.Equal(0b1111_0000UL, PerformanceCoresDetector.BuildMask(processors));
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly: false, processAffinity: null, pointerSize: 8);
+
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0b1111_0000UL), result);
     }
 
     [Theory]
-    [InlineData(0xFFUL, null, 8, 0xFFUL)]
-    [InlineData(0xFFUL, 0xF0FUL, 8, 0x0FUL)] // partial overlap with the process affinity (e.g. taskset)
-    [InlineData(0xFFUL, 0xF00UL, 8, null)] // only efficiency cores are available (e.g. docker --cpuset-cpus=8-11)
-    [InlineData(0xFFUL << 28, null, 4, 0xFUL << 28)] // a 32 bit process only reaches the first 32 processors
-    [InlineData(0xFFUL << 32, null, 4, null)]
-    public void MaskIsRestrictedToTheProcessorsAvailableToTheProcess(ulong mask, ulong? processAffinity, int pointerSize, ulong? expected)
+    [InlineData(null, 8, 0xFFUL)]
+    [InlineData(0xF0FUL, 8, 0x0FUL)] // partial overlap with the process affinity (e.g. taskset)
+    public void MaskIsRestrictedToTheProcessAffinity(ulong? processAffinity, int pointerSize, ulong expected)
     {
-        Assert.Equal(expected, PerformanceCoresDetector.RestrictToAvailableProcessors(mask, processAffinity, pointerSize));
+        var cores = Cores([.. Enumerable.Range(0, 8).Select(cpu => (cpu, 1)), .. Enumerable.Range(8, 4).Select(cpu => (cpu, 0))]);
+
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity, pointerSize);
+
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, expected), result);
+    }
+
+    [Fact]
+    public void ThirtyTwoBitProcessOnlyReachesTheFirstThirtyTwoProcessors()
+    {
+        // P-cores 28-35, E-cores 0-27
+        var cores = Cores([.. Enumerable.Range(0, 28).Select(cpu => (cpu, 0)), .. Enumerable.Range(28, 8).Select(cpu => (cpu, 1))]);
+
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0xFUL << 28),
+            PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 4));
+    }
+
+    [Theory]
+    [InlineData(0xF00UL, 8)] // only efficiency cores are available (e.g. docker --cpuset-cpus=8-11)
+    public void PerformanceCoresOutsideOfTheProcessAffinityAreUnavailable(ulong processAffinity, int pointerSize)
+    {
+        var cores = Cores([.. Enumerable.Range(0, 8).Select(cpu => (cpu, 1)), .. Enumerable.Range(8, 4).Select(cpu => (cpu, 0))]);
+
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity, pointerSize);
+
+        Assert.Equal(PerformanceCoresStatus.Unavailable, result.Status);
+        Assert.Equal("none of the performance cores is available to the process", result.Reason);
+    }
+
+    [Fact]
+    public void PerformanceCoresBeyondTheThirtySecondProcessorAreUnavailableToAThirtyTwoBitProcess()
+    {
+        var cores = Cores([.. Enumerable.Range(0, 32).Select(cpu => (cpu, 0)), .. Enumerable.Range(32, 8).Select(cpu => (cpu, 1))]);
+
+        Assert.Equal(PerformanceCoresStatus.Unavailable, PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 4).Status);
     }
 
     [Fact]
     public void MaskSupportsTheSixtyFourthProcessorAndIgnoresTheOnesBeyond()
     {
-        (int, int)[] processors = [(0, 0), (63, 1), (64, 1), (100, 1)];
+        var cores = Cores((0, 0), (63, 1), (64, 1), (100, 1));
 
-        Assert.Equal(1UL << 63, PerformanceCoresDetector.BuildMask(processors));
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 1UL << 63),
+            PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8));
     }
 
     [Fact]
-    public void HomogeneousCpuHasNoPerformanceCoresMask()
+    public void HomogeneousCpuIsClassifiedAsHomogeneous()
     {
-        Assert.Null(PerformanceCoresDetector.BuildMask(Enumerable.Range(0, 8).Select(cpu => (cpu, 1024))));
-        Assert.Null(PerformanceCoresDetector.BuildMask([]));
+        var cores = Cores([.. Enumerable.Range(0, 8).Select(cpu => (cpu, 1024))]);
+
+        Assert.Equal(PerformanceCoresStatus.Homogeneous, PerformanceCoresDetector.Classify(cores, topRankOnly: false, processAffinity: null, pointerSize: 8).Status);
+    }
+
+    [Fact]
+    public void NoCoresMeansUnknown()
+    {
+        Assert.Equal(PerformanceCoresStatus.Unknown, PerformanceCoresDetector.Classify([], topRankOnly: false, processAffinity: null, pointerSize: 8).Status);
     }
 
     [Theory]
@@ -57,6 +115,9 @@ public class PerformanceCoresDetectorTests
     [InlineData("", new int[0])]
     [InlineData("3-1", new int[0])]
     [InlineData("a-b", new int[0])]
+    [InlineData("0-2147483647", new int[0])] // would never terminate without an upper bound
+    [InlineData("8192", new int[0])]
+    [InlineData("8190-8191", new[] { 8190, 8191 })]
     public void LinuxCpuListIsParsed(string cpuList, int[] expected)
     {
         Assert.Equal(expected, PerformanceCoresDetector.ParseCpuList(cpuList));
@@ -71,14 +132,15 @@ public class PerformanceCoresDetectorTests
             .Concat(CreateProcessorCore(efficiencyClass: 0, group: 0, mask: 0b10000))
             .ToArray();
 
-        var processors = PerformanceCoresDetector.ParseWindowsProcessorCores(buffer);
+        var cores = PerformanceCoresDetector.ParseWindowsProcessorCores(buffer);
 
-        Assert.Equal([(0, 1), (1, 1), (2, 1), (3, 1), (4, 0)], processors);
-        Assert.Equal(0b1111UL, PerformanceCoresDetector.BuildMask(processors));
+        Assert.Equal([(0, 0, 1), (0, 1, 1), (0, 2, 1), (0, 3, 1), (0, 4, 0)], cores);
+        Assert.Equal(new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0b1111UL),
+            PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8));
     }
 
     [Fact]
-    public void WindowsMachinesWithMoreThanOneProcessorGroupAreNotSupported()
+    public void HeterogeneousWindowsMachinesWithMoreThanOneProcessorGroupAreUnavailable()
     {
         // the benchmark process may be assigned to group 1, where the group 0 mask means arbitrary cores
         var buffer = CreateProcessorCore(efficiencyClass: 1, group: 0, mask: 0b11)
@@ -86,7 +148,24 @@ public class PerformanceCoresDetectorTests
             .Concat(CreateProcessorCore(efficiencyClass: 1, group: 1, mask: 0b1))
             .ToArray();
 
-        Assert.Empty(PerformanceCoresDetector.ParseWindowsProcessorCores(buffer));
+        var cores = PerformanceCoresDetector.ParseWindowsProcessorCores(buffer);
+        var result = PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8);
+
+        Assert.Equal([(0, 0, 1), (0, 1, 1), (0, 2, 0), (1, 0, 1)], cores);
+        Assert.Equal(PerformanceCoresStatus.Unavailable, result.Status);
+        Assert.Equal("the machine has more than one processor group", result.Reason);
+    }
+
+    [Fact]
+    public void HomogeneousWindowsMachinesWithMoreThanOneProcessorGroupAreHomogeneous()
+    {
+        var buffer = CreateProcessorCore(efficiencyClass: 0, group: 0, mask: 0b11)
+            .Concat(CreateProcessorCore(efficiencyClass: 0, group: 1, mask: 0b11))
+            .ToArray();
+
+        var cores = PerformanceCoresDetector.ParseWindowsProcessorCores(buffer);
+
+        Assert.Equal(PerformanceCoresStatus.Homogeneous, PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8).Status);
     }
 
     [Fact]
@@ -106,7 +185,9 @@ public class PerformanceCoresDetectorTests
             .Concat(CreateProcessorCore(efficiencyClass: 0, group: 0, mask: 0b1100))
             .ToArray();
 
-        Assert.Null(PerformanceCoresDetector.BuildMask(PerformanceCoresDetector.ParseWindowsProcessorCores(buffer)));
+        var cores = PerformanceCoresDetector.ParseWindowsProcessorCores(buffer);
+
+        Assert.Equal(PerformanceCoresStatus.Homogeneous, PerformanceCoresDetector.Classify(cores, topRankOnly: true, processAffinity: null, pointerSize: 8).Status);
     }
 
     [Fact]
@@ -125,7 +206,7 @@ public class PerformanceCoresDetectorTests
 
         if (PerformanceCoresDetector.TryGetPerformanceCoresAffinity(out var affinity))
             Assert.Equal(affinity, job.Environment.Affinity);
-        else // the CPU has homogeneous cores or the OS is not supported
+        else // the CPU has homogeneous cores, the OS is not supported or the performance cores are unavailable
             Assert.False(job.HasValue(EnvironmentMode.AffinityCharacteristic));
     }
 
