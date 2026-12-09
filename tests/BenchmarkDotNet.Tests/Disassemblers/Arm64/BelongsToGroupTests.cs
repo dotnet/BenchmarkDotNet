@@ -147,14 +147,14 @@ public partial class BelongsToGroupTests
             Arm64InstructionFactory.B(Arm64ConditionalKind.EQ, 0x100),     // B_only_condbranch
             // Arm64InstructionFactory.BC(Arm64ConditionalKind.NE, 0x100), // BC_only_condbranch
             Arm64InstructionFactory.BL(0x100),                             // BL_only_branch_imm
-            Arm64InstructionFactory.CBNZ(W0,0x100),                        // CBNZ_32_compbranch
-            Arm64InstructionFactory.CBNZ(X0,0x100),                        // CBNZ_64_compbranch
-            Arm64InstructionFactory.CBZ(W0,0x100),                         // CBZ_32_compbranch
-            Arm64InstructionFactory.CBZ(X0,0x100),                         // CBZ_64_compbranch
+            Arm64InstructionFactory.CBNZ(W0, 0x100),                       // CBNZ_32_compbranch
+            Arm64InstructionFactory.CBNZ(X0, 0x100),                       // CBNZ_64_compbranch
+            Arm64InstructionFactory.CBZ(W0, 0x100),                        // CBZ_32_compbranch
+            Arm64InstructionFactory.CBZ(X0, 0x100),                        // CBZ_64_compbranch
             // Arm64InstructionFactory.RETAASPPC(0x100),                   // RETAASPPC_only_miscbranch
             // Arm64InstructionFactory.RETABSPPC(0x100),                   // RETAASPPC_only_miscbranch
-            Arm64InstructionFactory.TBNZ(X0,imm:0x10, label: 0x20),        // TBNZ_only_testbranch
-            Arm64InstructionFactory.TBZ(X0,imm:0x10, label: 0x20),         // TBZ_only_testbranch
+            Arm64InstructionFactory.TBNZ(X0, imm:0x10, label: 0x20),       // TBNZ_only_testbranch
+            Arm64InstructionFactory.TBZ(X0, imm:0x10, label: 0x20),        // TBZ_only_testbranch
         ];
 
         private static InstructionTestData ToInstructionTestData(uint rawInstruction)

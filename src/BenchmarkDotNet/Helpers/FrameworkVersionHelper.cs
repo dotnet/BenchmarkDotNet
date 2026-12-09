@@ -10,13 +10,13 @@ namespace BenchmarkDotNet.Helpers
         // should be ordered by release number
         private static readonly (int minReleaseNumber, Version version)[] FrameworkVersions =
         [
-            (533320, new(4,8,1)),
-            (528040, new(4,8)),
-            (461808, new(4,7,2)),
-            (461308, new(4,7,1)),
-            (460798, new(4,7)),
-            (394802, new(4,6,2)),
-            (394254, new(4,6,1))
+            (533320, new(4, 8, 1)),
+            (528040, new(4, 8)),
+            (461808, new(4, 7, 2)),
+            (461308, new(4, 7, 1)),
+            (460798, new(4, 7)),
+            (394802, new(4, 6, 2)),
+            (394254, new(4, 6, 1)),
         ];
 
         internal static Version? GetTargetFrameworkVersion(Assembly? assembly)

@@ -64,11 +64,11 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             Arm64InstructionFactory.LDR(W2, new Arm64ImmediateMemoryAccessor(X0, 8)),
             Arm64InstructionFactory.CMP(W2, 0),
             Arm64InstructionFactory.B(Arm64ConditionalKind.LE, 24),
-            Arm64InstructionFactory.ADD(X0,X0, 0x10),
+            Arm64InstructionFactory.ADD(X0, X0, 0x10),
             // M00_L00:
             Arm64InstructionFactory.LDR(W3, new Arm64BaseMemoryAccessor(X0), 4),
-            Arm64InstructionFactory.ADD(W1,W3,W1),
-            Arm64InstructionFactory.SUB(W2,W2, 1),
+            Arm64InstructionFactory.ADD(W1, W3, W1),
+            Arm64InstructionFactory.SUB(W2, W2, 1),
             Arm64InstructionFactory.CBNZ(W2, -12),
             // M00_L01:
             Arm64InstructionFactory.MOV(W0, W1),
