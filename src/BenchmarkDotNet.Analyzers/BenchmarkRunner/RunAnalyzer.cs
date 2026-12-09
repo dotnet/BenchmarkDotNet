@@ -63,12 +63,12 @@ public class RunAnalyzer : DiagnosticAnalyzer
         GenericTypeArgumentClassMustBeAnnotatedWithAGenericTypeArgumentsAttributeRule,
     }.ToImmutableArray();
 
-    public override void Initialize(AnalysisContext analysisContext)
+    public override void Initialize(AnalysisContext context)
     {
-        analysisContext.EnableConcurrentExecution();
-        analysisContext.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.EnableConcurrentExecution();
+        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
 
-        analysisContext.RegisterCompilationStartAction(ctx =>
+        context.RegisterCompilationStartAction(ctx =>
         {
             // Only run if BenchmarkDotNet is referenced
             var benchmarkRunnerTypeSymbol = ctx.Compilation.GetTypeByMetadataName("BenchmarkDotNet.Running.BenchmarkRunner");

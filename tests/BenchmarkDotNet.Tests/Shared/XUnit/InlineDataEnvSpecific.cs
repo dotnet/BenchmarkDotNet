@@ -7,7 +7,7 @@ namespace BenchmarkDotNet.Tests.XUnit;
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
 public class InlineDataEnvSpecific : DataAttribute
 {
-    readonly object[] data;
+    private readonly object[] data;
 
     public InlineDataEnvSpecific(object data, string reason, params EnvRequirement[] requirements)
         : this([data], reason, requirements) { }

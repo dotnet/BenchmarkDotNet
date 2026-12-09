@@ -117,12 +117,12 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
         AnalyzerHelper.SourceMustNotBeAmbiguouslyEnumerableRule,
     }.ToImmutableArray();
 
-    public override void Initialize(AnalysisContext analysisContext)
+    public override void Initialize(AnalysisContext context)
     {
-        analysisContext.EnableConcurrentExecution();
-        analysisContext.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.EnableConcurrentExecution();
+        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
 
-        analysisContext.RegisterCompilationStartAction(ctx =>
+        context.RegisterCompilationStartAction(ctx =>
         {
             // Only run if BenchmarkDotNet.Annotations is referenced
             var benchmarkAttributeTypeSymbol = AnalyzerHelper.GetBenchmarkAttributeTypeSymbol(ctx.Compilation);

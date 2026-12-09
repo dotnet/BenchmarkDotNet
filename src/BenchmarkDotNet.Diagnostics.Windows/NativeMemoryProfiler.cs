@@ -29,16 +29,16 @@ namespace BenchmarkDotNet.Diagnostics.Windows
 
         public IEnumerable<IAnalyser> Analysers => [];
 
-        public void DisplayResults(ILogger resultLogger)
+        public void DisplayResults(ILogger logger)
         {
             if (etwProfiler.BenchmarkToEtlFile.Any())
             {
-                resultLogger.WriteLineInfo($"Exported {etwProfiler.BenchmarkToEtlFile.Count} trace file(s). Example:");
-                resultLogger.WriteLineInfo(etwProfiler.BenchmarkToEtlFile.Values.First());
+                logger.WriteLineInfo($"Exported {etwProfiler.BenchmarkToEtlFile.Count} trace file(s). Example:");
+                logger.WriteLineInfo(etwProfiler.BenchmarkToEtlFile.Values.First());
             }
 
-            foreach (var line in logger.CapturedOutput)
-                resultLogger.Write(line.Kind, line.Text);
+            foreach (var line in this.logger.CapturedOutput)
+                logger.Write(line.Kind, line.Text);
         }
 
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken)

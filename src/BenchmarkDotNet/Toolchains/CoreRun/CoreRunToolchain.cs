@@ -66,15 +66,15 @@ namespace BenchmarkDotNet.Toolchains.CoreRun
 
         public override int GetHashCode() => HashCode.Combine(Runtime, Settings);
 
-        public async IAsyncEnumerable<ValidationError> ValidateAsync(BenchmarkCase benchmark, IResolver resolver)
+        public async IAsyncEnumerable<ValidationError> ValidateAsync(BenchmarkCase benchmarkCase, IResolver resolver)
         {
             if (!SourceCoreRun.Exists)
             {
                 yield return new ValidationError(true,
-                    $"Provided CoreRun path does not exist, benchmark '{benchmark.DisplayInfo}' will not be executed. Please remember that BDN expects path to CoreRun.exe (corerun on Unix), not to Core_Root folder.",
-                    benchmark);
+                    $"Provided CoreRun path does not exist, benchmark '{benchmarkCase.DisplayInfo}' will not be executed. Please remember that BDN expects path to CoreRun.exe (corerun on Unix), not to Core_Root folder.",
+                    benchmarkCase);
             }
-            else if (DotNetSdkValidator.IsCliPathInvalid(Settings.CliPath, benchmark, out var invalidCliError))
+            else if (DotNetSdkValidator.IsCliPathInvalid(Settings.CliPath, benchmarkCase, out var invalidCliError))
             {
                 yield return invalidCliError;
             }

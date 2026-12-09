@@ -14,14 +14,14 @@ public class SourceReturnTypeValidator : IValidator
 
     public bool TreatsWarningsAsErrors => true;
 
-    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input)
+    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)
     {
-        var fromParams = input.Benchmarks
+        var fromParams = validationParameters.Benchmarks
             .Select(benchmark => benchmark.Descriptor.Type)
             .Distinct()
             .SelectMany(ValidateParamsSources);
 
-        var fromArguments = input.Benchmarks
+        var fromArguments = validationParameters.Benchmarks
             .Select(benchmark => (benchmark.Descriptor.Type, benchmark.Descriptor.WorkloadMethod))
             .Distinct()
             .SelectMany(descriptor => ValidateArgumentsSource(descriptor.Type, descriptor.WorkloadMethod));

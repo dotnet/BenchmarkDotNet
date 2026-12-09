@@ -13,9 +13,9 @@ internal sealed class CustomTestCollectionOrderer : ITestCollectionOrderer
     public const string AssembyName = "BenchmarkDotNet.IntegrationTests";
 
     /// <inheritdoc/>
-    public IEnumerable<ITestCollection> OrderTestCollections(IEnumerable<ITestCollection> TestCollections)
+    public IEnumerable<ITestCollection> OrderTestCollections(IEnumerable<ITestCollection> testCollections)
     {
-        var result = TestCollections.ToList();
+        var result = testCollections.ToList();
         result.Sort(Compare);
         return result;
     }
