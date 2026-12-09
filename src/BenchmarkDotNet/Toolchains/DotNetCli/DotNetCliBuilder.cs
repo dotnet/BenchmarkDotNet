@@ -66,7 +66,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                     BuildPartition = buildPartition,
                     EnvironmentVariables = EnvironmentVariables,
                     Timeout = buildPartition.Timeout,
-                    LogOutput = this.LogOutput || buildPartition.LogBuildOutput
+                    LogOutput = this.LogOutput
                 },
                 cancellationToken
             ).ConfigureAwait(false);

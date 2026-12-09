@@ -24,7 +24,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
         {
             using var process = new Process { StartInfo = BuildStartInfo(parameters.CliPath, parameters.ArtifactsPaths.BuildArtifactsDirectoryPath, parameters.Arguments, parameters.EnvironmentVariables) };
             using var outputReader = new AsyncProcessOutputReader(process,
-                stdOutLogger: parameters.LogOutput ? parameters.Logger : NullLogger.Instance,
+                stdOutLogger: parameters.LogOutput || parameters.BuildPartition.LogBuildOutput ? parameters.Logger : NullLogger.Instance,
                 stdErrLogger: parameters.Logger);
 
             parameters.Logger.WriteLineInfo($"// start {process.StartInfo.FileName} {process.StartInfo.Arguments} in {process.StartInfo.WorkingDirectory}");
@@ -64,7 +64,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             // A successful build's output is otherwise discarded (see DotNetCliCommandResult.ToBuildResult), so
             // build/restore warnings (e.g. NU1701, NU1702) would be invisible unless LogBuildOutput is set. When the
             // full output isn't already being streamed, surface just the warning lines so they aren't silently lost.
-            if (!parameters.LogOutput)
+            if (!parameters.LogOutput && !parameters.BuildPartition.LogBuildOutput)
                 LogBuildWarnings(parameters.Logger, outputReader.GetOutputLines());
 
             return DotNetCliCommandResult.Success(stopwatch.Elapsed, outputReader.GetOutputText());
@@ -115,7 +115,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
         internal static void LogEnvVars(DotNetCliCommand command)
         {
-            if (!command.LogOutput)
+            if (!command.LogOutput && !command.BuildPartition.LogBuildOutput)
             {
                 return;
             }
@@ -197,11 +197,8 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 TargetFrameworkMoniker = string.Empty,
                 Arguments = "--info",
                 ArtifactsPaths = ArtifactsPaths.Empty,
-                Logger = NullLogger.Instance,
                 BuildPartition = BuildPartition.Empty,
-                EnvironmentVariables = [],
-                Timeout = TimeSpan.FromMinutes(1),
-                LogOutput = false
+                Timeout = TimeSpan.FromMinutes(1)
             };
 
             string sdkPath = (await ExecuteAsync(cliCommand, cancellationToken).ConfigureAwait(false))

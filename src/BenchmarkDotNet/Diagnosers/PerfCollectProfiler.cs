@@ -243,7 +243,6 @@ namespace BenchmarkDotNet.Diagnosers
                 ArtifactsPaths = ArtifactsPaths.Empty,
                 Logger = logger,
                 BuildPartition = BuildPartition.Empty,
-                EnvironmentVariables = [],
                 Timeout = TimeSpan.FromMinutes(3),
                 LogOutput = true // the following commands might take a while and fail, let's log them
             };
@@ -255,14 +254,18 @@ namespace BenchmarkDotNet.Diagnosers
                 return;
             }
 
-            await DotNetCliCommandExecutor.ExecuteAsync(cliCommand
-                .WithCliPath(new FileInfo(Path.Combine(toolPath, "dotnet-symbol")))
-                .WithArguments($"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\""),
+            await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
+                {
+                    CliPath = new FileInfo(Path.Combine(toolPath, "dotnet-symbol")),
+                    Arguments = $"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\""
+                },
                 cancellationToken)
                 .ConfigureAwait(false);
 
-            await DotNetCliCommandExecutor.ExecuteAsync(cliCommand
-                .WithArguments($"tool uninstall dotnet-symbol --tool-path \"{toolPath}\""),
+            await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
+                {
+                    Arguments = $"tool uninstall dotnet-symbol --tool-path \"{toolPath}\""
+                },
                 cancellationToken)
                 .ConfigureAwait(false);
         }

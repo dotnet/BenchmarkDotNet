@@ -123,7 +123,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
 
             // The gathering pass builds whatever the toolchain does afterwards, so it is always a plain build.
             if (!buildPartition.ForcedNoDependenciesForIntegrationTests)
-                AppendRestoreThenBuild(content, buildPartition, artifactsPaths, $"/p:{GatherReferencesProperty}=true", isDllGatherer: true);
+                AppendRestoreThenBuild(content, buildPartition, artifactsPaths, isDllGatherer: true);
 
             if (PublishesOutput)
                 AppendPublish(content, buildPartition, artifactsPaths);
@@ -137,12 +137,12 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         /// Mirrors <see cref="DotNetCliCommandExtensions.RestoreThenBuildAsync"/>, which the gathering pass calls. That
         /// pass does not run when dependencies are skipped, so only its other two shapes can appear here.
         /// </summary>
-        private void AppendRestoreThenBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths, string? arguments, bool isDllGatherer = false)
+        private void AppendRestoreThenBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths, bool isDllGatherer = false)
         {
             string project = artifactsPaths.ProjectFilePath;
             string tfm = Settings.TargetFrameworkMoniker;
 
-            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, project, tfm, arguments)
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, project, tfm)
             {
                 IsDllGatherer = isDllGatherer,
             };
@@ -403,7 +403,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
             }
         }
 
-        private const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
+        internal const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
 
         /// <summary>
         /// Builds the project far enough for the SDK to resolve its references, then turns what it reported into a props file the real build imports.
@@ -416,13 +416,11 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 CliPath = Settings.CliPath,
                 FilePath = artifactsPaths.ProjectFilePath,
                 TargetFrameworkMoniker = Settings.TargetFrameworkMoniker,
-                Arguments = $"/p:{GatherReferencesProperty}=true",
                 ArtifactsPaths = artifactsPaths,
                 Logger = logger,
                 BuildPartition = buildPartition,
-                EnvironmentVariables = [],
                 Timeout = buildPartition.Timeout,
-                LogOutput = false, // Disable logs when running gathering pass
+                LogOutput = this.LogOutput,
                 IsDllGatherer = true
             };
 

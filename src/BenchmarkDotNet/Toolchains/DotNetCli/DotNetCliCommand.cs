@@ -14,25 +14,25 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 {
     public readonly record struct DotNetCliCommand
     {
-        [PublicAPI] public required FileInfo? CliPath { get; init; }
+        [PublicAPI] public FileInfo? CliPath { get; init; }
 
         [PublicAPI] public required string FilePath { get; init; }
 
         [PublicAPI] public required string TargetFrameworkMoniker { get; init; }
 
-        [PublicAPI] public required string? Arguments { get; init; }
+        [PublicAPI] public string? Arguments { get; init; }
 
         [PublicAPI] public required ArtifactsPaths ArtifactsPaths { get; init; }
 
-        [PublicAPI] public required ILogger Logger { get; init; }
+        [PublicAPI] public ILogger Logger { get; init; } = NullLogger.Instance;
 
         [PublicAPI] public required BuildPartition BuildPartition { get; init; }
 
-        [PublicAPI] public required IReadOnlyList<EnvironmentVariable> EnvironmentVariables { get; init; }
+        [PublicAPI] public IReadOnlyList<EnvironmentVariable> EnvironmentVariables { get; init; } = [];
 
-        [PublicAPI] public required TimeSpan Timeout { get; init; }
+        [PublicAPI] public TimeSpan Timeout { get; init; }
 
-        [PublicAPI] public required bool LogOutput { get; init; }
+        [PublicAPI] public bool LogOutput { get; init; }
 
         internal bool IsDllGatherer { get; init; }
 
@@ -64,12 +64,6 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
         extension(DotNetCliCommand command)
         {
-            public DotNetCliCommand WithArguments(string arguments)
-                => command with { Arguments = arguments };
-
-            public DotNetCliCommand WithCliPath(FileInfo? cliPath)
-                => command with { CliPath = cliPath };
-
             [PublicAPI]
             public async Task<BuildResult> RestoreThenBuildAsync(CancellationToken cancellationToken = default)
             {
@@ -147,7 +141,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                     .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
                     .AppendArgument(GetPackagesPathArgument(artifactsPaths))
                     .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
-                    .AppendArgument(JoinArguments(command.Arguments, extraArguments))
+                    .AppendArgument(JoinArguments(command.Arguments, extraArguments, GetGatherArguments(command)))
                     .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
                     .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix, command.IsDllGatherer))
                     .ToString();
@@ -167,7 +161,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                     .AppendArgument($"-c {buildPartition.BuildConfiguration}")
                     .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
                     .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
-                    .AppendArgument(JoinArguments(command.Arguments, extraArguments))
+                    .AppendArgument(JoinArguments(command.Arguments, extraArguments, GetGatherArguments(command)))
                     .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
                     .AppendArgument(GetPackagesPathArgument(artifactsPaths))
                     .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix, command.IsDllGatherer))
@@ -196,11 +190,11 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             }
 
             private void LogEnvironmentVariables()
-                => DotNetCliCommandExecutor.LogEnvVars(command.WithArguments(""));
+                => DotNetCliCommandExecutor.LogEnvVars(command with { Arguments = "" });
 
             private async Task<BuildResult> ExecuteAsync(string commandArguments, CancellationToken cancellationToken)
             {
-                var result = await DotNetCliCommandExecutor.ExecuteAsync(command.WithArguments(commandArguments), cancellationToken).ConfigureAwait(false);
+                var result = await DotNetCliCommandExecutor.ExecuteAsync(command with { Arguments = commandArguments }, cancellationToken).ConfigureAwait(false);
                 return result.ToBuildResult(command.ArtifactsPaths);
             }
         }
@@ -318,5 +312,8 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
         private static string JoinArguments(params string?[] arguments)
             => string.Join(" ", arguments.Where(argument => argument.IsNotBlank()));
+
+        private static string? GetGatherArguments(DotNetCliCommand command)
+            => command.IsDllGatherer ? $"/p:{CsProjBuilder.GatherReferencesProperty}=true" : null;
     }
 }
