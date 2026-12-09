@@ -145,7 +145,7 @@ internal static class AnalyzerHelper
     {
         var current = type;
 
-        while (current != null && current.SpecialType != SpecialType.System_Object)
+        while (current is { SpecialType: not SpecialType.System_Object })
         {
             foreach (var member in current.GetMembers())
             {
@@ -196,7 +196,8 @@ internal static class AnalyzerHelper
             return false;
         }
 
-        for (var current = type; current != null && current.SpecialType != SpecialType.System_Object; current = current.OriginalDefinition.BaseType)
+        var current = type;
+        while (current is { SpecialType: not SpecialType.System_Object })
         {
             foreach (var member in current.GetMembers())
             {
@@ -211,6 +212,8 @@ internal static class AnalyzerHelper
                     }
                 }
             }
+
+            current = current.OriginalDefinition.BaseType;
         }
 
         return false;
