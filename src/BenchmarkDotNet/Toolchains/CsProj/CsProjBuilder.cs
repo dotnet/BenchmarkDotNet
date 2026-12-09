@@ -1,4 +1,3 @@
-using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
@@ -216,15 +215,26 @@ namespace BenchmarkDotNet.Toolchains.CsProj
 
         protected static async ValueTask SaveXmlAsync(XDocument document, string path, CancellationToken cancellationToken)
         {
-            // Skip overwrite file if the content is the same.
-            if (File.Exists(path))
+            using var stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read);
+            if (stream.Length > 0)
             {
-                var existingXml = XDocument.Load(path);
-                if (XNode.DeepEquals(document, existingXml))
-                    return;
+                XDocument? existingXml = null;
+                try
+                {
+                    existingXml = await XDocument.LoadAsync(stream, LoadOptions.None, cancellationToken).ConfigureAwait(false);
+
+                    // Skip overwrite file if the content is the same.
+                    if (existingXml != null && XNode.DeepEquals(document, existingXml))
+                        return;
+                }
+                catch (Exception)
+                {
+                    // Ignore exception and overwrite file.
+                }
             }
 
-            using var stream = File.Create(path);
+            stream.Seek(0, SeekOrigin.Begin);
+            stream.SetLength(0);
             await document.SaveAsync(stream, SaveOptions.None, cancellationToken).ConfigureAwait(false);
         }
 
@@ -446,6 +456,12 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                     reason = buildResult.ErrorMessage;
                 }
                 logger.WriteLineWarning($"Failed to gather assembly references, reason:{Environment.NewLine}{reason}");
+
+                // With kept files a props file from a previous run would otherwise be imported by the real build.
+                string stalePropsPath = Path.Combine(artifactsPaths.BuildArtifactsDirectoryPath, $"{GatherReferencesName}.props");
+                if (File.Exists(stalePropsPath))
+                    File.Delete(stalePropsPath);
+
                 return;
             }
 

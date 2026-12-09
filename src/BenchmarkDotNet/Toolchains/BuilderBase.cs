@@ -176,8 +176,8 @@ public abstract class BuilderBase : IBuilder
 
         if (File.Exists(path))
         {
-            var oldContent = File.ReadAllText(path);
-            if (oldContent == content)
+            var oldContent = await File.ReadAllTextAsync(path, cancellationToken).ConfigureAwait(false);
+            if (oldContent.Length == content.Length && oldContent == content)
                 return;
         }
 
