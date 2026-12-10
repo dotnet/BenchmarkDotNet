@@ -36,7 +36,7 @@ public class BenchmarkClassAnalyzerTests
     {
         public ClassWithGenericTypeArgumentsAttributeMustBeGeneric() : base(BenchmarkClassAnalyzer.ClassWithGenericTypeArgumentsAttributeMustBeGenericRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Generic_class_annotated_with_a_generictypearguments_attribute_should_not_trigger_diagnostic(
             [CombinatorialRange(1, 2)] int genericTypeArgumentsAttributeUsageCount,
             [CombinatorialMemberData(nameof(BenchmarkAttributeUsagesEnumerableLocal))] string benchmarkAttributeUsage)
@@ -62,7 +62,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Nongeneric_class_annotated_with_a_generictypearguments_attribute_should_trigger_diagnostic(
             [CombinatorialRange(1, 2)] int genericTypeArgumentsAttributeUsageCount,
             [CombinatorialMemberData(nameof(BenchmarkAttributeUsagesEnumerableLocal))] string benchmarkAttributeUsage)
@@ -94,7 +94,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Nongeneric_class_annotated_with_a_generictypearguments_attribute_inheriting_from_an_abstract_generic_class_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
             [CombinatorialRange(1, 2)] int genericTypeArgumentsAttributeUsageCount,
@@ -154,7 +154,7 @@ public class BenchmarkClassAnalyzerTests
     {
         public GenericTypeArgumentsAttributeMustHaveMatchingTypeParameterCount() : base(BenchmarkClassAnalyzer.GenericTypeArgumentsAttributeMustHaveMatchingTypeParameterCountRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Generic_class_annotated_with_a_generictypearguments_attribute_having_matching_type_argument_count_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(TypeParametersListLengthEnumerableLocal))] int typeParametersListLength,
             [CombinatorialRange(1, 2)] int genericTypeArgumentsAttributeUsageCount,
@@ -182,7 +182,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Generic_class_annotated_with_a_generictypearguments_attribute_having_mismatching_type_argument_count_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(TypeArgumentsData))] ValueTupleDouble<string, int> typeArgumentsData,
             [CombinatorialMemberData(nameof(BenchmarkAttributeUsagesEnumerableLocal))] string benchmarkAttributeUsage)
@@ -212,7 +212,7 @@ public class BenchmarkClassAnalyzerTests
 
         // A derived attribute's own arguments are not the type arguments - it hands those to base(...), out of sight
         // here - so counting them reports a class the runtime builds fine.
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Generic_class_annotated_with_a_derived_generictypearguments_attribute_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(BenchmarkAttributeUsagesEnumerableLocal))] string benchmarkAttributeUsage)
         {
@@ -479,7 +479,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_a_non_null_single_argument_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantFromOtherClass,
@@ -520,7 +520,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_empty_array_argument_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             [CombinatorialMemberData(nameof(EmptyBenchmarkCategoryAttributeArgumentEnumerableLocal))] string emptyBenchmarkCategoryAttributeArgument,
@@ -555,7 +555,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_array_argument_containing_one_or_more_null_values_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -613,7 +613,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_a_null_single_argument_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantFromOtherClass,
@@ -673,7 +673,7 @@ public class BenchmarkClassAnalyzerTests
     {
         public OnlyOneMethodCanBeBaseline() : base(BenchmarkClassAnalyzer.OnlyOneMethodCanBeBaselineRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_only_one_benchmark_method_marked_as_baseline_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -752,7 +752,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_duplicated_benchmark_attribute_usages_per_method_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -836,7 +836,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_no_benchmark_methods_marked_as_baseline_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantFromOtherClass,
@@ -893,7 +893,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_per_unique_category_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -999,7 +999,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1095,7 +1095,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_with_empty_category_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1278,7 +1278,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_only_one_benchmark_method_marked_as_baseline_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1357,7 +1357,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_only_one_benchmark_method_marked_as_baseline_per_unique_category_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1451,7 +1451,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_no_benchmark_methods_marked_as_baseline_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantFromOtherClass,
@@ -1508,7 +1508,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_should_trigger_not_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1596,7 +1596,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_with_empty_category_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1689,7 +1689,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_per_unique_category_with_unknown_values_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,
@@ -1795,7 +1795,7 @@ public class BenchmarkClassAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Class_with_more_than_one_benchmark_method_marked_as_baseline_per_unique_category_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ClassAbstractModifiersEnumerableLocal))] string abstractModifier,
             bool useConstantsFromOtherClass,

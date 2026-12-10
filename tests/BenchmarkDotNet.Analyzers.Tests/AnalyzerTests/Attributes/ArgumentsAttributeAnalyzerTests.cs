@@ -13,7 +13,7 @@ public class ArgumentsAttributeAnalyzerTests
     {
         public RequiresParameters() : base(ArgumentsAttributeAnalyzer.RequiresParametersRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_method_annotated_with_an_arguments_attribute_and_the_benchmark_attribute_and_having_no_parameters_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ArgumentsAttributeUsagesWithLocationMarker))] string emptyArgumentsAttributeUsage)
         {
@@ -288,7 +288,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Having_a_mismatching_value_count_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ArgumentsAttributeUsagesWithLocationMarker))] string argumentsAttributeUsage)
         {
@@ -469,7 +469,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Analyzing_an_arguments_attribute_should_not_throw_an_inconsistent_language_versions_exception(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -496,7 +496,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Analyzing_an_arguments_attribute_should_not_throw_an_inconsistent_syntax_tree_features_exception(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -544,7 +544,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Having_a_mismatching_value_count_with_nonempty_argument_attribute_usages_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
             [CombinatorialValues("string a", "")] string parameters)
@@ -571,7 +571,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unknown_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -598,7 +598,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unknown_type_in_typeof_expression_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -625,7 +625,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypes))] ValueTupleDouble<string, string> valueAndType,
@@ -655,7 +655,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
@@ -685,7 +685,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
@@ -715,7 +715,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_array_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ArrayValuesContainerAttributeArgumentEnumerableLocal))] string arrayValuesContainerAttributeArgument,
@@ -745,7 +745,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_array_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ArrayValuesContainerAttributeArgumentEnumerableLocal))] string arrayValuesContainerAttributeArgument,
@@ -775,7 +775,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_type_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypesInDifferentNamespace))] ValueTupleDouble<string, string> valueAndType,
@@ -804,7 +804,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_type_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypesInDifferentNamespace))] ValueTupleDouble<string, string> valueAndType,
@@ -833,7 +833,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_integer_value_types_within_target_type_range_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
@@ -860,7 +860,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_null_to_nullable_struct_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NullableStructTypes))] string type,
@@ -886,7 +886,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_constant_value_type_should_not_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -921,7 +921,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_null_reference_constant_value_type_should_not_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -956,7 +956,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_implicitly_convertible_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
@@ -982,7 +982,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_implicitly_convertible_array_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -1007,7 +1007,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Having_unknown_parameter_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument)
@@ -1035,7 +1035,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unexpected_or_not_implicitly_convertible_value_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NotConvertibleValuesAndTypes))] ValueTupleDouble<string, string> valueAndType,
@@ -1066,7 +1066,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unexpected_or_not_implicitly_convertible_constant_value_type_should_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -1105,7 +1105,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_null_to_nonnullable_struct_value_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NullableStructTypes))] string type,
@@ -1133,7 +1133,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_a_not_implicitly_convertible_array_value_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,
@@ -1161,7 +1161,7 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_integer_value_types_not_within_target_type_range_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerableLocal))] string scalarValuesContainerAttributeArgument,

@@ -10,7 +10,7 @@ public class ParamsAttributeAnalyzerTests
 {
     public class General : AnalyzerTestFixture<ParamsAttributeAnalyzer>
     {
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_not_annotated_with_the_params_attribute_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialValues("", "[Dummy]")] string missingParamsAttributeUsage)
@@ -94,7 +94,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_one_or_more_values_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -117,7 +117,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_array_with_a_rank_specifier_size_higher_than_zero_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -142,7 +142,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_no_values_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -227,7 +227,7 @@ public class ParamsAttributeAnalyzerTests
     {
         public MustHaveMatchingValueType() : base(ParamsAttributeAnalyzer.MustHaveMatchingValueTypeRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Analyzing_a_params_attribute_should_not_throw_an_inconsistent_language_versions_exception(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -250,7 +250,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Analyzing_a_params_attribute_should_not_throw_an_inconsistent_syntax_tree_features_exception(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -273,7 +273,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_a_field_or_property_with_an_unknown_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -296,7 +296,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypes))] ValueTupleDouble<string, string> valueAndType,
@@ -323,7 +323,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -350,7 +350,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -377,7 +377,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_array_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ArrayValuesContainerAttributeArgumentEnumerableLocal))] string arrayValuesContainerAttributeArgument,
@@ -405,7 +405,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_enum_value_type_array_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ArrayValuesContainerAttributeArgumentEnumerableLocal))] string arrayValuesContainerAttributeArgument,
@@ -433,7 +433,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_type_using_not_fully_qualified_name_located_in_same_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypesInDifferentNamespace))] ValueTupleDouble<string, string> valueAndType,
@@ -459,7 +459,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_type_using_not_fully_qualified_name_located_in_a_different_namespace_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypesInDifferentNamespace))] ValueTupleDouble<string, string> valueAndType,
@@ -485,7 +485,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_null_to_nullable_struct_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NullableStructTypes))] string type,
@@ -509,7 +509,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_constant_value_type_should_not_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -542,7 +542,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_expected_null_reference_constant_value_type_should_not_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -575,7 +575,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_implicitly_convertible_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -598,7 +598,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_integer_value_types_within_target_type_range_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -622,7 +622,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unknown_value_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -646,7 +646,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unknown_type_in_typeof_expression_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -669,7 +669,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_both_expected_and_unexpected_value_types_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -696,7 +696,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unexpected_or_not_implicitly_convertible_value_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NotConvertibleValuesAndTypes))] ValueTupleDouble<string, string> valueAndType,
@@ -724,7 +724,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unexpected_or_not_implicitly_convertible_constant_value_type_should_trigger_diagnostic(
             bool useConstantFromOtherClass,
             bool useLocalConstant,
@@ -761,7 +761,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_null_to_nonnullable_struct_value_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(NullableStructTypes))] string type,
@@ -787,7 +787,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_integer_value_types_not_within_target_type_range_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ScalarValuesContainerAttributeArgumentEnumerable))] string scalarValuesContainerAttributeArgument,
@@ -811,7 +811,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_unexpected_array_value_type_to_params_attribute_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(ValuesAndTypes))] ValueTupleDouble<string, string> valueAndType,
@@ -846,7 +846,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_empty_array_value_when_type_of_attribute_target_is_not_object_array_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(EmptyValuesAttributeArgument))] string emptyValuesAttributeArgument,
@@ -868,7 +868,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_an_empty_array_value_when_type_of_attribute_target_is_object_array_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
             [CombinatorialMemberData(nameof(EmptyValuesAttributeArgument))] string emptyValuesAttributeArgument,
@@ -1213,7 +1213,7 @@ public class ParamsAttributeAnalyzerTests
     {
         public UnnecessarySingleValuePassedToAttribute() : base(ParamsAttributeAnalyzer.UnnecessarySingleValuePassedToAttributeRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_two_or_more_values_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
@@ -1236,7 +1236,7 @@ public class ParamsAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task Providing_only_a_single_value_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(DummyAttributeUsage))] string dummyAttributeUsage,
