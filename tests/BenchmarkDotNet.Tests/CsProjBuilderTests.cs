@@ -1,5 +1,6 @@
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Parameters;
@@ -307,6 +308,33 @@ namespace BenchmarkDotNet.Tests
             }
         }
 
+        [Fact]
+        public async Task OnlyTheWindowsBuildScriptPauses()
+        {
+            var temporaryDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(temporaryDirectory);
+
+            try
+            {
+                var target = new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo);
+                var config = ManualConfig.CreateEmpty().CreateImmutableConfig();
+                var benchmarkCase = BenchmarkCase.Create(target, Job.Default, ParameterInstances.Empty, config);
+                var buildPartition = new BuildPartition([new BenchmarkBuildInfo(benchmarkCase, config, 0, new([]))], BenchmarkRunnerClean.DefaultResolver);
+                var scriptPath = Path.Combine(temporaryDirectory, "build" + OsDetector.ScriptFileExtension);
+                var artifactsPaths = new ArtifactsPaths("", temporaryDirectory, "", "", "", "", "", Path.Combine(temporaryDirectory, "testProgram.csproj"), scriptPath, "", "testProgram", "");
+
+                await new SteamLoadedBuildPartition(new NetCoreAppSettings { TargetFrameworkMoniker = "netcoreapp3.1" }).GenerateScriptAsync(buildPartition, artifactsPaths);
+
+                string script = File.ReadAllText(scriptPath);
+                Assert.StartsWith("call ", script);
+                Assert.Equal(OsDetector.IsWindows(), script.Contains("pause"));
+            }
+            finally
+            {
+                Directory.Delete(temporaryDirectory, recursive: true);
+            }
+        }
+
         private class SteamLoadedBuildPartition : CsProjBuilder
         {
             internal string ResolvePathForBinaries(BuildPartition buildPartition, string programName)
@@ -317,6 +345,9 @@ namespace BenchmarkDotNet.Tests
             internal void CopyRequiredFiles(ArtifactsPaths artifactsPaths) => CopyAllRequiredFiles(artifactsPaths);
 
             internal string ResolvePackagesPath(string buildArtifactsDirectoryPath) => GetPackagesDirectoryPath(buildArtifactsDirectoryPath);
+
+            internal ValueTask GenerateScriptAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths)
+                => GenerateBuildScriptAsync(buildPartition, artifactsPaths, CancellationToken.None);
 
             public SteamLoadedBuildPartition(NetCoreAppSettings settings)
                 : base(settings) { }

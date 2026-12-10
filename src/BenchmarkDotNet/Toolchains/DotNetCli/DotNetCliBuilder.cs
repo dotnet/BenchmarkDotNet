@@ -1,3 +1,4 @@
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
@@ -168,9 +169,28 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 ? baseCommand.GetPublishCommand(ExtraArguments, binLogSuffix: "publish")
                 : baseCommand.GetBuildCommand(ExtraArguments, binLogSuffix: "build");
 
-            var content = new StringBuilder(300).AppendLine($"call {cli} {command}").ToString();
+            var content = new StringBuilder(300).AppendLine($"call {cli} {command}");
+            AppendKeepWindowOpen(content);
 
-            return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content, cancellationToken));
+            return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content.ToString(), cancellationToken));
+        }
+
+        /// <summary>
+        /// On Windows, ends the build script with a pause when it was started by double-clicking it, so that the
+        /// window stays open and the build output can be read. The script still exits with the code of its last command.
+        /// </summary>
+        internal static void AppendKeepWindowOpen(StringBuilder content)
+        {
+            if (!OsDetector.IsWindows())
+                return;
+
+            // %ERRORLEVEL% is expanded before setlocal runs, which would otherwise reset it to 0.
+            content.AppendLine("@setlocal EnableDelayedExpansion & set \"BDN_EXIT_CODE=%ERRORLEVEL%\"");
+            // The quotes in %cmdcmdline% would break the comparison below, so they are removed first.
+            content.AppendLine("@set \"BDN_CMDLINE=!cmdcmdline:\"=!\"");
+            // Explorer (and PowerShell) start a script with its full path in %cmdcmdline%, an interactive cmd session does not.
+            content.AppendLine("@if /i not \"!BDN_CMDLINE:%~f0=!\" == \"!BDN_CMDLINE!\" pause");
+            content.AppendLine("@exit /b %BDN_EXIT_CODE%");
         }
 
         private static bool IsRootSolutionFolder(DirectoryInfo directoryInfo)
