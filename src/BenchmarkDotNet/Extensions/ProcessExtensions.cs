@@ -33,14 +33,21 @@ namespace BenchmarkDotNet.Extensions
                     : Convert.ToString(processorAffinity.ToInt32(), 2))
                 .PadLeft(processorCount, '0');
 
+        // ProcessorCount isn't a bit-index bound: the affinity can have gaps (cpuset, taskset)
+        // and a CPU quota lowers the count without removing processors.
+        // Captured before the first change: in-process toolchains pin the host process itself,
+        // so reading it later would stop the old affinity from being restored.
+        // Windows reports 0 when the process has threads in more than one processor group.
+        private static readonly Lazy<long?> InitialHostAffinity = new (() =>
+        {
+            using var current = Process.GetCurrentProcess();
+            return current.TryGetAffinity() is IntPtr affinity && affinity != IntPtr.Zero ? affinity.ToInt64() : null;
+        });
+
         private static IntPtr FixAffinity(IntPtr processorAffinity)
         {
-            // ProcessorCount isn't a bit-index bound: the affinity can have gaps (cpuset, taskset)
-            // and a CPU quota lowers the count without removing processors.
-            using var current = Process.GetCurrentProcess();
-            long available = current.TryGetAffinity() is IntPtr hostAffinity
-                ? hostAffinity.ToInt64()
-                : Environment.ProcessorCount >= 64 ? -1L : (1L << Environment.ProcessorCount) - 1; // Max supported affinity without CPU groups is 64
+            long available = InitialHostAffinity.Value
+                ?? (Environment.ProcessorCount >= 64 ? -1L : (1L << Environment.ProcessorCount) - 1); // Max supported affinity without CPU groups is 64
 
             return RuntimeInformation.Is64BitPlatform()
                 ? new IntPtr(processorAffinity.ToInt64() & available)
