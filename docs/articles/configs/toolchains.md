@@ -286,6 +286,8 @@ By default BenchmarkDotNet removes the generates files after finishing the run. 
 // command took 3.82s and exited with 0
 ```
 
+On Windows, if the build output disappears when you double-click the generated `.bat` file, open Command Prompt first. Change to the folder containing the script and run it by name from that prompt. The output stays in the same window after the script finishes.
+
 If you go to `D:\projects\performance\src\benchmarks\micro\.bdn\1`, you can see the generated project file (named `gen.csproj`), code (`gen.cs`) and find the native executable (in the `p` subfolder). Example:
 
 ```cmd

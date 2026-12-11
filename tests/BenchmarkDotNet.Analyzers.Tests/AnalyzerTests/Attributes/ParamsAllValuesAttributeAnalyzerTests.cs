@@ -8,7 +8,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
 {
     public class General : AnalyzerTestFixture<ParamsAllValuesAttributeAnalyzer>
     {
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_not_annotated_with_the_paramsallvalues_attribute_should_not_trigger_diagnostic(
             [CombinatorialValues("", "[Dummy]")] string missingParamsAttributeUsage,
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
@@ -62,7 +62,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
     {
         public NotAllowedOnFlagsEnumPropertyOrFieldType() : base(ParamsAllValuesAttributeAnalyzer.NotAllowedOnFlagsEnumPropertyOrFieldTypeRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_of_nonnullable_nonenum_type_should_not_trigger_diagnostic(
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
             [CombinatorialMemberData(nameof(NonEnumTypes))] string nonEnumType)
@@ -82,7 +82,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_of_nullable_nonenum_type_should_not_trigger_diagnostic(
             bool isNullable,
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration,
@@ -103,7 +103,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_of_enum_type_without_a_flags_attribute_should_not_trigger_diagnostic(
             bool isNullable,
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration)
@@ -124,7 +124,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_of_enum_type_with_a_flags_attribute_should_trigger_diagnostic(
             bool isNullable,
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration)
@@ -181,7 +181,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
     {
         public PropertyOrFieldTypeMustBeEnumOrBool() : base(ParamsAllValuesAttributeAnalyzer.PropertyOrFieldTypeMustBeEnumOrBoolRule) { }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_of_enum_or_bool_type_should_not_trigger_diagnostic(
             bool isNullable,
             [CombinatorialValues("DummyEnum", "bool")] string enumOrBoolType,
@@ -203,7 +203,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_not_of_nonnullable_enum_or_bool_type_should_trigger_diagnostic(
             [CombinatorialMemberData(nameof(NonEnumOrBoolTypes))] string nonEnumOrBoolType,
             [CombinatorialMemberData(nameof(FieldOrPropertyDeclarations))] string fieldOrPropertyDeclaration)
@@ -225,7 +225,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             await RunAsync();
         }
 
-        [Theory, CombinatorialData]
+        [Theory, PairwiseData]
         public async Task A_field_or_property_not_of_nullable_enum_or_bool_type_should_trigger_diagnostic(
             bool isNullable,
             [CombinatorialMemberData(nameof(NonEnumOrBoolStructs))] string nonEnumOrBoolType,

@@ -7,183 +7,197 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CsProj;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.DotNetCli
 {
-    public class DotNetCliCommand
+    public readonly record struct DotNetCliCommand
+    {
+        [PublicAPI] public FileInfo? CliPath { get; init; }
+
+        [PublicAPI] public required string FilePath { get; init; }
+
+        [PublicAPI] public required string TargetFrameworkMoniker { get; init; }
+
+        [PublicAPI] public string? Arguments { get; init; }
+
+        [PublicAPI] public required ArtifactsPaths ArtifactsPaths { get; init; }
+
+        [PublicAPI] public ILogger Logger { get; init; } = NullLogger.Instance;
+
+        [PublicAPI] public required BuildPartition BuildPartition { get; init; }
+
+        [PublicAPI] public IReadOnlyList<EnvironmentVariable> EnvironmentVariables { get; init; } = [];
+
+        [PublicAPI] public TimeSpan Timeout { get; init; }
+
+        [PublicAPI] public bool LogOutput { get; init; }
+
+        internal bool IsDllGatherer { get; init; }
+
+        public DotNetCliCommand() { }
+
+        // This constructor is used by CsProjBuilder to generate restore/build/publish arguments.
+        [SetsRequiredMembers]
+        internal DotNetCliCommand(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, string filePath, string tfm, string? arguments = null)
+        {
+            ArtifactsPaths = artifactsPaths;
+            BuildPartition = buildPartition;
+            FilePath = filePath;
+            TargetFrameworkMoniker = tfm;
+            Arguments = arguments;
+
+            // Use default values for the rest of the properties.
+            CliPath = null;
+            Logger = NullLogger.Instance;
+            EnvironmentVariables = [];
+            Timeout = TimeSpan.Zero;
+            LogOutput = false;
+        }
+    }
+
+    public static partial class DotNetCliCommandExtensions
     {
         // For publish, --no-dependencies only keeps restore from following project references, so it still builds them.
         internal const string PublishNoDependenciesArguments = "--no-dependencies /p:BuildProjectReferences=false";
 
-        [PublicAPI] public FileInfo? CliPath { get; }
-
-        [PublicAPI] public string FilePath { get; }
-
-        [PublicAPI] public string TargetFrameworkMoniker { get; }
-
-        [PublicAPI] public string? Arguments { get; }
-
-        [PublicAPI] public ArtifactsPaths ArtifactsPaths { get; }
-
-        [PublicAPI] public ILogger Logger { get; }
-
-        [PublicAPI] public BuildPartition BuildPartition { get; }
-
-        [PublicAPI] public IReadOnlyList<EnvironmentVariable> EnvironmentVariables { get; }
-
-        [PublicAPI] public TimeSpan Timeout { get; }
-
-        [PublicAPI] public bool LogOutput { get; }
-
-        public DotNetCliCommand(FileInfo? cliPath, string filePath, string tfm, string? arguments, ArtifactsPaths artifactsPaths, ILogger logger,
-            BuildPartition buildPartition, IReadOnlyList<EnvironmentVariable> environmentVariables, TimeSpan timeout, bool logOutput = false)
+        extension(DotNetCliCommand command)
         {
-            CliPath = cliPath; // null means "use the default dotnet cli"; resolved in DotNetCliCommandExecutor.BuildStartInfo
-            Arguments = arguments;
-            FilePath = filePath;
-            TargetFrameworkMoniker = tfm;
-            ArtifactsPaths = artifactsPaths;
-            Logger = logger;
-            BuildPartition = buildPartition;
-            EnvironmentVariables = environmentVariables ?? [];
-            Timeout = timeout;
-            LogOutput = logOutput || buildPartition.LogBuildOutput;
-        }
-
-        public DotNetCliCommand WithArguments(string arguments)
-            => new(CliPath, FilePath, TargetFrameworkMoniker, arguments, ArtifactsPaths, Logger, BuildPartition, EnvironmentVariables, Timeout, LogOutput);
-
-        public DotNetCliCommand WithCliPath(FileInfo? cliPath)
-            => new(cliPath, FilePath, TargetFrameworkMoniker, Arguments, ArtifactsPaths, Logger, BuildPartition, EnvironmentVariables, Timeout, LogOutput);
-
-        [PublicAPI]
-        public async Task<BuildResult> RestoreThenBuildAsync(CancellationToken cancellationToken = default)
-        {
-            DotNetCliCommandExecutor.LogEnvVars(WithArguments(""));
-
-            // there is no way to tell dotnet restore which configuration to use (https://github.com/NuGet/Home/issues/5119)
-            // so when users go with custom build configuration, we must perform full build
-            // which will internally restore for the right configuration
-            if (BuildPartition.IsCustomBuildConfiguration)
+            [PublicAPI]
+            public async Task<BuildResult> RestoreThenBuildAsync(CancellationToken cancellationToken = default)
             {
-                return await BuildAsync(cancellationToken).ConfigureAwait(false);
-            }
+                command.LogEnvironmentVariables();
 
-            if (BuildPartition.ForcedNoDependenciesForIntegrationTests)
-            {
+                // there is no way to tell dotnet restore which configuration to use (https://github.com/NuGet/Home/issues/5119)
+                // so when users go with custom build configuration, we must perform full build
+                // which will internally restore for the right configuration
+                if (command.BuildPartition.IsCustomBuildConfiguration)
+                    return await command.BuildCoreAsync(cancellationToken).ConfigureAwait(false);
+
                 // On our CI, Integration tests take too much time, because each benchmark run rebuilds BenchmarkDotNet itself.
                 // To reduce the total duration of the CI workflows, we build all the projects without dependencies
-                var restoreNoDependenciesResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, $"{Arguments} --no-dependencies", "restore-no-deps")),
-                    cancellationToken).ConfigureAwait(false);
-                if (!restoreNoDependenciesResult.IsSuccess)
-                    return BuildResult.Failure(ArtifactsPaths, restoreNoDependenciesResult.AllInformation);
+                bool noDependencies = command.BuildPartition.ForcedNoDependenciesForIntegrationTests;
 
-                var buildNoDependenciesResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore --no-dependencies", "build-no-restore-no-deps")),
-                    cancellationToken).ConfigureAwait(false);
-                return buildNoDependenciesResult.ToBuildResult(ArtifactsPaths);
+                string? restoreArguments = noDependencies
+                    ? "--no-dependencies"
+                    : null;
+                string restoreSuffix = noDependencies
+                    ? "restore-no-deps"
+                    : "restore";
+                string buildArguments = noDependencies
+                    ? "--no-restore --no-dependencies"
+                    : "--no-restore";
+                string buildSuffix = noDependencies
+                    ? "build-no-restore-no-deps"
+                    : "build-no-restore";
+
+                var restoreCommand = command.GetRestoreCommand(restoreArguments, restoreSuffix);
+                var restoreResult = await command.ExecuteAsync(restoreCommand, cancellationToken).ConfigureAwait(false);
+                if (!restoreResult.IsBuildSuccess)
+                    return restoreResult;
+
+                return await command.ExecuteAsync(command.GetBuildCommand(buildArguments, buildSuffix), cancellationToken).ConfigureAwait(false);
             }
 
-            var restoreResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                WithArguments(GetRestoreCommand(ArtifactsPaths, BuildPartition, FilePath, Arguments, "restore")),
-                cancellationToken).ConfigureAwait(false);
-            if (!restoreResult.IsSuccess)
-                return BuildResult.Failure(ArtifactsPaths, restoreResult.AllInformation);
+            [PublicAPI]
+            public async Task<BuildResult> BuildAsync(CancellationToken cancellationToken = default)
+            {
+                command.LogEnvironmentVariables();
+                return await command.BuildCoreAsync(cancellationToken).ConfigureAwait(false);
+            }
 
-            var buildNoRestoreResult = await DotNetCliCommandExecutor.ExecuteAsync(
-                WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-restore", "build-no-restore")),
-                cancellationToken).ConfigureAwait(false);
-            return buildNoRestoreResult.ToBuildResult(ArtifactsPaths);
+            private async Task<BuildResult> BuildCoreAsync(CancellationToken cancellationToken)
+            {
+                var buildCommand = command.BuildPartition.ForcedNoDependenciesForIntegrationTests
+                    ? command.GetBuildCommand("--no-dependencies", "build-no-deps")
+                    : command.GetBuildCommand(binLogSuffix: "build");
+
+                return await command.ExecuteAsync(buildCommand, cancellationToken).ConfigureAwait(false);
+            }
+
+            [PublicAPI]
+            public async Task<BuildResult> PublishAsync(CancellationToken cancellationToken = default)
+            {
+                command.LogEnvironmentVariables();
+
+                var publishCommand = command.BuildPartition.ForcedNoDependenciesForIntegrationTests
+                    ? command.GetPublishCommand(PublishNoDependenciesArguments, "publish-no-deps")
+                    : command.GetPublishCommand(binLogSuffix: "publish");
+
+                return await command.ExecuteAsync(publishCommand, cancellationToken).ConfigureAwait(false);
+            }
+
+            internal string GetRestoreCommand(string? extraArguments = null, string? binLogSuffix = null)
+            {
+                var filePath = command.FilePath.ToRelativePath(command.ArtifactsPaths);
+                var artifactsPaths = command.ArtifactsPaths;
+                var buildPartition = command.BuildPartition;
+
+                return new StringBuilder(256)
+                    .AppendArgument("restore")
+                    .AppendArgument(filePath.QuoteIfNeeded())
+                    // restore doesn't support -f argument.
+                    .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
+                    .AppendArgument(GetPackagesPathArgument(artifactsPaths))
+                    .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
+                    .AppendArgument(JoinArguments(command.Arguments, extraArguments, GetGatherArguments(command)))
+                    .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
+                    .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix, command.IsDllGatherer))
+                    .ToString();
+            }
+
+            internal string GetBuildCommand(string? extraArguments = null, string? binLogSuffix = null)
+            {
+                var filePath = command.FilePath.ToRelativePath(command.ArtifactsPaths);
+                var artifactsPaths = command.ArtifactsPaths;
+                var buildPartition = command.BuildPartition;
+                var tfm = command.TargetFrameworkMoniker;
+
+                return new StringBuilder(256)
+                    .AppendArgument("build")
+                    .AppendArgument(filePath.QuoteIfNeeded())
+                    .AppendArgument($"-f {tfm}")
+                    .AppendArgument($"-c {buildPartition.BuildConfiguration}")
+                    .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
+                    .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
+                    .AppendArgument(JoinArguments(command.Arguments, extraArguments, GetGatherArguments(command)))
+                    .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
+                    .AppendArgument(GetPackagesPathArgument(artifactsPaths))
+                    .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix, command.IsDllGatherer))
+                    .ToString();
+            }
+
+            internal string GetPublishCommand(string? extraArguments = null, string? binLogSuffix = null)
+            {
+                var filePath = command.FilePath.ToRelativePath(command.ArtifactsPaths);
+                var artifactsPaths = command.ArtifactsPaths;
+                var buildPartition = command.BuildPartition;
+                var tfm = command.TargetFrameworkMoniker;
+
+                return new StringBuilder(256)
+                    .AppendArgument("publish")
+                    .AppendArgument(filePath.QuoteIfNeeded())
+                    .AppendArgument($"-f {tfm}")
+                    .AppendArgument($"-c {buildPartition.BuildConfiguration}")
+                    .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
+                    .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
+                    .AppendArgument(JoinArguments(command.Arguments, extraArguments))
+                    .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
+                    .AppendArgument(GetPackagesPathArgument(artifactsPaths))
+                    .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix, command.IsDllGatherer))
+                    .ToString();
+            }
+
+            private void LogEnvironmentVariables()
+                => DotNetCliCommandExecutor.LogEnvVars(command with { Arguments = "" });
+
+            private async Task<BuildResult> ExecuteAsync(string commandArguments, CancellationToken cancellationToken)
+            {
+                var result = await DotNetCliCommandExecutor.ExecuteAsync(command with { Arguments = commandArguments }, cancellationToken).ConfigureAwait(false);
+                return result.ToBuildResult(command.ArtifactsPaths);
+            }
         }
-
-        [PublicAPI]
-        public async Task<BuildResult> BuildAsync(CancellationToken cancellationToken = default)
-        {
-            DotNetCliCommandExecutor.LogEnvVars(WithArguments(""));
-
-            if (BuildPartition.ForcedNoDependenciesForIntegrationTests)
-            {
-                // On our CI, Integration tests take too much time, because each benchmark run rebuilds BenchmarkDotNet itself.
-                // To reduce the total duration of the CI workflows, we build all the projects without dependencies
-                var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} --no-dependencies", "build-no-deps")),
-                    cancellationToken).ConfigureAwait(false);
-                return result.ToBuildResult(ArtifactsPaths);
-            }
-            else
-            {
-                var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetBuildCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, Arguments, "build")),
-                    cancellationToken).ConfigureAwait(false);
-                return result.ToBuildResult(ArtifactsPaths);
-            }
-        }
-
-        [PublicAPI]
-        public async Task<BuildResult> PublishAsync(CancellationToken cancellationToken = default)
-        {
-            DotNetCliCommandExecutor.LogEnvVars(WithArguments(""));
-
-            if (BuildPartition.ForcedNoDependenciesForIntegrationTests)
-            {
-                // On our CI, Integration tests take too much time, because each benchmark run rebuilds BenchmarkDotNet itself.
-                // To reduce the total duration of the CI workflows, we build all the projects without dependencies
-                var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetPublishCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, $"{Arguments} {PublishNoDependenciesArguments}", "publish-no-deps")),
-                    cancellationToken).ConfigureAwait(false);
-                return result.ToBuildResult(ArtifactsPaths);
-            }
-            else
-            {
-                var result = await DotNetCliCommandExecutor.ExecuteAsync(
-                    WithArguments(GetPublishCommand(ArtifactsPaths, BuildPartition, FilePath, TargetFrameworkMoniker, Arguments, "publish")),
-                    cancellationToken).ConfigureAwait(false);
-                return result.ToBuildResult(ArtifactsPaths);
-            }
-        }
-
-        internal static string GetRestoreCommand(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, string filePath, string? extraArguments = null, string? binLogSuffix = null)
-            => new StringBuilder(256)
-                .AppendArgument("restore")
-                .AppendArgument(filePath.ToRelativePath(artifactsPaths).QuoteIfNeeded())
-                // restore doesn't support -f argument.
-                .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
-                .AppendArgument(GetPackagesPathArgument(artifactsPaths))
-                .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
-                .AppendArgument(extraArguments)
-                .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
-                .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix))
-                .ToString();
-
-        internal static string GetBuildCommand(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, string filePath, string tfm, string? extraArguments = null, string? binLogSuffix = null)
-            => new StringBuilder(256)
-                .AppendArgument("build")
-                .AppendArgument(filePath.ToRelativePath(artifactsPaths).QuoteIfNeeded())
-                .AppendArgument($"-f {tfm}")
-                .AppendArgument($"-c {buildPartition.BuildConfiguration}")
-                .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
-                .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
-                .AppendArgument(extraArguments)
-                .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
-                .AppendArgument(GetPackagesPathArgument(artifactsPaths))
-                .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix))
-                .ToString();
-
-        internal static string GetPublishCommand(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, string filePath, string tfm, string? extraArguments = null, string? binLogSuffix = null)
-            => new StringBuilder(256)
-                .AppendArgument("publish")
-                .AppendArgument(filePath.ToRelativePath(artifactsPaths).QuoteIfNeeded())
-                .AppendArgument($"-f {tfm}")
-                .AppendArgument($"-c {buildPartition.BuildConfiguration}")
-                .AppendArgument(GetArtifactsPathArguments(artifactsPaths, buildPartition))
-                .AppendArgument(GetCustomMsBuildArguments(buildPartition.RepresentativeBenchmarkCase, buildPartition.Resolver))
-                .AppendArgument(extraArguments)
-                .AppendArgument(GetMandatoryMsBuildSettings(buildPartition.BuildConfiguration))
-                .AppendArgument(GetPackagesPathArgument(artifactsPaths))
-                .AppendArgument(GetMsBuildBinLogArgument(buildPartition, filePath, binLogSuffix))
-                .ToString();
 
         // Every command gets the same restore location, because build and publish restore implicitly, and a location given to one
         // restore only (such as with --packages) would have them restore the project graph somewhere else than the build looks.
@@ -206,14 +220,19 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             return $"/p:ArtifactsPath={artifactsPath.QuoteIfNeeded()}";
         }
 
-        private static string GetMsBuildBinLogArgument(BuildPartition buildPartition, string projectPath, string? suffix)
+        private static string GetMsBuildBinLogArgument(BuildPartition buildPartition, string projectPath, string? suffix, bool isDllGatherer)
         {
             if (!buildPartition.GenerateMSBuildBinLog || suffix.IsBlank())
                 return string.Empty;
 
             var projectName = Path.GetFileNameWithoutExtension(projectPath);
 
-            var fileName = $"{projectName}-{suffix}.binlog".QuoteIfNeeded();
+
+            var extraName = isDllGatherer
+                ? "gather-"
+                : "";
+
+            var fileName = $"{projectName}-{extraName}{suffix}.binlog".QuoteIfNeeded();
             return $"-bl:{fileName}";
         }
 
@@ -241,11 +260,8 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             return $"{NoMsBuildZombieProcesses} {EnforceOptimizations}";
         }
-    }
 
-    file static class DotNetCliCommandExtensions
-    {
-        internal static string ToRelativePath(this string path, ArtifactsPaths artifactsPaths)
+        private static string ToRelativePath(this string path, ArtifactsPaths artifactsPaths)
         {
             var buildArtifactsDirectoryPath = $"{artifactsPaths.BuildArtifactsDirectoryPath}{Path.DirectorySeparatorChar}";
             if (path.StartsWith(buildArtifactsDirectoryPath, StringComparison.Ordinal))
@@ -254,7 +270,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             return path;
         }
 
-        internal static string QuoteIfNeeded(this string commandArg)
+        private static string QuoteIfNeeded(this string commandArg)
         {
             ArgumentNullException.ThrowIfNull(commandArg);
 
@@ -293,5 +309,11 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             return builder.ToString();
         }
+
+        private static string JoinArguments(params string?[] arguments)
+            => string.Join(" ", arguments.Where(argument => argument.IsNotBlank()));
+
+        private static string? GetGatherArguments(DotNetCliCommand command)
+            => command.IsDllGatherer ? $"/p:{CsProjBuilder.GatherReferencesProperty}=true" : null;
     }
 }

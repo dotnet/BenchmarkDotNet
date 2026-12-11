@@ -40,7 +40,7 @@ How to troubleshoot the build process:
    * a script file (`build.bat` on Windows, `build.sh` for other OSes) which should be doing exactly the same thing as BDN does:
      * dotnet restore
      * dotnet build (with some parameters like `-c Release`)
-5. Run the script, read the error message. From here you continue with the troubleshooting like it was a project in your solution.
+5. Run the script, read the error message. From here you continue with the troubleshooting like it was a project in your solution. On Windows, `build.bat` waits for a key press before closing when it is started from Explorer, so the output stays readable.
 
 The recommended order of solving build issues:
 

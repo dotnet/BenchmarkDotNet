@@ -1,3 +1,4 @@
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
@@ -55,18 +56,19 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
         protected override async ValueTask<BuildResult> BuildAsync(ArtifactsPaths artifactsPaths, BuildPartition buildPartition, ILogger logger, CancellationToken cancellationToken)
         {
             var buildResult = await RunDotNetCliAsync(
-                new DotNetCliCommand(
-                    Settings.CliPath,
-                    GetBuildFilePath(artifactsPaths),
-                    Settings.TargetFrameworkMoniker,
-                    ExtraArguments,
-                    artifactsPaths,
-                    logger,
-                    buildPartition,
-                    EnvironmentVariables,
-                    buildPartition.Timeout,
-                    logOutput: LogOutput
-                ),
+                new DotNetCliCommand
+                {
+                    CliPath = Settings.CliPath,
+                    FilePath = GetBuildFilePath(artifactsPaths),
+                    TargetFrameworkMoniker = Settings.TargetFrameworkMoniker,
+                    Arguments = ExtraArguments,
+                    ArtifactsPaths = artifactsPaths,
+                    Logger = logger,
+                    BuildPartition = buildPartition,
+                    EnvironmentVariables = EnvironmentVariables,
+                    Timeout = buildPartition.Timeout,
+                    LogOutput = this.LogOutput
+                },
                 cancellationToken
             ).ConfigureAwait(false);
 
@@ -161,13 +163,34 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
             string cli = Settings.CliPath?.FullName ?? DotNetCliCommandExecutor.DefaultDotNetCliPath.Value;
             string file = GetBuildFilePath(artifactsPaths);
             string tfm = Settings.TargetFrameworkMoniker;
+
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, file, tfm);
             string command = PublishesOutput
-                ? DotNetCliCommand.GetPublishCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments)
-                : DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, file, tfm, ExtraArguments);
+                ? baseCommand.GetPublishCommand(ExtraArguments, binLogSuffix: "publish")
+                : baseCommand.GetBuildCommand(ExtraArguments, binLogSuffix: "build");
 
-            var content = new StringBuilder(300).AppendLine($"call {cli} {command}").ToString();
+            var content = new StringBuilder(300).AppendLine($"call {cli} {command}");
+            AppendKeepWindowOpen(content);
 
-            return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content, cancellationToken));
+            return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content.ToString(), cancellationToken));
+        }
+
+        /// <summary>
+        /// On Windows, ends the build script with a pause when it was started by double-clicking it, so that the
+        /// window stays open and the build output can be read. The script still exits with the code of its last command.
+        /// </summary>
+        internal static void AppendKeepWindowOpen(StringBuilder content)
+        {
+            if (!OsDetector.IsWindows())
+                return;
+
+            // %ERRORLEVEL% is expanded before setlocal runs, which would otherwise reset it to 0.
+            content.AppendLine("@setlocal EnableDelayedExpansion & set \"BDN_EXIT_CODE=%ERRORLEVEL%\"");
+            // The quotes in %cmdcmdline% would break the comparison below, so they are removed first.
+            content.AppendLine("@set \"BDN_CMDLINE=!cmdcmdline:\"=!\"");
+            // Explorer (and PowerShell) start a script with its full path in %cmdcmdline%, an interactive cmd session does not.
+            content.AppendLine("@if /i not \"!BDN_CMDLINE:%~f0=!\" == \"!BDN_CMDLINE!\" pause");
+            content.AppendLine("@exit /b %BDN_EXIT_CODE%");
         }
 
         private static bool IsRootSolutionFolder(DirectoryInfo directoryInfo)

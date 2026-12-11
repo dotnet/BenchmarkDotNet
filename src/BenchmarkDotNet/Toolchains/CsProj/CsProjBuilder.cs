@@ -123,56 +123,85 @@ namespace BenchmarkDotNet.Toolchains.CsProj
 
             // The gathering pass builds whatever the toolchain does afterwards, so it is always a plain build.
             if (!buildPartition.ForcedNoDependenciesForIntegrationTests)
-                AppendRestoreThenBuild(content, buildPartition, artifactsPaths, $"/p:{GatherReferencesProperty}=true");
+                AppendRestoreThenBuild(content, buildPartition, artifactsPaths, isDllGatherer: true);
 
             if (PublishesOutput)
                 AppendPublish(content, buildPartition, artifactsPaths);
             else
                 AppendBuild(content, buildPartition, artifactsPaths);
 
+            AppendKeepWindowOpen(content);
+
             return new(File.WriteAllTextAsync(artifactsPaths.BuildScriptFilePath, content.ToString(), cancellationToken));
         }
 
         /// <summary>
-        /// Mirrors <see cref="DotNetCliCommand.RestoreThenBuildAsync"/>, which the gathering pass calls. That
+        /// Mirrors <see cref="DotNetCliCommandExtensions.RestoreThenBuildAsync"/>, which the gathering pass calls. That
         /// pass does not run when dependencies are skipped, so only its other two shapes can appear here.
         /// </summary>
-        private void AppendRestoreThenBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths, string? arguments)
+        private void AppendRestoreThenBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths, bool isDllGatherer = false)
         {
             string project = artifactsPaths.ProjectFilePath;
             string tfm = Settings.TargetFrameworkMoniker;
 
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, project, tfm)
+            {
+                IsDllGatherer = isDllGatherer,
+            };
+
             if (buildPartition.IsCustomBuildConfiguration)
             {
-                AppendCall(content, DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, project, tfm, arguments, "build"));
-                return;
+                AppendCall(content, baseCommand.GetBuildCommand(binLogSuffix: "build"));
             }
-
-            AppendCall(content, DotNetCliCommand.GetRestoreCommand(artifactsPaths, buildPartition, project, arguments, "restore"));
-            AppendCall(content, DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, project, tfm, JoinArguments(arguments, "--no-restore"), "build-no-restore"));
+            else
+            {
+                AppendCall(content, baseCommand.GetRestoreCommand(binLogSuffix: "restore"));
+                AppendCall(content, baseCommand.GetBuildCommand(extraArguments: "--no-restore", binLogSuffix: "build-no-restore"));
+            }
         }
 
         /// <summary>
-        /// Mirrors <see cref="DotNetCliCommand.BuildAsync"/>, which restores in the same invocation.
+        /// Mirrors <see cref="DotNetCliCommandExtensions.BuildAsync"/>, which restores in the same invocation.
         /// </summary>
         private void AppendBuild(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths)
-            => AppendCall(content, buildPartition.ForcedNoDependenciesForIntegrationTests
-                ? DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, artifactsPaths.ProjectFilePath, Settings.TargetFrameworkMoniker, "--no-dependencies", "build-no-deps")
-                : DotNetCliCommand.GetBuildCommand(artifactsPaths, buildPartition, artifactsPaths.ProjectFilePath, Settings.TargetFrameworkMoniker, null, "build"));
+        {
+            string project = artifactsPaths.ProjectFilePath;
+            string tfm = Settings.TargetFrameworkMoniker;
+
+            string? extraArguments = buildPartition.ForcedNoDependenciesForIntegrationTests
+                ? "--no-dependencies"
+                : null;
+            string binLogSuffix = buildPartition.ForcedNoDependenciesForIntegrationTests
+                ? "build-no-deps"
+                : "build";
+
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, project, tfm);
+            var buildCommand = baseCommand.GetBuildCommand(extraArguments, binLogSuffix);
+            AppendCall(content, buildCommand);
+        }
 
         /// <summary>
-        /// Mirrors <see cref="DotNetCliCommand.PublishAsync"/>, which restores and builds in the same invocation.
+        /// Mirrors <see cref="DotNetCliCommandExtensions.PublishAsync"/>, which restores and builds in the same invocation.
         /// </summary>
         private void AppendPublish(StringBuilder content, BuildPartition buildPartition, ArtifactsPaths artifactsPaths)
-            => AppendCall(content, buildPartition.ForcedNoDependenciesForIntegrationTests
-                ? DotNetCliCommand.GetPublishCommand(artifactsPaths, buildPartition, artifactsPaths.ProjectFilePath, Settings.TargetFrameworkMoniker, DotNetCliCommand.PublishNoDependenciesArguments, "publish-no-deps")
-                : DotNetCliCommand.GetPublishCommand(artifactsPaths, buildPartition, artifactsPaths.ProjectFilePath, Settings.TargetFrameworkMoniker, null, "publish"));
+        {
+            string project = artifactsPaths.ProjectFilePath;
+            string tfm = Settings.TargetFrameworkMoniker;
+
+            string? extraArguments = buildPartition.ForcedNoDependenciesForIntegrationTests
+                ? DotNetCliCommandExtensions.PublishNoDependenciesArguments
+                : null;
+            string binLogSuffix = buildPartition.ForcedNoDependenciesForIntegrationTests
+                ? "publish-no-deps"
+                : "publish";
+
+            var baseCommand = new DotNetCliCommand(buildPartition, artifactsPaths, project, tfm);
+            var publishCommand = baseCommand.GetPublishCommand(extraArguments, binLogSuffix);
+            AppendCall(content, publishCommand);
+        }
 
         private void AppendCall(StringBuilder content, string command)
             => content.AppendLine($"call {Settings.CliPath?.FullName ?? DotNetCliCommandExecutor.DefaultDotNetCliPath.Value} {command}");
-
-        private static string JoinArguments(params string?[] arguments)
-            => string.Join(" ", arguments.Where(argument => argument.IsNotBlank()));
 
         protected override async ValueTask GenerateProjectAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken)
         {
@@ -376,7 +405,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
             }
         }
 
-        private const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
+        internal const string GatherReferencesProperty = "BenchmarkDotNetGatherReferences";
 
         /// <summary>
         /// Builds the project far enough for the SDK to resolve its references, then turns what it reported into a props file the real build imports.
@@ -384,17 +413,20 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         /// </summary>
         protected async ValueTask GatherReferencesAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken)
         {
-            BuildResult buildResult = await new DotNetCliCommand(
-                Settings.CliPath,
-                artifactsPaths.ProjectFilePath,
-                Settings.TargetFrameworkMoniker,
-                arguments: $"/p:{GatherReferencesProperty}=true",
-                artifactsPaths,
-                logger,
-                buildPartition,
-                [],
-                buildPartition.Timeout
-            )
+            var buildCommand = new DotNetCliCommand
+            {
+                CliPath = Settings.CliPath,
+                FilePath = artifactsPaths.ProjectFilePath,
+                TargetFrameworkMoniker = Settings.TargetFrameworkMoniker,
+                ArtifactsPaths = artifactsPaths,
+                Logger = logger,
+                BuildPartition = buildPartition,
+                Timeout = buildPartition.Timeout,
+                LogOutput = this.LogOutput,
+                IsDllGatherer = true
+            };
+
+            BuildResult buildResult = await buildCommand
                 .RestoreThenBuildAsync(cancellationToken)
                 .ConfigureAwait(false);
 
