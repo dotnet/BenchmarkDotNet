@@ -33,14 +33,38 @@ namespace BenchmarkDotNet.Extensions
                     : Convert.ToString(processorAffinity.ToInt32(), 2))
                 .PadLeft(processorCount, '0');
 
+        // ProcessorCount isn't a bit-index bound: the affinity can have gaps (cpuset, taskset)
+        // and a CPU quota lowers the count without removing processors.
+        // Captured before the first change: in-process toolchains pin the host process itself,
+        // so reading it later would stop the old affinity from being restored.
+        // Windows reports 0 when the process has threads in more than one processor group.
+        private static readonly Lazy<long?> InitialHostAffinity = new (() =>
+        {
+            using var current = Process.GetCurrentProcess();
+            return current.TryGetAffinity() is IntPtr affinity && affinity != IntPtr.Zero ? affinity.ToInt64() : null;
+        });
+
         private static IntPtr FixAffinity(IntPtr processorAffinity)
         {
-            // Max supported affinity without CPU groups is 64
-            long cpuMask = Environment.ProcessorCount >= 64 ? unchecked((long) 0xFFFF_FFFF_FFFF_FFFF) : (1L << Environment.ProcessorCount) - 1;
+            long available = InitialHostAffinity.Value
+                ?? (Environment.ProcessorCount >= 64 ? -1L : (1L << Environment.ProcessorCount) - 1); // Max supported affinity without CPU groups is 64
 
             return RuntimeInformation.Is64BitPlatform()
-                ? new IntPtr(processorAffinity.ToInt64() & cpuMask)
-                : new IntPtr(processorAffinity.ToInt32() & cpuMask);
+                ? new IntPtr(processorAffinity.ToInt64() & available)
+                : new IntPtr(processorAffinity.ToInt32() & unchecked((int) available));
+        }
+
+        // a 32 bit process only reaches the first 32 processors and new IntPtr(long) throws there instead of truncating
+        internal static bool TryConvertAffinity(ulong mask, int pointerSize, out IntPtr affinity)
+        {
+            if (pointerSize >= 8)
+            {
+                affinity = new IntPtr(unchecked((long) mask));
+                return true;
+            }
+
+            affinity = new IntPtr(unchecked((int) mask));
+            return mask <= uint.MaxValue;
         }
 
         public static bool TrySetPriority(
