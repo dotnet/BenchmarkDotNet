@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Code;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -48,9 +49,12 @@ public abstract class BuilderBase : IBuilder
 
     private async ValueTask GenerateAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken)
     {
-        // Cleanup artifact files/directories before generating project files.
-        foreach (var path in GetArtifactsToCleanup(artifactsPaths))
-            FileCleanupHelper.Cleanup(path);
+        if (!IsKeepFilesEnabled(buildPartition))
+        {
+            // Cleanup artifact files/directories before generating project files.
+            foreach (var path in GetArtifactsToCleanup(artifactsPaths))
+                FileCleanupHelper.Cleanup(path);
+        }
 
         // There is no async file copy API, so we just do it synchronously. We are likely on a ThreadPool thread here anyway if this builder is ran in parallel.
         CopyAllRequiredFiles(artifactsPaths);
@@ -166,11 +170,19 @@ public abstract class BuilderBase : IBuilder
     /// </summary>
     [PublicAPI]
     protected virtual async ValueTask GenerateCodeAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, CancellationToken cancellationToken)
-        => await File.WriteAllTextAsync(
-            artifactsPaths.ProgramCodePath,
-            await CodeGenerator.GenerateAsync(buildPartition, EntryPointType, BenchmarkRunCallType, cancellationToken).ConfigureAwait(false),
-            cancellationToken)
-            .ConfigureAwait(false);
+    {
+        var path = artifactsPaths.ProgramCodePath;
+        var content = await CodeGenerator.GenerateAsync(buildPartition, EntryPointType, BenchmarkRunCallType, cancellationToken).ConfigureAwait(false);
+
+        if (File.Exists(path))
+        {
+            var oldContent = await File.ReadAllTextAsync(path, cancellationToken).ConfigureAwait(false);
+            if (oldContent == content)
+                return;
+        }
+
+        await File.WriteAllTextAsync(path, content, cancellationToken).ConfigureAwait(false);
+    }
 
     /// <summary>
     /// returns the name of the program the build produces, which names its executable
@@ -201,5 +213,11 @@ public abstract class BuilderBase : IBuilder
             executablePath: executablePath,
             programName: programName,
             packagesDirectoryName: GetPackagesDirectoryPath(buildArtifactsDirectoryPath));
+    }
+
+    protected static bool IsKeepFilesEnabled(BuildPartition buildPartition)
+    {
+        var config = buildPartition.RepresentativeBenchmarkCase.Config;
+        return config.Options.IsSet(ConfigOptions.KeepBenchmarkFiles);
     }
 }
