@@ -65,7 +65,7 @@ public abstract class BuilderBase : IBuilder
     /// <summary>
     /// returns a path to the folder where auto-generated project and code are going to be placed
     /// </summary>
-    [PublicAPI] protected abstract string GetBuildArtifactsDirectoryPath(BuildPartition assemblyLocation, string programName);
+    [PublicAPI] protected abstract string GetBuildArtifactsDirectoryPath(BuildPartition buildPartition, string programName);
 
     /// <summary>
     /// returns a path where executable should be found after the build (usually \bin)

@@ -18,7 +18,7 @@ public class RequiredMemberValidator : IValidator
 
     public bool TreatsWarningsAsErrors => true;
 
-    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input) => input.Benchmarks
+    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters) => validationParameters.Benchmarks
         .Select(benchmark => benchmark.Descriptor.Type)
         .Distinct()
         .SelectMany(ValidateAsync)

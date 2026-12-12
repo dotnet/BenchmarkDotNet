@@ -29,9 +29,9 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             }
         }
 
-        protected override void AttachToEvents(TraceEventSession session, BenchmarkCase benchmarkCase)
+        protected override void AttachToEvents(TraceEventSession traceEventSession, BenchmarkCase benchmarkCase)
         {
-            session.Source.Clr.MethodJittingStarted += methodData =>
+            traceEventSession.Source.Clr.MethodJittingStarted += methodData =>
             {
                 if (StatsPerProcess.TryGetValue(methodData.ProcessID, out JitStats jitStats))
                 {
@@ -39,7 +39,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 }
             };
 
-            session.Source.Clr.MethodMemoryAllocatedForJitCode += memoryAllocated =>
+            traceEventSession.Source.Clr.MethodMemoryAllocatedForJitCode += memoryAllocated =>
             {
                 if (StatsPerProcess.TryGetValue(memoryAllocated.ProcessID, out JitStats jitStats))
                 {
@@ -47,7 +47,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 }
             };
 
-            session.Source.Clr.TieredCompilationBackgroundJitStop += tieredData =>
+            traceEventSession.Source.Clr.TieredCompilationBackgroundJitStop += tieredData =>
             {
                 if (StatsPerProcess.TryGetValue(tieredData.ProcessID, out JitStats jitStats))
                 {

@@ -48,8 +48,8 @@ internal class LoggerHelper
     private void SendMessage(TestMessageLevel level, string? assemblyName, string message)
     {
         var assemblyText = assemblyName == null
-            ? "" :
-            $"{Path.GetFileNameWithoutExtension(assemblyName)}: ";
+            ? ""
+            : $"{Path.GetFileNameWithoutExtension(assemblyName)}: ";
 
         InnerLogger.SendMessage(level, $"[BenchmarkDotNet {Stopwatch.Elapsed:hh\\:mm\\:ss\\.ff}] {assemblyText}{message}");
     }

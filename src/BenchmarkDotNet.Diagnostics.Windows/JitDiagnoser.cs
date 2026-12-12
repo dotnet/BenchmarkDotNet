@@ -38,12 +38,12 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             }
         }
 
-        public void DisplayResults(ILogger outputLogger)
+        public void DisplayResults(ILogger logger)
         {
             if (Logger.CapturedOutput.Count > 0)
-                outputLogger.WriteLineHeader(new string('-', 20));
+                logger.WriteLineHeader(new string('-', 20));
             foreach (var line in Logger.CapturedOutput)
-                outputLogger.Write(line.Kind, line.Text);
+                logger.Write(line.Kind, line.Text);
         }
     }
 }

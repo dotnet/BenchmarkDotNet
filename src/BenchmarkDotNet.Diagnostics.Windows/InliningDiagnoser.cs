@@ -44,7 +44,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
 
         public string ShortName => "inlining";
 
-        protected override void AttachToEvents(TraceEventSession session, BenchmarkCase benchmarkCase)
+        protected override void AttachToEvents(TraceEventSession traceEventSession, BenchmarkCase benchmarkCase)
         {
             defaultNamespace = benchmarkCase.Descriptor.WorkloadMethod.DeclaringType.Namespace;
 
@@ -53,7 +53,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             Logger.WriteLineInfo($"{benchmarkCase.DisplayInfo}");
             Logger.WriteLineHeader(LogSeparator);
 
-            session.Source.Clr.MethodInliningSucceeded += jitData =>
+            traceEventSession.Source.Clr.MethodInliningSucceeded += jitData =>
             {
                 // Inliner = the parent method (the inliner calls the inlinee)
                 // Inlinee = the method that is going to be "inlined" inside the inliner (it's caller)
@@ -71,7 +71,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 }
             };
 
-            session.Source.Clr.MethodInliningFailed += jitData =>
+            traceEventSession.Source.Clr.MethodInliningFailed += jitData =>
             {
                 if (StatsPerProcess.TryGetValue(jitData.ProcessID, out _)
                     && ShouldPrintEventInfo(jitData.InlinerNamespace, jitData.InlineeNamespace))
@@ -84,7 +84,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 }
             };
 
-            session.Source.Clr.MethodInliningFailedAnsi += jitData => // this is new event exposed by .NET Core 2.2 https://github.com/dotnet/coreclr/commit/95a9055dbe5f6233f75ee2d7b6194e18cc4977fd
+            traceEventSession.Source.Clr.MethodInliningFailedAnsi += jitData => // this is new event exposed by .NET Core 2.2 https://github.com/dotnet/coreclr/commit/95a9055dbe5f6233f75ee2d7b6194e18cc4977fd
             {
                 if (StatsPerProcess.TryGetValue(jitData.ProcessID, out _)
                     && ShouldPrintEventInfo(jitData.InlinerNamespace, jitData.InlineeNamespace))

@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     // MethodImplAttributes.Async was added in .Net 10.
     private const MethodImplAttributes AsyncMethodImplAttribute = (MethodImplAttributes) 8192;

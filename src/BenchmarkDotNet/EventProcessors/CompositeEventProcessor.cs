@@ -44,10 +44,10 @@ namespace BenchmarkDotNet.EventProcessors
                 eventProcessor.OnStartBuildStage(partitions);
         }
 
-        public override void OnBuildComplete(BuildPartition buildPartition, BuildResult buildResult)
+        public override void OnBuildComplete(BuildPartition partition, BuildResult buildResult)
         {
             foreach (var eventProcessor in eventProcessors)
-                eventProcessor.OnBuildComplete(buildPartition, buildResult);
+                eventProcessor.OnBuildComplete(partition, buildResult);
         }
 
         public override void OnEndBuildStage()

@@ -35,11 +35,11 @@ namespace BenchmarkDotNet.Diagnosers
         [MethodImpl(CodeGenHelper.AggressiveOptimizationOption)]
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
 
-        public IEnumerable<Metric> ProcessResults(DiagnoserResults diagnoserResults)
+        public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
-            if (results.TryGetValue(diagnoserResults.BenchmarkCase, out var counts))
+            if (this.results.TryGetValue(results.BenchmarkCase, out var counts))
             {
-                double totalOperations = diagnoserResults.Measurements.First(m => m.IterationStage == IterationStage.Extra).Operations;
+                double totalOperations = results.Measurements.First(m => m.IterationStage == IterationStage.Extra).Operations;
                 yield return new Metric(new CompletedWorkItemCountMetricDescriptor(Config), counts.completedWorkItemCount / totalOperations);
                 yield return new Metric(new LockContentionCountMetricDescriptor(Config), counts.lockContentionCount / totalOperations);
             }

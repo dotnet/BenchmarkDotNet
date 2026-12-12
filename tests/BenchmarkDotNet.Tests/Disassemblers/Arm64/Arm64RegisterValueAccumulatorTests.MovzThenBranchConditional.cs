@@ -40,7 +40,7 @@ public partial class Arm64RegisterValueAccumulatorTests
         var instructions = new[]
         {
             Arm64TestInstructions.Movz(X0, 0x1000), // movz x0, #0x1000
-            Arm64TestInstructions.Cbnz(X0, 0x0100), // cbnz x0, #0x0100 
+            Arm64TestInstructions.Cbnz(X0, 0x0100), // cbnz x0, #0x0100
         };
         PrintInstructions(instructions);
 
@@ -61,8 +61,8 @@ public partial class Arm64RegisterValueAccumulatorTests
         var accumulator = CreateValueAccumulator();
         var instructions = new[]
         {
-            Arm64TestInstructions.Movz(X0, 0x1000),                                        // movz x0, #0x1000
-            Arm64TestInstructions.B(Arm64ConditionalKind.EQ, 0x100), // b.eq x0, #0x0100 
+            Arm64TestInstructions.Movz(X0, 0x1000),                  // movz x0, #0x1000
+            Arm64TestInstructions.B(Arm64ConditionalKind.EQ, 0x100), // b.eq x0, #0x0100
         };
         PrintInstructions(instructions);
 

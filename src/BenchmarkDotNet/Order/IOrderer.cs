@@ -9,10 +9,10 @@ namespace BenchmarkDotNet.Order
     public interface IOrderer
     {
         [PublicAPI]
-        IEnumerable<BenchmarkCase> GetExecutionOrder(ImmutableArray<BenchmarkCase> benchmarksCase, IEnumerable<BenchmarkLogicalGroupRule>? order = null);
+        IEnumerable<BenchmarkCase> GetExecutionOrder(ImmutableArray<BenchmarkCase> benchmarkCases, IEnumerable<BenchmarkLogicalGroupRule>? order = null);
 
         [PublicAPI]
-        IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarksCases, Summary summary);
+        IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarkCases, Summary summary);
 
         [PublicAPI]
         string? GetHighlightGroupKey(BenchmarkCase benchmarkCase);

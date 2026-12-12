@@ -59,9 +59,9 @@ namespace BenchmarkDotNet.Diagnosers
 
         public IEnumerable<IAnalyser> Analysers => [new DisassemblyAnalyzer(results)];
 
-        public IEnumerable<Metric> ProcessResults(DiagnoserResults diagnoserResults)
+        public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
-            if (results.TryGetValue(diagnoserResults.BenchmarkCase, out var disassemblyResult))
+            if (this.results.TryGetValue(results.BenchmarkCase, out var disassemblyResult))
                 yield return new Metric(NativeCodeSizeMetricDescriptor.Instance, SumNativeCodeSize(disassemblyResult));
         }
 
@@ -247,9 +247,9 @@ namespace BenchmarkDotNet.Diagnosers
             return new(typeof(DisassemblyDiagnoserInProcessHandler), BdnJsonSerializer.Serialize(clrMdArgs));
         }
 
-        void IInProcessDiagnoser.DeserializeResults(BenchmarkCase benchmarkCase, string results)
+        void IInProcessDiagnoser.DeserializeResults(BenchmarkCase benchmarkCase, string serializedResults)
         {
-            var disassemblyResult = BdnJsonSerializer.Deserialize<DisassemblyResult>(results)!;
+            var disassemblyResult = BdnJsonSerializer.Deserialize<DisassemblyResult>(serializedResults)!;
             this.results.Add(benchmarkCase, disassemblyResult);
         }
 

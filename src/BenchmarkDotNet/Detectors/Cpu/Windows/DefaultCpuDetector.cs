@@ -138,7 +138,7 @@ internal class DefaultCpuDetector : ICpuDetector
                 uint size = info->Size;
                 uint remaining = (uint) (endPtr - currentPtr);
 
-                // Additional boundary for unexpected data. 
+                // Additional boundary for unexpected data.
                 if (size == 0 || size > remaining)
                     break;
 

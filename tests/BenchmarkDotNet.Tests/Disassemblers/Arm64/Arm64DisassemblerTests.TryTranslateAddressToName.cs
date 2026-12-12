@@ -237,7 +237,7 @@ public partial class Arm64DisassemblerTests
     {
         using var clrRuntime = new MockMemory()
            .AddJitHelperFunctionName(Address1, null)
-           .AddPointer(Address1, 0)                       // Return 0 to skip GetMethodByInstructionPointer 
+           .AddPointer(Address1, 0)                       // Return 0 to skip GetMethodByInstructionPointer
            .AddMethodByInstructionPointer(Address1, null) // Return null to test GetMethodByHandle;
            .AddMethodByHandle(Address1, DummyTargetMethod)
            .ToMockClrRuntime();

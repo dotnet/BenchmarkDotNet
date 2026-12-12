@@ -30,16 +30,16 @@ namespace BenchmarkDotNet.Diagnosers
         // the action takes places in other process, and the values are gathered by Engine
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
 
-        public IEnumerable<Metric> ProcessResults(DiagnoserResults diagnoserResults)
+        public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
             if (Config.DisplayGenColumns)
             {
-                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen0, diagnoserResults.GcStats.Gen0Collections / (double) diagnoserResults.GcStats.TotalOperations * 1000);
-                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen1, diagnoserResults.GcStats.Gen1Collections / (double) diagnoserResults.GcStats.TotalOperations * 1000);
-                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen2, diagnoserResults.GcStats.Gen2Collections / (double) diagnoserResults.GcStats.TotalOperations * 1000);
+                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen0, results.GcStats.Gen0Collections / (double) results.GcStats.TotalOperations * 1000);
+                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen1, results.GcStats.Gen1Collections / (double) results.GcStats.TotalOperations * 1000);
+                yield return new Metric(GarbageCollectionsMetricDescriptor.Gen2, results.GcStats.Gen2Collections / (double) results.GcStats.TotalOperations * 1000);
             }
 
-            yield return new Metric(AllocatedMemoryMetricDescriptor.Instance, diagnoserResults.GcStats.GetBytesAllocatedPerOperation(diagnoserResults.BenchmarkCase) ?? double.NaN);
+            yield return new Metric(AllocatedMemoryMetricDescriptor.Instance, results.GcStats.GetBytesAllocatedPerOperation(results.BenchmarkCase) ?? double.NaN);
         }
 
         private class GarbageCollectionsMetricDescriptor : IMetricDescriptor

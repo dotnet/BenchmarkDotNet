@@ -18,15 +18,15 @@ namespace BenchmarkDotNet.Samples
 
             private class FastestToSlowestOrderer : IOrderer
             {
-                public IEnumerable<BenchmarkCase> GetExecutionOrder(ImmutableArray<BenchmarkCase> benchmarksCase,
+                public IEnumerable<BenchmarkCase> GetExecutionOrder(ImmutableArray<BenchmarkCase> benchmarkCases,
                     IEnumerable<BenchmarkLogicalGroupRule>? order = null) =>
-                    from benchmark in benchmarksCase
+                    from benchmark in benchmarkCases
                     orderby benchmark.Parameters["X"] descending,
                         benchmark.Descriptor.WorkloadMethodDisplayInfo
                     select benchmark;
 
-                public IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarksCase, Summary summary) =>
-                    from benchmark in benchmarksCase
+                public IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarkCases, Summary summary) =>
+                    from benchmark in benchmarkCases
                     orderby summary[benchmark]?.ResultStatistics?.Mean
                     select benchmark;
 

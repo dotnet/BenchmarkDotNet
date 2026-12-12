@@ -55,7 +55,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public bool TreatsWarningsAsErrors => true;
 
-            public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input)
+            public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)
             {
                 yield return new ValidationError(true, "It just fails");
             }
