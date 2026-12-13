@@ -1,11 +1,11 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Disassemblers;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using System.Diagnostics;
 
 #if NET8_0_OR_GREATER
-using Microsoft.Diagnostics.Runtime;
 using System.Runtime.CompilerServices;
+using Microsoft.Diagnostics.Runtime;
 using Arm64Instruction = Gee.External.Capstone.Arm64.Arm64Instruction;
 #endif
 

@@ -1,8 +1,8 @@
+using System.Reflection;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Portability;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Diagnosers
 {

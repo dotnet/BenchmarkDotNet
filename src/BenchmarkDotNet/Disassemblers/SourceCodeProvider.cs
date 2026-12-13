@@ -1,8 +1,8 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Extensions;
 using Microsoft.Diagnostics.Runtime;
 using Microsoft.Diagnostics.Runtime.Interfaces;
 using Microsoft.Diagnostics.Symbols;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Disassemblers
 {

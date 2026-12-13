@@ -1,8 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators;
 

@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
@@ -10,11 +12,9 @@ using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Results;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
-using System.Collections.Immutable;
-using System.Reflection;
 using static BenchmarkDotNet.Reports.SummaryTable.SummaryTableColumn;
-using Measurement = BenchmarkDotNet.Reports.Measurement;
 using MethodInfo = System.Reflection.MethodInfo;
+using Measurement = BenchmarkDotNet.Reports.Measurement;
 
 namespace BenchmarkDotNet.Tests.Mocks
 {

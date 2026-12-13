@@ -1,8 +1,8 @@
+using System.Text;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
-using System.Text;
 
 namespace BenchmarkDotNet.Tests.Helpers;
 

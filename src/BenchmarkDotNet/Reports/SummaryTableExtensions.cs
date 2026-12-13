@@ -1,8 +1,8 @@
+using System.Runtime.CompilerServices;
+using System.Text;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Loggers;
-using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace BenchmarkDotNet.Reports
 {

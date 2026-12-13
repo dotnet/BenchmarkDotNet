@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Exporters.Xml;
-using JetBrains.Annotations;
 using System.Globalization;
 using System.Text;
+using BenchmarkDotNet.Exporters.Xml;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {

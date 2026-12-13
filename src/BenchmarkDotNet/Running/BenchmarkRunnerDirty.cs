@@ -1,11 +1,11 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Running
 {

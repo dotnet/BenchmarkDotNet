@@ -1,8 +1,8 @@
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Code;
 

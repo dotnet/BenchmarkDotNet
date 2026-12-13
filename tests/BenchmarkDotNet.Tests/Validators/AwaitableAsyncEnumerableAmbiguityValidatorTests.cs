@@ -1,7 +1,7 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Runtime.CompilerServices;
 
 // BDN1701 is the analyzer that mirrors AwaitableAsyncEnumerableAmbiguityValidator. The test types in this
 // file intentionally exhibit the pattern this validator warns about, so suppress the analyzer here — the

@@ -1,9 +1,9 @@
-using BenchmarkDotNet.Attributes.CompilerServices;
-using BenchmarkDotNet.Engines;
-using JetBrains.Annotations;
 using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Attributes.CompilerServices;
+using BenchmarkDotNet.Engines;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Helpers;
 

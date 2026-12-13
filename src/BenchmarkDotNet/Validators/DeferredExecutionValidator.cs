@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Extensions;
 using System.Collections;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Validators
 {

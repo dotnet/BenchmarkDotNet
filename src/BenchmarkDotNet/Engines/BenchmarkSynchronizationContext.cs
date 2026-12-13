@@ -1,6 +1,6 @@
+using System.ComponentModel;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using JetBrains.Annotations;
-using System.ComponentModel;
 
 namespace BenchmarkDotNet.Engines;
 

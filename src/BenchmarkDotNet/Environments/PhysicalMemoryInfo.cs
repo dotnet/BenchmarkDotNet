@@ -1,12 +1,12 @@
-using BenchmarkDotNet.Detectors;
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Helpers;
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using BenchmarkDotNet.Detectors;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Helpers;
 using Windows.Win32;
 using Windows.Win32.System.SystemInformation;
 

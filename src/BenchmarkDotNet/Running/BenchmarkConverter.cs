@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Immutable;
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Configs;
@@ -8,9 +11,6 @@ using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Validators;
-using System.Collections;
-using System.Collections.Immutable;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Running
 {

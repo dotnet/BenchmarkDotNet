@@ -1,3 +1,4 @@
+using System.Reflection;
 using AwesomeAssertions;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
@@ -27,7 +28,6 @@ using BenchmarkDotNet.Toolchains.Wasm;
 using BenchmarkDotNet.Toolchains.NativeAot;
 using BenchmarkDotNet.Toolchains.Framework;
 using Perfolizer.Horology;
-using System.Reflection;
 using BenchmarkDotNet.Toolchains.NetCoreApp;
 using BenchmarkDotNet.Toolchains.R2R;
 

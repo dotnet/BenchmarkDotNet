@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Xml.Linq;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -10,8 +12,6 @@ using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.CsProj;
 using BenchmarkDotNet.Toolchains.NetCoreApp;
 using JetBrains.Annotations;
-using System.Reflection;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Tests
 {

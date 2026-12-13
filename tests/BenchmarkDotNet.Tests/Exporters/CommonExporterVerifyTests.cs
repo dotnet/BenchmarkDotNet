@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
@@ -13,7 +14,6 @@ using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Tests.Reports;
 using BenchmarkDotNet.Tests.XUnit;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {

@@ -1,6 +1,6 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Tests.Helpers;
 

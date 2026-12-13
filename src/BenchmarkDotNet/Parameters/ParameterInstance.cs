@@ -1,8 +1,8 @@
+using System.Globalization;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Parameters
 {

@@ -1,7 +1,7 @@
-using Microsoft.Diagnostics.Runtime;
-using Microsoft.Diagnostics.Runtime.Interfaces;
 using System.Collections.Immutable;
 using System.Reflection;
+using Microsoft.Diagnostics.Runtime;
+using Microsoft.Diagnostics.Runtime.Interfaces;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 

@@ -1,3 +1,4 @@
+using System.Reflection;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -8,7 +9,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Toolchains.DotNetCli;
 using JetBrains.Annotations;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Running
 {

@@ -1,9 +1,9 @@
+using System.Reflection;
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
-using System.Reflection;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.TestAdapter
 {

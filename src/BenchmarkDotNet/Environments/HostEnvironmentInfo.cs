@@ -1,3 +1,4 @@
+using System.Text;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -12,7 +13,6 @@ using Perfolizer.Helpers;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
 using Perfolizer.Models;
-using System.Text;
 
 namespace BenchmarkDotNet.Environments
 {

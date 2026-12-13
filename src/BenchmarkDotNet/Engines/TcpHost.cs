@@ -1,7 +1,7 @@
+using System.Net.Sockets;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Validators;
-using System.Net.Sockets;
 
 namespace BenchmarkDotNet.Engines;
 

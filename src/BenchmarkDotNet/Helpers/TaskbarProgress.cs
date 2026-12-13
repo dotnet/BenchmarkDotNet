@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Detectors;
 using System.Runtime.InteropServices;
+using BenchmarkDotNet.Detectors;
 using Windows.Win32.System.Console;
 using Windows.Win32;
 

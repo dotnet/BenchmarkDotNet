@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Diagnosers;
@@ -10,8 +12,6 @@ using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Configs
 {

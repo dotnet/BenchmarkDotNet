@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Disassemblers;
 using System.Text.Json.Serialization;
+using BenchmarkDotNet.Disassemblers;
 
 namespace BenchmarkDotNet.Serialization;
 

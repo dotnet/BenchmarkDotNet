@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Helpers;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
 using Perfolizer.Horology;
-using System.Collections.Frozen;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Engines
 {

@@ -1,7 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Environments
 {

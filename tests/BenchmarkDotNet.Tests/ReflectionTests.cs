@@ -1,8 +1,8 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Tests.XUnit;
 using JetBrains.Annotations;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests
 {

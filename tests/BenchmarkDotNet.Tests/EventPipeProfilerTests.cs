@@ -1,8 +1,8 @@
+using System.Diagnostics.Tracing;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using Microsoft.Diagnostics.NETCore.Client;
 using Microsoft.Diagnostics.Tracing.Parsers;
-using System.Diagnostics.Tracing;
 
 namespace BenchmarkDotNet.Tests
 {
