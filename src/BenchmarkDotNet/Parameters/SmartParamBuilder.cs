@@ -335,7 +335,6 @@ namespace BenchmarkDotNet.Parameters
         {
             var definition = parameterDefinitions[argumentIndex];
 
-
             // What the argument is, as far as anything here can know: the type its declaration names. object is the
             // one declaration that names nothing - every value enters it - so that is the only one the value itself
             // answers for. Asking the value otherwise would ask a different question than the rule that admitted

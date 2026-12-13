@@ -58,7 +58,6 @@ public partial class Arm64DisassemblerTests
         var registerOperand = (Arm64RegisterOperand) instruction.GetOperand(0);
         registerOperand.Value.Should().Be((Arm64RegisterAny) X0);
 
-
         var labelOperand = (Arm64LabelOperand) instruction.GetOperand(1);
         labelOperand.Offset.Should().Be(expectedOffsetBytes);
     }

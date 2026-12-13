@@ -1518,7 +1518,6 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
 
-
         // On the derived type the argument is fixed, so the constraint stops deciding anything.
         [Fact]
         public async Task ASourceClosedByTheDerivedTypeToAValueType_ShouldNotReportError()
@@ -2284,5 +2283,4 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
     }
-
 }

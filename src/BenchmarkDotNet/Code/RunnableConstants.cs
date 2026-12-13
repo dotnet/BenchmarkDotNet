@@ -42,5 +42,4 @@ internal class RunnableConstants
     public const string WorkloadActionNoUnrollMethodName = "WorkloadActionNoUnroll";
     public const string StartWorkloadMethodName = "StartWorkload";
     public const string WorkloadCoreMethodName = "WorkloadCore";
-
 }

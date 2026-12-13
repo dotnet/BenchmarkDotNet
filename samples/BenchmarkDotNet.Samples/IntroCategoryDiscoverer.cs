@@ -34,7 +34,6 @@ namespace BenchmarkDotNet.Samples
             public IConfig Config { get; }
         }
 
-
         [Benchmark]
         public void Foo() { }
 

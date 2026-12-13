@@ -50,7 +50,6 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
-
     [Theory]
     [MemberData(nameof(TestData.BranchRelative), MemberType = typeof(TestData))]
     public void BelongToGroup_BranchRelative(InstructionTestData testData)
@@ -66,7 +65,6 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
-
     public record struct InstructionTestData(
         Arm64Mnemonic Nemonic,
         AsmArm64.Arm64InstructionId InstructionId,
@@ -78,7 +76,6 @@ public partial class BelongsToGroupTests
 
         public Gee.External.Capstone.Arm64.Arm64Instruction GetCapstoneInstruction() => RawInstruction.ToCapstoneArm64Instruction();
     };
-
 
     public static class TestData
     {

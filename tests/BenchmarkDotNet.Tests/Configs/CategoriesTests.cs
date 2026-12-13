@@ -117,7 +117,6 @@ namespace BenchmarkDotNet.Tests.Configs
                 public IConfig Config { get; }
             }
 
-
             [CustomCategoryDiscoverer]
             public class Benchmarks
             {

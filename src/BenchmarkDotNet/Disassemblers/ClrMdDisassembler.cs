@@ -10,7 +10,6 @@ using Microsoft.Diagnostics.Runtime.Interfaces;
 namespace BenchmarkDotNet.Disassemblers
 {
     internal abstract class ClrMdDisassembler
-
     {
         private static readonly ulong MinValidAddress = GetMinValidAddress();
 

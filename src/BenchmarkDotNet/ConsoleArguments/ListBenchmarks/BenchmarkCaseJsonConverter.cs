@@ -58,7 +58,6 @@ internal class BenchmarkCaseJsonConverter : JsonConverter<BenchmarkCase>
         => throw new NotSupportedException();
 }
 
-
 file static class ExtensionMethods
 {
     public static void WriteProperty(this Utf8JsonWriter writer, string propertyName, ReadOnlySpan<char> value)

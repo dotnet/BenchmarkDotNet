@@ -411,7 +411,6 @@ namespace BenchmarkDotNet.IntegrationTests
             }
         }
 
-
         [Fact]
         public void InProcessEmitRunsOnCallerThreadWhenConfigured()
         {

@@ -231,8 +231,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DefaultExceptionDiagnoserConfig_WhenExceptionsIsZero()
         {
-
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var exceptionConfig = new ExceptionDiagnoserConfig();
@@ -275,8 +273,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideExceptionDiagnoserConfig_WhenExceptionsIsZero()
         {
-
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var exceptionConfig = new ExceptionDiagnoserConfig(displayExceptionsIfZeroValue: false);

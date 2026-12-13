@@ -1608,7 +1608,6 @@ public class GeneralParameterAttributesAnalyzerTests
             await RunAsync();
         }
 
-
         // On the derived type the argument is fixed, so the constraint stops deciding anything.
         [Fact]
         public async Task A_source_closed_by_the_derived_type_to_a_value_type_does_not_report_error()
