@@ -163,9 +163,9 @@ namespace BenchmarkDotNet.Tests.Exporters
 
         private static readonly Dictionary<string, SerializeTestData> SerializeTestDataItems = new Dictionary<string, SerializeTestData>
         {
-            {"Null", new SerializeTestData(null!, null!, typeof(ArgumentNullException))},
-            {"MockSource", new SerializeTestData(null!, new MockSource(), typeof(ArgumentNullException))},
-            {"MockXmlWriter", new SerializeTestData(new MockXmlWriter(), null!, typeof(ArgumentNullException))}
+            { "Null", new SerializeTestData(null!, null!, typeof(ArgumentNullException)) },
+            { "MockSource", new SerializeTestData(null!, new MockSource(), typeof(ArgumentNullException)) },
+            { "MockXmlWriter", new SerializeTestData(new MockXmlWriter(), null!, typeof(ArgumentNullException)) },
         };
 
         [UsedImplicitly]
