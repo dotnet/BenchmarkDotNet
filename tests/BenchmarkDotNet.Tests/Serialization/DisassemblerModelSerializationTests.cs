@@ -242,9 +242,9 @@ public class DisassemblerModelSerializationTests
             Errors = ["Error1", "Error2", "Error3"],
             Methods =
             [
-                new DisassembledMethod{Name= "Method1" },
-                new DisassembledMethod{Name= "Method2" },
-                new DisassembledMethod{Name= "Method3" },
+                new DisassembledMethod { Name= "Method1" },
+                new DisassembledMethod { Name= "Method2" },
+                new DisassembledMethod { Name= "Method3" },
             ],
             PointerSize = 1,
         };
