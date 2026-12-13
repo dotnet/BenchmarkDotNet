@@ -88,7 +88,10 @@ namespace BenchmarkDotNet.IntegrationTests
             [Benchmark]
             public void Benchmark()
             {
-                if (Field != null) { throw new Exception("Field should be initialized in ctor with 1 and then set to null by Engine"); }
+                if (Field != null)
+                {
+                    throw new Exception("Field should be initialized in ctor with 1 and then set to null by Engine");
+                }
             }
         }
 
