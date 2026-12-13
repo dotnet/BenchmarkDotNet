@@ -232,7 +232,11 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public IEnumerable<IEnumerable<ITargetInterface?>?> GetSource()
             {
-                static IEnumerable<ITargetInterface?> YieldNull() { yield return null; }
+                static IEnumerable<ITargetInterface?> YieldNull()
+                {
+                    yield return null;
+                }
+
                 yield return null;
                 yield return Enumerable.Empty<NonPublicSource>();
                 yield return YieldNull();
