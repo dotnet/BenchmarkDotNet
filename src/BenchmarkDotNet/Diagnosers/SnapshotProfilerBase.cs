@@ -17,13 +17,19 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
     public abstract string ShortName { get; }
 
     protected abstract void InitTool(Progress progress);
+
     protected abstract void AttachToCurrentProcess(string snapshotFile);
+
     protected abstract void AttachToProcessByPid(int pid, string snapshotFile);
+
     protected abstract void TakeSnapshot();
+
     protected abstract void Detach();
 
     protected abstract string CreateSnapshotFilePath(DiagnoserActionParameters parameters);
+
     protected abstract string GetRunnerPath();
+
     internal abstract bool IsSupported(Runtime runtime);
 
     private readonly List<string> snapshotFilePaths = [];

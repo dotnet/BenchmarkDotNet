@@ -147,6 +147,7 @@ namespace BenchmarkDotNet.Extensions
             => argument == null ? stringBuilder : AppendArgument(stringBuilder, argument.ToString()!);
 
         public static bool IsBlank([NotNullWhen(false)] this string? value) => string.IsNullOrWhiteSpace(value);
+
         public static bool IsNotBlank([NotNullWhen(true)] this string? value) => !value.IsBlank();
 
         /// <summary>

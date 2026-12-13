@@ -35,7 +35,9 @@ public class RunAsyncTests(ITestOutputHelper output) : BenchmarkTestExecutor(out
         [GlobalSetup] public async Task GlobalSetup() => await Task.Yield();
 
         [GlobalCleanup] public async Task GlobalCleanup() => await Task.Yield();
+
         [IterationSetup] public async Task IterationSetup() => await Task.Yield();
+
         [IterationCleanup] public async Task IterationCleanup() => await Task.Yield();
 
         [Benchmark] public async Task AsyncTask() => await Task.Yield();

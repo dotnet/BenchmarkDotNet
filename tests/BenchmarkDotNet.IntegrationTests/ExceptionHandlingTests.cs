@@ -106,6 +106,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             [Benchmark(Baseline = true)]
             public void Bar1() { }
+
             [Benchmark]
             public void Bar2() => throw new Exception();
         }
@@ -136,11 +137,17 @@ namespace BenchmarkDotNet.IntegrationTests
         public class MoreThanOneNonThrowingBenchmark
         {
             [Benchmark] public void Ok1() { }
+
             [Benchmark] public void Throw1() => throw new Exception(BenchmarkExceptionMessage);
+
             [Benchmark] public void Ok2() { }
+
             [Benchmark] public void Throw2() => throw new Exception(BenchmarkExceptionMessage);
+
             [Benchmark] public void Ok3() { }
+
             [Benchmark] public void Throw3() => throw new Exception(BenchmarkExceptionMessage);
+
             [Benchmark] public void Throw4() => throw new Exception(BenchmarkExceptionMessage);
         }
 

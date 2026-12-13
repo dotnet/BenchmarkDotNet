@@ -24,7 +24,9 @@ namespace BenchmarkDotNet.Validators
                 .ToAsyncEnumerable();
 
         private bool IsBool(Type paramType) => paramType == typeof(bool);
+
         private bool IsEnum(Type paramType) => paramType.GetTypeInfo().IsEnum;
+
         private bool IsFlagsEnum(Type paramType)
         {
             var typeInfo = paramType.GetTypeInfo();

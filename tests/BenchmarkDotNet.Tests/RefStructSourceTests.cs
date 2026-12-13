@@ -90,31 +90,44 @@ public class RefStructSourceTests
         object IEnumerator.Current => null!;
 
         public IEnumerator<T> GetEnumerator() => new OneValue<T>();
+
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         public bool MoveNext() => ++index == 0;
+
         public void Reset() => index = -1;
+
         public void Dispose() { }
     }
 
     private sealed class AsyncSpanSequence : IAsyncEnumerable<Span<int>>, IAsyncEnumerator<Span<int>>
     {
         private int index;
+
         public Span<int> Current => new int[] { 1, 2, 3 };
+
         public IAsyncEnumerator<Span<int>> GetAsyncEnumerator(CancellationToken cancellationToken = default) => this;
+
         public ValueTask<bool> MoveNextAsync() => new(index++ < 1);
+
         public ValueTask DisposeAsync() => default;
     }
 
     private sealed class SpanSequence : IEnumerable<Span<int>>, IEnumerator<Span<int>>
     {
         private int index;
+
         public Span<int> Current => new int[] { 1, 2, 3 };
         object IEnumerator.Current => throw new NotSupportedException();
+
         public IEnumerator<Span<int>> GetEnumerator() => this;
+
         IEnumerator IEnumerable.GetEnumerator() => this;
+
         public bool MoveNext() => index++ < 1;
+
         public void Reset() => index = 0;
+
         public void Dispose() { }
     }
 }

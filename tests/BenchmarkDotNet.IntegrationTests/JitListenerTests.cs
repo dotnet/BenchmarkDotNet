@@ -434,24 +434,33 @@ public class JitListenerTests
     // an optimized build they reach OptimizedTier1.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long Cold(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long AlreadyTier1(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long AlreadyTier0(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long AlreadyTier0DelayedCallCounting(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
     private static long NoOptimization(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining | CodeGenHelper.AggressiveOptimizationOption)]
     private static long AggressiveOptimization(long x) => (x * x) + 1;
+
     // Two distinct methods watched together by one listener (JitStage_MultipleMethods).
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long MultiFirst(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long MultiSecond(long x) => (x * x) + 1;
+
     // Watched together but invoked at different rates (JitStage_MultipleMethodsUnevenInvocationRates).
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long MultiUnevenFast(long x) => (x * x) + 1;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long MultiUnevenSlow(long x) => (x * x) + 1;
 
@@ -495,12 +504,14 @@ public class JitListenerTests
     // Never driven — JitListener_ThrowsForGenericMethod only needs its MethodInfo.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long GenericMethod<T>(long x) => (x * x) + 1;
+
     // Overload pairs, driven against each other by the *OverloadsAreNotConfused tests. Each pair shares a name and a
     // declaring type and differs only in its parameter type — i.e. only in its metadata token.
     private static class OverloadBench
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(int x) => (x * x) + 1;
     }
@@ -509,6 +520,7 @@ public class JitListenerTests
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(int x) => (x * x) + 1;
     }
@@ -517,6 +529,7 @@ public class JitListenerTests
     // enabled. Timing is irrelevant (RunJitStageToCompletion records 0ns measurements, so the stage never takes its
     // long-running early-exit), so the only requirement is enough iterations to trigger OSR.
     private const int OsrLoopCount = 1_000_000;
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long Osr(long x)
     {
@@ -529,6 +542,7 @@ public class JitListenerTests
     // The benchmark method: it does nothing but call the OSR'd method, which NoInlining keeps as a separate jit unit.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long CallsOsr(long x) => OsrCallee(x);
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long OsrCallee(long x)
     {
@@ -542,12 +556,19 @@ public class JitListenerTests
     private sealed class CancellableHost(CancellationToken cancellationToken) : IHost
     {
         public CancellationToken CancellationToken { get; } = cancellationToken;
+
         public void Dispose() { }
+
         public void WriteLine() { }
+
         public void WriteLine(string message) { }
+
         public void SendError(string message) { }
+
         public void ReportResults(RunResults runResults) { }
+
         public ValueTask SendSignalAsync(HostSignal hostSignal) => default;
+
         public ValueTask Yield() => default;
     }
 }

@@ -1275,6 +1275,7 @@ public class ParamsAttributeAnalyzerTests
             .Select(i => $"\"test{i}\"")
             .ToList()
             .AsReadOnly();
+
         public static IEnumerable<string> ScalarValuesContainerAttributeArgument
             => ScalarValuesContainerAttributeArgumentTheoryData();
 

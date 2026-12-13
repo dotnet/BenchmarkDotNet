@@ -17,12 +17,15 @@ namespace BenchmarkDotNet.Analysers
         }
 
         [PublicAPI] protected virtual IEnumerable<Conclusion> AnalyseSummary(Summary summary) => [];
+
         [PublicAPI] protected virtual IEnumerable<Conclusion> AnalyseReport(BenchmarkReport report, Summary summary) => [];
 
         protected Conclusion CreateHint(string message, BenchmarkReport? report = null, bool mergeable = true)
             => Conclusion.CreateHint(Id, message, report, mergeable);
+
         protected Conclusion CreateWarning(string message, BenchmarkReport? report = null, bool mergeable = true)
             => Conclusion.CreateWarning(Id, message, report, mergeable);
+
         protected Conclusion CreateError(string message, BenchmarkReport? report = null, bool mergeable = true)
             => Conclusion.CreateError(Id, message, report, mergeable);
     }

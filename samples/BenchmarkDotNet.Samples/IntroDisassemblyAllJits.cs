@@ -39,6 +39,7 @@ namespace BenchmarkDotNet.Samples
         public sealed class Increment : Operation // concrete, sealed operation: increment by fixed amount
         {
             public readonly int Amount;
+
             public Increment(int amount = 1) { Amount = amount; }
 
             public override int Operate(int input) => input + Amount;

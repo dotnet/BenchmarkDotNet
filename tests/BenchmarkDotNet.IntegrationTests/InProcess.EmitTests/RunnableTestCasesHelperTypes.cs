@@ -58,6 +58,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
     public struct CustomAwaiterStruct : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public double GetResult() => 0;
 
         public void OnCompleted(Action continuation)
@@ -68,6 +69,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
     public class CustomAwaiterClass : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public double GetResult() => 0;
 
         public void OnCompleted(Action continuation)

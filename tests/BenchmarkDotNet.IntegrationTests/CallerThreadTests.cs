@@ -131,6 +131,7 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
         public IEnumerable<string> Ids => [nameof(ThreadTrackingDiagnoser)];
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
+
         public BenchmarkDotNet.Diagnosers.RunMode GetRunMode(BenchmarkCase benchmarkCase) => BenchmarkDotNet.Diagnosers.RunMode.NoOverhead;
 
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken)
@@ -160,15 +161,25 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
     private class ThreadTrackingEventProcessor(ThreadTracker tracker) : EventProcessor
     {
         public override void OnStartValidationStage() => tracker.Record("EventProcessor.OnStartValidationStage");
+
         public override void OnEndValidationStage() => tracker.Record("EventProcessor.OnEndValidationStage");
+
         public override void OnStartBuildStage(IReadOnlyList<BuildPartition> partitions) => tracker.Record("EventProcessor.OnStartBuildStage");
+
         public override void OnBuildComplete(BuildPartition partition, BuildResult buildResult) => tracker.Record("EventProcessor.OnBuildComplete");
+
         public override void OnEndBuildStage() => tracker.Record("EventProcessor.OnEndBuildStage");
+
         public override void OnStartRunStage() => tracker.Record("EventProcessor.OnStartRunStage");
+
         public override void OnStartRunBenchmarksInType(System.Type type, IReadOnlyList<BenchmarkCase> benchmarks) => tracker.Record("EventProcessor.OnStartRunBenchmarksInType");
+
         public override void OnEndRunBenchmarksInType(System.Type type, Summary summary) => tracker.Record("EventProcessor.OnEndRunBenchmarksInType");
+
         public override void OnStartRunBenchmark(BenchmarkCase benchmarkCase) => tracker.Record("EventProcessor.OnStartRunBenchmark");
+
         public override void OnEndRunBenchmark(BenchmarkCase benchmarkCase, BenchmarkReport report) => tracker.Record("EventProcessor.OnEndRunBenchmark");
+
         public override void OnEndRunStage() => tracker.Record("EventProcessor.OnEndRunStage");
     }
 

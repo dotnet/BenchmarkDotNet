@@ -126,9 +126,13 @@ public class SynchronizationContextCaptureTests
         public IEnumerable<string> Ids => [message];
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
+
         public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.None;
+
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
+
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
+
         public void DisplayResults(ILogger logger) { }
 
         public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)

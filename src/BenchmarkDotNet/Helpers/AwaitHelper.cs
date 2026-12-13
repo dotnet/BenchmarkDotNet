@@ -17,6 +17,7 @@ public static class AwaitHelper
         // We use thread static field so that each thread uses its own individual callback and reset event.
         [ThreadStatic]
         private static ValueTaskWaiter? ts_current;
+
         internal static ValueTaskWaiter Current => ts_current ??= new ValueTaskWaiter();
 
         // We cache the callback to prevent allocations for memory diagnoser.
@@ -146,7 +147,9 @@ public static class AwaitHelper
     internal readonly struct YieldAwaiter : ICriticalNotifyCompletion
     {
         public YieldAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => false;
+
         public void GetResult() { }
 
         public void OnCompleted(Action continuation)
@@ -177,7 +180,9 @@ public static class AwaitHelper
     public readonly struct ConfiguredTaskAwaiter(Task task) : ICriticalNotifyCompletion
     {
         public ConfiguredTaskAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => task.IsCompleted;
+
         public void GetResult() => task.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -208,7 +213,9 @@ public static class AwaitHelper
     public readonly struct ConfiguredTaskAwaiter<TResult>(Task<TResult> task) : ICriticalNotifyCompletion
     {
         public ConfiguredTaskAwaiter<TResult> GetAwaiter() => this;
+
         public bool IsCompleted => task.IsCompleted;
+
         public TResult GetResult() => task.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -239,8 +246,11 @@ public static class AwaitHelper
     public readonly struct ConfiguredValueTaskAwaiter(ValueTask valueTask) : ICriticalNotifyCompletion
     {
         private readonly ValueTask _valueTask = valueTask;
+
         public ConfiguredValueTaskAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => _valueTask.IsCompleted;
+
         public void GetResult() => _valueTask.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -271,8 +281,11 @@ public static class AwaitHelper
     public readonly struct ConfiguredValueTaskAwaiter<TResult>(ValueTask<TResult> valueTask) : ICriticalNotifyCompletion
     {
         private readonly ValueTask<TResult> _valueTask = valueTask;
+
         public ConfiguredValueTaskAwaiter<TResult> GetAwaiter() => this;
+
         public bool IsCompleted => _valueTask.IsCompleted;
+
         public TResult GetResult() => _valueTask.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)

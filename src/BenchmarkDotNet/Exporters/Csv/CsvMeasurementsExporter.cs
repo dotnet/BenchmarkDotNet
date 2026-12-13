@@ -10,6 +10,7 @@ namespace BenchmarkDotNet.Exporters.Csv
     public class CsvMeasurementsExporter : ExporterBase
     {
         public static readonly CsvMeasurementsExporter Default = new CsvMeasurementsExporter(CsvSeparator.CurrentCulture, SummaryStyle.Default);
+
         [PublicAPI] public static CsvMeasurementsExporter WithStyle(SummaryStyle style) => new CsvMeasurementsExporter(CsvSeparator.CurrentCulture, style);
 
         private static readonly CharacteristicPresenter Presenter = CharacteristicPresenter.SummaryPresenter;
@@ -17,6 +18,7 @@ namespace BenchmarkDotNet.Exporters.Csv
         private static readonly Lazy<MeasurementColumn[]> Columns = new Lazy<MeasurementColumn[]>(BuildColumns);
 
         private readonly CsvSeparator separator;
+
         public CsvMeasurementsExporter(CsvSeparator separator, SummaryStyle? style = null)
         {
             this.separator = separator;

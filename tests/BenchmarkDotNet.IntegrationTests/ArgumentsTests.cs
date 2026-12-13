@@ -1099,6 +1099,7 @@ namespace BenchmarkDotNet.IntegrationTests
         public class WithStaticSources_EnumerableOfArrayOfObjects
         {
             public static IEnumerable<object[]> StaticMethod() { yield return new object[] { 1, "one" }; }
+
             public static IEnumerable<object[]> StaticProperty
             {
                 get

@@ -97,5 +97,7 @@ public sealed class MockInProcessDiagnoserHandler : IInProcessDiagnoserHandler
 
 // Diagnosers are made unique per-type rather than per-instance, so we have to create separate types to test multiple.
 public sealed class MockInProcessDiagnoser1(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }
+
 public sealed class MockInProcessDiagnoser2(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }
+
 public sealed class MockInProcessDiagnoser3(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }

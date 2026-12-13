@@ -7,6 +7,7 @@ namespace BenchmarkDotNet.Loggers
     {
         private ILogger Logger { get; }
         private string Prefix { get; }
+
         private bool isNewLine = true;
 
         public LoggerWithPrefix(ILogger logger, string prefix)

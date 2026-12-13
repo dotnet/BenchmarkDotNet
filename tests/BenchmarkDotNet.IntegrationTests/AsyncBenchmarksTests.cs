@@ -12,13 +12,21 @@ namespace BenchmarkDotNet.IntegrationTests
         private ManualResetValueTaskSourceCore<T> _core;
 
         T IValueTaskSource<T>.GetResult(short token) => _core.GetResult(token);
+
         void IValueTaskSource.GetResult(short token) => _core.GetResult(token);
+
         ValueTaskSourceStatus IValueTaskSource<T>.GetStatus(short token) => _core.GetStatus(token);
+
         ValueTaskSourceStatus IValueTaskSource.GetStatus(short token) => _core.GetStatus(token);
+
         void IValueTaskSource<T>.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         void IValueTaskSource.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         public void Reset() => _core.Reset();
+
         public short Token => _core.Version;
+
         public void SetResult(T result) => _core.SetResult(result);
     }
 
@@ -28,14 +36,22 @@ namespace BenchmarkDotNet.IntegrationTests
         private ManualResetValueTaskSourceCore<T> _core;
 
         T IValueTaskSource<T>.GetResult(short token) => _core.GetResult(token);
+
         void IValueTaskSource.GetResult(short token) => _core.GetResult(token);
+
         // Always return pending state so OnCompleted will be called.
         ValueTaskSourceStatus IValueTaskSource<T>.GetStatus(short token) => ValueTaskSourceStatus.Pending;
+
         ValueTaskSourceStatus IValueTaskSource.GetStatus(short token) => ValueTaskSourceStatus.Pending;
+
         void IValueTaskSource<T>.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         void IValueTaskSource.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         public void Reset() => _core.Reset();
+
         public short Token => _core.Version;
+
         public void SetResult(T result) => _core.SetResult(result);
     }
 
@@ -109,10 +125,15 @@ namespace BenchmarkDotNet.IntegrationTests
             public void GlobalCleanup() { }
 
             [Benchmark] public Task ReturningTask() => Task.CompletedTask;
+
             [Benchmark] public ValueTask ReturningValueTask() => default;
+
             [Benchmark] public Task<int> ReturningGenericTask() => Task.FromResult(0);
+
             [Benchmark] public ValueTask<int> ReturningGenericValueTask() => new(0);
+
             [Benchmark] public async Task AwaitingTask() => await Task.Yield();
+
             [Benchmark] public async ValueTask AwaitingValueTask() => await Task.Yield();
         }
 

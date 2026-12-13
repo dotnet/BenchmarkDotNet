@@ -55,6 +55,7 @@ public class AsyncEnumerableParamsSourceTests(ITestOutputHelper output) : Benchm
     public class Item
     {
         public int Data { get; init; }
+
         public override string ToString() => "item" + Data;
     }
 

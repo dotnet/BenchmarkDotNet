@@ -14,7 +14,9 @@ namespace BenchmarkDotNet.Tests.Validators
         public class BlankTargetClass
         {
             [GlobalSetup] public void SetupA() { }
+
             [GlobalSetup] public void SetupB() { }
+
             [Benchmark] public void Benchmark() { }
         }
 
@@ -33,7 +35,9 @@ namespace BenchmarkDotNet.Tests.Validators
         public class ExplicitTargetClass
         {
             [GlobalSetup(Target = nameof(Benchmark))] public void SetupA() { }
+
             [GlobalSetup(Target = nameof(Benchmark))] public void SetupB() { }
+
             [Benchmark] public void Benchmark() { }
         }
 

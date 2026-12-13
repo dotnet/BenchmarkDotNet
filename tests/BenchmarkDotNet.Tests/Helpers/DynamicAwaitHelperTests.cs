@@ -83,6 +83,7 @@ public class DynamicAwaitHelperTests
     private sealed class OptionalEnumerator
     {
         private bool moved;
+
         public int Current => 0;
 
         public ValueTask<bool> MoveNextAsync([System.Runtime.InteropServices.Optional] bool unused)
@@ -110,6 +111,7 @@ public class DynamicAwaitHelperTests
     private sealed class PatternEnumerator
     {
         private bool moved;
+
         public string Current => "pattern";
 
         public ValueTask<bool> MoveNextAsync()
@@ -123,6 +125,7 @@ public class DynamicAwaitHelperTests
     private sealed class InterfaceEnumerator : IAsyncEnumerator<string>
     {
         private bool moved;
+
         public string Current => "interface";
 
         public ValueTask<bool> MoveNextAsync()
@@ -251,7 +254,9 @@ public class DynamicAwaitHelperTests
     private sealed class PoliteEnumerator
     {
         private int index;
+
         public int Current => index;
+
         public PoliteAwaitable MoveNextAsync() => new(++index <= 2);
     }
 
@@ -264,7 +269,9 @@ public class DynamicAwaitHelperTests
     private readonly struct PoliteAwaiter(bool result) : INotifyCompletion
     {
         public bool IsCompleted => false;
+
         public bool GetResult() => result;
+
         public void OnCompleted(Action continuation) => ThreadPool.QueueUserWorkItem(_ => continuation());
     }
 
@@ -276,7 +283,9 @@ public class DynamicAwaitHelperTests
     private sealed class InterfaceAwaitedEnumerator
     {
         private int index;
+
         public int Current => index;
+
         public InterfaceAwaitable MoveNextAsync() => new(++index <= 2);
     }
 
@@ -289,6 +298,7 @@ public class DynamicAwaitHelperTests
     private interface IBoolAwaiter : INotifyCompletion
     {
         bool IsCompleted { get; }
+
         bool GetResult();
     }
 
@@ -297,7 +307,9 @@ public class DynamicAwaitHelperTests
     private sealed class BoolAwaiter(bool result) : IBoolAwaiter
     {
         public bool IsCompleted => false;
+
         public bool GetResult() => result;
+
         void INotifyCompletion.OnCompleted(Action continuation) => ThreadPool.QueueUserWorkItem(_ => continuation());
     }
 }

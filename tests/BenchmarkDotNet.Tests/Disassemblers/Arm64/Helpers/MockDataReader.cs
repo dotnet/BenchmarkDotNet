@@ -5,6 +5,7 @@ using Microsoft.Diagnostics.Runtime;
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
 public delegate int ReadBytesDelegate(ulong address, Span<byte> buffer);
+
 public delegate bool TryReadPointerDelegate(ulong address, out ulong value);
 
 internal class MockDataReader : IDataReader
