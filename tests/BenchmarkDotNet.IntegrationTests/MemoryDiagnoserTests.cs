@@ -354,7 +354,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             long objectAllocationOverhead = IntPtr.Size * 2; // pointer to method table + object header word
             long arraySizeOverhead = IntPtr.Size; // array length
-            long memoryAllocatedPerArray = (MultiThreadedAllocation.Size + objectAllocationOverhead + arraySizeOverhead);
+            long memoryAllocatedPerArray = MultiThreadedAllocation.Size + objectAllocationOverhead + arraySizeOverhead;
 
             AssertAllocations(toolchain, typeof(MultiThreadedAllocation), new Dictionary<string, long>
             {
