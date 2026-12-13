@@ -19,7 +19,6 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public TailCallDiagnoserTests(ITestOutputHelper outputHelper) : base(outputHelper)
         {
-
         }
 
         public static IEnumerable<object[]> GetJits()
