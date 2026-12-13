@@ -82,7 +82,7 @@ namespace BenchmarkDotNet.Environments
             PhysicalMemory = new Lazy<PhysicalMemoryInfo?>(SystemMemory.GetPhysicalMemory);
         }
 
-        public new static HostEnvironmentInfo GetCurrent() => current ??= new HostEnvironmentInfo();
+        public static new HostEnvironmentInfo GetCurrent() => current ??= new HostEnvironmentInfo();
 
         public override IEnumerable<string> ToFormattedString()
         {
