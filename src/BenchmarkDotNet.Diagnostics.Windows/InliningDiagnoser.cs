@@ -101,6 +101,6 @@ namespace BenchmarkDotNet.Diagnostics.Windows
         private bool ShouldPrintEventInfo(string inlinerNamespace, string inlineeNamespace)
             => !filterByNamespace ||
                 (allowedNamespaces?.Any(x => inlineeNamespace.StartsWith(x) || inlinerNamespace.StartsWith(x))
-                    ?? (inlinerNamespace.StartsWith(defaultNamespace)) || inlineeNamespace.StartsWith(defaultNamespace));
+                    ?? inlinerNamespace.StartsWith(defaultNamespace) || inlineeNamespace.StartsWith(defaultNamespace));
     }
 }
