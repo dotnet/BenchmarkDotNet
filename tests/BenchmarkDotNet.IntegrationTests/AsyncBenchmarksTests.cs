@@ -182,7 +182,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public Task ReturningTask() => Task.CompletedTask;
 
             [Benchmark]
-            public ValueTask ReturningValueTask() => new ValueTask();
+            public ValueTask ReturningValueTask() => default(ValueTask);
 
             [Benchmark]
             public ValueTask ReturningValueTaskBackByIValueTaskSource()

@@ -38,7 +38,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public struct CustomAwaitableStruct
     {
-        public CustomAwaiterStruct GetAwaiter() => new CustomAwaiterStruct();
+        public CustomAwaiterStruct GetAwaiter() => default(CustomAwaiterStruct);
     }
 
     public struct CustomAwaitableStruct2
@@ -48,7 +48,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public struct CustomAwaitableClass
     {
-        public CustomAwaiterStruct GetAwaiter() => new CustomAwaiterStruct();
+        public CustomAwaiterStruct GetAwaiter() => default(CustomAwaiterStruct);
     }
 
     public struct CustomAwaitableClass2

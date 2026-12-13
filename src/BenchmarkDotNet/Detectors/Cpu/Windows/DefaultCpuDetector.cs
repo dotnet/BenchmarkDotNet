@@ -44,7 +44,7 @@ internal class DefaultCpuDetector : ICpuDetector
             GetProcessorInfoFromRegistry(processorModelNames, ref maxFrequency, ref nominalFrequency);
 
             // Gets other CPU information by using Win32 API.
-            var data = GetLogicalProcessorInformation() ?? new CpuData();
+            CpuData data = GetLogicalProcessorInformation() ?? default;
 
             string? processorName = processorModelNames.Count > 0
                 ? string.Join(", ", processorModelNames)

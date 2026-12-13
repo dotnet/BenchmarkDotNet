@@ -134,7 +134,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 <BenchmarkName>-<MethodName>-<JobName>-timelineSmooth.png*/
             }
 
-            return new();
+            return default;
         }
 
         /// <summary>

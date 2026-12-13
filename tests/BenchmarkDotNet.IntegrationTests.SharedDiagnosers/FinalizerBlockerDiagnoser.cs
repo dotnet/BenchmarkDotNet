@@ -31,7 +31,7 @@ public sealed class FinalizerBlockerDiagnoser : IInProcessDiagnoser
     }
 #pragma warning restore CS1998
     public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
-    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
     public RunMode GetRunMode(BenchmarkCase benchmarkCase)
         // Wasm throws PlatformNotSupportedException from Monitor.Wait, and defers finalization to the JS event loop (single-threaded),
         // so it's impossible for us to prevent the finalizer from running. The good thing is that means it cannot run during our synchronous
@@ -101,7 +101,7 @@ public sealed class FinalizerBlockerDiagnoserHandler : IInProcessDiagnoserHandle
                 Stop();
                 break;
         }
-        return new();
+        return default;
     }
 
     public void Initialize(string? serializedConfig) { }

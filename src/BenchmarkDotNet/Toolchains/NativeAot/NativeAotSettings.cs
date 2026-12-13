@@ -108,7 +108,7 @@ public sealed record NativeAotSettings : DotNetCliSettings
 
     public override int GetHashCode()
     {
-        var hashCode = new HashCode();
+        HashCode hashCode = default;
         hashCode.Add(base.GetHashCode());
         hashCode.Add(RuntimeIdentifier);
         hashCode.Add(UseNuGetClearTag);

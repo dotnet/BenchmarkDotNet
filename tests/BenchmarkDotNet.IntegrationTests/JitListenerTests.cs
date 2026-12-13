@@ -406,10 +406,10 @@ public class JitListenerTests
             WorkloadActionUnroll = workload,
             OverheadActionNoUnroll = empty,
             OverheadActionUnroll = empty,
-            GlobalSetupAction = () => new(),
-            GlobalCleanupAction = () => new(),
-            IterationSetupAction = () => new(),
-            IterationCleanupAction = () => new(),
+            GlobalSetupAction = () => default,
+            GlobalCleanupAction = () => default,
+            IterationSetupAction = () => default,
+            IterationCleanupAction = () => default,
             TargetJob = Job.Default,
             BenchmarkName = "",
             InProcessDiagnoserHandler = new([], host, BenchmarkDotNet.Diagnosers.RunMode.None, null!),
@@ -539,7 +539,7 @@ public class JitListenerTests
         public void WriteLine(string message) { }
         public void SendError(string message) { }
         public void ReportResults(RunResults runResults) { }
-        public ValueTask SendSignalAsync(HostSignal hostSignal) => new();
-        public ValueTask Yield() => new();
+        public ValueTask SendSignalAsync(HostSignal hostSignal) => default;
+        public ValueTask Yield() => default;
     }
 }

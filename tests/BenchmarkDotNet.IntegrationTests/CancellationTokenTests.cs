@@ -247,7 +247,7 @@ public class CancellationTokenTests(ITestOutputHelper output) : BenchmarkTestExe
             {
                 cts.Cancel();
             }
-            return new();
+            return default;
         }
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
