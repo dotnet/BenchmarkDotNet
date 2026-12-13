@@ -288,7 +288,9 @@ namespace BenchmarkDotNet.IntegrationTests
 
         private static class Counters
         {
-            public static int SetupCounter, BenchmarkCounter, CleanupCounter;
+            public static int SetupCounter;
+            public static int BenchmarkCounter;
+            public static int CleanupCounter;
         }
 
         public class IterationSetupCleanup

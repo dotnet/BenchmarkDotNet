@@ -10,7 +10,8 @@ namespace BenchmarkDotNet.Reports
         private static readonly BaseliningStrategy JobOnly = new BaseliningStrategy(false, true);
         private static readonly BaseliningStrategy DescriptorAndJob = new BaseliningStrategy(true, true);
 
-        private readonly bool useDescriptors, useJobs;
+        private readonly bool useDescriptors;
+        private readonly bool useJobs;
 
         public BaseliningStrategy(bool useDescriptors, bool useJobs)
         {
