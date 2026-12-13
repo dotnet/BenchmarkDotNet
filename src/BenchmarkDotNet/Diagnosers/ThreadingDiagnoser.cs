@@ -127,6 +127,7 @@ namespace BenchmarkDotNet.Diagnosers
                     ReadFinal();
                     break;
             }
+
             return default;
         }
 

@@ -98,6 +98,7 @@ namespace BenchmarkDotNet.Toolchains
                     toRemove.Add(child);
                 }
             }
+
             toRemove?.ForEach(e => e.Remove());
         }
 

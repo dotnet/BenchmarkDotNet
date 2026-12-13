@@ -51,14 +51,17 @@ internal partial class RunnableEmitter
         {
             EmitExtraGlobalCleanup(ilBuilder, null);
         }
+
         if (methodToCall != null)
         {
             EmitNoArgsMethodCallPopReturn(methodBuilder, methodToCall, ilBuilder);
         }
+
         if (kind == SetupCleanupKind.GlobalSetup)
         {
             EmitExtraGlobalSetup(ilBuilder, null);
         }
+
         /*
             // return new ValueTask();
             IL_0000: ldloca.s 0

@@ -596,6 +596,7 @@ namespace BenchmarkDotNet.Tests
                 Assert.True(toolchain is CsProjFrameworkToolchain);
                 Assert.Equal(fakeDotnetCliPath, ((DotNetCliBuilder) toolchain.Builder).Settings.CliPath?.FullName);
             }
+
             Assert.Equal(tfm, ((DotNetCliBuilder) toolchain.Builder).Settings.TargetFrameworkMoniker);
         }
 

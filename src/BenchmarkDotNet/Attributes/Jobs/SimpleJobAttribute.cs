@@ -78,6 +78,7 @@ namespace BenchmarkDotNet.Attributes
                 job.Run.IterationCount = iterationCount;
                 manualValuesCount++;
             }
+
             if (invocationCount != DefaultValue)
             {
                 job.Run.InvocationCount = invocationCount;

@@ -133,10 +133,12 @@ internal sealed class JitListener : EventListener
                     $"Generic methods are not supported as benchmark methods: {method.DeclaringType?.FullName}.{method.Name}");
             }
         }
+
         if (!JitInfo.IsTiered)
         {
             return null;
         }
+
         WatchedMethod[] watched;
         try
         {
@@ -150,16 +152,19 @@ internal sealed class JitListener : EventListener
             // optimization must not take the run down.
             return null;
         }
+
         if (watched.Length == 0)
         {
             return null;
         }
+
         var listener = new JitListener(watched);
         if (!listener.Start())
         {
             listener.Dispose();
             return null;
         }
+
         return listener;
     }
 
@@ -179,6 +184,7 @@ internal sealed class JitListener : EventListener
         {
             return;
         }
+
         if (!tieringActivePrimedSignal.Wait(JitInfo.TieredDelay + TimeSpan.FromMilliseconds(50), cancellationToken))
         {
             lock (syncRoot)
@@ -190,6 +196,7 @@ internal sealed class JitListener : EventListener
                 }
             }
         }
+
         WaitForTieringActive(cancellationToken);
     }
 
@@ -205,6 +212,7 @@ internal sealed class JitListener : EventListener
         {
             return;
         }
+
         if (!tieringActiveSignal.Wait(JitInfo.TieredDelay + TieringActiveTimeoutMargin, cancellationToken))
         {
             // The primed signal is already set (WaitForInitialTieringActive ran first), so only flip the active
@@ -233,6 +241,7 @@ internal sealed class JitListener : EventListener
             {
                 return AllAdvanced(previousTierCounter);
             }
+
             WaitForBackgroundJitIdle(BackgroundJitDrainTimeout, cancellationToken);
         }
     }
@@ -246,11 +255,13 @@ internal sealed class JitListener : EventListener
         {
             return true;
         }
+
         WaitForTieringActive(cancellationToken);
         if (WaitForBackgroundJitBusy(jitBusyTimeout, cancellationToken))
         {
             WaitForBackgroundJitIdle(BackgroundJitDrainTimeout, cancellationToken);
         }
+
         return AllAdvanced(previousTierCounter);
     }
 
@@ -286,6 +297,7 @@ internal sealed class JitListener : EventListener
                 return false;
             }
         }
+
         return true;
     }
 
@@ -313,6 +325,7 @@ internal sealed class JitListener : EventListener
         {
             return false;
         }
+
         EnableEvents(source, EventLevel.Verbose, JitKeyword | CompilationKeyword);
         canObserve = source.IsEnabled(EventLevel.Verbose, JitKeyword | CompilationKeyword);
         return canObserve;
@@ -338,8 +351,10 @@ internal sealed class JitListener : EventListener
                 tieringActiveSignal.Set();
                 tieringActivePrimedSignal.Set();
             }
+
             return;
         }
+
         if (name == TieredCompilationPauseEvent)
         {
             lock (syncRoot)
@@ -349,8 +364,10 @@ internal sealed class JitListener : EventListener
                 tieringActiveSignal.Reset();
                 tieringActivePrimedSignal.Set();
             }
+
             return;
         }
+
         if (name == TieredCompilationBackgroundJitStartEvent)
         {
             lock (syncRoot)
@@ -362,8 +379,10 @@ internal sealed class JitListener : EventListener
                 backgroundJitIdleSignal.Reset();
                 backgroundJitBusySignal.Set();
             }
+
             return;
         }
+
         if (name == TieredCompilationBackgroundJitStopEvent)
         {
             HandleBackgroundJitStop(eventData);
@@ -438,6 +457,7 @@ internal sealed class JitListener : EventListener
                     return;
                 tieringActivePrimedSignal.Set();
             }
+
             return;
         }
 
@@ -512,6 +532,7 @@ internal sealed class JitListener : EventListener
             {
                 return 0;
             }
+
             return (ulong) ((IntPtr) field.GetValue(module)!).ToInt64();
         }
         catch
@@ -603,6 +624,7 @@ internal sealed class JitListener : EventListener
             {
                 return type.FullName!;
             }
+
             var arguments = type.GetGenericArguments()
                 .Select(argument => argument.IsValueType ? GetCanonicalTypeName(argument) : CanonicalReferenceTypeName);
             return $"{type.GetGenericTypeDefinition().FullName}[{string.Join(",", arguments)}]";
@@ -617,6 +639,7 @@ internal sealed class JitListener : EventListener
                 return;
             disposed = true;
         }
+
         // base.Dispose disables the events we enabled (when no other listener wants them).
         base.Dispose();
         tieringActivePrimedSignal.Dispose();

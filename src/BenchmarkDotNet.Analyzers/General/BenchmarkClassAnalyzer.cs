@@ -141,6 +141,7 @@ public class BenchmarkClassAnalyzer : DiagnosticAnalyzer
                 {
                     context.ReportDiagnostic(Diagnostic.Create(ClassWithGenericTypeArgumentsAttributeMustBeGenericRule, genericTypeArgumentsAttribute.GetLocation()));
                 }
+
                 // Only [GenericTypeArguments] itself is guaranteed to carry the type arguments in its own constructor
                 // arguments. A derived attribute declares whatever constructor it likes and may hand them to base(...),
                 // where they are invisible here, so its arguments are not the ones to count.

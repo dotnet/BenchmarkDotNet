@@ -192,11 +192,13 @@ namespace BenchmarkDotNet.Engines
                 result = null;
                 return true;
             }
+
             if (long.TryParse(s, out long r))
             {
                 result = r;
                 return true;
             }
+
             result = null;
             return false;
         }

@@ -21,6 +21,7 @@ namespace BenchmarkDotNet.Exporters
             {
                 await writer.WriteLineAsync(infoLine, cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteLineAsync(summary.AllRuntimes, cancellationToken).ConfigureAwait(false);
             await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
 

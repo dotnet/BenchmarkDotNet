@@ -43,6 +43,7 @@ public static class IpcHelper
             }
 #endif
         }
+
         return new NoAcknowledgementConsoleHost();
     }
 }

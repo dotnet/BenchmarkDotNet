@@ -60,6 +60,7 @@ namespace BenchmarkDotNet.Parameters
                 {
                     return StructuralComparisons.StructuralComparer.Compare(x, y);
                 }
+
                 // https://github.com/dotnet/BenchmarkDotNet/issues/2346
                 // https://github.com/dotnet/runtime/issues/66472
                 // Unfortunately we can't rely on checking the exception message because it may change per current culture.
@@ -69,6 +70,7 @@ namespace BenchmarkDotNet.Parameters
                     {
                         return comparison;
                     }
+
                     // A complex user type did not handle a multi-dimensional array or tuple, just re-throw.
                     throw;
                 }
@@ -174,12 +176,14 @@ namespace BenchmarkDotNet.Parameters
                         {
                             return -1;
                         }
+
                         int comparison = CompareValues(xEnumerator.Current, yEnumerator.Current);
                         if (comparison != 0)
                         {
                             return comparison;
                         }
                     }
+
                     return yEnumerator.MoveNext() ? 1 : 0;
                 }
                 finally

@@ -26,6 +26,7 @@ public struct InProcessDiagnoserRouter
         {
             return default;
         }
+
         return new()
         {
             handler = Init((IInProcessDiagnoserHandler) Activator.CreateInstance(data.HandlerType)!, data.SerializedConfig!),

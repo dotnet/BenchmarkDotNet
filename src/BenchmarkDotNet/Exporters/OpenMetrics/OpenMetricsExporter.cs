@@ -208,6 +208,7 @@ public class OpenMetricsExporter : ExporterBase
                 {
                     await writer.WriteLineAsync($"# UNIT {metric.Name} {metric.Unit}", cancellationToken).ConfigureAwait(false);
                 }
+
                 emittedHelpType.Add(metric.Name);
             }
 
@@ -301,6 +302,7 @@ public class OpenMetricsExporter : ExporterBase
                 string value = EscapeLabelValue(param.Value?.ToString() ?? "");
                 dict[key] = value;
             }
+
             return dict.ToImmutableSortedDictionary();
         }
 

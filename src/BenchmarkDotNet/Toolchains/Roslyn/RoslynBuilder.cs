@@ -136,12 +136,14 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
             {
                 emitResult = compilation.Emit(executable, cancellationToken: cancellationToken);
             }
+
             if (emitResult.Success)
             {
                 if (buildPartition.RepresentativeBenchmarkCase.Job.Environment.LargeAddressAware)
                 {
                     LargeAddressAware.SetLargeAddressAware(artifactsPaths.ExecutablePath);
                 }
+
                 return (BuildResult.Success(artifactsPaths), missingReference: []);
             }
 

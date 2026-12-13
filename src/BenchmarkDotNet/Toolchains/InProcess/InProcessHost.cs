@@ -102,6 +102,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
                         resultsStringBuilder.AppendLine();
                     }
                 }
+
                 compositeInProcessDiagnoser.DeserializeResults(diagnoserIndex, benchmarkCase, resultsStringBuilder.ToString());
             }
         }

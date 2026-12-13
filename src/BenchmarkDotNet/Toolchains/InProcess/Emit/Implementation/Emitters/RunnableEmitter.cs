@@ -229,6 +229,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                     (workloadTypeAttributes & ~TypeAttributes.NestedPublic)
                     | TypeAttributes.Public;
             }
+
             var result = moduleBuilder.DefineType(
                 GetRunnableTypeName(benchmark),
                 workloadTypeAttributes | TypeAttributes.Sealed,
@@ -286,6 +287,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
             {
                 nestedTypeBuilder.CreateTypeInfo();
             }
+
             runnableBuilder.CreateTypeInfo();
         }
 
@@ -541,6 +543,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                 {
                     ilBuilder.Emit(OpCodes.Ldarg_0);
                 }
+
                 EmitLoadArgFieldsForCall(ilBuilder, null);
                 ilBuilder.Emit(OpCodes.Call, workloadMethod);
                 if (BenchmarkReturnType != typeof(void))
@@ -548,6 +551,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                     ilBuilder.Emit(OpCodes.Pop);
                 }
             }
+
             ilBuilder.MarkLabel(notElevenLabel);
             /*
                 IL_0018: ret

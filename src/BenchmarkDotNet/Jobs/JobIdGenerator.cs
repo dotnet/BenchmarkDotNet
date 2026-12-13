@@ -25,6 +25,7 @@ namespace BenchmarkDotNet.Jobs
             {
                 hash = ((hash << 5) + hash) + c; // hash * 32 + hash + c
             }
+
             return unchecked((int) hash);
         }
     }

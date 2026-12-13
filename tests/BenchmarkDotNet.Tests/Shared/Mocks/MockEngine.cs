@@ -57,6 +57,7 @@ namespace BenchmarkDotNet.Tests.Mocks
                 var measurement = RunIteration(iterationData);
                 measurements.Add(measurement);
             }
+
             return measurements;
         }
 

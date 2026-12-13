@@ -90,6 +90,7 @@ namespace BenchmarkDotNet.Disassemblers.Exporters
                                 {
                                     comment = "; " + referencedName;
                                 }
+
                                 prettified.Add(new Element(CodeFormatter.Format(asm, formatterWithGlobalSymbols, config.PrintInstructionAddresses, disassemblyResult.PointerSize, disassemblyResult.AddressToNameMapping) + comment, asm));
                                 continue;
                             }

@@ -174,6 +174,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     Output.WriteLine(CodeGenerator.GetParamsInitializer(benchmarkCase));
                 }
             }
+
             return CanExecute(type, config);
         }
 

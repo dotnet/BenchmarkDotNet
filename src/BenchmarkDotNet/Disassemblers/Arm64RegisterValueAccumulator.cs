@@ -57,6 +57,7 @@ internal struct Arm64RegisterValueAccumulator
                     _value = details.Operands[1].Immediate;
                     _state = State.ExpectingAdd;
                 }
+
                 break;
             case State.ExpectingMovk:
                 if (instruction.Id == Arm64InstructionId.ARM64_INS_MOVK &&
@@ -68,6 +69,7 @@ internal struct Arm64RegisterValueAccumulator
                     _expectedMovkShift += 16;
                     break;
                 }
+
                 _state = State.LookingForPossibleLdr;
                 goto case State.LookingForPossibleLdr;
             case State.ExpectingAdd:
@@ -79,6 +81,7 @@ internal struct Arm64RegisterValueAccumulator
                     _value = _value | instruction.Details.Operands[2].Immediate;
                     _state = State.LookingForPossibleLdr;
                 }
+
                 break;
             case State.LookingForPossibleLdr:
                 if (instruction.Id == Arm64InstructionId.ARM64_INS_LDR &&
@@ -132,6 +135,7 @@ internal struct Arm64RegisterValueAccumulator
                         }
                     }
                 }
+
                 break;
         }
     }

@@ -65,4 +65,5 @@ public class IntroSmokeValueTypes
     public struct Long4 { public long _1, _2, _3, _4; }
     [Benchmark] public Long4 ReturnLong4() => new Long4();
 }
+
 // ReSharper restore InconsistentNaming

@@ -92,6 +92,7 @@ namespace BenchmarkDotNet.Reports
                         Unit = TimeUnit.Nanosecond,
                     });
                 }
+
                 entry.Add(measurementsEntry);
             }
 

@@ -62,14 +62,17 @@ internal partial class WakeLock
                     {
                         PowerClearRequest(safePowerHandle, POWER_REQUEST_TYPE.PowerRequestDisplayRequired);
                     }
+
                     PowerClearRequest(safePowerHandle, POWER_REQUEST_TYPE.PowerRequestSystemRequired);
                 }
                 catch (Win32Exception ex)
                 {
                     logger.WriteLineError($"Unable to allow the system from entering sleep or turning off the display (error message: {ex.Message}).");
                 }
+
                 safePowerHandle.Dispose();
             }
+
             base.Dispose(exiting);
         }
     }

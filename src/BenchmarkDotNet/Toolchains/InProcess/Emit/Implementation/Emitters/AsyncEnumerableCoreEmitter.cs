@@ -39,6 +39,7 @@ internal partial class RunnableEmitter
                     break;
                 }
             }
+
             if (disposeAsyncMethod is null && typeof(IAsyncDisposable).IsAssignableFrom(enumerableInfo.EnumeratorType))
             {
                 disposeAsyncMethod = typeof(IAsyncDisposable).GetMethod(nameof(IAsyncDisposable.DisposeAsync))!;
@@ -158,6 +159,7 @@ internal partial class RunnableEmitter
                         ? ilBuilder.DeclareLocal(disposeAsyncMethod.ReturnType)
                         : null;
                 }
+
                 var invokeCountLocal = ilBuilder.DeclareLocal(typeof(long));
                 var exceptionLocal = ilBuilder.DeclareLocal(typeof(Exception));
 
@@ -255,6 +257,7 @@ internal partial class RunnableEmitter
                         ilBuilder.EmitStloc(enumerableLocal);
                         ilBuilder.EmitLdloca(enumerableLocal);
                     }
+
                     EmitGetAsyncEnumeratorCall();
                     ilBuilder.Emit(OpCodes.Stfld, enumeratorField);
 
@@ -323,6 +326,7 @@ internal partial class RunnableEmitter
                         ilBuilder.EmitLdloca(moveNextAwaitableLocal);
                         ilBuilder.Emit(OpCodes.Call, enumerableInfo.MoveNextAwaitable.GetAwaiterMethod);
                     }
+
                     ilBuilder.EmitStloc(moveNextAwaiterLocal);
                     EmitLoadAwaiterAddressOrValue(moveNextAwaiterLocal);
                     ilBuilder.Emit(OpCodes.Call, enumerableInfo.MoveNextAwaitable.IsCompletedProperty.GetMethod!);
@@ -407,6 +411,7 @@ internal partial class RunnableEmitter
                             ilBuilder.EmitLdloca(disposeAwaitableLocal);
                             ilBuilder.Emit(OpCodes.Call, disposeAwaitableInfo!.GetAwaiterMethod);
                         }
+
                         ilBuilder.EmitStloc(disposeAwaiterLocal!);
                         EmitLoadAwaiterAddressOrValue(disposeAwaiterLocal!);
                         ilBuilder.Emit(OpCodes.Call, disposeAwaitableInfo!.IsCompletedProperty.GetMethod!);
@@ -517,6 +522,7 @@ internal partial class RunnableEmitter
                     ilBuilder.EmitSetFieldToDefault(startedClockField);
                     ilBuilder.Emit(OpCodes.Br, startClockLabel);
                 }
+
                 ilBuilder.BeginCatchBlock(typeof(Exception));
                 {
                     ilBuilder.EmitStloc(exceptionLocal);

@@ -78,6 +78,7 @@ namespace BenchmarkDotNet.Columns
                                 throw new ArgumentOutOfRangeException(nameof(summary), ratioStyle, "RatioStyle is not supported");
                         }
                     }
+
                 case RatioMetric.StdDev:
                     {
                         switch (ratioStyle)
@@ -102,6 +103,7 @@ namespace BenchmarkDotNet.Columns
                                 throw new ArgumentOutOfRangeException(nameof(summary), ratioStyle, "RatioStyle is not supported");
                         }
                     }
+
                 default:
                     throw new NotSupportedException();
             }

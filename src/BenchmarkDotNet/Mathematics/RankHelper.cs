@@ -24,6 +24,7 @@ namespace BenchmarkDotNet.Mathematics
                         ranks[values[i].Index] = ++currentRank;
                 }
             }
+
             return ranks;
         }
 

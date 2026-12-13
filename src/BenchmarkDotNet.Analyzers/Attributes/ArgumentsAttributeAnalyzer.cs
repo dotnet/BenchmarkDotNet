@@ -185,11 +185,13 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
                 {
                     context.ReportDiagnostic(Diagnostic.Create(RequiresBenchmarkAttributeRule, attr.GetLocation()));
                 }
+
                 if (methodHasZeroParams)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(RequiresParametersRule, attr.GetLocation(), methodSymbol.Name));
                 }
             }
+
             return;
         }
 
@@ -226,6 +228,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
                         methodSymbol.Parameters[0].Type
                     );
                 }
+
                 continue;
             }
 
@@ -463,6 +466,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             if (!AnalyzerHelper.IsAssignable(value, expression, parameterType, context.Compilation))
             {
                 context.ReportDiagnostic(Diagnostic.Create(MustHaveMatchingValueTypeRule,

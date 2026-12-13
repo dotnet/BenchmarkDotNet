@@ -161,6 +161,7 @@ namespace BenchmarkDotNet.Reports
                             break;
                     }
                 }
+
                 return new Measurement(processIndex, iterationMode, iterationStage, iterationIndex, op, ns);
             }
             catch (Exception)

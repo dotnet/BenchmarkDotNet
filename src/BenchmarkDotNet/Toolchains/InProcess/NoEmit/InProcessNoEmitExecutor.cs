@@ -44,6 +44,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
                     {
                         runThread.SetApartmentState(ApartmentState.STA);
                     }
+
                     runThread.IsBackground = true;
                     runThread.Start();
                 }

@@ -177,6 +177,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 {
                     return;
                 }
+
                 // Reallocs that actually move stuff will cause a Alloc and delete event
                 // so there is nothing to do for those events. But when the address is
                 // the same we need to resize.

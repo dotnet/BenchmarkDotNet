@@ -43,6 +43,7 @@ public static class AwaitHelper
                     resetEvent.Wait();
                     return;
                 }
+
                 spinner.SpinOnce();
             }
         }
@@ -65,6 +66,7 @@ public static class AwaitHelper
         {
             ValueTaskWaiter.Current.Wait(awaiter);
         }
+
         awaiter.GetResult();
     }
 
@@ -76,6 +78,7 @@ public static class AwaitHelper
         {
             ValueTaskWaiter.Current.Wait(awaiter);
         }
+
         return awaiter.GetResult();
     }
 
@@ -85,6 +88,7 @@ public static class AwaitHelper
         {
             return typeof(AwaitHelper).GetMethod(nameof(GetResult), BindingFlags.Public | BindingFlags.Static, null, [taskType], null)!;
         }
+
         var genericTypeDefinition = taskType.GetGenericTypeDefinition();
         Type? compareType = genericTypeDefinition == typeof(ValueTask<>) ? typeof(ValueTask<>)
             : genericTypeDefinition == typeof(Task<>) ? typeof(Task<>)
@@ -93,6 +97,7 @@ public static class AwaitHelper
         {
             return null;
         }
+
         var resultType = taskType
             .GetMethod(nameof(Task.GetAwaiter), BindingFlags.Public | BindingFlags.Instance)!
             .ReturnType
@@ -115,6 +120,7 @@ public static class AwaitHelper
         {
             return type == typeof(ValueTask) || type == typeof(Task);
         }
+
         var genericTypeDefinition = type.GetGenericTypeDefinition();
         return genericTypeDefinition == typeof(ValueTask<>)
             || genericTypeDefinition == typeof(Task<>);

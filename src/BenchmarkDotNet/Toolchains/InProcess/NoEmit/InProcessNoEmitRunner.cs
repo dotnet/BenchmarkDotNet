@@ -176,6 +176,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
                     await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.SeparateLogic, host.CancellationToken).ConfigureAwait(false);
                     return;
                 }
+
                 await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.BeforeEngine, host.CancellationToken).ConfigureAwait();
 
                 var engineParameters = new EngineParameters

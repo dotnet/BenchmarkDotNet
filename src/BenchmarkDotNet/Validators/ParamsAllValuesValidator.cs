@@ -30,6 +30,7 @@ namespace BenchmarkDotNet.Validators
             var typeInfo = paramType.GetTypeInfo();
             return typeInfo.IsEnum && typeInfo.IsDefined(typeof(FlagsAttribute));
         }
+
         private bool IsNullable(Type paramType, [NotNullWhen(true)] out Type? underlyingType)
         {
             underlyingType = Nullable.GetUnderlyingType(paramType);

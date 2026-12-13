@@ -46,6 +46,7 @@ namespace BenchmarkDotNet.Helpers
             {
                 throw new ArgumentOutOfRangeException(nameof(progressValue), "progressValue must be between 0 and 1 inclusive.");
             }
+
             uint value = (uint) (progressValue * 100);
             com?.SetValue(value);
             terminal?.SetValue(value);
@@ -59,6 +60,7 @@ namespace BenchmarkDotNet.Helpers
                 com = null;
                 terminal = null;
             }
+
             base.Dispose(exiting);
         }
 
@@ -115,10 +117,12 @@ namespace BenchmarkDotNet.Helpers
                     {
                         return null;
                     }
+
                     var com = new Com(handle);
                     com.SetState(initialTaskbarState);
                     return com;
                 }
+
                 // COM may be disabled, in which case this will throw (#2253).
                 // It could be NotSupportedException or COMException, we just catch all.
                 catch
@@ -152,6 +156,7 @@ namespace BenchmarkDotNet.Helpers
                 {
                     return null;
                 }
+
                 if (!PInvoke.GetConsoleMode(handle, out CONSOLE_MODE previousConsoleMode)
                     || !PInvoke.SetConsoleMode(handle, CONSOLE_MODE.ENABLE_VIRTUAL_TERMINAL_PROCESSING | CONSOLE_MODE.ENABLE_PROCESSED_OUTPUT))
                 {
@@ -160,6 +165,7 @@ namespace BenchmarkDotNet.Helpers
                     // If we try to write without VT mode, the sequence will be printed for the user to see, which clutters the output.
                     return null;
                 }
+
                 var terminal = new Terminal(handle);
                 terminal.WriteStateSequence(initialTaskbarState);
                 PInvoke.SetConsoleMode(handle, previousConsoleMode);

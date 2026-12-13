@@ -71,6 +71,7 @@ internal static class InProcessEmitRunner
         {
             host.WriteLine($"// {infoLine}");
         }
+
         var job = new Job().Apply(benchmarkCase.Job).Freeze();
         host.WriteLine($"// Job: {job.DisplayInfo}");
         host.WriteLine();
@@ -94,6 +95,7 @@ internal static class InProcessEmitRunner
             await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.SeparateLogic, host.CancellationToken).ConfigureAwait(false);
             return;
         }
+
         await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.BeforeEngine, host.CancellationToken).ConfigureAwait();
 
         var engineParameters = new EngineParameters()

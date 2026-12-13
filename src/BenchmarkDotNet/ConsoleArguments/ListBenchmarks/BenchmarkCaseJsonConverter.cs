@@ -40,8 +40,10 @@ internal class BenchmarkCaseJsonConverter : JsonConverter<BenchmarkCase>
                 writer.WriteString("value", CharacteristicPresenter.DefaultPresenter.ToPresentation(job, characteristic));
                 writer.WriteEndObject();
             }
+
             writer.WriteEndArray();
         }
+
         writer.WriteEndObject();
 
         // Write `location` object

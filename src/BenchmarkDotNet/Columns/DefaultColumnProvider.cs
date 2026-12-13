@@ -50,6 +50,7 @@ namespace BenchmarkDotNet.Columns
                     settings.FillSettings(filled);
                     keys.UnionWith(filled.Keys);
                 }
+
                 return keys
                     .OrderBy(key => key, StringComparer.Ordinal)
                     .Select(key => (IColumn) new SettingsColumn(key));

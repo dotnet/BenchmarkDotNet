@@ -116,6 +116,7 @@ public class OsDetector
                 return null;
             }
         }
+
         return null;
     }
 

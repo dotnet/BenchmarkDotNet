@@ -52,6 +52,7 @@ namespace BenchmarkDotNet.Environments
                         sb.Append('-');
                     sb.Append($"{FrequencyMts}MT/s");
                 }
+
                 sb.Append(')');
             }
 

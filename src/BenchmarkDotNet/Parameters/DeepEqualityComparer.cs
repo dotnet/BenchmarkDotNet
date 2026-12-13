@@ -59,6 +59,7 @@ internal class DeepEqualityComparer : IEqualityComparer
                     ? SetsEqual(xEnumCross, yEnumCross)
                     : EnumerablesEqual(xEnumCross, yEnumCross);
             }
+
             return false;
         }
 
@@ -78,6 +79,7 @@ internal class DeepEqualityComparer : IEqualityComparer
             {
                 return StructuralComparisons.StructuralEqualityComparer.Equals(xStructuralEquatable, y);
             }
+
             // https://github.com/dotnet/runtime/issues/66472
             // Unfortunately we can't rely on checking the exception message because it may change per current culture.
             catch (ArgumentException)
@@ -86,6 +88,7 @@ internal class DeepEqualityComparer : IEqualityComparer
                 {
                     return equals;
                 }
+
                 // A complex user type did not handle a multi-dimensional array, just re-throw.
                 throw;
             }
@@ -116,10 +119,12 @@ internal class DeepEqualityComparer : IEqualityComparer
                     break;
                 }
             }
+
             if (matched < 0)
                 return false;
             yItems.RemoveAt(matched);
         }
+
         return yItems.Count == 0;
     }
 
@@ -132,6 +137,7 @@ internal class DeepEqualityComparer : IEqualityComparer
             if (!y.Contains(key) || !ValuesEqual(x[key], y[key]))
                 return false;
         }
+
         return true;
     }
 
@@ -235,6 +241,7 @@ internal class DeepEqualityComparer : IEqualityComparer
                         return false;
                     }
                 }
+
                 return !yEnumerator.MoveNext();
             }
             finally

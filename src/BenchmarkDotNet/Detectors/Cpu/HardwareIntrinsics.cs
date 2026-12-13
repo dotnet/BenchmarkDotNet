@@ -61,6 +61,7 @@ namespace BenchmarkDotNet.Detectors.Cpu
                                 yield return "AVX10v1";
                                 yield return "AVX512 BF16+FP16";
                             }
+
                             if (IsX86Avx512v3Supported) yield return "AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ";
                             if (IsX86Avx512v2Supported) yield return "AVX512 IFMA+VBMI";
                             if (IsX86Avx512Supported) yield return "AVX512 F+BW+CD+DQ+VL";
@@ -73,6 +74,7 @@ namespace BenchmarkDotNet.Detectors.Cpu
                             if (IsX86SerializeSupported) yield return "SERIALIZE";
                             break;
                         }
+
                     case Platform.Arm64:
                         {
                             if (IsArmBaseSupported)

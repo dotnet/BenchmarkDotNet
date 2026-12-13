@@ -37,6 +37,7 @@ namespace BenchmarkDotNet.Helpers
                     {
                         outputReader.CancelRead();
                     }
+
                     KillProcessTree();
                 }
                 else if (outputReader?.IsStarted == true)
@@ -48,6 +49,7 @@ namespace BenchmarkDotNet.Helpers
             {
                 // process.HasExited can throw if the process was never started; we don't care
             }
+
             base.Dispose(exiting);
         }
 
@@ -68,6 +70,7 @@ namespace BenchmarkDotNet.Helpers
                     {
                         outputReader.CancelRead();
                     }
+
                     KillProcessTree();
                 }
                 else if (outputReader?.IsStarted == true)

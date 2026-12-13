@@ -160,6 +160,7 @@ namespace BenchmarkDotNet.Exporters
                     // Never mind
                 }
             }
+
             return null;
         }
     }

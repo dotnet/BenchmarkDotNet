@@ -1661,6 +1661,7 @@ namespace JetBrains.Annotations
         {
             BaseType = baseType;
         }
+
         public RazorPageBaseTypeAttribute([NotNull] string baseType, string pageName)
         {
             BaseType = baseType;

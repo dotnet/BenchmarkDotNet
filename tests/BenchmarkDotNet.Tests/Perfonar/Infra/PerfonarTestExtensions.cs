@@ -17,6 +17,7 @@ public static class PerfonarTestExtensions
                 Unit = measurement.Unit,
             });
         }
+
         return entry;
     }
 }

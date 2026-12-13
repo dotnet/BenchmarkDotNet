@@ -109,6 +109,7 @@ namespace BenchmarkDotNet.Extensions
                 builder.AppendLine(histogram.ToString(formatter));
                 builder.AppendLine("---------------------------------------------------");
             }
+
             return builder.ToString().Trim();
         }
 

@@ -98,6 +98,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
             {
                 await Task.Yield();
             }
+
             ranBody = true;
         }
 

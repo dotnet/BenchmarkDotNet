@@ -52,6 +52,7 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
             Assert.True(threadTracker.CallerThreadId == threadId,
                 $"{source} ran on thread {threadId}, expected caller thread {threadTracker.CallerThreadId}");
         }
+
         Assert.Contains(threadTracker.RecordedThreadIds, r => r.Source == "Exporter.ExportAsync");
         Assert.Contains(threadTracker.RecordedThreadIds, r => r.Source == "Validator.ValidateAsync");
         Assert.Contains(threadTracker.RecordedThreadIds, r => r.Source == "Analyser.Analyse");

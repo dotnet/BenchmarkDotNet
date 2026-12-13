@@ -80,6 +80,7 @@ namespace BenchmarkDotNet.Running
                 Console.Title = oldConsoleTitle;
                 IsEnabled = false;
             }
+
             base.Dispose(exiting);
         }
     }

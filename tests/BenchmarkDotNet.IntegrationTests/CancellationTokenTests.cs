@@ -250,6 +250,7 @@ public class CancellationTokenTests(ITestOutputHelper output) : BenchmarkTestExe
             {
                 cts.Cancel();
             }
+
             return default;
         }
 
