@@ -13,6 +13,7 @@ namespace BenchmarkDotNet.Analysers
     internal static class ZeroMeasurementHelper
     {
         public static bool IsNegligible(Sample results, double threshold) => CenterEstimator.Instance.Estimate(results) < threshold;
+
         public static bool IsNoticeable(Sample results, double threshold) => !IsNegligible(results, threshold);
 
         public static bool AreIndistinguishable(double[] workload, double[] overhead, Threshold? threshold = null)

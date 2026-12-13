@@ -34,7 +34,9 @@ namespace BenchmarkDotNet.IntegrationTests
             [GlobalSetup] private void Setup() { }
 
             [Benchmark] private void NonPublic() { }
+
             [Benchmark] public void Generic<T>() { }
+
             [Benchmark] public void TakesAnArgument(int x) { }
         }
 #pragma warning restore BDN1103, BDN1104, BDN1400

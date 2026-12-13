@@ -12,6 +12,7 @@ namespace BenchmarkDotNet.Analysers
     public class OutliersAnalyser : AnalyserBase
     {
         public override string Id => "Outliers";
+
         public static readonly IAnalyser Default = new OutliersAnalyser();
 
         private OutliersAnalyser() { }

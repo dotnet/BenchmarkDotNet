@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Reports
 
         private ImmutableDictionary<BenchmarkCase, BenchmarkReport> ReportMap { get; }
         private BaseliningStrategy BaseliningStrategy { get; }
+
         private bool? isMultipleRuntimes;
 
         public Summary(

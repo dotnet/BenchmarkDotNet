@@ -8,7 +8,9 @@ public sealed class CancelableStreamWriter : IDisposable
     public CancelableStreamWriter(Stream stream) : this(stream, IpcHelper.UTF8NoBOM, 1024) { }
 
     public Task WriteLineAsync(CancellationToken cancellationToken) => WriteLineAsync(string.Empty, cancellationToken);
+
     public Task WriteLineAsync(string line, CancellationToken cancellationToken) => WriteLineAsync(line.AsMemory(), cancellationToken);
+
     public Task WriteAsync(string line, CancellationToken cancellationToken) => WriteAsync(line.AsMemory(), cancellationToken);
 
 #if !NETSTANDARD2_0

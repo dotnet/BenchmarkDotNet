@@ -160,6 +160,7 @@ namespace BenchmarkDotNet.IntegrationTests
             Assert.DoesNotContain(summary.ValidationErrors, validationError => validationError.Message == GetValidationErrorForType(typeof(NotEmptyBenchmark)));
             Assert.DoesNotContain(GetValidationErrorForType(typeof(NotEmptyBenchmark)), logger.GetLog());
         }
+
         #endregion
         #region BenchmarkRunInfo Tests
 

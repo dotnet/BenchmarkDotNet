@@ -8,6 +8,7 @@ namespace BenchmarkDotNet.Attributes
     public class ConfidenceIntervalErrorColumnAttribute : ColumnConfigBaseAttribute
     {
         public ConfidenceIntervalErrorColumnAttribute() : base(StatisticColumn.CiError(ConfidenceLevel.L999)) { }
+
         public ConfidenceIntervalErrorColumnAttribute(ConfidenceLevel level) : base(StatisticColumn.CiError(level)) { }
     }
 }

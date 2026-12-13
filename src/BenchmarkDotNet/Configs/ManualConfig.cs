@@ -34,16 +34,27 @@ namespace BenchmarkDotNet.Configs
         private readonly List<IColumnHidingRule> columnHidingRules = [];
 
         public IEnumerable<IColumnProvider> GetColumnProviders() => columnProviders;
+
         public IEnumerable<IExporter> GetExporters() => exporters;
+
         public IEnumerable<ILogger> GetLoggers() => loggers;
+
         public IEnumerable<IDiagnoser> GetDiagnosers() => diagnosers;
+
         public IEnumerable<IAnalyser> GetAnalysers() => analysers;
+
         public IEnumerable<IValidator> GetValidators() => validators;
+
         public IEnumerable<Job> GetJobs() => jobs;
+
         public IEnumerable<HardwareCounter> GetHardwareCounters() => hardwareCounters;
+
         public IEnumerable<IFilter> GetFilters() => filters;
+
         public IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules() => logicalGroupRules;
+
         public IEnumerable<EventProcessor> GetEventProcessors() => eventProcessors;
+
         public IEnumerable<IColumnHidingRule> GetColumnHidingRules() => columnHidingRules;
 
         [PublicAPI] public ConfigOptions Options { get; set; }

@@ -334,6 +334,7 @@ namespace BenchmarkDotNet.Jobs
 
         // Meta
         public static Job AsBaseline(this Job job) => job.WithCore(j => j.Meta.Baseline = true);
+
         public static Job WithBaseline(this Job job, bool value) => job.WithCore(j => j.Meta.Baseline = value);
 
         /// <summary>

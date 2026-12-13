@@ -7,6 +7,7 @@ using BenchmarkDotNet.Disassemblers;
 using Iced.Intel;
 using static AsmArm64.Arm64RegisterW;
 using static AsmArm64.Arm64RegisterX;
+
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
 public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase

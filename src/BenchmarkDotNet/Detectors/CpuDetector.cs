@@ -15,6 +15,7 @@ public class CpuDetector(params ICpuDetector[] detectors) : ICpuDetector
         new MacOsCpuDetector());
 
     private static readonly Lazy<CpuInfo?> LazyCpu = new(() => CrossPlatform.Detect());
+
     public static CpuInfo? Cpu => LazyCpu.Value;
 
     public bool IsApplicable() => detectors.Any(loader => loader.IsApplicable());

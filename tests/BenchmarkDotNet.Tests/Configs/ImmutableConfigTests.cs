@@ -458,6 +458,7 @@ namespace BenchmarkDotNet.Tests.Configs
             }
 
             public string Name => nameof(TestExporter);
+
             public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => default;
         }
 
@@ -466,6 +467,7 @@ namespace BenchmarkDotNet.Tests.Configs
             public static readonly TestExporterDependency Default = new TestExporterDependency();
 
             public string Name => nameof(TestExporterDependency);
+
             public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => default;
         }
 

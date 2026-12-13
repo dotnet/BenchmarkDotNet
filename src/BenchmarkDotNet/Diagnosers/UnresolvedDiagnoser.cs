@@ -21,7 +21,9 @@ namespace BenchmarkDotNet.Diagnosers
         public IEnumerable<string> Ids => [nameof(UnresolvedDiagnoser)];
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
+
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
+
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
 
         public void DisplayResults(ILogger logger) => logger.WriteLineError(GetErrorMessage());

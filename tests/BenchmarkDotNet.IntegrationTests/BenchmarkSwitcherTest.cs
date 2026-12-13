@@ -381,6 +381,7 @@ namespace BenchmarkDotNet.IntegrationTests
     {
         [Benchmark]
         public void Method1() { }
+
         [Benchmark]
         public void Method2() { }
     }
@@ -389,10 +390,13 @@ namespace BenchmarkDotNet.IntegrationTests
     {
         [Benchmark]
         public void Method1() { }
+
         [Benchmark]
         public void Method2() { }
+
         [Benchmark]
         public void Method3() { }
+
         [Benchmark]
         public void Method4() { }
     }
@@ -401,7 +405,9 @@ namespace BenchmarkDotNet.IntegrationTests
     {
         // None of these methods are actually Benchmarks!!
         public void Method1() { }
+
         public void Method2() { }
+
         public void Method3() { }
     }
 
@@ -422,6 +428,7 @@ namespace BenchmarkDotNet.IntegrationTests
     public class MockExporter : ExporterBase
     {
         public bool exported = false;
+
         public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken)
         {
             exported = true;
@@ -437,6 +444,7 @@ namespace BenchmarkDotNet.NOTIntegrationTests
     {
         [Benchmark]
         public void Method1() { }
+
         [Benchmark]
         public void Method2() { }
     }
