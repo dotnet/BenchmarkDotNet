@@ -8,6 +8,7 @@ public abstract record LegacyMonoSettings : ISettings
 {
     /// <summary>Optional path to the Mono installation.</summary>
     public FileInfo? MonoPath { get; init; }
+
     /// <summary>Optional path to the Mono Base Class Library (BCL) directory.</summary>
     public DirectoryInfo? MonoBclPath { get; init; }
 

@@ -17,11 +17,13 @@ public sealed record NativeAotSettings : DotNetCliSettings
     public string OptimizationPreference { get; init; } = "Speed";
     public string InstructionSet { get; init; } = "";
     public string IlCompilerVersion { get; private init; } = "";
+
     /// <summary>
     /// NuGet feed to restore a specific ILCompiler build from. Mutually exclusive with <see cref="LocalIlcPackages"/>.
     /// For .NET 7+ the ILCompiler is bundled with the SDK, so this is only needed for custom/preview builds.
     /// </summary>
     public string? NuGetFeedUrl { get; private init; }
+
     /// <summary>Path to a local build of the ILCompiler packages. Mutually exclusive with <see cref="NuGetFeedUrl"/>.</summary>
     public DirectoryInfo? LocalIlcPackages { get; private init; }
 

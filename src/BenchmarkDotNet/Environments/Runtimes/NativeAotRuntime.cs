@@ -11,18 +11,22 @@ namespace BenchmarkDotNet.Environments
         /// NativeAOT compiled as net7.0
         /// </summary>
         public static readonly NativeAotRuntime Net70 = new(new(7, 0));
+
         /// <summary>
         /// NativeAOT compiled as net8.0
         /// </summary>
         public static readonly NativeAotRuntime Net80 = new(new(8, 0));
+
         /// <summary>
         /// NativeAOT compiled as net9.0
         /// </summary>
         public static readonly NativeAotRuntime Net90 = new(new(9, 0));
+
         /// <summary>
         /// NativeAOT compiled as net10.0
         /// </summary>
         public static readonly NativeAotRuntime Net10_0 = new(new(10, 0));
+
         /// <summary>
         /// NativeAOT compiled as net11.0
         /// </summary>

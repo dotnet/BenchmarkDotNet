@@ -10,16 +10,21 @@ public sealed record WasmSettings : DotNetCliSettings
 
     /// <summary>Full path to a JavaScript engine used to run the benchmarks.</summary>
     public string JavaScriptEngine { get; init; } = "v8";
+
     /// <summary>Arguments for the JavaScript engine.</summary>
     public string JavaScriptEngineArguments { get; init; } = "";
+
     /// <summary>Maximum time in minutes to wait for a single benchmark process to finish before force killing it. Default is 10 minutes.</summary>
     public int ProcessTimeoutMinutes { get; init; } = 10;
+
     /// <summary>
     /// Specifies the IPC mechanism to use. Default is <see cref="WasmIpcType.Auto"/> which automatically detects the JavaScript engine capabilities.
     /// </summary>
     public WasmIpcType IpcType { get; init; } = WasmIpcType.Auto;
+
     /// <summary>Allows to format or customize the arguments passed to the JavaScript engine.</summary>
     public Func<WasmSettings, ArtifactsPaths, string, string> JavaScriptEngineArgumentFormatter { get; init; } = DefaultArgumentFormatter;
+
     /// <summary>Optional custom template for the generated main.mjs file.</summary>
     public FileInfo? MainJsTemplate { get; init; }
 
