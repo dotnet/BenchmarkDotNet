@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     private enum SetupCleanupKind { Other, GlobalSetup, GlobalCleanup }
 
@@ -38,8 +38,8 @@ partial class RunnableEmitter
         var ilBuilder = methodBuilder.GetILGenerator();
         /*
             .locals init (
-		        [0] valuetype [System.Runtime]System.Threading.Tasks.ValueTask
-	        )
+                [0] valuetype [System.Runtime]System.Threading.Tasks.ValueTask
+            )
          */
         var valueTaskLocal = ilBuilder.DeclareLocal(typeof(ValueTask));
         if (kind == SetupCleanupKind.GlobalCleanup)
@@ -57,9 +57,9 @@ partial class RunnableEmitter
         /*
             // return new ValueTask();
             IL_0000: ldloca.s 0
-	        IL_0002: initobj [System.Runtime]System.Threading.Tasks.ValueTask
-	        IL_0008: ldloc.0
-	        IL_0009: ret
+            IL_0002: initobj [System.Runtime]System.Threading.Tasks.ValueTask
+            IL_0008: ldloc.0
+            IL_0009: ret
          */
         ilBuilder.EmitLdloca(valueTaskLocal);
         ilBuilder.Emit(OpCodes.Initobj, typeof(ValueTask));

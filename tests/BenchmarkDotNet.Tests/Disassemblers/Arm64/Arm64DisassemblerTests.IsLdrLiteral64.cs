@@ -2,8 +2,8 @@
 #if NET
 using AsmArm64;
 using AwesomeAssertions;
-using static AsmArm64.Arm64RegisterX;
 using static AsmArm64.Arm64RegisterW;
+using static AsmArm64.Arm64RegisterX;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 

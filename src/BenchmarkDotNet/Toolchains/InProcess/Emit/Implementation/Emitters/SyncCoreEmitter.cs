@@ -7,7 +7,7 @@ using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     private sealed class SyncCoreEmitter(BuildPartition buildPartition, ModuleBuilder moduleBuilder, BenchmarkBuildInfo benchmark) : RunnableEmitter(buildPartition, moduleBuilder, benchmark)
     {
@@ -24,11 +24,11 @@ partial class RunnableEmitter
         private MethodBuilder EmitAction(string methodName, MethodInfo methodToCall, int unrollFactor)
         {
             /*
-                .method private hidebysig 
-	                instance valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan> OverheadActionNoUnroll (
-		                int64 invokeCount,
-		                class [Perfolizer]Perfolizer.Horology.IClock clock
-	                ) cil managed flags(0200)
+                .method private hidebysig
+                    instance valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan> OverheadActionNoUnroll (
+                        int64 invokeCount,
+                        class [Perfolizer]Perfolizer.Horology.IClock clock
+                    ) cil managed flags(0200)
              */
             var invokeCountArg = new EmitParameterInfo(0, InvokeCountParamName, typeof(long));
             var actionMethodBuilder = runnableBuilder
@@ -91,10 +91,10 @@ partial class RunnableEmitter
 
             /*
                 // return new ValueTask<ClockSpan>(startedClock.GetElapsed());
-	            IL_0034: ldloca.s 2
-	            IL_0036: call instance valuetype [Perfolizer]Perfolizer.Horology.ClockSpan [Perfolizer]Perfolizer.Horology.StartedClock::GetElapsed()
-	            IL_003b: newobj instance void valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan>::.ctor(!0)
-	            IL_0040: ret
+                IL_0034: ldloca.s 2
+                IL_0036: call instance valuetype [Perfolizer]Perfolizer.Horology.ClockSpan [Perfolizer]Perfolizer.Horology.StartedClock::GetElapsed()
+                IL_003b: newobj instance void valuetype [System.Runtime]System.Threading.Tasks.ValueTask`1<valuetype [Perfolizer]Perfolizer.Horology.ClockSpan>::.ctor(!0)
+                IL_0040: ret
              */
             ilBuilder.EmitLdloca(startedClockLocal);
             ilBuilder.Emit(OpCodes.Call, typeof(StartedClock).GetMethod(nameof(StartedClock.GetElapsed), BindingFlags.Public | BindingFlags.Instance)!);

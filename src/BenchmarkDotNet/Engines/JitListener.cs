@@ -291,11 +291,11 @@ internal sealed class JitListener : EventListener
 
     // Called by the base EventListener constructor (for sources that already exist) — so this runs BEFORE our ctor body
     // and must not do anything that could dispatch an event. Capture only; Start does the enabling.
-    protected override void OnEventSourceCreated(EventSource source)
+    protected override void OnEventSourceCreated(EventSource eventSource)
     {
-        if (source.Name == RuntimeEventSourceName)
+        if (eventSource.Name == RuntimeEventSourceName)
         {
-            runtimeEventSource = source;
+            runtimeEventSource = eventSource;
         }
     }
 
@@ -318,11 +318,11 @@ internal sealed class JitListener : EventListener
         return canObserve;
     }
 
-    protected override void OnEventWritten(EventWrittenEventArgs e)
+    protected override void OnEventWritten(EventWrittenEventArgs eventData)
     {
         if (!canObserve)
             return;
-        string? name = e.EventName;
+        string? name = eventData.EventName;
         if (name is null)
             return;
 
@@ -366,20 +366,20 @@ internal sealed class JitListener : EventListener
         }
         if (name == TieredCompilationBackgroundJitStopEvent)
         {
-            HandleBackgroundJitStop(e);
+            HandleBackgroundJitStop(eventData);
             return;
         }
 
         if (name.StartsWith(MethodLoadVerbosePrefix, StringComparison.Ordinal))
         {
-            HandleMethodLoad(e);
+            HandleMethodLoad(eventData);
         }
     }
 
-    private void HandleBackgroundJitStop(EventWrittenEventArgs e)
+    private void HandleBackgroundJitStop(EventWrittenEventArgs eventData)
     {
-        var payloadNames = e.PayloadNames;
-        var payload = e.Payload;
+        var payloadNames = eventData.PayloadNames;
+        var payload = eventData.Payload;
         if (payloadNames is null || payload is null)
             return;
 

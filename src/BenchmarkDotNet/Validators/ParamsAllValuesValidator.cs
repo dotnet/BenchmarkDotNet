@@ -13,8 +13,8 @@ namespace BenchmarkDotNet.Validators
 
         private ParamsAllValuesValidator() { }
 
-        public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input) =>
-            input.Benchmarks
+        public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters) =>
+            validationParameters.Benchmarks
                 .Select(benchmark => benchmark.Descriptor.Type)
                 .Distinct()
                 .SelectMany(type => type.GetTypeMembersWithGivenAttribute<ParamsAllValuesAttribute>(ReflectionExtensions.ParameterMemberFlags))

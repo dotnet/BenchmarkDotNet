@@ -26,14 +26,14 @@ namespace BenchmarkDotNet.Exporters.Xml
 
         public static XmlSerializerBuilder GetBuilder(Type type) => new XmlSerializerBuilder(type);
 
-        public void Serialize(IXmlWriter newWriter, object source)
+        public void Serialize(IXmlWriter writer, object source)
         {
             ArgumentNullException.ThrowIfNull(source);
 
             if (source.GetType() != type)
                 throw new ArgumentException(nameof(source));
 
-            writer = newWriter ?? throw new ArgumentNullException(nameof(newWriter));
+            this.writer = writer ?? throw new ArgumentNullException(nameof(writer));
 
             Write(source);
         }

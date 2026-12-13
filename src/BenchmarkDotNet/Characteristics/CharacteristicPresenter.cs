@@ -29,8 +29,9 @@ namespace BenchmarkDotNet.Characteristics
                     : "Default";
             }
 
-            public override string ToPresentation(object? value, Characteristic characteristic)
+            public override string ToPresentation(object? characteristicValue, Characteristic characteristic)
             {
+                var value = characteristicValue;
                 if (!(value is string) && value is IEnumerable collection)
                     return ToPresentation(collection);
 

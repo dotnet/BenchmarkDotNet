@@ -11,7 +11,7 @@ using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
-partial class RunnableEmitter
+internal partial class RunnableEmitter
 {
     private abstract class AsyncCoreEmitterBase(BuildPartition buildPartition, ModuleBuilder moduleBuilder, BenchmarkBuildInfo benchmark) : RunnableEmitter(buildPartition, moduleBuilder, benchmark)
     {

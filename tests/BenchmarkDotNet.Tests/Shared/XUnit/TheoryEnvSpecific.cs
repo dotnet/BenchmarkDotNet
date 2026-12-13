@@ -1,4 +1,3 @@
-
 namespace BenchmarkDotNet.Tests.XUnit;
 
 public class TheoryEnvSpecificAttribute : TheoryAttribute

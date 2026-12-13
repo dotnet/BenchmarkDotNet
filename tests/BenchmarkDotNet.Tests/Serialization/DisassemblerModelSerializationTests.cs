@@ -161,7 +161,7 @@ public class DisassemblerModelSerializationTests
                 },
                 new Sharp
                 {
-                    Text = "SharpText" ,
+                    Text = "SharpText",
                     FilePath ="FilePath",
                     LineNumber = 1,
                     InstructionPointer = 2,

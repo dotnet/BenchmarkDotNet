@@ -58,9 +58,9 @@ public abstract class BaseMockInProcessDiagnoser(RunMode runMode) : IInProcessDi
         _ => BenchmarkSignal.SeparateLogic
     };
 
-    public void DeserializeResults(BenchmarkCase benchmarkCase, string results)
+    public void DeserializeResults(BenchmarkCase benchmarkCase, string serializedResults)
     {
-        var split = results.Split(' ');
+        var split = serializedResults.Split(' ');
         int order = int.Parse(split[0]);
         string result = split[1];
         Results.Add(benchmarkCase, result);

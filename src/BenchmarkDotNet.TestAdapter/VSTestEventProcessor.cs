@@ -65,19 +65,19 @@ namespace BenchmarkDotNet.TestAdapter
             }
         }
 
-        public override void OnBuildComplete(BuildPartition buildPartition, BuildResult buildResult)
+        public override void OnBuildComplete(BuildPartition partition, BuildResult buildResult)
         {
             // Only need to handle build failures
             if (!buildResult.IsBuildSuccess)
             {
-                foreach (var benchmarkBuildInfo in buildPartition.Benchmarks)
+                foreach (var benchmarkBuildInfo in partition.Benchmarks)
                 {
                     var testCase = cases[benchmarkBuildInfo.BenchmarkCase.GetTestCaseId()];
                     var testResult = GetOrCreateTestResult(testCase);
 
                     if (buildResult.Exception != null)
                         testResult.ErrorMessage = $"// Build Exception: {buildResult.Exception.Message}";
-                    else if (!buildResult.IsBuildSuccess && buildResult.TryToExplainFailureReason(buildPartition.GetInProcessDiagnoserHandlerTypes(), out string? reason))
+                    else if (!buildResult.IsBuildSuccess && buildResult.TryToExplainFailureReason(partition.GetInProcessDiagnoserHandlerTypes(), out string? reason))
                         testResult.ErrorMessage = $"// Build Error: {reason}";
                     else if (buildResult.ErrorMessage != null)
                         testResult.ErrorMessage = $"// Build Error: {buildResult.ErrorMessage}";

@@ -251,9 +251,9 @@ namespace BenchmarkDotNet.IntegrationTests
 
             public List<EventData> Events { get; } = [];
 
-            public override void OnBuildComplete(BuildPartition buildPartition, BuildResult buildResult)
+            public override void OnBuildComplete(BuildPartition partition, BuildResult buildResult)
             {
-                Events.Add(new EventData(nameof(OnBuildComplete), [buildPartition, buildResult]));
+                Events.Add(new EventData(nameof(OnBuildComplete), [partition, buildResult]));
             }
 
             public override void OnEndRunBenchmark(BenchmarkCase benchmarkCase, BenchmarkReport report)

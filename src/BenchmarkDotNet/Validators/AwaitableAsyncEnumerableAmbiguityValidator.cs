@@ -12,11 +12,11 @@ public class AwaitableAsyncEnumerableAmbiguityValidator : IValidator
 
     public bool TreatsWarningsAsErrors => false;
 
-    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input)
+    public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)
     {
         var validationErrors = new List<ValidationError>();
 
-        foreach (var groupByType in input.Benchmarks.GroupBy(benchmark => benchmark.Descriptor.Type))
+        foreach (var groupByType in validationParameters.Benchmarks.GroupBy(benchmark => benchmark.Descriptor.Type))
         {
             var allMethods = groupByType.Key.GetAllMethods().ToArray();
 

@@ -17,5 +17,5 @@ public class AbsoluteEqualityComparer(double eps) : IEqualityComparer<double>
         return Math.Abs(x - y) < eps;
     }
 
-    public int GetHashCode(double x) => x.GetHashCode();
+    public int GetHashCode(double obj) => obj.GetHashCode();
 }

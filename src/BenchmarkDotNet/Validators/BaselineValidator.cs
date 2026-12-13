@@ -12,10 +12,10 @@ namespace BenchmarkDotNet.Validators
 
         public bool TreatsWarningsAsErrors => true; // it is a must!
 
-        public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters input)
+        public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)
         {
-            var allBenchmarks = input.Benchmarks.ToImmutableArray();
-            var orderProvider = input.Config.Orderer ?? DefaultOrderer.Instance;
+            var allBenchmarks = validationParameters.Benchmarks.ToImmutableArray();
+            var orderProvider = validationParameters.Config.Orderer ?? DefaultOrderer.Instance;
 
             var benchmarkLogicalGroups = allBenchmarks
                 .Select(benchmark => orderProvider.GetLogicalGroupKey(allBenchmarks, benchmark))

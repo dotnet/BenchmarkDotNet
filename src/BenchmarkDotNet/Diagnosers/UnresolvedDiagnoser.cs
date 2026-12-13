@@ -22,7 +22,7 @@ namespace BenchmarkDotNet.Diagnosers
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
-        public IEnumerable<Metric> ProcessResults(DiagnoserResults _) => [];
+        public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
 
         public void DisplayResults(ILogger logger) => logger.WriteLineError(GetErrorMessage());
 

@@ -47,10 +47,10 @@ namespace BenchmarkDotNet.Order
             return list;
         }
 
-        public virtual IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarksCases, Summary summary)
+        public virtual IEnumerable<BenchmarkCase> GetSummaryOrder(ImmutableArray<BenchmarkCase> benchmarkCases, Summary summary)
         {
-            var benchmarkLogicalGroups = benchmarksCases.GroupBy(b => GetLogicalGroupKey(benchmarksCases, b));
-            foreach (var logicalGroup in GetLogicalGroupOrder(benchmarkLogicalGroups, benchmarksCases.FirstOrDefault()?.Config.GetLogicalGroupRules()))
+            var benchmarkLogicalGroups = benchmarkCases.GroupBy(b => GetLogicalGroupKey(benchmarkCases, b));
+            foreach (var logicalGroup in GetLogicalGroupOrder(benchmarkLogicalGroups, benchmarkCases.FirstOrDefault()?.Config.GetLogicalGroupRules()))
                 foreach (var benchmark in GetSummaryOrderForGroup(logicalGroup.ToImmutableArray(), summary))
                     yield return benchmark;
         }

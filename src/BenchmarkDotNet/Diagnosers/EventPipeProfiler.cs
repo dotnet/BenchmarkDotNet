@@ -125,13 +125,13 @@ namespace BenchmarkDotNet.Diagnosers
             return [];
         }
 
-        public void DisplayResults(ILogger resultLogger)
+        public void DisplayResults(ILogger logger)
         {
             if (benchmarkToTraceFile.Count == 0)
                 return;
 
-            resultLogger.WriteLineInfo($"Exported {benchmarkToTraceFile.Count} trace file(s). Example:");
-            resultLogger.WriteLineInfo(benchmarkToTraceFile.Values.First());
+            logger.WriteLineInfo($"Exported {benchmarkToTraceFile.Count} trace file(s). Example:");
+            logger.WriteLineInfo(benchmarkToTraceFile.Values.First());
         }
 
         internal static ImmutableHashSet<EventPipeProvider> MapToProviders(EventPipeProfile profile, IReadOnlyCollection<EventPipeProvider>? providers)
