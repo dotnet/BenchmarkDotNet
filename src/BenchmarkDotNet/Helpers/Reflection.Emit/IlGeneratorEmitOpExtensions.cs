@@ -164,7 +164,7 @@ namespace BenchmarkDotNet.Helpers.Reflection.Emit
                 case 8:
                     ilBuilder.Emit(OpCodes.Ldc_I4_8);
                     break;
-                case var i when sbyte.MinValue <= i && i <= sbyte.MaxValue:
+                case var i when i is >= sbyte.MinValue and <= sbyte.MaxValue:
                     ilBuilder.Emit(OpCodes.Ldc_I4_S, (sbyte) value);
                     break;
                 default:
