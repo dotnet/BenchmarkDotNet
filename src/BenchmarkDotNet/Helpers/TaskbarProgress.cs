@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using BenchmarkDotNet.Detectors;
-using Windows.Win32.System.Console;
 using Windows.Win32;
+using Windows.Win32.System.Console;
 
 namespace BenchmarkDotNet.Helpers
 {

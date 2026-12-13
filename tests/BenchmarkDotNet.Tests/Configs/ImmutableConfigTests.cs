@@ -5,11 +5,11 @@ using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Tests.XUnit;
+using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Validators;
 
 namespace BenchmarkDotNet.Tests.Configs
