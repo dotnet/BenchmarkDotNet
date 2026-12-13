@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -41,7 +41,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public Task SimpleAsync(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
 
                 return Task.CompletedTask;
@@ -52,7 +52,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public ValueTask<int> SimpleValueTaskAsync(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
 
                 return new ValueTask<int>(0);
@@ -68,7 +68,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(ArgumentsProvider))]
             public void Simple(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -96,7 +96,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(typeof(ExternalClassWithArgumentsSource), nameof(ExternalClassWithArgumentsSource.TwoPrimitiveTypes))]
             public void TwoPrimitiveTypes(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -258,7 +258,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(ref bool boolean, ref int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }
@@ -273,7 +273,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(in bool boolean, in int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }

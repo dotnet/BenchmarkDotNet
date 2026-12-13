@@ -102,7 +102,7 @@ internal struct Arm64RegisterValueAccumulator
                 }
                 else if (instruction.Id == Arm64InstructionId.ARM64_INS_CBZ ||
                         instruction.Id == Arm64InstructionId.ARM64_INS_CBNZ ||
-                        instruction.Id == Arm64InstructionId.ARM64_INS_B && details.ConditionCode != Arm64ConditionCode.Invalid)
+                        (instruction.Id == Arm64InstructionId.ARM64_INS_B && details.ConditionCode != Arm64ConditionCode.Invalid))
                 {
                     // ignore conditional branches
                 }
