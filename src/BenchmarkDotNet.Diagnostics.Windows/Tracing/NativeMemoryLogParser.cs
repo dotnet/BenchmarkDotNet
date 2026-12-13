@@ -100,7 +100,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             long nativeLeakSize = 0;
             long totalAllocation = 0;
 
-            heapParser.HeapTraceAlloc += delegate (HeapAllocTraceData data)
+            heapParser.HeapTraceAlloc += data =>
             {
                 if (!start)
                 {
@@ -150,7 +150,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceFree += delegate (HeapFreeTraceData data)
+            heapParser.HeapTraceFree += data =>
             {
                 if (!start)
                 {
@@ -171,7 +171,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceReAlloc += delegate (HeapReallocTraceData data)
+            heapParser.HeapTraceReAlloc += data =>
             {
                 if (!start)
                 {
@@ -208,7 +208,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceDestroy += delegate (HeapTraceData data)
+            heapParser.HeapTraceDestroy += data =>
             {
                 if (!start)
                 {
