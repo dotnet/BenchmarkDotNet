@@ -10,7 +10,8 @@ using System.Composition;
 
 namespace BenchmarkDotNet.CodeFixers;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(AsyncBenchmarkCodeFixProvider)), Shared]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(AsyncBenchmarkCodeFixProvider))]
+[Shared]
 public class AsyncBenchmarkCodeFixProvider : CodeFixProvider
 {
     public override ImmutableArray<string> FixableDiagnosticIds => ImmutableArray.Create(DiagnosticIds.General_AsyncBenchmark_ShouldHaveCancellationToken);

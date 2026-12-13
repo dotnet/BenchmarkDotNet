@@ -9,7 +9,8 @@ using System.Composition;
 
 namespace BenchmarkDotNet.CodeFixers;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RuntimeAndToolchainCodeFixProvider)), Shared]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RuntimeAndToolchainCodeFixProvider))]
+[Shared]
 public class RuntimeAndToolchainCodeFixProvider : CodeFixProvider
 {
     // Mirrors the constants on BenchmarkDotNet.Analyzers.General.RuntimeAndToolchainAnalyzer (that type isn't referenced here).
