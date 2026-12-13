@@ -34,7 +34,7 @@ namespace BenchmarkDotNet.Validators
             var requiredSdkVersion = targetRuntime.Version;
 
             var installedVersionString = cachedFrameworkSdks.Value.FirstOrDefault();
-            if (installedVersionString == null || Version.TryParse(installedVersionString, out var installedVersion) && installedVersion < requiredSdkVersion)
+            if (installedVersionString == null || (Version.TryParse(installedVersionString, out var installedVersion) && installedVersion < requiredSdkVersion))
             {
                 yield return new ValidationError(true, $"The required .NET Framework SDK version {requiredSdkVersion} or higher is not installed.", benchmark);
             }
