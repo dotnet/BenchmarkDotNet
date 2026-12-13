@@ -1,4 +1,5 @@
 #if !NETFRAMEWORK
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
@@ -14,7 +15,6 @@ using BenchmarkDotNet.Toolchains.NativeAot;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.IntegrationTests.Xunit;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

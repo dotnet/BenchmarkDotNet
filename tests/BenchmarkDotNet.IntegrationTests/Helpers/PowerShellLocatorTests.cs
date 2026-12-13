@@ -1,7 +1,7 @@
+using System.Runtime.Versioning;
 using AwesomeAssertions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Runtime.Versioning;
 
 namespace BenchmarkDotNet.IntegrationTests.Helpers;
 

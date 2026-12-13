@@ -1,7 +1,7 @@
+using System.Text;
 using BenchmarkDotNet.Helpers.Hashing;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
-using System.Text;
 
 namespace BenchmarkDotNet.Helpers;
 

@@ -1,6 +1,6 @@
-using JetBrains.Annotations;
 using System.ComponentModel;
 using System.Reflection;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Helpers
 {

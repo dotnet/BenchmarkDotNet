@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

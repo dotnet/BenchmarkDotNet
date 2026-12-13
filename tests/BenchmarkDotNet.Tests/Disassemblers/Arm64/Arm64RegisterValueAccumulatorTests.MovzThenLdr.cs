@@ -1,10 +1,10 @@
 // TODO: Remove #if directive when migrated to xunit.v3 or migrated to AsmArm64 based implementation.
 #if NET
+using System.Net;
 using Argon;
 using AsmArm64;
 using AwesomeAssertions;
 using Gee.External.Capstone.Arm64;
-using System.Net;
 using static AsmArm64.Arm64RegisterX;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;

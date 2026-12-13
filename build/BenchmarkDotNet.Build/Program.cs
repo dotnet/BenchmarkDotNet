@@ -1,9 +1,9 @@
+using System.Linq;
 using BenchmarkDotNet.Build.Helpers;
 using BenchmarkDotNet.Build.Meta;
 using BenchmarkDotNet.Build.Options;
 using Cake.Common;
 using Cake.Frosting;
-using System.Linq;
 
 namespace BenchmarkDotNet.Build;
 

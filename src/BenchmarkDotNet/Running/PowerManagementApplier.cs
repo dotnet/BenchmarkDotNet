@@ -1,8 +1,8 @@
+using System.Collections.Frozen;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
-using System.Collections.Frozen;
 
 namespace BenchmarkDotNet.Running
 {

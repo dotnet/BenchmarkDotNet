@@ -1,8 +1,9 @@
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Extensions;
 using Microsoft.Win32;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Runtime.Versioning;
 using Windows.Win32.System.SystemInformation;
 
 namespace BenchmarkDotNet.Detectors.Cpu.Windows;

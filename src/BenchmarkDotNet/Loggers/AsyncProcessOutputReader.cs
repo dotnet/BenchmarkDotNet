@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Extensions;
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Threading.Channels;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Loggers
 {

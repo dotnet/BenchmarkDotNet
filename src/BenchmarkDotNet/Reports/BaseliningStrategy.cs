@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Running;
 using System.Collections.Immutable;
+using BenchmarkDotNet.Running;
 
 namespace BenchmarkDotNet.Reports
 {

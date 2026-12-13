@@ -1,7 +1,7 @@
+using System.Reflection;
 using BenchmarkDotNet.Diagnostics.dotTrace;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests.dotTrace;
 

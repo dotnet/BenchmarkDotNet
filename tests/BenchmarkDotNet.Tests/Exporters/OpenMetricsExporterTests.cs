@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
@@ -14,7 +15,6 @@ using BenchmarkDotNet.Tests.Infra;
 using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Tests.Reports;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {

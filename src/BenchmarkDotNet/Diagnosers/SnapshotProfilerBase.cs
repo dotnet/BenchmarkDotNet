@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
@@ -6,7 +7,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Diagnosers;
 

@@ -1,9 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Portability;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Tests.Builders
 {

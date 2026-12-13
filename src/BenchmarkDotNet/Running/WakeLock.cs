@@ -1,10 +1,10 @@
+using System.ComponentModel;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using Microsoft.Win32.SafeHandles;
-using System.ComponentModel;
-using System.Runtime.Versioning;
 using Windows.Win32.System.Power;
 
 namespace BenchmarkDotNet.Running;

@@ -1,3 +1,5 @@
+using System.Runtime;
+using System.Text;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
@@ -5,8 +7,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
-using System.Runtime;
-using System.Text;
 
 namespace BenchmarkDotNet.Tests
 {

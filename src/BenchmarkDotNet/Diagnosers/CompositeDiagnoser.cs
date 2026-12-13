@@ -1,3 +1,7 @@
+using System.Collections.Concurrent;
+using System.Collections.Immutable;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Engines;
@@ -8,10 +12,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Collections.Concurrent;
-using System.Collections.Immutable;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Diagnosers
 {

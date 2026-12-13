@@ -1,10 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Helpers;
 using Perfolizer.Horology;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 
 #pragma warning disable CA2007 // We await the returned tasks directly the same as the generated code, we don't use ConfigureAwait on purpose.
 

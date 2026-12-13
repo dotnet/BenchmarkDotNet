@@ -1,6 +1,6 @@
+using System.Collections;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Order;
-using System.Collections;
 
 namespace BenchmarkDotNet.Jobs
 {

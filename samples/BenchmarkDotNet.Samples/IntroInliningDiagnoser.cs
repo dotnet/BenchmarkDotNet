@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Attributes;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Attributes;
 
 namespace BenchmarkDotNet.Samples
 {

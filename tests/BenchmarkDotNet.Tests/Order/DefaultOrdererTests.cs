@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Mocks;
-using System.Collections.Immutable;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Order
 {

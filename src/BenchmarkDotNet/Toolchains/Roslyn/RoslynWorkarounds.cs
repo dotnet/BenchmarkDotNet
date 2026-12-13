@@ -1,5 +1,5 @@
-using Microsoft.CodeAnalysis.CSharp;
 using System.Reflection;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace BenchmarkDotNet.Toolchains.Roslyn
 {

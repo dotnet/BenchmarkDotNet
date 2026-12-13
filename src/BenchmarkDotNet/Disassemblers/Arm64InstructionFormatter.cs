@@ -1,6 +1,6 @@
+using System.Text;
 using Gee.External.Capstone.Arm64;
 using Iced.Intel;
-using System.Text;
 
 namespace BenchmarkDotNet.Disassemblers
 {

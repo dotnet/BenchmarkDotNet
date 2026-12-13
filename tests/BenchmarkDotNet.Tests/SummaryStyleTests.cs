@@ -1,8 +1,8 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Reports;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests
 {

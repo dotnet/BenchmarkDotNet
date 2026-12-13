@@ -1,7 +1,7 @@
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Filters;
 using BenchmarkDotNet.Running;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.Tests.Configs
 {

@@ -1,8 +1,8 @@
+using System.Runtime.Versioning;
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Helpers;
 using Microsoft.Win32;
 using Perfolizer.Models;
-using System.Runtime.Versioning;
-using System.Runtime.InteropServices;
 
 #if NETSTANDARD
 using BenchmarkDotNet.Extensions;

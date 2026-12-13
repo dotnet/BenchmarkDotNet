@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Validators
 {

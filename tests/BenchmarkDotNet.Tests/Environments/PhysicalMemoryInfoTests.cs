@@ -1,6 +1,6 @@
+using System.Buffers.Binary;
 using AwesomeAssertions;
 using BenchmarkDotNet.Environments;
-using System.Buffers.Binary;
 using Xunit;
 
 namespace BenchmarkDotNet.Tests.Environments

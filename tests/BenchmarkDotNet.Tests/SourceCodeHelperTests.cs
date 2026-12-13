@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Helpers;
 using System.Reflection;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Tests
 {

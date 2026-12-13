@@ -1,6 +1,6 @@
+using System.Collections;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
-using System.Collections;
 
 // The framework's IEnumerable<T> only took an allows-ref-struct type parameter in .NET 10, and the constraint
 // itself needs RuntimeFeature.ByRefLikeGenerics, which .NET Framework does not have. Every declaration in this

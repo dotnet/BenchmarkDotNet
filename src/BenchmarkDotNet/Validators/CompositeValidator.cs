@@ -1,6 +1,6 @@
-using BenchmarkDotNet.Helpers;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Validators
 {

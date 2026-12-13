@@ -1,7 +1,7 @@
-using Microsoft.Win32.SafeHandles;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Microsoft.Win32.SafeHandles;
 using Windows.Win32;
 using Windows.Win32.System.Power;
 using Windows.Win32.System.Threading;

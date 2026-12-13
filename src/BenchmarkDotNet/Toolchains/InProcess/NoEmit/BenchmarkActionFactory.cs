@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Running;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Running;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 

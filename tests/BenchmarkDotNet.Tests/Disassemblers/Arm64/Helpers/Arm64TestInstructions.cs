@@ -1,8 +1,8 @@
+using System.Buffers.Binary;
+using System.Runtime.InteropServices;
 using AsmArm64;
 using Gee.External.Capstone;
 using Gee.External.Capstone.Arm64;
-using System.Buffers.Binary;
-using System.Runtime.InteropServices;
 using Arm64Instruction = Gee.External.Capstone.Arm64.Arm64Instruction;
 
 namespace BenchmarkDotNet.Tests.Disassemblers;

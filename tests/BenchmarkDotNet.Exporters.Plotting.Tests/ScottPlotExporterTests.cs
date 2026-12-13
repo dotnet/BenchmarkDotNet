@@ -1,8 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Tests.Mocks;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Exporters.Plotting.Tests
 {

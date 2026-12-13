@@ -1,10 +1,10 @@
+using System.Reflection;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Framework;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests.Configs
 {

@@ -1,10 +1,10 @@
+using System.ComponentModel;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Gee.External.Capstone;
 using Gee.External.Capstone.Arm64;
 using Iced.Intel;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using System.ComponentModel;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace BenchmarkDotNet.Disassemblers;
 

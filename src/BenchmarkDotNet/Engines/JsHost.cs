@@ -1,12 +1,12 @@
 #if NET8_0_OR_GREATER
-using BenchmarkDotNet.Attributes.CompilerServices;
-using BenchmarkDotNet.Validators;
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Threading.Tasks;
+using BenchmarkDotNet.Attributes.CompilerServices;
+using BenchmarkDotNet.Validators;
 
 namespace BenchmarkDotNet.Engines;
 

@@ -1,9 +1,9 @@
+using System.Diagnostics;
+using System.Text;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
-using System.Diagnostics;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.Mono;
 

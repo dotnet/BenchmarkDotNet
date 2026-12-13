@@ -1,7 +1,7 @@
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using Perfolizer.Models;
-using System.Runtime.Versioning;
 
 namespace BenchmarkDotNet.Detectors.Cpu.Windows;
 

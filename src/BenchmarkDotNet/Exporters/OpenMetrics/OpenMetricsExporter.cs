@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Text;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
@@ -6,9 +9,6 @@ using BenchmarkDotNet.Mathematics;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using System.Collections.Immutable;
-using System.Globalization;
-using System.Text;
 
 namespace BenchmarkDotNet.Exporters.OpenMetrics;
 

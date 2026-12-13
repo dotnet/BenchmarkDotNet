@@ -1,9 +1,9 @@
+using System.Diagnostics;
+using System.Reflection;
 using BenchmarkDotNet.TestAdapter.Remoting;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel.Logging;
-using System.Diagnostics;
-using System.Reflection;
 
 namespace BenchmarkDotNet.TestAdapter
 {

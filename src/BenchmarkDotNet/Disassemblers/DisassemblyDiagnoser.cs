@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Columns;
@@ -17,8 +19,6 @@ using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
 using Perfolizer.Metrology;
-using System.ComponentModel;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Diagnosers
 {

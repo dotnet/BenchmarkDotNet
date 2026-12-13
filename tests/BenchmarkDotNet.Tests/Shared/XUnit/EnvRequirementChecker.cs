@@ -1,8 +1,11 @@
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
-using System.Runtime.InteropServices;
-using System.Security.Principal;
 using BdnRuntimeInformation = BenchmarkDotNet.Portability.RuntimeInformation;
+
+#if NETFRAMEWORK
+using System.Security.Principal;
+#endif
 
 namespace BenchmarkDotNet.Tests.XUnit;
 

@@ -1,10 +1,10 @@
+using System.Reflection.Emit;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Reflection.Emit;
 
 namespace BenchmarkDotNet.Tests.Validators
 {

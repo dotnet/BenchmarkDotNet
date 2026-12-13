@@ -1,3 +1,8 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Reflection;
+using System.Text;
+using System.Xml.Linq;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
@@ -6,11 +11,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.DotNetCli;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
-using System.Globalization;
-using System.Reflection;
-using System.Text;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains.CsProj
 {

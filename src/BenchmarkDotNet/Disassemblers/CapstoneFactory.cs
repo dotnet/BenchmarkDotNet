@@ -1,10 +1,10 @@
 using Gee.External.Capstone;
 using Gee.External.Capstone.Arm64;
 #if !NET
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
-using System.Runtime.InteropServices;
 using RuntimeInformation = BenchmarkDotNet.Portability.RuntimeInformation;
 #endif
 

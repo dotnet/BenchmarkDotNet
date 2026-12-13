@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Helpers;
 using System.Net;
+using BenchmarkDotNet.Helpers;
 using vtortola.WebSockets;
 using vtortola.WebSockets.Rfc6455;
 

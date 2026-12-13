@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Environments;
 using System.Diagnostics;
+using BenchmarkDotNet.Environments;
 using static BenchmarkDotNet.Portability.RuntimeInformation;
 
 namespace BenchmarkDotNet.Portability;

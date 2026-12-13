@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Mathematics;
 using JetBrains.Annotations;
@@ -5,8 +7,6 @@ using Perfolizer.Horology;
 using Perfolizer.Mathematics.Histograms;
 using Perfolizer.Mathematics.Multimodality;
 using Perfolizer.Metrology;
-using System.Globalization;
-using System.Text;
 
 namespace BenchmarkDotNet.Extensions
 {

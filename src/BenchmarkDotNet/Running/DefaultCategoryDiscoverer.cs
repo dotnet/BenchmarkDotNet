@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Attributes;
 using System.Reflection;
+using BenchmarkDotNet.Attributes;
 
 namespace BenchmarkDotNet.Running
 {

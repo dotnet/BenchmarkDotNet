@@ -9,8 +9,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

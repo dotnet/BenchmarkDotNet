@@ -1,5 +1,5 @@
-using JetBrains.Annotations;
 using System.ComponentModel;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Engines;
 

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
@@ -7,8 +9,6 @@ using BenchmarkDotNet.Tests.Infra;
 using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {

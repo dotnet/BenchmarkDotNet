@@ -1,6 +1,6 @@
-using Microsoft.Diagnostics.Tracing;
 using System.Diagnostics;
 using System.Text;
+using Microsoft.Diagnostics.Tracing;
 
 namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 {

@@ -1,9 +1,9 @@
+using System.Reflection;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Helpers;
 using JetBrains.Profiler.SelfApi;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Diagnostics.dotMemory;
 

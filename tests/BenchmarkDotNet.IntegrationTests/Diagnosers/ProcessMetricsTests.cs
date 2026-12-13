@@ -2,9 +2,6 @@
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Diagnostics.Windows.Tracing;
 using BenchmarkDotNet.Engines;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BenchmarkDotNet.IntegrationTests.Diagnosers
 {

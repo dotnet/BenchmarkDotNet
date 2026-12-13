@@ -1,6 +1,6 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Loggers;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Helpers
 {

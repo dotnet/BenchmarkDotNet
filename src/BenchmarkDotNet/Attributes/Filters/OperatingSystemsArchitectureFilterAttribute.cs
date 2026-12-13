@@ -1,6 +1,6 @@
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Filters;
 using JetBrains.Annotations;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.Attributes
 {

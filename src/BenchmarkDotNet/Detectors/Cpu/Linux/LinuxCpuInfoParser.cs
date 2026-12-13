@@ -1,10 +1,10 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Portability;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Detectors.Cpu.Linux;
 

@@ -1,11 +1,11 @@
+using System.Diagnostics;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Diagnostics;
-using System.Runtime.Versioning;
 
 namespace BenchmarkDotNet.IntegrationTests;
 

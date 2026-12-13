@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Loggers;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Loggers;
 
 namespace BenchmarkDotNet.Tests.Loggers
 {

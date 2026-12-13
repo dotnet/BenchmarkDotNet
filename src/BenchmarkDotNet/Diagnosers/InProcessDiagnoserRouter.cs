@@ -1,8 +1,8 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Diagnosers;
 

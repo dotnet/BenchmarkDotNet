@@ -1,7 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Diagnostics.CodeAnalysis;
 #pragma warning disable CS0414
 
 namespace BenchmarkDotNet.Tests.Validators

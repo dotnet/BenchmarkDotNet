@@ -1,7 +1,7 @@
+using System.Text;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Mathematics;
 using BenchmarkDotNet.Reports;
-using System.Text;
 
 namespace BenchmarkDotNet.Exporters.Xml
 {

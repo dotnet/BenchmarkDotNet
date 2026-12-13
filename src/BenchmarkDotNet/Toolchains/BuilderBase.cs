@@ -1,3 +1,4 @@
+using System.Text;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains;
 

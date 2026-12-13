@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Toolchains.Results;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Toolchains.Results;
 
 namespace BenchmarkDotNet.Toolchains.DotNetCli
 {

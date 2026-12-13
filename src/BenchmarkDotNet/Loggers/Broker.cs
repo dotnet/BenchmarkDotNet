@@ -1,11 +1,11 @@
+using System.Diagnostics;
+using System.Net.Sockets;
+using System.Text;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
-using System.Diagnostics;
-using System.Net.Sockets;
-using System.Text;
 
 namespace BenchmarkDotNet.Loggers
 {

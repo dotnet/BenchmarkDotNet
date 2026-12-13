@@ -1,9 +1,9 @@
-using BenchmarkDotNet.Engines;
-using JetBrains.Annotations;
 using System.ComponentModel;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using BenchmarkDotNet.Engines;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Helpers;
 

@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Detectors.Cpu;
 using BenchmarkDotNet.Environments;
@@ -6,7 +7,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CsProj;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains.NativeAot;
 
