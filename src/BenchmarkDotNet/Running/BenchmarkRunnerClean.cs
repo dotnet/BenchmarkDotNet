@@ -584,6 +584,7 @@ namespace BenchmarkDotNet.Running
                     launchCount = (int) Math.Round(Math.Max(2, 2 + ((percent - 1) / 3))); // an empirical formula
                 }
             }
+
             logger.WriteLine();
 
             // Do a "Diagnostic" run, but DISCARD the results, so that the overhead of Diagnostics doesn't skew the overall results
@@ -738,6 +739,7 @@ namespace BenchmarkDotNet.Running
 
                 runInfos.Add(benchmarkRunInfo.WithBenchmarks(validBenchmarks.ToArray()));
             }
+
             return (runInfos.ToArray(), validationErrors);
         }
 

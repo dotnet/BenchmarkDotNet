@@ -193,6 +193,7 @@ namespace BenchmarkDotNet.Portability
                 if (IsNetCore)
                     return CoreRuntime.GetTargetOrCurrentVersion(assembly);
             }
+
             return GetCurrentRuntime();
         }
 
@@ -265,6 +266,7 @@ namespace BenchmarkDotNet.Portability
             {
                 return Unknown;
             }
+
             return isDebug.Value ? DebugConfigurationName : ReleaseConfigurationName;
         }
 

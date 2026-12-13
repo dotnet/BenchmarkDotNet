@@ -88,6 +88,7 @@ public sealed class MockInProcessDiagnoserHandler : IInProcessDiagnoserHandler
         {
             _result = $"{Interlocked.Increment(ref s_order)} {_result}";
         }
+
         return default;
     }
 

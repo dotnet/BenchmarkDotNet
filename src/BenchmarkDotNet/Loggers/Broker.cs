@@ -142,6 +142,7 @@ namespace BenchmarkDotNet.Loggers
                                 resultsStringBuilder.AppendLine();
                             }
                         }
+
                         compositeInProcessDiagnoser.DeserializeResults(diagnoserIndex, DiagnoserActionParameters.BenchmarkCase, resultsStringBuilder.ToString());
                         continue;
                     }
@@ -153,6 +154,7 @@ namespace BenchmarkDotNet.Loggers
                         {
                             await Diagnoser.HandleAsync(signal, DiagnoserActionParameters, cancellationToken).ConfigureAwait();
                         }
+
                         // If the benchmark was canceled, the child process may still be waiting for an acknowledgement,
                         // because it sends the AfterAll signal in a finally block, and we need to allow the process to exit gracefully,
                         // so we send the acknowledgement always.

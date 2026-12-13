@@ -111,16 +111,19 @@ namespace BenchmarkDotNet.Running
             {
                 return programName;
             }
+
             programName = $"{benchmarkAssemblyName}-{id}";
             if (programName.Length <= MaxLength)
             {
                 return programName;
             }
+
             programName = $"{folderInfo}-{id}";
             if (programName.Length <= MaxLength)
             {
                 return programName;
             }
+
             return id.ToString();
         }
 

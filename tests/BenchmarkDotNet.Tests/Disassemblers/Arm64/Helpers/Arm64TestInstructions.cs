@@ -165,6 +165,7 @@ internal static class ExtensionMethods
         {
             BinaryPrimitives.WriteUInt32LittleEndian(bytes.AsSpan(i * 4, 4), rawInstructions[i]);
         }
+
         return bytes;
     }
 

@@ -251,6 +251,7 @@ namespace BenchmarkDotNet.Jobs
                     throw new InvalidOperationException($"The '{variable.Key}' environment variables is defined twice");
                 keys.Add(variable.Key);
             }
+
             return job.WithCore(j => j.Environment.EnvironmentVariables = environmentVariables);
         }
 

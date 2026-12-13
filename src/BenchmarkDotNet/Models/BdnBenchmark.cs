@@ -25,12 +25,14 @@ internal class BdnBenchmark : BenchmarkInfo
                 builder.Append('.');
             builder.Append(Type);
         }
+
         if (Method.IsNotBlank())
         {
             if (builder.Length > 0)
                 builder.Append('.');
             builder.Append(Method);
         }
+
         return builder.ToString();
     }
 }

@@ -52,6 +52,7 @@ internal sealed class CancelableStreamReader : IDisposable
         {
             bufferSize = DefaultBufferSize;
         }
+
         if (bufferSize <= 0) throw new ArgumentOutOfRangeException(nameof(bufferSize));
 
         _stream = stream;
@@ -88,6 +89,7 @@ internal sealed class CancelableStreamReader : IDisposable
         {
             return;
         }
+
         _disposed = true;
 
         if (_closable)
@@ -123,6 +125,7 @@ internal sealed class CancelableStreamReader : IDisposable
             if (await ReadBufferAsync(cancellationToken).ConfigureAwait(false) == 0)
                 break;
         }
+
         return sb.ToString();
     }
 
@@ -187,6 +190,7 @@ internal sealed class CancelableStreamReader : IDisposable
                 ArrayPool<char>.Shared.Return(arrayPoolBuffer);
                 arrayPoolBuffer = newBuffer;
             }
+
             charBuffer.AsSpan(charPos, charLen - charPos).CopyTo(arrayPoolBuffer.AsSpan(arrayPoolBufferPos));
             arrayPoolBufferPos += charLen - charPos;
         }
@@ -300,6 +304,7 @@ internal sealed class CancelableStreamReader : IDisposable
                     return false;
                 }
             }
+
             _bytePos = len;
 
             Debug.Assert(_bytePos <= preamble.Length, "possible bug in _compressPreamble.  Are two threads using this StreamReader at the same time?");
@@ -371,6 +376,7 @@ internal sealed class CancelableStreamReader : IDisposable
             {
                 _charBuffer = new char[newMaxCharsPerBuffer];
             }
+
             _maxCharsPerBuffer = newMaxCharsPerBuffer;
         }
     }

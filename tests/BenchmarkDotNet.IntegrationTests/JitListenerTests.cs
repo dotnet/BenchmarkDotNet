@@ -197,6 +197,7 @@ public class JitListenerTests
                 fastCallsSinceCrossing = 0;
                 Thread.Sleep(200);
             }
+
             slow(i);
         });
 
@@ -462,23 +463,27 @@ public class JitListenerTests
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
     }
+
     private static class SharedGenericBench<T>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
     }
+
     // Two value-type instantiations, driven against each other by JitStage_DistinctValueTypeInstantiationsAreNotConfused.
     private static class DistinctBench<T>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
     }
+
     // Mixed reference/value arguments (JitStage_GenericTypeWithMixedArguments).
     private static class PairBench<T1, T2>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
     }
+
     // Two canonicalized instantiations differing only in their value-type argument, driven against each other by
     // JitStage_DistinctCanonicalizedInstantiationsAreNotConfused.
     private static class DistinctPairBench<T1, T2>
@@ -486,6 +491,7 @@ public class JitListenerTests
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(long x) => (x * x) + 1;
     }
+
     // Never driven — JitListener_ThrowsForGenericMethod only needs its MethodInfo.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long GenericMethod<T>(long x) => (x * x) + 1;
@@ -498,6 +504,7 @@ public class JitListenerTests
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static long Method(int x) => (x * x) + 1;
     }
+
     private static class OverloadPairBench<T1, T2>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -518,6 +525,7 @@ public class JitListenerTests
             sum += i;
         return sum;
     }
+
     // The benchmark method: it does nothing but call the OSR'd method, which NoInlining keeps as a separate jit unit.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static long CallsOsr(long x) => OsrCallee(x);

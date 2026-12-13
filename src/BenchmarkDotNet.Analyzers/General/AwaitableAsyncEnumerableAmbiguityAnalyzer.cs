@@ -98,6 +98,7 @@ public class AwaitableAsyncEnumerableAmbiguityAnalyzer : DiagnosticAnalyzer
                     break;
                 }
             }
+
             if (matchedAttribute != null) break;
         }
 

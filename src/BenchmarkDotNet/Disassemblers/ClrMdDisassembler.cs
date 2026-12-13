@@ -65,6 +65,7 @@ namespace BenchmarkDotNet.Disassemblers
                 // https://github.com/microsoft/clrmd/issues/1034
                 return DataTarget.CreateSnapshotAndAttach(processId);
             }
+
             throw new NotSupportedException($"{System.Runtime.InteropServices.RuntimeInformation.OSDescription} is not supported");
         }
 
@@ -232,6 +233,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     throw new EndOfStreamException($"Tried to read {size} bytes for {currentMethod.Signature}, got only {totalBytesRead}");
                 }
+
                 totalBytesRead += bytesRead;
             } while (totalBytesRead != size);
 
@@ -330,6 +332,7 @@ namespace BenchmarkDotNet.Disassemblers
                     {
                         state.AddressToNameMapping.Add(address, $"MD_{methodDescriptor.Signature}");
                     }
+
                     return;
                 }
 
@@ -338,6 +341,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     state.AddressToNameMapping.Add(address, $"MT_{methodTableName}");
                 }
+
                 return;
             }
 

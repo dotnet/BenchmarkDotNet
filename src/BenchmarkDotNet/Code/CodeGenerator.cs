@@ -108,6 +108,7 @@ namespace BenchmarkDotNet.Code
                 else
                     newLines.Add(line);
             }
+
             return string.Join("\n", newLines);
         }
 
@@ -129,6 +130,7 @@ namespace BenchmarkDotNet.Code
                 {
                     return new SyncTaskDeclarationsProvider(benchmark);
                 }
+
                 return new AsyncDeclarationsProvider(benchmark, awaitableInfo.ResultType);
             }
 
@@ -267,6 +269,7 @@ namespace BenchmarkDotNet.Code
             {
                 sb.AppendLine($"        {field}");
             }
+
             sb.AppendLine("    }");
             sb.AppendLine();
             sb.AppendLine($"    internal delegate ref global::{RunnableConstants.FieldsContainerTypePrefix}{benchmarkId.Value} {FieldsRefTypeName(benchmarkId)}();");
@@ -349,6 +352,7 @@ namespace BenchmarkDotNet.Code
                 {
                     return null;
                 }
+
                 string routerType = typeof(InProcessDiagnoserRouter).GetCorrectCSharpTypeName();
                 return $$"""
                 new {{routerType}}() {

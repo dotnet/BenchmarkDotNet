@@ -218,6 +218,7 @@ namespace BenchmarkDotNet.Tests
                         buffer.Append(character);
                         break;
                 }
+
             return buffer.ToString();
         }
 

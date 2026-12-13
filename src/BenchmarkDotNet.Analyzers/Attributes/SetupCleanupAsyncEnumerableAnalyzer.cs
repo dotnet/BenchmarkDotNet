@@ -97,6 +97,7 @@ public class SetupCleanupAsyncEnumerableAnalyzer : DiagnosticAnalyzer
                     break;
                 }
             }
+
             if (matchedAttribute != null) break;
         }
 

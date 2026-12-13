@@ -75,7 +75,7 @@ public partial class BelongsToGroupTests
         public AsmArm64.Arm64Instruction GetInstruction() => AsmArm64.Arm64Instruction.Decode(RawInstruction);
 
         public Gee.External.Capstone.Arm64.Arm64Instruction GetCapstoneInstruction() => RawInstruction.ToCapstoneArm64Instruction();
-    };
+    }
 
     public static class TestData
     {

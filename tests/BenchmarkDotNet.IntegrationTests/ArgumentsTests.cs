@@ -133,6 +133,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }
+
         [Theory, MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
         public void ArgumentsFromSourceInAClosedGenericClassArePassedToBenchmarks(IToolchain toolchain) => CanExecute<WithArgumentsSourceInAClosedGenericClass>(toolchain);
 
@@ -1332,12 +1333,14 @@ namespace BenchmarkDotNet.IntegrationTests
                     throw new ArgumentException("The ParamFour value is incorrect!");
             }
         }
+
         public static class ExternalClassWithParamsSource
         {
             public static IEnumerable<int> PrimitiveTypeMethod()
             {
                 yield return 123;
             }
+
             public static IEnumerable<int> PrimitiveTypeProperty
             {
                 get
@@ -1345,10 +1348,12 @@ namespace BenchmarkDotNet.IntegrationTests
                     yield return 456;
                 }
             }
+
             public static IEnumerable<Version> NonPrimitiveTypeMethod()
             {
                 yield return new Version(1, 2, 3, 4);
             }
+
             public static IEnumerable<Version> NonPrimitiveTypeProperty
             {
                 get
@@ -1418,6 +1423,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     if (Disposable.Disposed != 0)
                         throw new ArgumentException("None should be disposed as only one was created and is still in use");
                 }
+
                 if (used.Id == 1)
                 {
                     if (Disposable.Created != 2)

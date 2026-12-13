@@ -179,6 +179,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     r /= 1;
                 }
+
                 return r;
             }
         }
@@ -374,6 +375,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     output.WriteLine(e.SkipMessage);
                     return;
                 }
+
                 throw;
             }
 

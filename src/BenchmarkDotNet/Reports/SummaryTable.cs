@@ -55,6 +55,7 @@ namespace BenchmarkDotNet.Reports
                     .Select(r => r.GcStats.GetBytesAllocatedPerOperation(r.BenchmarkCase)!.Value)
                     .ToArray()));
             }
+
             EffectiveSummaryStyle = style!;
 
             var columns = summary.GetColumns();

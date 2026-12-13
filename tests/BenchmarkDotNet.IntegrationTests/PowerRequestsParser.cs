@@ -75,6 +75,7 @@ internal class PowerRequestsParser
         {
             _ = tokens.Take(TokenType.None);
         }
+
         _ = tokens.Take(TokenType.EmptyLine);
     }
 
@@ -87,6 +88,7 @@ internal class PowerRequestsParser
         {
             reason = tokens.Take(TokenType.Reason);
         }
+
         return new PowerRequest(requestType.Value, requesterType.Value, requesterName.Value, reason?.Value);
     }
 

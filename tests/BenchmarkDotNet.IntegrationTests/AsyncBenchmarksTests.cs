@@ -60,6 +60,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 data.Add(toolchain, false);
                 data.Add(toolchain, true);
             }
+
             return data;
         }
 

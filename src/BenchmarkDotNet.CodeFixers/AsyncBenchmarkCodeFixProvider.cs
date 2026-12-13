@@ -171,6 +171,7 @@ public class AsyncBenchmarkCodeFixProvider : CodeFixProvider
                         break;
                     }
                 }
+
                 newCompilationUnit = (newCompilationUnit ?? compilationUnit).WithUsings(existingUsings.Insert(insertIndex, usingToAdd));
             }
         }

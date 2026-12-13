@@ -197,6 +197,7 @@ namespace BenchmarkDotNet.Tests.Reports
                     firstMetricsUsed = true;
                     return [new Metric(new FakeMetricDescriptor("metric1", "some legend", "0.0"), 0.0)];
                 }
+
                 return [];
             });
             var table = new SummaryTable(summary);

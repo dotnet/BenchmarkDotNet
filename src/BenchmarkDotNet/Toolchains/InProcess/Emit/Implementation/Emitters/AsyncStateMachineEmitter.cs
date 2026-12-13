@@ -65,6 +65,7 @@ internal partial class RunnableEmitter
             ilBuilder.Emit(OpCodes.Ldarg_0);
             ilBuilder.Emit(OpCodes.Stfld, thisField);
         }
+
         /*
             // stateMachine.<>1__state = -1;
             IL_0014: ldloca.s 0
@@ -102,6 +103,7 @@ internal partial class RunnableEmitter
             ilBuilder.Emit(OpCodes.Ldflda, builderField);
             ilBuilder.Emit(OpCodes.Call, taskGetMethod);
         }
+
         /*
             IL_0036: ret
          */
@@ -227,6 +229,7 @@ internal partial class RunnableEmitter
             {
                 // Core impl emitted by caller.
             }
+
             // Catch block and the rest emitted by CompleteAsyncStateMachineTypeBuilder.
 
             return new(ilBuilder, endTryLabel, returnLabel, stateLocal, thisLocal, returnDefaultLocal);
@@ -324,6 +327,7 @@ internal partial class RunnableEmitter
 
             ilBuilder.EndExceptionBlock();
         } // end handler
+
         /*
             // <>1__state = -2;
             IL_0082: ldarg.0
@@ -356,6 +360,7 @@ internal partial class RunnableEmitter
         {
             ilBuilder.EmitLdloc(returnDefaultLocal);
         }
+
         ilBuilder.Emit(OpCodes.Call, setResultMethod);
 
         // IL_0095:
@@ -429,6 +434,7 @@ internal partial class RunnableEmitter
             {
                 ilBuilder.EmitLdloc(thisLocal!);
             }
+
             ilBuilder.Emit(OpCodes.Call, methodToCall);
             if (awaitableLocal is null)
             {
@@ -440,6 +446,7 @@ internal partial class RunnableEmitter
                 ilBuilder.EmitLdloca(awaitableLocal);
                 ilBuilder.Emit(OpCodes.Call, getAwaiterMethod);
             }
+
             ilBuilder.EmitStloc(awaiterLocal);
             /*
                 // if (!awaiter.IsCompleted)
@@ -457,6 +464,7 @@ internal partial class RunnableEmitter
                 ilBuilder.EmitLdloc(awaiterLocal);
                 ilBuilder.Emit(OpCodes.Callvirt, awaiterType.GetProperty(nameof(TaskAwaiter.IsCompleted), BindingFlags.Public | BindingFlags.Instance)!.GetMethod!);
             }
+
             ilBuilder.Emit(OpCodes.Brtrue, completedLabel);
 
             /*
@@ -554,6 +562,7 @@ internal partial class RunnableEmitter
                 ilBuilder.EmitLdloc(awaiterLocal);
                 ilBuilder.Emit(OpCodes.Callvirt, getResultMethod);
             }
+
             if (getResultMethod.ReturnType != typeof(void))
             {
                 ilBuilder.Emit(OpCodes.Pop);

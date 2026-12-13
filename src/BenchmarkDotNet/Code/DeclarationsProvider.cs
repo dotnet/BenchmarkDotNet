@@ -327,14 +327,17 @@ namespace BenchmarkDotNet.Code
             {
                 return false;
             }
+
             if (Descriptor.WorkloadMethod.GetAsyncMethodBuilderAttribute() is not { } attr)
             {
                 return false;
             }
+
             if (attr.GetType().GetProperty(nameof(AsyncMethodBuilderAttribute.BuilderType), BindingFlags.Public | BindingFlags.Instance)?.GetValue(attr) is not Type builderType)
             {
                 return false;
             }
+
             asyncMethodBuilderAttribute = $"[{typeof(AsyncMethodBuilderAttribute).GetCorrectCSharpTypeName()}(typeof({builderType.GetCorrectCSharpTypeName(unboundGenericDefinition: true)}))]";
             return true;
         }
@@ -345,6 +348,7 @@ namespace BenchmarkDotNet.Code
             {
                 return asyncCallerTypeAttribute.AsyncCallerType;
             }
+
             if (hasAsyncMethodBuilderAttribute
                 || returnType.HasAsyncMethodBuilderAttribute()
                 // Task and Task<T> are not annotated with their builder type, the C# compiler special-cases them.
@@ -353,6 +357,7 @@ namespace BenchmarkDotNet.Code
             {
                 return returnType;
             }
+
             // Fallback to Task if the return type is Task or any awaitable type that is not a custom task-like type.
             return typeof(Task);
         }
@@ -458,6 +463,7 @@ namespace BenchmarkDotNet.Code
             {
                 return $"await {workloadMethodCall}";
             }
+
             var resultTypeName = resultType.GetCorrectCSharpTypeName();
             return $"""
             {resultTypeName} result = await {workloadMethodCall}

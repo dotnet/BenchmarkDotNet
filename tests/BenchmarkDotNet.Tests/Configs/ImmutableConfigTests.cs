@@ -481,6 +481,7 @@ namespace BenchmarkDotNet.Tests.Configs
                 ct.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
                 ct.CurrentUICulture = System.Globalization.CultureInfo.InvariantCulture;
             }
+
             try
             {
                 var mutable = ManualConfig.CreateEmpty();

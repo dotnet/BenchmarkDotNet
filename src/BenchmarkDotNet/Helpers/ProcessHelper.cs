@@ -143,6 +143,7 @@ namespace BenchmarkDotNet.Helpers
 
                     return null;
                 }
+
                 string output = process.StandardOutput.ReadToEnd();
                 process.WaitForExit();
                 return output;

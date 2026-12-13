@@ -77,6 +77,7 @@ internal partial class RunnableEmitter
                     {
                         ilBuilder.Emit(OpCodes.Ldarg_0);
                     }
+
                     ilBuilder.EmitLdLocals(argLocals);
                     ilBuilder.Emit(OpCodes.Call, methodToCall);
 
@@ -87,6 +88,7 @@ internal partial class RunnableEmitter
                     }
                 }
             }
+
             ilBuilder.EmitLoopEndFromArgToZero(loopStartLabel, loopHeadLabel, invokeCountArg);
 
             /*

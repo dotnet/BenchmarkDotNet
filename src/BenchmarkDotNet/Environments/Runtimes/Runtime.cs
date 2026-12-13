@@ -145,6 +145,7 @@ namespace BenchmarkDotNet.Environments
                     rest = value[prefix.Length..];
                     return true;
                 }
+
                 rest = string.Empty;
                 return false;
             }

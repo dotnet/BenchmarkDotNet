@@ -83,6 +83,7 @@ namespace BenchmarkDotNet.Disassemblers.Exporters
             {
                 await writer.WriteLineAsync($"<th>{headerTitleProvider(benchmark)}</th>", cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteLineAsync("</tr>", cancellationToken).ConfigureAwait(false);
             await writer.WriteLineAsync("</thead>", cancellationToken).ConfigureAwait(false);
 
@@ -114,10 +115,13 @@ namespace BenchmarkDotNet.Disassemblers.Exporters
                     {
                         await writer.WriteLineAsync(withProblem.Name, cancellationToken).ConfigureAwait(false);
                     }
+
                     await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
                 }
+
                 await writer.WriteLineAsync("</code></pre></td>", cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteLineAsync("</tr>", cancellationToken).ConfigureAwait(false);
             await writer.WriteLineAsync("</tbody>", cancellationToken).ConfigureAwait(false);
             await writer.WriteLineAsync("</table>", cancellationToken).ConfigureAwait(false);

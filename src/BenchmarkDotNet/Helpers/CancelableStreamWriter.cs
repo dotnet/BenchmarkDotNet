@@ -81,6 +81,7 @@ public sealed class CancelableStreamWriter : IDisposable
         {
             bufferSize = DefaultBufferSize;
         }
+
         if (bufferSize <= 0) throw new ArgumentOutOfRangeException(nameof(bufferSize));
 
         _stream = stream;

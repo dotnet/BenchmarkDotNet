@@ -71,6 +71,7 @@ internal static class LinuxCpuInfoParser
             {
                 nominalCpuFreq = nominalFrequency == 0 ? nominalCpuFreq : Math.Min(nominalFrequency, nominalCpuFreq);
             }
+
             if (nominalFrequencyBackupHasValue &&
                      double.TryParse(nominalFreqBackupValue, NumberStyles.Float, CultureInfo.InvariantCulture, out nominalCpuBackupFreq)
                      && nominalCpuBackupFreq > 0)

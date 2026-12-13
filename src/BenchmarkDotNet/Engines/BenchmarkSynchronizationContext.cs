@@ -26,6 +26,7 @@ public readonly ref struct BenchmarkSynchronizationContext : IDisposable
         {
             throw new InvalidOperationException($"{nameof(BenchmarkSynchronizationContext)} is already in use.");
         }
+
         var context = new SingleThreadPumpContext();
         Current = context;
         return new(context);
@@ -103,6 +104,7 @@ internal sealed class SingleThreadPumpContext
         {
             freeWaiters = waiter.Next;
         }
+
         waiter.Continuation = continuation;
         waiter.Next = null;
         outstanding++;
@@ -128,6 +130,7 @@ internal sealed class SingleThreadPumpContext
         {
             throw new InvalidOperationException($"{nameof(SingleThreadPumpContext)} disposed while there are still pending continuations.");
         }
+
         disposed = true;
         BenchmarkSynchronizationContext.Current = null;
     }
@@ -155,10 +158,12 @@ internal sealed class SingleThreadPumpContext
                 {
                     Monitor.Wait(syncRoot);
                 }
+
                 if (readyWaiters is null)
                 {
                     return awaiter.GetResult();
                 }
+
                 waiter = readyWaiters;
                 readyWaiters = waiter.Next;
             }

@@ -141,6 +141,7 @@ public class ParamsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             if (!AnalyzerHelper.IsAssignable(value, expression, parameterType, context.Compilation))
             {
                 context.ReportDiagnostic(Diagnostic.Create(MustHaveMatchingValueTypeRule,

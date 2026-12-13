@@ -20,6 +20,7 @@ namespace BenchmarkDotNet.Validators
                 yield return cliPathError;
                 yield break;
             }
+
             var requiredSdkVersion = benchmark.GetRuntime().Version;
             if (requiredSdkVersion != null && !GetInstalledDotNetSdks(customDotNetCliPath).Any(sdk => sdk >= requiredSdkVersion))
             {

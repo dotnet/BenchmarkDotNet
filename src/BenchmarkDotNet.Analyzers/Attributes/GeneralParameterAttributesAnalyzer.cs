@@ -398,8 +398,10 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
                     sourceName = ExtractNameFromExpression(syntax.ArgumentList.Arguments[0].Expression, context.SemanticModel);
                 }
             }
+
             targetType = GetContainingType(attributeSyntax, context);
         }
+
         // [ParamsSource(typeof(OtherClass), nameof(OtherClass.Values))]
         else if (attributeData.ConstructorArguments.Length == 2)
         {
@@ -510,6 +512,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             return false;
         }
+
         int index = list.IndexOf(kind);
         return index >= 0 && !list[index].Modifiers.Any();
     }
@@ -527,10 +530,12 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
             {
                 return symbolInfo.Symbol.Name;
             }
+
             if (argumentExpression is IdentifierNameSyntax id)
             {
                 return id.Identifier.ValueText;
             }
+
             if (argumentExpression is MemberAccessExpressionSyntax memberAccess)
             {
                 return memberAccess.Name.Identifier.ValueText;

@@ -45,6 +45,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     yield return new object[] { TestDefaults.CsProjNativeAotToolchain };
             }
         }
+
         [TheoryEnvSpecific(EnvRequirement.NonGitHubDraftPR)]
         [MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
         public void CompletedWorkItemCountIsAccurate(IToolchain toolchain)
@@ -63,6 +64,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     output.WriteLine(e.SkipMessage);
                     return;
                 }
+
                 throw;
             }
 
@@ -105,6 +107,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     output.WriteLine(e.SkipMessage);
                     return;
                 }
+
                 throw;
             }
 

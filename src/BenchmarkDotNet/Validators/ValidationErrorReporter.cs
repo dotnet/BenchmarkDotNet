@@ -16,6 +16,7 @@ public static class ValidationErrorReporter
             host.SendError(validationError.Message);
             hasErrors = true;
         }
+
         return hasErrors;
     }
 }

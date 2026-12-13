@@ -36,6 +36,7 @@ namespace BenchmarkDotNet.Running
                 {
                     logger.WriteLineError("No benchmarks were found.");
                 }
+
                 return (false, Array.Empty<Type>());
             }
 
@@ -79,6 +80,7 @@ namespace BenchmarkDotNet.Running
                 if (info.BenchmarksCases.Any() || info.DeclarationErrors.Length > 0)
                     result.Add(info);
             }
+
             return result.ToArray();
         }
     }

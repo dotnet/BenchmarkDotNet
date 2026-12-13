@@ -131,6 +131,7 @@ internal class DefaultCpuDetector : ICpuDetector
                         {
                             activeProcessorCount += group.GroupInfo[i].ActiveProcessorCount;
                         }
+
                         break;
 
                     // Other types are skipped.

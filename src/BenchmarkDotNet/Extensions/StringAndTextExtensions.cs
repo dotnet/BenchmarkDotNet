@@ -105,6 +105,7 @@ namespace BenchmarkDotNet.Extensions
                         break;
                 }
             }
+
             return sb.ToString();
         }
 

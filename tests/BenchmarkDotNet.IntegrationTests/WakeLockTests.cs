@@ -54,6 +54,7 @@ public class WakeLockTests : BenchmarkTestExecutor
             Assert.NotNull(wakeLock);
             Assert.Equal("SYSTEM", GetPowerRequests("WakeLockTests"));
         }
+
         Assert.Equal("", GetPowerRequests());
     }
 
@@ -65,6 +66,7 @@ public class WakeLockTests : BenchmarkTestExecutor
             Assert.NotNull(wakeLock);
             Assert.Equal("DISPLAY, SYSTEM", GetPowerRequests("WakeLockTests"));
         }
+
         Assert.Equal("", GetPowerRequests());
     }
 

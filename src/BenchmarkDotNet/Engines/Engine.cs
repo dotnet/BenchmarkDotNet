@@ -82,6 +82,7 @@ namespace BenchmarkDotNet.Engines
                 {
                     await Parameters.GlobalCleanupAction.Invoke().ConfigureAwait();
                 }
+
                 // We only catch if the benchmark threw to not overwrite the exception. #1045
                 catch (Exception e) when (didThrowNonCancellation && !ExceptionHelper.IsProperCancellation(e, Host.CancellationToken))
                 {
@@ -159,12 +160,14 @@ namespace BenchmarkDotNet.Engines
                         {
                             await iterationData.cleanupAction().ConfigureAwait();
                         }
+
                         // We only catch if the benchmark threw to not overwrite the exception. #1045
                         catch (Exception e) when (didThrowNonCancellation && !ExceptionHelper.IsProperCancellation(e, Host.CancellationToken))
                         {
                             Host.SendError($"Exception during IterationCleanup!{Environment.NewLine}{e}");
                         }
                     }
+
                     await YieldAndThrowIfCancellationRequested().ConfigureAwait();
 
                     if (randomizeMemory)
@@ -182,6 +185,7 @@ namespace BenchmarkDotNet.Engines
                     // Actual Workload is always the last stage, so we use the same data to run extra stats.
                     extraIterationData = iterationData;
                 }
+
                 measurements.AddRange(stageMeasurements);
 
                 Host.WriteLine();

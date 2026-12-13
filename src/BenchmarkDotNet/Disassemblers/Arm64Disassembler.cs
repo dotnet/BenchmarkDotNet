@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Disassemblers
                             FlushCachedDataIfNeeded(state.Runtime.DataTarget.DataReader, address, new byte[1]);
                             TryResolvePrecode(state.Runtime.DataTarget.DataReader, ref address, out isPrestubMD);
                         }
+
                         TryTranslateAddressToName(address, isPrestubMD, state, depth, currentMethod);
                     }
 
@@ -83,6 +84,7 @@ namespace BenchmarkDotNet.Disassemblers
                     isPrestubMD = true;
                     return true;
                 }
+
                 return false;
             }
 
@@ -98,6 +100,7 @@ namespace BenchmarkDotNet.Disassemblers
                     isPrestubMD = true;
                     return true;
                 }
+
                 return false;
             }
 
@@ -116,6 +119,7 @@ namespace BenchmarkDotNet.Disassemblers
                     isPrestubMD = true;
                     return true;
                 }
+
                 return false;
             }
 
@@ -132,6 +136,7 @@ namespace BenchmarkDotNet.Disassemblers
                     address = target;
                     return true;
                 }
+
                 return false;
             }
 
@@ -218,6 +223,7 @@ namespace BenchmarkDotNet.Disassemblers
                     }
                 }
             }
+
             referencedAddress = 0;
             isReferencedAddressIndirect = false;
             return false;

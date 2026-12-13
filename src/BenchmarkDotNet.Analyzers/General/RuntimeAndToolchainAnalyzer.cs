@@ -155,6 +155,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             key = initializer;
             kind = KindInitializer;
         }
@@ -183,6 +184,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
             group = new GroupInfo();
             groups[key] = group;
         }
+
         return group;
     }
 
@@ -197,6 +199,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
         {
             current = parentInvocation;
         }
+
         return current;
     }
 

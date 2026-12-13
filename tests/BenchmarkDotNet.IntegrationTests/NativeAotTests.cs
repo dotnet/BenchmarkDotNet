@@ -80,6 +80,7 @@ namespace BenchmarkDotNet.IntegrationTests
                         Output.WriteLine(e.SkipMessage);
                         return;
                     }
+
                     throw;
                 }
 

@@ -62,6 +62,7 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
                     {
                         continue;
                     }
+
                     yield return [runModes, toolchain];
 
                     bool ShouldSkip()
@@ -144,6 +145,7 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
                     Assert.All(diagnoser.Results.Values, result => Assert.Equal(diagnoser.ExpectedResult, result));
                 }
             }
+
             Assert.Equal(
                 diagnosers
                     .Where(d => d.RunMode != RunMode.None)
@@ -189,8 +191,10 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
                 {
                     yield return r;
                 }
+
                 unorderedResults.Clear();
             }
+
             yield return result;
         }
 

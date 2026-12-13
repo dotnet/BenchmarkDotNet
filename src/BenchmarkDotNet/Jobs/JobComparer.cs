@@ -61,6 +61,7 @@ namespace BenchmarkDotNet.Jobs
                         return -1;
                     continue;
                 }
+
                 if (!y.HasValue(characteristic))
                 {
                     if (x.HasValue(characteristic))

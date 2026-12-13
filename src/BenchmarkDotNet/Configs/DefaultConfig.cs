@@ -114,6 +114,7 @@ namespace BenchmarkDotNet.Configs
                 {
                     root = Directory.GetCurrentDirectory();
                 }
+
                 return Path.Combine(root, "BenchmarkDotNet.Artifacts");
             }
         }

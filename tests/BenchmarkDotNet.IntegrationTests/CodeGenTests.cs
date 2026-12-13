@@ -43,10 +43,12 @@ public class CodeGenTests(ITestOutputHelper output) : BenchmarkTestExecutor(outp
                         {
                             return benchmarkType;
                         }
+
                         benchmarkType = benchmarkType.DeclaringType;
                     }
                     while (benchmarkType != null);
                 }
+
                 Assert.Fail("Runnable type not found");
                 return null; // unreachable
             }

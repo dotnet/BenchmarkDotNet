@@ -102,6 +102,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     throw new Exception($"Stack trace is different between benchmark invocations!\n\n{_stacktrace}\n\n{stacktrace}");
                 }
+
                 _stacktrace = stacktrace;
             }
         }

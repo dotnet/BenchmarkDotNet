@@ -59,6 +59,7 @@ internal sealed class EngineJitStage : EngineStage
         {
             count += 1;
         }
+
         return count;
     }
 
@@ -72,11 +73,13 @@ internal sealed class EngineJitStage : EngineStage
                 lastMeasurement = measurement;
             }
         }
+
         if (enumerator.MoveNext())
         {
             iterationData = enumerator.Current;
             return true;
         }
+
         iterationData = default;
         return false;
     }
@@ -93,6 +96,7 @@ internal sealed class EngineJitStage : EngineStage
         {
             yield return GetOverheadIterationData(1);
         }
+
         yield return GetWorkloadIterationData(userInvokeCount);
 
         JitTieringMode jitTieringMode = parameters.TargetJob.ResolveValue(RunMode.JitTieringModeCharacteristic, parameters.Resolver);
@@ -189,6 +193,7 @@ internal sealed class EngineJitStage : EngineStage
                             yield return GetWorkloadIterationData(nudgeCalls);
                             advanced = listener.WaitForTierUp(tierCount, EventDeliveryLag, parameters.Host.CancellationToken);
                         }
+
                         // Settle the callees the nudges pushed, and catch a tier-up published just after the last nudge's window.
                         advanced = listener.WaitForQuiescentTierUp(tierCount, parameters.Host.CancellationToken);
                         if (!advanced)

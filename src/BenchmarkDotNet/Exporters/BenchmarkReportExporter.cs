@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Exporters
                     var formatter = statistics.CreateNanosecondFormatter(cultureInfo);
                     await writer.WriteLineAsync(statistics.ToString(cultureInfo, formatter, calcHistogram: true), LogKind.Statistic, cancellationToken).ConfigureAwait(false);
                 }
+
                 await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
             }
         }

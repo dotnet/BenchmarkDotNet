@@ -179,6 +179,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                     if (version.Major <= 10) yield return "sse4.2";
                     if (version.Major <= 9) yield return "popcnt";
                 }
+
                 if (HardwareIntrinsics.IsX86AvxSupported) yield return "avx";
                 if (HardwareIntrinsics.IsX86Avx2Supported)
                 {
@@ -192,6 +193,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                         yield return "lzcnt";
                     }
                 }
+
                 if (HardwareIntrinsics.IsX86Avx512Supported && (version.Major > 8))
                 {
                     if (version.Major >= 10)
@@ -210,6 +212,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                         yield return "avx512dq_vl";
                     }
                 }
+
                 if (HardwareIntrinsics.IsX86Avx512v2Supported && (version.Major > 8))
                 {
                     if (version.Major >= 10)
@@ -222,6 +225,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                         yield return "avx512vbmi_vl";
                     }
                 }
+
                 if (HardwareIntrinsics.IsX86Avx512v3Supported && (version.Major >= 10)) yield return "avx512v3";
                 if (HardwareIntrinsics.IsX86Avx10v1Supported && (version.Major >= 9)) yield return "avx10v1";
                 if (HardwareIntrinsics.IsX86Avx10v2Supported && (version.Major >= 10)) yield return "avx10v2";
@@ -230,6 +234,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                     yield return "aes";
                     if (version.Major <= 9) yield return "pclmul";
                 }
+
                 if (HardwareIntrinsics.IsX86AvxVnniSupported) yield return "avxvnni";
                 if (HardwareIntrinsics.IsX86SerializeSupported && version.Major > 7) yield return "serialize"; // https://github.com/dotnet/BenchmarkDotNet/issues/2463#issuecomment-1809625008
                 break;
@@ -239,6 +244,7 @@ internal sealed class CsProjNativeAotBuilder : CsProjBuilder
                     yield return "base";
                     yield return "neon";
                 }
+
                 if (HardwareIntrinsics.IsArmAesSupported) yield return "aes";
                 if (HardwareIntrinsics.IsArmCrc32Supported) yield return "crc";
                 if (HardwareIntrinsics.IsArmDpSupported) yield return "dotprod";

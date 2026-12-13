@@ -279,6 +279,7 @@ namespace BenchmarkDotNet.Configs
                 default:
                     throw new ArgumentOutOfRangeException();
             }
+
             return manualConfig;
         }
 

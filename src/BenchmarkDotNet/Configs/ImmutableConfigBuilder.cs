@@ -122,6 +122,7 @@ namespace BenchmarkDotNet.Configs
                 {
                     AddWarning($"The exporter {exporterName} is already present in configuration. There may be unexpected results.");
                 }
+
                 mergeDictionary[exporterName] = exporter;
             }
 
@@ -133,6 +134,7 @@ namespace BenchmarkDotNet.Configs
                     {
                         AddWarning($"The exporter {exporterName} of {diagnoser.GetType().Name} is already present in configuration. There may be unexpected results.");
                     }
+
                     mergeDictionary[exporterName] = exporter;
                 }
 

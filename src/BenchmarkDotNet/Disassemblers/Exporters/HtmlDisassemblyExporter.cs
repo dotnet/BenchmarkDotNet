@@ -97,6 +97,7 @@ namespace BenchmarkDotNet.Disassemblers.Exporters
                 {
                     await writer.WriteLineAsync($"<tr><td colspan=\"{2}\">{withProblem.Name}</td></tr>", cancellationToken).ConfigureAwait(false);
                 }
+
                 await writer.WriteLineAsync("<tr><td colspan=\"{2}\"></td></tr>", cancellationToken).ConfigureAwait(false);
             }
 

@@ -24,6 +24,7 @@ namespace BenchmarkDotNet.Helpers
             {
                 return null;
             }
+
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             cancellationToken = cts.Token;
             return new(cts, logger);

@@ -207,6 +207,7 @@ namespace BenchmarkDotNet.Running
                 logger.WriteError("To use apples-to-apples comparison you must specify at least two Job objects.");
                 return [];
             }
+
             var baselineJob = jobs.SingleOrDefault(job => job.Meta.Baseline);
             if (baselineJob == default)
             {

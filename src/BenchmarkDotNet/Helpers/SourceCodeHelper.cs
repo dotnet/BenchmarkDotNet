@@ -50,6 +50,7 @@ namespace BenchmarkDotNet.Helpers
                         {
                             elementsSourceCode[i] = ToSourceCode(array.GetValue(i));
                         }
+
                         return $"new {array.GetType().GetElementType()!.GetCorrectCSharpTypeName()}[] {{ {string.Join(", ", elementsSourceCode)} }}";
                     }
             }

@@ -54,6 +54,7 @@ namespace BenchmarkDotNet.Engines
                 iterationData = default;
                 return false;
             }
+
             if (n < minIterationCount)
             {
                 iterationData = GetIterationData();

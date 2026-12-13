@@ -184,6 +184,7 @@ namespace BenchmarkDotNet.Exporters
                 // this stats are mostly for me, the maintainer, who wants to know if removing noise makes any sense
                 await writer.WriteLineAsync($"For {total.Key} we have {total.Value.total} in total, {total.Value.withoutNoise} without noise", cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteLineAsync("-->", cancellationToken).ConfigureAwait(false);
 
             await writer.WriteLineAsync("<table><thead><tr>", cancellationToken).ConfigureAwait(false);
@@ -240,6 +241,7 @@ namespace BenchmarkDotNet.Exporters
                         ? $"<td class=\"perMethod\" title=\"{forMethod} of {totalWithoutNoise}\">{(double) forMethod / totalWithoutNoise:P}</td>"
                         : "<td  class=\"perMethod\">-</td>", cancellationToken).ConfigureAwait(false);
                 }
+
                 await writer.WriteLineAsync("<td></td></tr>", cancellationToken).ConfigureAwait(false);
                 await writer.WriteLineAsync($"<tr><td colspan=\"{columnsCount}\"></td></tr>", cancellationToken).ConfigureAwait(false);
             }

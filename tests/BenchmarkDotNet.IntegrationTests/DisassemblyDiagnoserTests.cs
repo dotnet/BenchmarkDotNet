@@ -40,6 +40,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     // RyuJit for desktop .NET arm64. Supported only on net481, but we have to match the tfm in our test project.
                     yield return [Jit.RyuJit, Platform.Arm64, CsProjFrameworkToolchain.Net472];
                 }
+
                 // Framework on arm emulates x86, so these platform targets should work on both.
                 yield return [Jit.LegacyJit, Platform.X86, CsProjFrameworkToolchain.Net472]; // 32bit LegacyJit for desktop .NET
                 yield return [Jit.LegacyJit, Platform.X64, CsProjFrameworkToolchain.Net472]; // 64bit LegacyJit for desktop .NET

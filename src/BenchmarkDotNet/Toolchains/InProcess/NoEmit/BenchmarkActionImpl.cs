@@ -45,6 +45,7 @@ public sealed class BenchmarkActionVoid : BenchmarkActionBase
         {
             unrolledCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -55,6 +56,7 @@ public sealed class BenchmarkActionVoid : BenchmarkActionBase
         {
             callback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -90,6 +92,7 @@ public unsafe class BenchmarkActionVoidPointer : BenchmarkActionBase
         {
             unrolledCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -100,6 +103,7 @@ public unsafe class BenchmarkActionVoidPointer : BenchmarkActionBase
         {
             callback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -138,6 +142,7 @@ public class BenchmarkActionByRef<T> : BenchmarkActionBase
         {
             unrolledCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -148,6 +153,7 @@ public class BenchmarkActionByRef<T> : BenchmarkActionBase
         {
             callback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -186,6 +192,7 @@ public class BenchmarkActionByRefReadonly<T> : BenchmarkActionBase
         {
             unrolledCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -196,6 +203,7 @@ public class BenchmarkActionByRefReadonly<T> : BenchmarkActionBase
         {
             callback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -232,6 +240,7 @@ public class BenchmarkAction<T> : BenchmarkActionBase
         {
             unrolledCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -242,6 +251,7 @@ public class BenchmarkAction<T> : BenchmarkActionBase
         {
             callback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -297,6 +307,7 @@ public class BenchmarkActionTask : BenchmarkActionBase
             {
                 return;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -304,6 +315,7 @@ public class BenchmarkActionTask : BenchmarkActionBase
                 {
                     await callback();
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return;
@@ -371,6 +383,7 @@ public class BenchmarkActionTask<T> : BenchmarkActionBase
             {
                 return default!;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -379,6 +392,7 @@ public class BenchmarkActionTask<T> : BenchmarkActionBase
                     var result = await callback();
                     DeadCodeEliminationHelper.KeepAliveWithoutBoxing(in result);
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return default!;
@@ -447,6 +461,7 @@ public class BenchmarkActionValueTask : BenchmarkActionBase
             {
                 return;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -454,6 +469,7 @@ public class BenchmarkActionValueTask : BenchmarkActionBase
                 {
                     await callback();
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return;
@@ -521,6 +537,7 @@ public class BenchmarkActionValueTask<T> : BenchmarkActionBase
             {
                 return default!;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -529,6 +546,7 @@ public class BenchmarkActionValueTask<T> : BenchmarkActionBase
                     var result = await callback();
                     DeadCodeEliminationHelper.KeepAliveWithoutBoxing(in result);
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return default!;
@@ -599,6 +617,7 @@ public class BenchmarkActionAsyncEnumerable<T> : BenchmarkActionBase
             {
                 return;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -609,6 +628,7 @@ public class BenchmarkActionAsyncEnumerable<T> : BenchmarkActionBase
                         DeadCodeEliminationHelper.KeepAliveWithoutBoxing(in item);
                     }
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return;
@@ -678,6 +698,7 @@ public class BenchmarkActionConfiguredCancelableAsyncEnumerable<T> : BenchmarkAc
             {
                 return;
             }
+
             while (true)
             {
                 var startedClock = clock!.Start();
@@ -688,6 +709,7 @@ public class BenchmarkActionConfiguredCancelableAsyncEnumerable<T> : BenchmarkAc
                         DeadCodeEliminationHelper.KeepAliveWithoutBoxing(in item);
                     }
                 }
+
                 if (await workloadValueTaskSource.SetResultAndGetIsComplete(startedClock.GetElapsed()))
                 {
                     return;
@@ -744,6 +766,7 @@ public sealed class BenchmarkActionBlockingTask : BenchmarkActionBase
         {
             unrolledBlockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -754,6 +777,7 @@ public sealed class BenchmarkActionBlockingTask : BenchmarkActionBase
         {
             blockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -794,6 +818,7 @@ public sealed class BenchmarkActionBlockingTask<T> : BenchmarkActionBase
         {
             unrolledBlockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -804,6 +829,7 @@ public sealed class BenchmarkActionBlockingTask<T> : BenchmarkActionBase
         {
             blockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -844,6 +870,7 @@ public sealed class BenchmarkActionBlockingValueTask : BenchmarkActionBase
         {
             unrolledBlockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -854,6 +881,7 @@ public sealed class BenchmarkActionBlockingValueTask : BenchmarkActionBase
         {
             blockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }
@@ -894,6 +922,7 @@ public sealed class BenchmarkActionBlockingValueTask<T> : BenchmarkActionBase
         {
             unrolledBlockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 
@@ -904,6 +933,7 @@ public sealed class BenchmarkActionBlockingValueTask<T> : BenchmarkActionBase
         {
             blockingCallback();
         }
+
         return new ValueTask<ClockSpan>(startedClock.GetElapsed());
     }
 }

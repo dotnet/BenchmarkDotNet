@@ -154,6 +154,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                         changed = true;
                     }
                 }
+
                 var targets = new HashSet<Instruction>();
                 foreach (var instr in result)
                 {
@@ -162,6 +163,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     else if (instr.Operand is Instruction[] ts)
                         foreach (var x in ts) targets.Add(x);
                 }
+
                 for (int k = result.Count - 1; k >= 0; k--)
                 {
                     if (!IsLeave(result[k]))
@@ -201,6 +203,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             {
                 target = (Instruction) target.Operand;
             }
+
             return target;
         }
 
@@ -323,6 +326,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     leftValue = leftType.FullName;
                     rightValue = rightType.FullName;
                 }
+
                 if (!Equals(leftValue, rightValue))
                     throw new InvalidOperationException($"No matching attribute for {left.AttributeType} ({owner})");
             }
@@ -460,12 +464,14 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             {
                 return names;
             }
+
             foreach (var method in type.Methods)
             {
                 if (!IgnoredRunnableMethodNames.Contains(method.Name))
                 {
                     continue;
                 }
+
                 foreach (var attr in method.CustomAttributes)
                 {
                     if (attr.AttributeType.FullName == typeof(AsyncStateMachineAttribute).FullName
@@ -476,6 +482,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     }
                 }
             }
+
             return names;
         }
 
