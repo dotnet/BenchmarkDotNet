@@ -33,7 +33,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
             {
                 var ex = wrappedByReflection.InnerException ?? wrappedByReflection;
                 ExceptionDispatchInfo.Capture(ex).Throw();
-                return default!;// It's required to suppress error CS0161.
+                return default!; // It's required to suppress error CS0161.
             }
         }
     }

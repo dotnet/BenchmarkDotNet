@@ -136,7 +136,7 @@ internal class TestCaseFilter
                 }
 
                 ExceptionDispatchInfo.Capture(e.InnerException ?? e).Throw();
-                return default!;// It's required to suppress error CS0161.
+                return default!; // It's required to suppress error CS0161.
             }
         }
     }

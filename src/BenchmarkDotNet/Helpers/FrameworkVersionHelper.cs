@@ -37,7 +37,7 @@ namespace BenchmarkDotNet.Helpers
 
         internal static Version? GetTargetCoreVersion(Assembly? assembly)
         {
-            //.NETCoreApp,Version=vX.Y
+            // .NETCoreApp,Version=vX.Y
             const string FrameworkPrefix = ".NETCoreApp,Version=v";
 
             // Look for a TargetFrameworkAttribute with a supported Framework version.
