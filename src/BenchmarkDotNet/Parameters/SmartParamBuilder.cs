@@ -57,7 +57,7 @@ namespace BenchmarkDotNet.Parameters
                 .Where(item => !namesNothing || !RefusesNull($"[ParamsSource({source.Name})]", definition, item.value, declarationErrors))
                 .Select(item => SourceCodeHelper.IsCompilationTimeConstant(item.value)
                     ? (ParameterValue) new ParameterValue.Constant(item.value, parameterType)
-                    : new ParameterValue.FromSource(item.value, new SourceRead(source, item.index), elementIndex: null, parameterType))];
+                    : new ParameterValue.FromSource(item.value, new SourceRead(source, item.index), elementIndex: null, parameterType)),];
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace BenchmarkDotNet.Parameters
             }
 
             return Row([.. arguments.Select((value, argumentIndex) =>
-                Create(parameterDefinitions, value, declared[argumentIndex], read, argumentIndex, isArgumentList: true, summaryStyle, declarationErrors))]);
+                Create(parameterDefinitions, value, declared[argumentIndex], read, argumentIndex, isArgumentList: true, summaryStyle, declarationErrors)),]);
         }
 
         // A row is a case only where every one of its arguments could be read. Each that could not has already said
@@ -186,7 +186,7 @@ namespace BenchmarkDotNet.Parameters
         {
             SingleValue,
             ArgumentArray,
-            ArgumentTuple
+            ArgumentTuple,
         }
 
         // Whether a source declared to yield this element can feed these parameters, and if so how a row is read.

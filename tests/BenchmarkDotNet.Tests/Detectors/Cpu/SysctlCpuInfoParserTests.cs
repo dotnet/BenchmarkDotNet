@@ -36,7 +36,7 @@ public class SysctlCpuInfoParserTests(ITestOutputHelper output)
             PhysicalCoreCount = 4,
             LogicalCoreCount = 8,
             NominalFrequencyHz = 2_200_000_000,
-            MaxFrequencyHz = 2_200_000_000
+            MaxFrequencyHz = 2_200_000_000,
         };
         Output.AssertEqual(expected, actual);
     }

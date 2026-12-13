@@ -13,7 +13,7 @@ internal static class BenchmarkDotNetReferences
     internal static readonly IReadOnlyList<Assembly> Assemblies =
     [
         typeof(BenchmarkCase).Assembly, // BenchmarkDotNet
-        typeof(Perfolizer.Horology.IClock).Assembly // Perfolizer
+        typeof(Perfolizer.Horology.IClock).Assembly, // Perfolizer
     ];
 
     // Types the generated benchmark is compiled against that live in a framework assembly on .NET Core but come from a
@@ -23,6 +23,6 @@ internal static class BenchmarkDotNetReferences
     internal static readonly IReadOnlyList<Type> Types =
     [
         typeof(ValueTask), // System.Threading.Tasks.Extensions on .NET Framework
-        typeof(ValueTask<>)
+        typeof(ValueTask<>),
     ];
 }

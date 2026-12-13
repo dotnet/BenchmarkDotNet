@@ -41,17 +41,17 @@ public class IntegrationTestSetupTests
                 // This case inspects selection only; no CoreRun executable is needed or executed.
                 SourceCoreRun = new FileInfo(typeof(IntegrationTestSetupTests).Assembly.Location),
                 CreateCopy = false,
-                TargetFrameworkMoniker = "net10.0"
+                TargetFrameworkMoniker = "net10.0",
             })),
             "InProcess" => Job.Dry.WithToolchain(InProcessNoEmitToolchain.Default),
-            _ => Job.Dry.WithRuntime(Runtime.Parse(toolchain))
+            _ => Job.Dry.WithRuntime(Runtime.Parse(toolchain)),
         };
         job = buildCharacteristic switch
         {
             "default" => job,
             "configuration" => job.WithCustomBuildConfiguration(InfrastructureMode.ReleaseConfigurationName),
             "arguments" => job.WithArguments([]),
-            _ => throw new ArgumentOutOfRangeException(nameof(buildCharacteristic))
+            _ => throw new ArgumentOutOfRangeException(nameof(buildCharacteristic)),
         };
         var config = ManualConfig.CreateEmpty().CreateImmutableConfig();
         var benchmark = BenchmarkCase.Create(new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),

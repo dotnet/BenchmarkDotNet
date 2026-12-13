@@ -13,7 +13,7 @@ public class CodeGenTests(ITestOutputHelper output) : BenchmarkTestExecutor(outp
     public static IEnumerable<object[]> GetToolchains() =>
     [
         [Job.Default.GetToolchain()],
-        [InProcessEmitToolchain.Default]
+        [InProcessEmitToolchain.Default],
     ];
 
     [TheoryEnvSpecific(".Net Framework JIT is not tiered", EnvRequirement.DotNetCoreOnly)]

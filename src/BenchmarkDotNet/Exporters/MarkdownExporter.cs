@@ -16,7 +16,7 @@ namespace BenchmarkDotNet.Exporters
             Bold,
 
             // Mark end of the line with special symbol (for tests)
-            Marker
+            Marker,
         }
 
         protected override string FileExtension => "md";
@@ -27,21 +27,21 @@ namespace BenchmarkDotNet.Exporters
         public static readonly IExporter Default = new MarkdownExporter
         {
             Dialect = nameof(Default),
-            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Bold
+            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Bold,
         };
 
         public static readonly IExporter Console = new MarkdownExporter
         {
             Dialect = nameof(Console),
             StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.None,
-            ColumnsStartWithSeparator = true // we want to be able to copy-paste the console output to GH #1062
+            ColumnsStartWithSeparator = true, // we want to be able to copy-paste the console output to GH #1062
         };
 
         public static readonly IExporter StackOverflow = new MarkdownExporter
         {
             Dialect = nameof(StackOverflow),
             Prefix = "    ",
-            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Bold
+            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Bold,
         };
 
         public static readonly IExporter GitHub = new MarkdownExporter
@@ -51,7 +51,7 @@ namespace BenchmarkDotNet.Exporters
             CodeBlockStart = "```",
             StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Bold,
             ColumnsStartWithSeparator = true,
-            EscapeHtml = true
+            EscapeHtml = true,
         };
 
         public static readonly IExporter Atlassian = new MarkdownExporter
@@ -64,14 +64,14 @@ namespace BenchmarkDotNet.Exporters
             UseCodeBlocks = true,
             CodeBlockStart = "{noformat}",
             CodeBlockEnd = "{noformat}",
-            BoldMarkupFormat = "*{0}*"
+            BoldMarkupFormat = "*{0}*",
         };
 
         // Only for unit tests
         internal static readonly IExporter Mock = new MarkdownExporter
         {
             Dialect = nameof(Mock),
-            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Marker
+            StartOfGroupHighlightStrategy = MarkdownHighlightStrategy.Marker,
         };
 
         [PublicAPI] protected string Prefix = string.Empty;

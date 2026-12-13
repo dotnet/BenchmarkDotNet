@@ -55,7 +55,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             ".ctor",
             // Hands Runner_<id> a reference to the fields container. The emitter has no counterpart: it assigns the
             // argument fields by reflection instead.
-            RunnableConstants.FieldsContainerGetterName
+            RunnableConstants.FieldsContainerGetterName,
         ];
 
         private static readonly IReadOnlyDictionary<OpCode, OpCode> AltOpCodes = new Dictionary<OpCode, OpCode>()

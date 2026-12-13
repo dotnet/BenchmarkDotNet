@@ -4,6 +4,6 @@ namespace BenchmarkDotNet.Configs
     {
         Union,
         AlwaysUseLocal,
-        AlwaysUseGlobal
+        AlwaysUseGlobal,
     }
 }

@@ -194,7 +194,7 @@ namespace BenchmarkDotNet.Loggers
             Created,
             Started,
             Stopped,
-            Disposed
+            Disposed,
         }
     }
 }

@@ -97,7 +97,7 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
             0 => new MockInProcessDiagnoser1(runMode),
             1 => new MockInProcessDiagnoser2(runMode),
             2 => new MockInProcessDiagnoser3(runMode),
-            _ => throw new ArgumentException($"Unsupported index: {index}")
+            _ => throw new ArgumentException($"Unsupported index: {index}"),
         };
 
     private ManualConfig CreateConfig(ToolchainType toolchain)
@@ -106,7 +106,7 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
         {
             ToolchainType.InProcessEmit => Job.Dry.WithToolchain(InProcessEmitToolchain.Default),
             ToolchainType.InProcessNoEmit => Job.Dry.WithToolchain(InProcessNoEmitToolchain.Default),
-            _ => Job.Dry
+            _ => Job.Dry,
         };
 
         return new ManualConfig()
@@ -153,7 +153,7 @@ public class InProcessDiagnoserTests(ITestOutputHelper output) : BenchmarkTestEx
                         RunMode.ExtraIteration => 1,
                         RunMode.ExtraRun => 2,
                         RunMode.SeparateLogic => 3,
-                        _ => 4
+                        _ => 4,
                     })
                     .Select(d => d.ExpectedResult),
                 GetOrderedResults()

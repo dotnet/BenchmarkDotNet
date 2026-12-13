@@ -348,7 +348,7 @@ namespace BenchmarkDotNet.Environments
             0x24 => "HBM3",
             0x25 => "MRDIMM",
             0x26 => "LPDDR6",
-            _ => null
+            _ => null,
         };
 
         private static PhysicalMemoryInfo? GetMacMemory()

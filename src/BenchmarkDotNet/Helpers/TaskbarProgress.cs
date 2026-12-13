@@ -12,7 +12,7 @@ namespace BenchmarkDotNet.Helpers
         Normal = 0x2,
         Error = 0x4,
         Paused = 0x8,
-        Warning = Paused
+        Warning = Paused,
     }
 
     internal class TaskbarProgress : DisposeAtProcessTermination

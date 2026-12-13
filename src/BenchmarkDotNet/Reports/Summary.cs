@@ -177,8 +177,8 @@ namespace BenchmarkDotNet.Reports
                     new PerfonarColumnDefinition(".benchmark") { Cloud = "secondary" },
                     new PerfonarColumnDefinition(".job") { Cloud = "secondary", Compressed = true },
                     new PerfonarColumnDefinition("=center"),
-                    new PerfonarColumnDefinition("=spread")
-                ]
+                    new PerfonarColumnDefinition("=spread"),
+                ],
             };
         }
 

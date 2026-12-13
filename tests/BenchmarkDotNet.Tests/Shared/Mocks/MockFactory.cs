@@ -149,7 +149,7 @@ namespace BenchmarkDotNet.Tests.Mocks
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 3, 1, hugeSd && isBar ? 3 : 1),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 4, 1, hugeSd && isFoo ? 2 : 1),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 5, 1, hugeSd && isBar ? 3 : 1),
-                new Measurement(1, IterationMode.Workload, IterationStage.Result, 6, 1, 1)
+                new Measurement(1, IterationMode.Workload, IterationStage.Result, 6, 1, 1),
             };
             var executeResult = new ExecuteResult(measurements, default);
             return new BenchmarkReport(true, benchmarkCase, buildResult, [executeResult], metrics);

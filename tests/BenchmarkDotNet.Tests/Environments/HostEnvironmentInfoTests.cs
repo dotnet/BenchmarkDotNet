@@ -28,7 +28,7 @@ namespace BenchmarkDotNet.Tests.Environments
         {
             { HyperV.Default.Name, HyperV.Default },
             { VirtualBox.Default.Name, VirtualBox.Default },
-            { VMware.Default.Name, VMware.Default }
+            { VMware.Default.Name, VMware.Default },
         };
 
         [UsedImplicitly]

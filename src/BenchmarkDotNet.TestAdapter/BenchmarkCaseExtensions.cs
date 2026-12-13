@@ -46,7 +46,7 @@ namespace BenchmarkDotNet.TestAdapter
             var vsTestCase = new TestCase(fullyQualifiedName, VsTestAdapter.ExecutorUri, assemblyPath)
             {
                 DisplayName = displayName,
-                Id = GetTestCaseId(benchmarkCase)
+                Id = GetTestCaseId(benchmarkCase),
             };
 
             var benchmarkAttribute = benchmarkMethod.ResolveAttribute<BenchmarkAttribute>();

@@ -115,7 +115,7 @@ public class RequiredMemberAnalyzer : DiagnosticAnalyzer
                         {
                             IPropertySymbol property => property.IsRequired,
                             IFieldSymbol field => field.IsRequired,
-                            _ => false
+                            _ => false,
                         };
                         if (!isRequired)
                         {
@@ -194,6 +194,6 @@ public class RequiredMemberAnalyzer : DiagnosticAnalyzer
         GenericNameSyntax generic => generic.Identifier.ValueText,
         QualifiedNameSyntax qualified => GetRightmostName(qualified.Right),
         AliasQualifiedNameSyntax alias => GetRightmostName(alias.Name),
-        _ => null
+        _ => null,
     };
 }

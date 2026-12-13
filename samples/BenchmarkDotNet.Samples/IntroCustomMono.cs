@@ -56,7 +56,7 @@ namespace BenchmarkDotNet.Samples
                 {
                     MonoPath = new(mono_bin),
                     MonoBclPath = new(mono_bcl),
-                    AotArgs = aot_compile_args
+                    AotArgs = aot_compile_args,
                 })));
             }
 
@@ -84,11 +84,11 @@ namespace BenchmarkDotNet.Samples
                 .CreateMinimumViable()
                 .AddJob(Job.ShortRun.WithToolchain(RoslynMonoToolchain.From(new()
                 {
-                    MonoPath = new(@"C:\Program Files\Mono\bin\mono.exe")
+                    MonoPath = new(@"C:\Program Files\Mono\bin\mono.exe"),
                 })))
                 .AddJob(Job.ShortRun.WithToolchain(RoslynMonoToolchain.From(new()
                 {
-                    MonoPath = new(@"C:\Program Files (x86)\Mono\bin\mono.exe")
+                    MonoPath = new(@"C:\Program Files (x86)\Mono\bin\mono.exe"),
                 }))));
         }
 

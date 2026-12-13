@@ -4,6 +4,6 @@ namespace BenchmarkDotNet.Analysers
     {
         Error,
         Warning,
-        Hint
+        Hint,
     }
 }

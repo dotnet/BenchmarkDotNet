@@ -1863,7 +1863,7 @@ public class GeneralParameterAttributesAnalyzerTests
         {
             { "Params", "Params(3)" },
             { "ParamsSource", "ParamsSource(\"test\")" },
-            { "ParamsAllValues", "ParamsAllValues" }
+            { "ParamsAllValues", "ParamsAllValues" },
         };
 
     public static TheoryData<string, int, int[]> DuplicateSameAttributeUsagesTheoryData

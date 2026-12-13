@@ -139,7 +139,7 @@ namespace BenchmarkDotNet.Tests.Configs
             // 3. update Env mode (hack via Characteristic setting)
             Job.EnvironmentCharacteristic[j] = new EnvironmentMode()
             {
-                Platform = Platform.X86
+                Platform = Platform.X86,
             };
 
             Assert.Equal("SomeId", j.Id);
@@ -270,7 +270,7 @@ namespace BenchmarkDotNet.Tests.Configs
         {
             var j = new Job()
             {
-                Run = { IterationCount = 1 }
+                Run = { IterationCount = 1 },
             };
 
             AssertProperties(j, "IterationCount=1");
@@ -279,7 +279,7 @@ namespace BenchmarkDotNet.Tests.Configs
                 new Job
                 {
                     Environment = { Platform = Platform.X64 },
-                    Run = { IterationCount = 2 }
+                    Run = { IterationCount = 2 },
                 });
             AssertProperties(j, "Platform=X64, IterationCount=2");
 
@@ -296,7 +296,7 @@ namespace BenchmarkDotNet.Tests.Configs
             j.Apply(
                 new GcMode()
                 {
-                    AllowVeryLargeObjects = false
+                    AllowVeryLargeObjects = false,
                 });
             AssertProperties(j, "Jit=RyuJit, Platform=X64, AllowVeryLargeObjects=False, IterationCount=2");
 
@@ -315,19 +315,19 @@ namespace BenchmarkDotNet.Tests.Configs
                 .Apply(
                     new EnvironmentMode
                     {
-                        Platform = Platform.X64
+                        Platform = Platform.X64,
                     })
                 .Apply(
                     new Job
                     {
                         Run =
                         {
-                            LaunchCount = 2
+                            LaunchCount = 2,
                         },
                         Environment =
                         {
-                            Platform = Platform.X86
-                        }
+                            Platform = Platform.X86,
+                        },
                     });
             AssertProperties(set1, "LaunchCount=2, Platform=X86");
             Assert.Equal(Platform.X86, Job.EnvironmentCharacteristic[set1]!.Platform);

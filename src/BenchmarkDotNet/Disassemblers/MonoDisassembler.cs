@@ -94,7 +94,7 @@ namespace BenchmarkDotNet.Disassemblers
                             Maps = [new Map { SourceCodes = instructions.ToArray() }],
                             CommandLine = commandLine,
                         },
-                    ]
+                    ],
                 };
             }
 
@@ -115,11 +115,11 @@ namespace BenchmarkDotNet.Disassemblers
                                     SourceCodes = input
                                         .Where(line => line.IsNotBlank())
                                         .Select(line => new MonoCode { Text = line })
-                                        .ToArray()
-                                }
+                                        .ToArray(),
+                                },
                             ],
-                            CommandLine = commandLine
-                        }
+                            CommandLine = commandLine,
+                        },
                     ],
                     Errors = [message],
                 };

@@ -11,7 +11,7 @@ public class SummarySerializationTests
         // Arrange
         var data = new List<object>()
         {
-            val1, val2, val3
+            val1, val2, val3,
         };
 
         // Act
@@ -37,7 +37,7 @@ public class SummarySerializationTests
             { "Statistic3", float.PositiveInfinity },
             { "Statistic4", double.NaN },
             { "Statistic5", double.NegativeInfinity },
-            { "Statistic6", double.PositiveInfinity }
+            { "Statistic6", double.PositiveInfinity },
         };
 
         // Act

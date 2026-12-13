@@ -31,7 +31,7 @@ public class OsDetector
             {
                 Name = "macOS",
                 Version = systemVersion,
-                KernelVersion = kernelVersion
+                KernelVersion = kernelVersion,
             };
         }
 
@@ -45,7 +45,7 @@ public class OsDetector
                 {
                     Name = "Linux",
                     Version = version,
-                    Container = wsl ? "WSL" : null
+                    Container = wsl ? "WSL" : null,
                 };
             }
             catch (Exception)
@@ -72,7 +72,7 @@ public class OsDetector
         return new OsInfo
         {
             Name = operatingSystem,
-            Version = operatingSystemVersion
+            Version = operatingSystemVersion,
         };
     }
 

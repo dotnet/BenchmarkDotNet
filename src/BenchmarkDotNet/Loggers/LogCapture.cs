@@ -14,7 +14,7 @@ namespace BenchmarkDotNet.Loggers
             capturedOutput.Add(new OutputLine
             {
                 Kind = logKind,
-                Text = text
+                Text = text,
             });
         }
 
@@ -23,7 +23,7 @@ namespace BenchmarkDotNet.Loggers
             capturedOutput.Add(new OutputLine
             {
                 Kind = LogKind.Default,
-                Text = System.Environment.NewLine
+                Text = System.Environment.NewLine,
             });
         }
 

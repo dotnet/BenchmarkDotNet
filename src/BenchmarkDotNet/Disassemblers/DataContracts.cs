@@ -284,7 +284,7 @@ public sealed class DisassembledMethod
         {
             Name = fullSignature,
             NativeCode = nativeCode,
-            Problem = problem
+            Problem = problem,
         };
 }
 

@@ -75,7 +75,7 @@ namespace BenchmarkDotNet.Analysers
                 0 => null,
                 1 => Format(values.First()),
                 2 => Format(values.Min()) + ", " + Format(values.Max()),
-                _ => Format(values.Min()) + ".." + Format(values.Max())
+                _ => Format(values.Min()) + ".." + Format(values.Max()),
             };
         }
     }

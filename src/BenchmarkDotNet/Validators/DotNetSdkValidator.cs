@@ -72,7 +72,7 @@ namespace BenchmarkDotNet.Validators
             {
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             try

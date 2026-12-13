@@ -11,7 +11,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
     public static TheoryData<IToolchain> GetToolchains() => new(
     [
         Job.Default.GetToolchain(),
-        InProcessEmitToolchain.Default
+        InProcessEmitToolchain.Default,
     ]);
 
     public class BenchmarkCustomAwaitableSimple

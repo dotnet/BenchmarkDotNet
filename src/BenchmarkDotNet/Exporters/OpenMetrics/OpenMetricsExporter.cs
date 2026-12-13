@@ -98,7 +98,7 @@ public class OpenMetricsExporter : ExporterBase
                 "nanoseconds",
                 descriptor,
                 parameters,
-                stats.Percentiles.P95)
+                stats.Percentiles.P95),
         ]);
 
         if (allocatedBytesPerOperation.HasValue)
@@ -162,7 +162,7 @@ public class OpenMetricsExporter : ExporterBase
             $"{MetricPrefix}error_nanoseconds",
             $"{MetricPrefix}stddev_nanoseconds",
             $"{MetricPrefix}p90_nanoseconds",
-            $"{MetricPrefix}p95_nanoseconds"
+            $"{MetricPrefix}p95_nanoseconds",
         };
 
         if (reserveMemoryMetricNames)
@@ -293,7 +293,7 @@ public class OpenMetricsExporter : ExporterBase
             var dict = new SortedDictionary<string, string>
             {
                 ["method"] = descriptor.WorkloadMethod.Name,
-                ["type"] = descriptor.TypeInfo
+                ["type"] = descriptor.TypeInfo,
             };
             foreach (var param in parameters.Items)
             {

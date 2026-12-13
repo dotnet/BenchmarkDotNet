@@ -35,7 +35,7 @@ namespace BenchmarkDotNet.Exporters.Json
             {
                 { "Title", summary.Title },
                 { "HostEnvironmentInfo", GetDataToSerialize(summary.HostEnvironmentInfo) },
-                { "Benchmarks", summary.Reports.Select(GetDataToSerialize) }
+                { "Benchmarks", summary.Reports.Select(GetDataToSerialize) },
             };
         }
 
@@ -80,7 +80,7 @@ namespace BenchmarkDotNet.Exporters.Json
                 // Hardware Intrinsics can be disabled using env vars, that is why they might be different per benchmark and are not exported as part of HostEnvironmentInfo
                 { "HardwareIntrinsics", report.GetHardwareIntrinsicsInfo() ?? "" },
                 // { "Properties", r.Benchmark.Job.ToSet().ToDictionary(p => p.Name, p => p.Value) }, // TODO
-                { "Statistics", report.ResultStatistics }
+                { "Statistics", report.ResultStatistics },
             };
 
             // We show MemoryDiagnoser's results only if it is being used
@@ -92,7 +92,7 @@ namespace BenchmarkDotNet.Exporters.Json
                     report.GcStats.Gen1Collections,
                     report.GcStats.Gen2Collections,
                     report.GcStats.TotalOperations,
-                    BytesAllocatedPerOperation = report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase)
+                    BytesAllocatedPerOperation = report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase),
                 });
             }
 
@@ -107,7 +107,7 @@ namespace BenchmarkDotNet.Exporters.Json
                         m.LaunchIndex,
                         m.IterationIndex,
                         m.Operations,
-                        m.Nanoseconds
+                        m.Nanoseconds,
                     }));
 
                 if (report.Metrics.Any())

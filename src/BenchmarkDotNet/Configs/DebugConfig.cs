@@ -25,7 +25,7 @@ namespace BenchmarkDotNet.Configs
         public override IEnumerable<Job> GetJobs() =>
         [
             Job.Default
-                .WithToolchain(InProcessEmitToolchain.Default)
+                .WithToolchain(InProcessEmitToolchain.Default),
         ];
     }
 
@@ -38,7 +38,7 @@ namespace BenchmarkDotNet.Configs
         public override IEnumerable<Job> GetJobs() =>
         [
             Job.Default
-                .WithCustomBuildConfiguration("Debug") // will do `-c Debug everywhere`
+                .WithCustomBuildConfiguration("Debug"), // will do `-c Debug everywhere`
         ];
     }
 
