@@ -1,6 +1,6 @@
 using System.Reflection;
-using System.Runtime.ExceptionServices;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Helpers;
