@@ -50,6 +50,6 @@ namespace BenchmarkDotNet.Engines
         /// <summary>
         /// after the benchmarking process exits
         /// </summary>
-        AfterProcessExit
+        AfterProcessExit,
     }
 }

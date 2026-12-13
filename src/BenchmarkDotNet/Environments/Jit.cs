@@ -24,6 +24,6 @@ namespace BenchmarkDotNet.Environments
         /// LLVM
         /// <remarks>Supported only for Mono</remarks>
         /// </summary>
-        Llvm
+        Llvm,
     }
 }

@@ -72,9 +72,9 @@ namespace BenchmarkDotNet.IntegrationTests
                         Platform = Platform.X64,
                         Gc =
                         {
-                            AllowVeryLargeObjects = true
-                        }
-                    }
+                            AllowVeryLargeObjects = true,
+                        },
+                    },
                 });
 
             CanExecute<CreateVeryLargeObjects>(config);

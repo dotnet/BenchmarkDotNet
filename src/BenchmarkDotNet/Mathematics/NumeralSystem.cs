@@ -15,6 +15,6 @@ namespace BenchmarkDotNet.Mathematics
         /// <summary>
         /// Unary numeral system (*, **, ***, ****, ...)
         /// </summary>
-        Stars
+        Stars,
     }
 }

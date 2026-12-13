@@ -72,7 +72,7 @@ public enum LegacyConfidenceLevel
     /// <summary>
     /// 99.9% confidence interval
     /// </summary>
-    [PublicAPI] L999
+    [PublicAPI] L999,
 }
 
 public static class ConfidenceLevelExtensions

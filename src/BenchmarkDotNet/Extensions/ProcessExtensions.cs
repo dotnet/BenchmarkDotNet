@@ -196,7 +196,7 @@ namespace BenchmarkDotNet.Extensions
                     UseShellExecute = false,
                     CreateNoWindow = true,
                 },
-                EnableRaisingEvents = true
+                EnableRaisingEvents = true,
             };
             using var processOutputReader = new AsyncProcessOutputReader(process, readStandardError: false);
             using (new ProcessCleanupHelper(process, processOutputReader, NullLogger.Instance))
@@ -217,7 +217,7 @@ namespace BenchmarkDotNet.Extensions
                 RedirectStandardOutput = false,
                 RedirectStandardError = false,
                 UseShellExecute = false,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             using (var process = Process.Start(startInfo)!)

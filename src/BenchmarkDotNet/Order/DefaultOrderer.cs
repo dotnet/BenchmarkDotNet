@@ -156,7 +156,7 @@ namespace BenchmarkDotNet.Order
                 BenchmarkLogicalGroupRule.ByCategory,
                 BenchmarkLogicalGroupRule.ByParams,
                 BenchmarkLogicalGroupRule.ByJob,
-                BenchmarkLogicalGroupRule.ByMethod
+                BenchmarkLogicalGroupRule.ByMethod,
             ];
 
             private readonly IComparer<string[]> categoryComparer;
@@ -197,7 +197,7 @@ namespace BenchmarkDotNet.Order
                         BenchmarkLogicalGroupRule.ByJob => jobComparer?.Compare(x.Job, y.Job) ?? 0,
                         BenchmarkLogicalGroupRule.ByParams => paramsComparer?.Compare(x.Parameters, y.Parameters) ?? 0,
                         BenchmarkLogicalGroupRule.ByCategory => categoryComparer?.Compare(x.Descriptor.Categories, y.Descriptor.Categories) ?? 0,
-                        _ => throw new ArgumentOutOfRangeException()
+                        _ => throw new ArgumentOutOfRangeException(),
                     };
                     if (compare != 0)
                         return compare;

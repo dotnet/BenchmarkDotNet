@@ -442,7 +442,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 BuildPartition = buildPartition,
                 Timeout = buildPartition.Timeout,
                 LogOutput = this.LogOutput,
-                IsDllGatherer = true
+                IsDllGatherer = true,
             };
 
             BuildResult buildResult = await buildCommand
@@ -605,7 +605,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         {
             ".csproj",
             ".fsproj",
-            ".vbproj"
+            ".vbproj",
         };
 
         private static bool ShouldIgnoreDirectory(DirectoryInfo directory)
@@ -699,7 +699,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         {
             RecurseSubdirectories = false,
             IgnoreInaccessible = true,
-            AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden
+            AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden,
         };
 
         private static IEnumerable<FileInfo> EnumerateProjectFiles(DirectoryInfo directory)

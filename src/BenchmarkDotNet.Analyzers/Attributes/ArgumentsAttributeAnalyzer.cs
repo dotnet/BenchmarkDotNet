@@ -308,7 +308,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 IMethodSymbol method => method.ReturnType,
                 IPropertySymbol property => property.Type,
-                _ => null
+                _ => null,
             };
 
             if (returnType == null || returnType.TypeKind == TypeKind.Error)

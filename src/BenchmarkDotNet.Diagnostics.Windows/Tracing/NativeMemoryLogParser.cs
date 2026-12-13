@@ -40,7 +40,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             functionNames =
             [
                 nameof(EngineParameters.WorkloadActionUnroll),
-                nameof(EngineParameters.WorkloadActionNoUnroll)
+                nameof(EngineParameters.WorkloadActionNoUnroll),
             ];
         }
 
@@ -269,7 +269,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             return
             [
                 new Metric(AllocatedNativeMemoryDescriptor.Instance, memoryAllocatedPerOperation),
-                new Metric(NativeMemoryLeakDescriptor.Instance, memoryLeakPerOperation)
+                new Metric(NativeMemoryLeakDescriptor.Instance, memoryLeakPerOperation),
             ];
         }
 

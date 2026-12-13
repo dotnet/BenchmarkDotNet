@@ -78,7 +78,7 @@ namespace BenchmarkDotNet.Exporters.Xml
             Gen1Collections = report.GcStats.Gen1Collections,
             Gen2Collections = report.GcStats.Gen2Collections,
             TotalOperations = report.GcStats.TotalOperations,
-            BytesAllocatedPerOperation = report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase)
+            BytesAllocatedPerOperation = report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase),
         };
 
         [PublicAPI] public IEnumerable<Measurement> Measurements { get; }

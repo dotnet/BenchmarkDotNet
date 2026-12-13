@@ -55,7 +55,7 @@ public abstract class BaseMockInProcessDiagnoser(RunMode runMode) : IInProcessDi
         RunMode.NoOverhead => BenchmarkSignal.AfterActualRun,
         RunMode.ExtraIteration => BenchmarkSignal.AfterExtraIteration,
         RunMode.ExtraRun => BenchmarkSignal.AfterActualRun,
-        _ => BenchmarkSignal.SeparateLogic
+        _ => BenchmarkSignal.SeparateLogic,
     };
 
     public void DeserializeResults(BenchmarkCase benchmarkCase, string serializedResults)

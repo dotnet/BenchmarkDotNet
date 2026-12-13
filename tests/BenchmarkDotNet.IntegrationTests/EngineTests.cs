@@ -77,7 +77,7 @@ namespace BenchmarkDotNet.IntegrationTests
         [
             InProcessEmitToolchain.Default,
             InProcessNoEmitToolchain.Default,
-            Job.Default.GetToolchain()
+            Job.Default.GetToolchain(),
         ];
 
         // https://github.com/dotnet/BenchmarkDotNet/issues/1120

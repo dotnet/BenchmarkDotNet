@@ -6,5 +6,5 @@ namespace BenchmarkDotNet.Code;
 public enum CodeGenEntryPointType
 {
     Synchronous,
-    Asynchronous
+    Asynchronous,
 }

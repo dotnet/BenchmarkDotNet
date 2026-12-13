@@ -963,7 +963,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 Of,
                 System,
                 Dot,
-                Action
+                Action,
             }
 
             [Benchmark]
@@ -989,7 +989,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 First = 1 << 0,
                 Second = 1 << 1,
                 Third = 1 << 2,
-                Fourth = 1 << 3
+                Fourth = 1 << 3,
             }
 
             [Flags]
@@ -999,7 +999,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 First = 1 << 0,
                 Second = 1 << 1,
                 Third = 1 << 2,
-                Fourth = 1 << 3
+                Fourth = 1 << 3,
             }
 
             [Benchmark]
@@ -1023,7 +1023,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public enum SomeEnum : long
             {
                 First = 0,
-                Last = 1
+                Last = 1,
             }
 
             [Benchmark]

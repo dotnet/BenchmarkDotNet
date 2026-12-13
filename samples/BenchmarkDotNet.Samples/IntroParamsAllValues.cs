@@ -9,7 +9,7 @@ namespace BenchmarkDotNet.Samples
         {
             One = 1,
             Two,
-            Three
+            Three,
         }
 
         [ParamsAllValues]

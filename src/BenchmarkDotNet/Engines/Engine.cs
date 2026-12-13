@@ -329,7 +329,7 @@ namespace BenchmarkDotNet.Engines
                 new(HostSignal.AfterActualRun, "// AfterActualRun"),
                 new(HostSignal.AfterAll, "// AfterAll"),
                 new(HostSignal.BeforeExtraIteration, "// BeforeExtraIteration"),
-                new(HostSignal.AfterExtraIteration, "// AfterExtraIteration")
+                new(HostSignal.AfterExtraIteration, "// AfterExtraIteration"),
             ]);
 
             private static readonly FrozenDictionary<string, HostSignal> MessagesToSignals

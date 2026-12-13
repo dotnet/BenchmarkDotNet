@@ -24,7 +24,7 @@ namespace BenchmarkDotNet.Tests
                 typeof(AnotherNamespace.MyClassZ),
                 typeof(NamespaceA.MyClassA),
                 typeof(NamespaceB.MyClassB),
-                typeof(NamespaceB.NamespaceC.MyClassC)
+                typeof(NamespaceB.NamespaceC.MyClassC),
             ]).GetAllBenchmarkNames();
 
             Assert.Equal(
@@ -34,7 +34,7 @@ namespace BenchmarkDotNet.Tests
                 "NamespaceA.MyClassA.MethodB",
                 "NamespaceB.MyClassB.MethodB",
                 "NamespaceB.MyClassB.MethodC",
-                "NamespaceB.NamespaceC.MyClassC.MethodC"
+                "NamespaceB.NamespaceC.MyClassC.MethodC",
             ], suggestedNames);
         }
 
@@ -46,7 +46,7 @@ namespace BenchmarkDotNet.Tests
                 typeof(NamespaceA.MyClassA),
                 typeof(NamespaceB.MyClassB),
                 typeof(AnotherNamespace.MyClassZ),
-                typeof(NamespaceB.NamespaceC.MyClassC)
+                typeof(NamespaceB.NamespaceC.MyClassC),
             ]).SuggestFor("Anything");
             Assert.Empty(suggestedNames);
         }
@@ -58,7 +58,7 @@ namespace BenchmarkDotNet.Tests
             [
                 typeof(NamespaceA.NamespaceC.MyClassA),
                 typeof(NamespaceB.NamespaceC.MyClassC),
-                typeof(AnotherNamespace.InnerNamespaceA.MyClassA)
+                typeof(AnotherNamespace.InnerNamespaceA.MyClassA),
             ]).SuggestFor("NmespaceB.NamespaceC");
 
             Assert.Equal(["NamespaceB.NamespaceC*", "NamespaceA.NamespaceC*"], suggestedNames);
@@ -72,7 +72,7 @@ namespace BenchmarkDotNet.Tests
                 typeof(NamespaceA.MyClassA),
                 typeof(NamespaceB.MyClassB),
                 typeof(AnotherNamespace.MyClassZ),
-                typeof(NamespaceB.NamespaceC.MyClassC)
+                typeof(NamespaceB.NamespaceC.MyClassC),
             ]).SuggestFor("Nmespace");
 
             Assert.Equal(["NamespaceA*", "NamespaceB*"], suggestedNames);
@@ -85,7 +85,7 @@ namespace BenchmarkDotNet.Tests
             [
                 typeof(AnotherNamespace.InnerNamespaceA.MyClassA),
                 typeof(AnotherNamespace.InnerNamespaceB.MyClassA),
-                typeof(Lexicographical.MyClassLexicAACDE)
+                typeof(Lexicographical.MyClassLexicAACDE),
             ]).SuggestFor("InerNamespaceB");
 
             Assert.Equal(["*InnerNamespaceB*"], suggestedNames);
@@ -106,7 +106,7 @@ namespace BenchmarkDotNet.Tests
             var suggestedNames = new CorrectionsSuggester(
             [
                 typeof(MyClassA), typeof(MyClassB), typeof(MyClassC), typeof(MyClassZ), typeof(NamespaceB.NamespaceC.MyClassA),
-                typeof(MyClassZ.MyClassY)
+                typeof(MyClassZ.MyClassY),
             ]).SuggestFor("MyClasZ");
 
             Assert.Equal(["*MyClassZ*"], suggestedNames);
@@ -119,7 +119,7 @@ namespace BenchmarkDotNet.Tests
             [
                 typeof(NamespaceB.MyClassA),
                 typeof(NamespaceA.MyClassA),
-                typeof(NamespaceB.NamespaceC.MyClassA)
+                typeof(NamespaceB.NamespaceC.MyClassA),
             ]).SuggestFor("NamespaceA.MyClasA.MethodA");
 
             Assert.Equal(
@@ -136,7 +136,7 @@ namespace BenchmarkDotNet.Tests
             var suggestedNames = new CorrectionsSuggester(
             [
                 typeof(Generics.GenericA<int>),
-                typeof(Generics.GenericB<int>)
+                typeof(Generics.GenericB<int>),
             ]).SuggestFor("GeneriA<Int32>");
 
             Assert.Equal(["*GenericA<Int32>*"], suggestedNames);

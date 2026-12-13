@@ -13,6 +13,6 @@ namespace BenchmarkDotNet.Diagnosers
         /// <summary>
         /// Indicates a disassembler should use AT&amp;T syntax for generated assembly code.
         /// </summary>
-        Att
+        Att,
     }
 }

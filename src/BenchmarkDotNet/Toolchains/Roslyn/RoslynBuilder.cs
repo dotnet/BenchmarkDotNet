@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
             artifactsPaths.ProgramCodePath,
             artifactsPaths.AppConfigPath,
             artifactsPaths.BuildScriptFilePath,
-            artifactsPaths.ExecutablePath
+            artifactsPaths.ExecutablePath,
         ];
 
         protected override async ValueTask GenerateBuildScriptAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, CancellationToken cancellationToken)
@@ -194,7 +194,7 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
                 Path.Combine(frameworkAssembliesDirectory, "mscorlib.dll"),
                 Path.Combine(frameworkAssembliesDirectory, "System.dll"),
                 Path.Combine(frameworkAssembliesDirectory, "System.Core.dll"),
-                Path.Combine(frameworkAssembliesDirectory, "System.Runtime.dll")
+                Path.Combine(frameworkAssembliesDirectory, "System.Runtime.dll"),
             ];
         }
 

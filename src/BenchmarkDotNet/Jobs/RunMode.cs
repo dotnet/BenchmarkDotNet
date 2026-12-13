@@ -33,35 +33,35 @@ namespace BenchmarkDotNet.Jobs
             LaunchCount = 1,
             IterationCount = 1,
             RunStrategy = RunStrategy.ColdStart, // WarmupStage is not invoked when using RunStrategy.ColdStart.
-            UnrollFactor = 1
+            UnrollFactor = 1,
         }.Freeze();
 
         public static readonly RunMode Short = new RunMode(nameof(Short))
         {
             LaunchCount = 1,
             WarmupCount = 3,
-            IterationCount = 3
+            IterationCount = 3,
         }.Freeze();
 
         public static readonly RunMode Medium = new RunMode(nameof(Medium))
         {
             LaunchCount = 2,
             WarmupCount = 10,
-            IterationCount = 15
+            IterationCount = 15,
         }.Freeze();
 
         public static readonly RunMode Long = new RunMode(nameof(Long))
         {
             LaunchCount = 3,
             WarmupCount = 15,
-            IterationCount = 100
+            IterationCount = 100,
         }.Freeze();
 
         public static readonly RunMode VeryLong = new RunMode(nameof(VeryLong))
         {
             LaunchCount = 4,
             WarmupCount = 30,
-            IterationCount = 500
+            IterationCount = 500,
         }.Freeze();
 
 

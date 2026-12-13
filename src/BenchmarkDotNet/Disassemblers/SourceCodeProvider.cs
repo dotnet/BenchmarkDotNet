@@ -40,7 +40,7 @@ namespace BenchmarkDotNet.Disassemblers
                     Text = text,
                     InstructionPointer = map.StartAddress,
                     FilePath = GetFilePath(sourceLocation.SourceFile),
-                    LineNumber = line
+                    LineNumber = line,
                 };
             }
         }

@@ -71,7 +71,7 @@ namespace BenchmarkDotNet.Helpers
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
-                RedirectStandardError = includeErrors
+                RedirectStandardError = includeErrors,
             };
 
             foreach (var environmentVariable in environmentVariables ?? [])
@@ -159,7 +159,7 @@ namespace BenchmarkDotNet.Helpers
                     FileName = OsDetector.IsWindows() ? "where" : "which",
                     Arguments = commandName,
                     UseShellExecute = false,
-                    CreateNoWindow = true
+                    CreateNoWindow = true,
                 })!;
                 process.WaitForExit();
                 return process.ExitCode == 0;
@@ -177,7 +177,7 @@ namespace BenchmarkDotNet.Helpers
                     FileName = commandName,
                     Arguments = arguments,
                     UseShellExecute = false,
-                    CreateNoWindow = true
+                    CreateNoWindow = true,
                 })!;
                 process.WaitForExit();
                 return process.ExitCode == 0;

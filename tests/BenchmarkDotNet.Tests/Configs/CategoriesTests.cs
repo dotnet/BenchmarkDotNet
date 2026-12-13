@@ -101,7 +101,7 @@ namespace BenchmarkDotNet.Tests.Configs
                     return
                     [
                         "PermanentCategory",
-                        method.Name.Substring(0, 1)
+                        method.Name.Substring(0, 1),
                     ];
                 }
             }

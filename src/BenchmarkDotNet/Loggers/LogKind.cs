@@ -10,6 +10,6 @@ namespace BenchmarkDotNet.Loggers
         Info,
         Error,
         Hint,
-        Warning
+        Warning,
     }
 }

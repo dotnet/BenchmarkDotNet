@@ -12,7 +12,7 @@ internal partial class RunnableEmitter
     {
         Other,
         GlobalSetup,
-        GlobalCleanup
+        GlobalCleanup,
     }
 
     private void EmitSetupCleanup(string methodName, MethodInfo? methodToCall, SetupCleanupKind kind)

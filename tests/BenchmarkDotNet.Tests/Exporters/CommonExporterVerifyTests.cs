@@ -31,7 +31,7 @@ namespace BenchmarkDotNet.Tests.Exporters
         {
             { "", CultureInfo.InvariantCulture },
             { "ru-RU", new CultureInfo("ru-RU") },
-            { "en-US", new CultureInfo("en-US") }
+            { "en-US", new CultureInfo("en-US") },
         };
 
         [UsedImplicitly]

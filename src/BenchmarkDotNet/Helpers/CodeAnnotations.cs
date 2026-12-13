@@ -546,7 +546,7 @@ namespace JetBrains.Annotations
         /// <summary> Inherited entities are considered used. </summary>
         WithInheritors = 4,
         /// <summary>Entity marked with the attribute and all its members considered used.</summary>
-        WithMembers = Itself | Members
+        WithMembers = Itself | Members,
     }
 
     /// <summary>
@@ -814,7 +814,7 @@ namespace JetBrains.Annotations
         /// <summary>Method can change content of the collection but does not add new elements.</summary>
         ModifyExistingContent = 2,
         /// <summary>Method can add new elements to the collection.</summary>
-        UpdatedContent = ModifyExistingContent | 4
+        UpdatedContent = ModifyExistingContent | 4,
     }
 
     /// <summary>
@@ -907,7 +907,7 @@ namespace JetBrains.Annotations
         HTML,
         JAVASCRIPT,
         JSON,
-        XML
+        XML,
     }
 
     /// <summary>

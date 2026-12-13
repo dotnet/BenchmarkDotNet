@@ -135,7 +135,7 @@ internal partial class RunnableEmitter
             WorkloadActionNoUnrollMethodName => 11,
             StartWorkloadMethodName => 12,
             WorkloadCoreMethodName => 13,
-            _ => throw new ArgumentOutOfRangeException(nameof(callerMethodName), callerMethodName, "No Roslyn ordinal is known for this method.")
+            _ => throw new ArgumentOutOfRangeException(nameof(callerMethodName), callerMethodName, "No Roslyn ordinal is known for this method."),
         };
         var asyncStateMachineTypeBuilder = runnableBuilder.DefineNestedType(
             $"<{callerMethodName}>d__{ordinal}",

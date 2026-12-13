@@ -170,7 +170,7 @@ public class DisassemblerModelSerializationTests
                     Text = "MonoCodeText2",
                     InstructionPointer = 2,
                 },
-            ]
+            ],
         };
 
         // Act
@@ -203,7 +203,7 @@ public class DisassemblerModelSerializationTests
                             InstructionPointer = 1,
                             Text = "MonoCode1",
                         },
-                    ]
+                    ],
                 },
                 new Map()
                 {
@@ -214,9 +214,9 @@ public class DisassemblerModelSerializationTests
                             InstructionPointer = 2,
                             Text = "MonoCode2",
                         },
-                    ]
+                    ],
                 },
-            ]
+            ],
         };
 
         // Act

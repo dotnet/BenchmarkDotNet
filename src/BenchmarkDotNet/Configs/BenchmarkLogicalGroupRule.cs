@@ -5,6 +5,6 @@ namespace BenchmarkDotNet.Configs
         ByMethod,
         ByJob,
         ByParams,
-        ByCategory
+        ByCategory,
     }
 }

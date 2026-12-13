@@ -23,7 +23,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 yield return new object[]
                 {
                     current is Platform.X64 ? Platform.X86 : Platform.X64,
-                    current is Platform.X64 ? typeof(Benchmark_32bit) : typeof(Benchmark_64bit)
+                    current is Platform.X64 ? typeof(Benchmark_32bit) : typeof(Benchmark_64bit),
                 };
             }
 

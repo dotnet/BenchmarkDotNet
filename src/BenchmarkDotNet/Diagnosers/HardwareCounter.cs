@@ -19,7 +19,7 @@ namespace BenchmarkDotNet.Diagnosers
         LlcReference,
         LlcMisses,
         BranchInstructionRetired,
-        BranchMispredictsRetired
+        BranchMispredictsRetired,
     }
 
     public static class HardwareCounterExtensions

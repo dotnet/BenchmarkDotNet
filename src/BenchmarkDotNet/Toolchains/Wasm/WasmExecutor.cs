@@ -176,7 +176,7 @@ namespace BenchmarkDotNet.Toolchains.Wasm
                 RedirectStandardOutput = true,
                 RedirectStandardInput = false, // not supported by WASM!
                 RedirectStandardError = true,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             start.SetEnvironmentVariables(benchmarkCase, resolver);

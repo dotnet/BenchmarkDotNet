@@ -20,7 +20,7 @@ internal class LinuxCpuDetector : ICpuDetector
         {
             ["LC_ALL"] = "C",
             ["LANG"] = "C",
-            ["LANGUAGE"] = "C"
+            ["LANGUAGE"] = "C",
         };
 
         string? cpuInfo = ProcessHelper.RunAndReadOutput("cat", "/proc/cpuinfo") ?? string.Empty;

@@ -153,7 +153,7 @@ namespace BenchmarkDotNet.Diagnosers
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 CreateNoWindow = true,
-                WorkingDirectory = perfCollectFile.Directory!.FullName
+                WorkingDirectory = perfCollectFile.Directory!.FullName,
             };
 
             perfCollectProcess = Process.Start(start)!;
@@ -210,7 +210,7 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 CsProjCoreToolchain core => core.Settings.CliPath,
                 CsProjNativeAotToolchain nativeAot => nativeAot.Settings.CliPath,
-                _ => null
+                _ => null,
             };
 
             if (!cliPathWithSymbolsInstalled.Add(cliPath?.FullName ?? DotNetCliCommandExecutor.DefaultDotNetCliPath.Value))
@@ -244,7 +244,7 @@ namespace BenchmarkDotNet.Diagnosers
                 Logger = logger,
                 BuildPartition = BuildPartition.Empty,
                 Timeout = TimeSpan.FromMinutes(3),
-                LogOutput = true // the following commands might take a while and fail, let's log them
+                LogOutput = true, // the following commands might take a while and fail, let's log them
             };
 
             var installResult = await DotNetCliCommandExecutor.ExecuteAsync(cliCommand, cancellationToken).ConfigureAwait(false);
@@ -257,14 +257,14 @@ namespace BenchmarkDotNet.Diagnosers
             await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
                 {
                     CliPath = new FileInfo(Path.Combine(toolPath, "dotnet-symbol")),
-                    Arguments = $"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\""
+                    Arguments = $"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\"",
                 },
                 cancellationToken)
                 .ConfigureAwait(false);
 
             await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
                 {
-                    Arguments = $"tool uninstall dotnet-symbol --tool-path \"{toolPath}\""
+                    Arguments = $"tool uninstall dotnet-symbol --tool-path \"{toolPath}\"",
                 },
                 cancellationToken)
                 .ConfigureAwait(false);

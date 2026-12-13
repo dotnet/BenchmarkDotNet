@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.Tests.Engine
         {
             { "Dry", Job.Dry },
             { "ColdStart", Job.Default.WithStrategy(RunStrategy.ColdStart) },
-            { "Monitoring", Job.Default.WithStrategy(RunStrategy.Monitoring) }
+            { "Monitoring", Job.Default.WithStrategy(RunStrategy.Monitoring) },
         };
 
         [UsedImplicitly]
@@ -359,7 +359,7 @@ namespace BenchmarkDotNet.Tests.Engine
                 WorkloadActionNoUnroll = emptyAction,
                 TargetJob = job,
                 BenchmarkName = "",
-                InProcessDiagnoserHandler = new([], host, Diagnosers.RunMode.None, null!)
+                InProcessDiagnoserHandler = new([], host, Diagnosers.RunMode.None, null!),
             };
         }
     }

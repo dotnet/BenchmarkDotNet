@@ -8,6 +8,6 @@ namespace BenchmarkDotNet.Columns
         Baseline,
         Custom,
         Meta,
-        Metric
+        Metric,
     }
 }

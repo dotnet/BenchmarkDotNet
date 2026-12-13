@@ -6,6 +6,6 @@ namespace BenchmarkDotNet.Order
         FastestToSlowest,
         SlowestToFastest,
         Method,
-        Declared
+        Declared,
     }
 }

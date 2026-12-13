@@ -35,7 +35,7 @@ internal static class SysctlCpuInfoParser
             PhysicalCoreCount = physicalCoreCount,
             LogicalCoreCount = logicalCoreCount,
             NominalFrequencyHz = nominalFrequency,
-            MaxFrequencyHz = maxFrequency
+            MaxFrequencyHz = maxFrequency,
         };
     }
 

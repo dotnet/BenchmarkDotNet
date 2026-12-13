@@ -21,7 +21,7 @@ namespace BenchmarkDotNet.Properties
         public EngineInfo GetBdnEngineInfo() => new()
         {
             Name = BenchmarkDotNetCaption,
-            Version = BrandVersion
+            Version = BrandVersion,
         };
 
         public Version AssemblyVersion { get; }

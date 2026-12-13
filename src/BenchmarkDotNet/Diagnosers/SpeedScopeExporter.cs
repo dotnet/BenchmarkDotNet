@@ -47,12 +47,12 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 var stackSource = new MutableTraceEventStackSource(eventLog)
                 {
-                    OnlyManagedCodeStacks = true // EventPipe currently only has managed code stacks.
+                    OnlyManagedCodeStacks = true, // EventPipe currently only has managed code stacks.
                 };
 
                 var computer = new SampleProfilerThreadTimeComputer(eventLog, symbolReader)
                 {
-                    IncludeEventSourceEvents = false // SpeedScope handles only CPU samples, events are not supported
+                    IncludeEventSourceEvents = false, // SpeedScope handles only CPU samples, events are not supported
                 };
                 computer.GenerateThreadTimeStacks(stackSource);
 

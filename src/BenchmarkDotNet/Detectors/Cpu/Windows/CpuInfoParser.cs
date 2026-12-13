@@ -77,7 +77,7 @@ internal static class CpuInfoParser
             PhysicalCoreCount = physicalCoreCount > 0 ? physicalCoreCount : null,
             LogicalCoreCount = logicalCoreCount > 0 ? logicalCoreCount : null,
             NominalFrequencyHz = nominalFrequencyActual?.Hertz.RoundToLong(),
-            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong()
+            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong(),
         };
     }
 }

@@ -9,7 +9,7 @@ namespace BenchmarkDotNet.Columns
         public enum RatioMetric
         {
             Mean,
-            StdDev
+            StdDev,
         }
 
         public static readonly IColumn RatioMean = new BaselineRatioColumn(RatioMetric.Mean);

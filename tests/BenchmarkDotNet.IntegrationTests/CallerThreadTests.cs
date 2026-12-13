@@ -23,7 +23,7 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
     [
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
         InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
-        Job.Default.GetToolchain()
+        Job.Default.GetToolchain(),
     ];
 
     [Theory]

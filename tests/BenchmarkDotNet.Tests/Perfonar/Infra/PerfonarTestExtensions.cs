@@ -14,7 +14,7 @@ public static class PerfonarTestExtensions
             {
                 IterationIndex = i,
                 Value = measurement.NominalValue,
-                Unit = measurement.Unit
+                Unit = measurement.Unit,
             });
         }
         return entry;

@@ -6,6 +6,6 @@ namespace BenchmarkDotNet.Environments
         UserPowerPlan,
         PowerSaver,
         Balanced,
-        UltimatePerformance
+        UltimatePerformance,
     }
 }

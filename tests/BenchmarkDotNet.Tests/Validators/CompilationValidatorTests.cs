@@ -23,7 +23,7 @@ namespace BenchmarkDotNet.Tests.Validators
                         Job.Dry,
                         ParameterInstances.Empty,
                         config
-                        )
+                        ),
                 ], config);
 
             var errors = await CompilationValidator.FailOnError.ValidateAsync(parameters).Select(e => e.Message).ToArrayAsync();
@@ -45,7 +45,7 @@ namespace BenchmarkDotNet.Tests.Validators
                         new Descriptor(typeof(CompilationValidatorTests), method.Method),
                         Job.Dry,
                         ParameterInstances.Empty,
-                        config)
+                        config),
                 ], config);
 
             var errors = await CompilationValidator.FailOnError.ValidateAsync(parameters).Select(e => e.Message).ToArrayAsync();

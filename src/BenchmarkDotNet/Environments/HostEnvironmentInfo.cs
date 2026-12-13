@@ -148,7 +148,7 @@ namespace BenchmarkDotNet.Environments
             Configuration = Configuration,
             DotNetSdkVersion = DotNetSdkVersion.Value,
             ChronometerFrequency = ChronometerFrequency.Hertz,
-            HardwareTimerKind = HardwareTimerKind.ToString()
+            HardwareTimerKind = HardwareTimerKind.ToString(),
         };
     }
 }

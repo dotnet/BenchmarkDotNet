@@ -96,7 +96,7 @@ namespace BenchmarkDotNet.Jobs
 
         internal BdnInfrastructure ToPerfonar() => new()
         {
-            Runtime = HasValue(RuntimeCharacteristic) ? Runtime?.ToString() : null
+            Runtime = HasValue(RuntimeCharacteristic) ? Runtime?.ToString() : null,
         };
     }
 }

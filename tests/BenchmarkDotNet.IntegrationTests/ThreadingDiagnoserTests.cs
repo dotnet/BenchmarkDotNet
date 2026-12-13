@@ -69,7 +69,7 @@ namespace BenchmarkDotNet.IntegrationTests
             AssertStats(summary, toolchain, new Dictionary<string, (string metricName, double expectedValue)>
             {
                 { nameof(CompletedWorkItemCount.DoNothing), ("CompletedWorkItemCount", 0.0) },
-                { nameof(CompletedWorkItemCount.CompleteOneWorkItem), ("CompletedWorkItemCount", 1.0) }
+                { nameof(CompletedWorkItemCount.CompleteOneWorkItem), ("CompletedWorkItemCount", 1.0) },
             });
         }
 
@@ -111,7 +111,7 @@ namespace BenchmarkDotNet.IntegrationTests
             AssertStats(summary, toolchain, new Dictionary<string, (string metricName, double expectedValue)>
             {
                 { nameof(LockContentionCount.DoNothing), ("LockContentionCount", 0.0) },
-                { nameof(LockContentionCount.RunIntoLockContention), ("LockContentionCount", 1.0) }
+                { nameof(LockContentionCount.RunIntoLockContention), ("LockContentionCount", 1.0) },
             });
         }
 
