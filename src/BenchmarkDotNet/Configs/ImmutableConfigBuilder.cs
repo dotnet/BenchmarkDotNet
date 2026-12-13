@@ -107,7 +107,6 @@ namespace BenchmarkDotNet.Configs
             ImmutableHashSet<IDiagnoser> uniqueDiagnosers,
             IList<Conclusion> configAnalyse)
         {
-
             void AddWarning(string message)
             {
                 var conclusion = Conclusion.CreateWarning("Configuration", message);

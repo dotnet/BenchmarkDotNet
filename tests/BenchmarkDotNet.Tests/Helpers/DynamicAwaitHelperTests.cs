@@ -6,7 +6,6 @@ namespace BenchmarkDotNet.Tests.Helpers;
 
 public class DynamicAwaitHelperTests
 {
-
     // The caller's cancellation token must reach the source's [EnumeratorCancellation] for both element kinds:
     // reference types go through the covariance cast, value types through the reflection loop (+ GetAsyncEnumeratorArgs).
     // Only the source path takes a token at all - EnumerateBenchmarkAsync deliberately has none, because real

@@ -254,7 +254,6 @@ namespace BenchmarkDotNet.IntegrationTests
         [InlineData([new string[] { " " }])]
         public void AssemblyWithoutBenchmarks_ThrowsValidationError_WhenNoBenchmarksFound(string[]? args)
         {
-
             // Create a mock assembly with no benchmark types
             var assemblyName = new AssemblyName("MockAssembly");
             var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(assemblyName, AssemblyBuilderAccess.Run);
