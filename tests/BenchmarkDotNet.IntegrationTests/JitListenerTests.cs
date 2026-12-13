@@ -160,7 +160,11 @@ public class JitListenerTests
 
         using var observer = JitListener.Create([first.Method, second.Method]);
 
-        RunJitStageToCompletion(observer, [first.Method, second.Method], i => { first(i); second(i); });
+        RunJitStageToCompletion(observer, [first.Method, second.Method], i =>
+        {
+            first(i);
+            second(i);
+        });
 
         AssertReachedFinalTier(observer);
     }
@@ -256,7 +260,11 @@ public class JitListenerTests
 
         using var observer = JitListener.Create([first.Method, second.Method]);
 
-        RunJitStageToCompletion(observer, [first.Method, second.Method], i => { first(i); second(i); });
+        RunJitStageToCompletion(observer, [first.Method, second.Method], i =>
+        {
+            first(i);
+            second(i);
+        });
 
         AssertReachedFinalTier(observer);
     }
@@ -325,7 +333,7 @@ public class JitListenerTests
 
         using var observer = JitListener.Create([watched.Method]);
 
-        RunJitStageToCompletion(observer, [driven.Method], i => driven((int) i));
+        RunJitStageToCompletion(observer, [driven.Method], i => driven((int)i));
 
         Assert.NotNull(observer);
         Assert.False(observer.ReachedFinalTier,
@@ -342,7 +350,7 @@ public class JitListenerTests
 
         using var observer = JitListener.Create([watched.Method]);
 
-        RunJitStageToCompletion(observer, [driven.Method], i => driven((int) i));
+        RunJitStageToCompletion(observer, [driven.Method], i => driven((int)i));
 
         Assert.NotNull(observer);
         Assert.False(observer.ReachedFinalTier,

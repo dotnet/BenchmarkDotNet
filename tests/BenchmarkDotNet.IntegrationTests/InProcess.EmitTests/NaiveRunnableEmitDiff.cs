@@ -590,7 +590,8 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                 {
                     paired1.Add(instructions1[i]);
                     paired2.Add(instructions2[j]);
-                    i++; j++;
+                    i++;
+                    j++;
                 }
             }
 

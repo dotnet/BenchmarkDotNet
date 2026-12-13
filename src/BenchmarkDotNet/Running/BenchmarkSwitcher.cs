@@ -31,17 +31,33 @@ namespace BenchmarkDotNet.Running
 
         [PublicAPI] public BenchmarkSwitcher(Assembly[] assemblies) => this.assemblies.AddRange(assemblies);
 
-        [PublicAPI] public BenchmarkSwitcher With(Type type) { types.Add(type); return this; }
+        [PublicAPI] public BenchmarkSwitcher With(Type type)
+        {
+            types.Add(type);
+            return this;
+        }
 
         [PublicAPI]
         [SuppressMessage("ReSharper", "ParameterHidesMember")]
-        public BenchmarkSwitcher With(Type[] types) { this.types.AddRange(types); return this; }
+        public BenchmarkSwitcher With(Type[] types)
+        {
+            this.types.AddRange(types);
+            return this;
+        }
 
-        [PublicAPI] public BenchmarkSwitcher With(Assembly assembly) { assemblies.Add(assembly); return this; }
+        [PublicAPI] public BenchmarkSwitcher With(Assembly assembly)
+        {
+            assemblies.Add(assembly);
+            return this;
+        }
 
         [PublicAPI]
         [SuppressMessage("ReSharper", "ParameterHidesMember")]
-        public BenchmarkSwitcher With(Assembly[] assemblies) { this.assemblies.AddRange(assemblies); return this; }
+        public BenchmarkSwitcher With(Assembly[] assemblies)
+        {
+            this.assemblies.AddRange(assemblies);
+            return this;
+        }
 
         [PublicAPI] public static BenchmarkSwitcher FromTypes(Type[] types) => new(types);
 
