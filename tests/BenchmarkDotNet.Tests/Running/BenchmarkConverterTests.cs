@@ -2,8 +2,8 @@ using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Running;
+using BenchmarkDotNet.Toolchains;
 using Perfolizer.Mathematics.OutlierDetection;
 
 namespace BenchmarkDotNet.Tests.Running

@@ -2,8 +2,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using BenchmarkDotNet.Environments;
 #if NET6_0_OR_GREATER
-using System.Runtime.Intrinsics.X86;
 using System.Runtime.Intrinsics.Arm;
+using System.Runtime.Intrinsics.X86;
 #endif
 
 namespace BenchmarkDotNet.Detectors.Cpu
