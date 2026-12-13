@@ -62,7 +62,7 @@ namespace BenchmarkDotNet.IntegrationTests.Diagnosers
                 new Dictionary<int, int> { { profileSourceId, interval } },
                 [new PreciseMachineCounter(profileSourceId, "test", HardwareCounter.InstructionRetired, interval),]);
 
-            const ulong expected = (4 * interval - interval) / totalOperations; // every workload was 4 events, the overhead was one and totalOperations times per iteration
+            const ulong expected = ((4 * interval) - interval) / totalOperations; // every workload was 4 events, the overhead was one and totalOperations times per iteration
 
             Assert.Equal(expected, metrics.Single().Value);
         }

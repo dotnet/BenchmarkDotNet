@@ -1141,7 +1141,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(Rows))]
             public void TwoArguments(int[] numbers, int[] more)
             {
-                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != numbers[0] * 10 + 1)
+                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != (numbers[0] * 10) + 1)
                     throw new ArgumentException("The argument values are incorrect!");
             }
         }
@@ -1253,7 +1253,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(Rows))]
             public void TwoArguments(int[] numbers, int[] more)
             {
-                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != numbers[0] * 10 + 1)
+                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != (numbers[0] * 10) + 1)
                     throw new ArgumentException("The argument values are incorrect!");
             }
         }
