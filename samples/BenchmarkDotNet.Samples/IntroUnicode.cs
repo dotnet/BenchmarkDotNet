@@ -14,7 +14,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }
@@ -32,7 +35,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }
@@ -51,7 +57,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }
