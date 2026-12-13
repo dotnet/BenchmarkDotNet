@@ -55,7 +55,7 @@ namespace BenchmarkDotNet.Exporters
                 RedirectStandardError = true,
                 CreateNoWindow = true,
                 FileName = rscriptPath,
-                Arguments = $"\"{scriptFullPath}\" \"{csvFullPath}\""
+                Arguments = $"\"{scriptFullPath}\" \"{csvFullPath}\"",
             };
             using var process = new Process { StartInfo = start };
             // When large R scripts are generated then ran, ReadToEnd()

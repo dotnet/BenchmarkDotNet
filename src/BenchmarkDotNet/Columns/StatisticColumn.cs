@@ -25,7 +25,7 @@ namespace BenchmarkDotNet.Columns
             Main,
             Quartile,
             Percentiles,
-            Additional
+            Additional,
         }
 
         public static readonly IStatisticColumn Mean = new StatisticColumn(Column.Mean, "Arithmetic mean of all measurements",

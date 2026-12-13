@@ -37,7 +37,7 @@ namespace BenchmarkDotNet.TestAdapter
             {
                 LogKind.Error => TestMessageLevel.Error,
                 LogKind.Warning => TestMessageLevel.Warning,
-                _ => currentLevel
+                _ => currentLevel,
             };
         }
 

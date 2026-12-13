@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
                     benchmarkCase,
                     benchmarkId)
                 {
-                    InProcessRunnableType = runnableType
+                    InProcessRunnableType = runnableType,
                 };
         }
 

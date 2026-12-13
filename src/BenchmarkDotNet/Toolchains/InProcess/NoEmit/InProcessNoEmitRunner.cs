@@ -204,7 +204,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
                     OperationsPerInvoke = target.OperationsPerInvoke,
                     RunExtraIteration = benchmarkCase.Config.HasExtraIterationDiagnoser(benchmarkCase),
                     BenchmarkName = FullNameProvider.GetBenchmarkName(benchmarkCase),
-                    InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler
+                    InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler,
                 };
 
                 var results = await job

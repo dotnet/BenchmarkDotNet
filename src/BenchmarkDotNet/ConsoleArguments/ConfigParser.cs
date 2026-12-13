@@ -50,7 +50,7 @@ namespace BenchmarkDotNet.ConsoleArguments
             { "short", Job.ShortRun },
             { "medium", Job.MediumRun },
             { "long", Job.LongRun },
-            { "verylong", Job.VeryLongRun }
+            { "verylong", Job.VeryLongRun },
         };
 
         [SuppressMessage("ReSharper", "StringLiteralTypo")]
@@ -74,7 +74,7 @@ namespace BenchmarkDotNet.ConsoleArguments
                 { "xml", new[] { XmlExporter.Default } },
                 { "briefxml", new[] { XmlExporter.Brief } },
                 { "fullxml", new[] { XmlExporter.Full } },
-                { "openmetrics", new[] { Exporters.OpenMetrics.OpenMetricsExporter.Default } }
+                { "openmetrics", new[] { Exporters.OpenMetrics.OpenMetricsExporter.Default } },
             };
 
         /// <summary>

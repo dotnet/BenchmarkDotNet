@@ -41,7 +41,7 @@ public partial class Arm64RegisterValueAccumulatorTests
         var instructions = new[]
         {
             Arm64TestInstructions.Movz(X0, 0x1000),   // movz x0, #0x1000
-            Arm64TestInstructions.Tbz(X0, 63, 0x100)  // tbz x0, #63, #0x100
+            Arm64TestInstructions.Tbz(X0, 63, 0x100),  // tbz x0, #63, #0x100
         };
         PrintInstructions(instructions);
 

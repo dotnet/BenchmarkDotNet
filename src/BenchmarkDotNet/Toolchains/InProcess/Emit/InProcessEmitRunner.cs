@@ -112,7 +112,7 @@ internal static class InProcessEmitRunner
             OperationsPerInvoke = benchmarkCase.Descriptor.OperationsPerInvoke,
             RunExtraIteration = benchmarkCase.Config.HasExtraIterationDiagnoser(benchmarkCase),
             BenchmarkName = FullNameProvider.GetBenchmarkName(benchmarkCase),
-            InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler
+            InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler,
         };
 
         var results = await job

@@ -137,7 +137,7 @@ namespace BenchmarkDotNet.Reports
             public enum TextJustification
             {
                 Left,
-                Right
+                Right,
             }
         }
     }

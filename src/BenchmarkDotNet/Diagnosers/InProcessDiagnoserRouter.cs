@@ -30,7 +30,7 @@ public struct InProcessDiagnoserRouter
         {
             handler = Init((IInProcessDiagnoserHandler) Activator.CreateInstance(data.HandlerType)!, data.SerializedConfig!),
             index = index,
-            runMode = diagnoser.GetRunMode(benchmarkCase)
+            runMode = diagnoser.GetRunMode(benchmarkCase),
         };
     }
 

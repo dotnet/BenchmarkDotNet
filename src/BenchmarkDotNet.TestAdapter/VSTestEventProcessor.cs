@@ -169,7 +169,7 @@ namespace BenchmarkDotNet.TestAdapter
             var newResult = new TestResult(testCase)
             {
                 ComputerName = Environment.MachineName,
-                DisplayName = testCase.DisplayName
+                DisplayName = testCase.DisplayName,
             };
 
             testResults[testCase.Id] = newResult;

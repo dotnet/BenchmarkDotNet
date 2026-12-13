@@ -28,7 +28,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 StatisticColumn.OperationsPerSecond,
                 StatisticColumn.P85,
                 StatisticColumn.P95,
-                StatisticColumn.P95
+                StatisticColumn.P95,
             };
             var config = ManualConfig.CreateEmpty().AddJob(CreateJob()).AddLogger(logger).AddColumn(columns);
             var summary = CanExecute<Benchmarks>(config);
@@ -42,7 +42,7 @@ namespace BenchmarkDotNet.IntegrationTests
         private static Job CreateJob() =>
             new Job("MainJob", Job.Dry)
             {
-                Run = { IterationCount = 10, IterationTime = TimeInterval.Millisecond * 10 }
+                Run = { IterationCount = 10, IterationTime = TimeInterval.Millisecond * 10 },
             };
 
         public class Benchmarks

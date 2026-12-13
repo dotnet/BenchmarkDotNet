@@ -47,7 +47,7 @@ namespace BenchmarkDotNet.Disassemblers
                         Instruction = instruction,
                         ReferencedAddress = (address > ushort.MaxValue) ? address : null,
                         IsReferencedAddressIndirect = isIndirect,
-                        DisassembleSyntax = disassembler.DisassembleSyntax
+                        DisassembleSyntax = disassembler.DisassembleSyntax,
                     };
                 }
             }
@@ -228,7 +228,7 @@ namespace BenchmarkDotNet.Disassemblers
             {
                 DisassemblySyntax.Att => DisassembleSyntax.Att,
                 DisassemblySyntax.Intel => DisassembleSyntax.Intel,
-                _ => DisassembleSyntax.Masm
+                _ => DisassembleSyntax.Masm,
             };
 
         // Recognise the AArch64 jump trampoline shape the CLR JIT emits when a call's real target

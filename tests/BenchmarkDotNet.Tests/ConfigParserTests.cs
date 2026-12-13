@@ -56,7 +56,7 @@ namespace BenchmarkDotNet.Tests
             { "xml", [XmlExporter.Default] },
             { "briefxml", [XmlExporter.Brief] },
             { "fullxml", [XmlExporter.Full] },
-            { "openmetrics", [OpenMetricsExporter.Default] }
+            { "openmetrics", [OpenMetricsExporter.Default] },
         };
 
         public ConfigParserTests(ITestOutputHelper output) => Output = output;
@@ -180,7 +180,7 @@ namespace BenchmarkDotNet.Tests
                 "--LaunchCount", launchCount.ToString(),
                 "--warmupCount", warmupCount.ToString(),
                 "--iterationTime", iterationTime.ToString(),
-                "--iterationCount", iterationCount.ToString()
+                "--iterationCount", iterationCount.ToString(),
             ], new OutputLogger(Output)).config;
 
             Assert.NotNull(config);
@@ -1189,7 +1189,7 @@ namespace BenchmarkDotNet.Tests
             [
                 "--runtimes monowasm80",
                 "--wasmArgs \"--expose_wasm --module\"",
-                GetDummyWasmEngine()
+                GetDummyWasmEngine(),
             ]);
             var parsedConfiguration = ConfigParser.Parse([$"@{tempResponseFile}"], new OutputLogger(Output));
             Assert.True(parsedConfiguration.isSuccess);

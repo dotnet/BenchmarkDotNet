@@ -114,12 +114,12 @@ public class PerfonarTests(ITestOutputHelper output)
                     ColumnDefinitions =
                     {
                         new PerfonarColumnDefinition(".benchmark.method"),
-                        new PerfonarColumnDefinition("=center")
+                        new PerfonarColumnDefinition("=center"),
                     },
                     SortPolicies =
                     [
-                        new PerfonarSortPolicy("=center", PerfonarSortDirection.Descending)
-                    ]
+                        new PerfonarSortPolicy("=center", PerfonarSortDirection.Descending),
+                    ],
                 })
         },
         {
@@ -127,11 +127,11 @@ public class PerfonarTests(ITestOutputHelper output)
                 new EntryInfo().Add(
                     new EntryInfo
                     {
-                        Parameters = new Dictionary<string, object> { { "A", 1 }, { "B", 2 } }
+                        Parameters = new Dictionary<string, object> { { "A", 1 }, { "B", 2 } },
                     }.Add(Benchmark("Foo", "10ms"))).Add(
                     new EntryInfo
                     {
-                        Parameters = new Dictionary<string, object> { { "A", 10 }, { "B", 20 } }
+                        Parameters = new Dictionary<string, object> { { "A", 10 }, { "B", 20 } },
                     }.Add(Benchmark("Bar", "20ms"))),
                 new PerfonarTableConfig
                 {
@@ -139,11 +139,11 @@ public class PerfonarTests(ITestOutputHelper output)
                     {
                         new PerfonarColumnDefinition(".benchmark.method"),
                         new PerfonarColumnDefinition(".parameters"),
-                        new PerfonarColumnDefinition("=center")
-                    }
+                        new PerfonarColumnDefinition("=center"),
+                    },
                 }
             )
-        }
+        },
     };
 
     [UsedImplicitly] public static TheoryData<string> EntryDataKeys = TheoryDataHelper.Create(TableDataMap.Keys);
@@ -151,7 +151,7 @@ public class PerfonarTests(ITestOutputHelper output)
     private static EntryInfo Root() => new EntryInfo
     {
         Engine = PerfonarMock.Engine,
-        Host = new HostEnvironmentInfoBuilder().Build().ToPerfonar()
+        Host = new HostEnvironmentInfoBuilder().Build().ToPerfonar(),
     };
 
     private static PerfonarTableConfig GetDefaultTableConfig() => new()
@@ -164,8 +164,8 @@ public class PerfonarTests(ITestOutputHelper output)
             new PerfonarColumnDefinition(".benchmark") { Cloud = "secondary" },
             new PerfonarColumnDefinition(".job") { Cloud = "secondary", Compressed = true },
             new PerfonarColumnDefinition("=center"),
-            new PerfonarColumnDefinition("=spread")
-        ]
+            new PerfonarColumnDefinition("=spread"),
+        ],
     };
 
     private static EntryInfo Job(string? runtime = null, Jit? jit = null, long? affinity = null) => new()
@@ -174,13 +174,13 @@ public class PerfonarTests(ITestOutputHelper output)
         Job = new BdnJob
         {
             Environment = new BdnEnvironment { Jit = jit, Affinity = affinity },
-            Infrastructure = runtime is null ? null : new BdnInfrastructure { Runtime = runtime }
-        }
+            Infrastructure = runtime is null ? null : new BdnInfrastructure { Runtime = runtime },
+        },
     };
 
     private static EntryInfo Benchmark(string name, params string[] metrics) => new EntryInfo
     {
-        Benchmark = new BdnBenchmark { Type = "Bench", Method = name }
+        Benchmark = new BdnBenchmark { Type = "Bench", Method = name },
     }.AddMetrics(metrics);
 
     private Task VerifyString(string key, string content)

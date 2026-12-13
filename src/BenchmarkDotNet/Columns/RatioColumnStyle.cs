@@ -4,6 +4,6 @@ namespace BenchmarkDotNet.Columns
     {
         Value,
         Percentage,
-        Trend
+        Trend,
     }
 }

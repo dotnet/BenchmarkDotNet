@@ -54,7 +54,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
             "DummyEnumWithFlagsAttribute",
 
             "object",
-            "System.Type"
+            "System.Type",
         ];
     }
 
@@ -173,7 +173,7 @@ public class ParamsAllValuesAttributeAnalyzerTests
         [
             "string",
             "object",
-            "System.Type"
+            "System.Type",
         ]);
     }
 
@@ -265,14 +265,14 @@ public class ParamsAllValuesAttributeAnalyzerTests
             "short",
             "uint",
             "ulong",
-            "ushort"
+            "ushort",
         ];
 
         public static IEnumerable<string> NonEnumOrBoolTypes => NonEnumOrBoolStructs.Concat(
         [
            "string",
            "object",
-           "System.Type"
+           "System.Type",
         ]);
     }
 }

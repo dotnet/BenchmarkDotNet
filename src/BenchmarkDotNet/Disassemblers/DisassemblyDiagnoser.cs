@@ -36,7 +36,7 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 Platform.X86 or Platform.X64 => new IntelDisassembler(),
                 Platform.Arm64 => new Arm64Disassembler(),
-                var platform => throw new NotSupportedException($"{platform} is not supported")
+                var platform => throw new NotSupportedException($"{platform} is not supported"),
             };
 
         private readonly MonoDisassembler monoDisassembler = new();

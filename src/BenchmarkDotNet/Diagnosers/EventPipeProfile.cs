@@ -20,6 +20,6 @@ namespace BenchmarkDotNet.Diagnosers
         /// Logging of the internal workings of the Just In Time compiler. This is fairly verbose.
         /// It details decisions about interesting optimization (like inlining and tail call)
         /// </summary>
-        Jit
+        Jit,
     }
 }

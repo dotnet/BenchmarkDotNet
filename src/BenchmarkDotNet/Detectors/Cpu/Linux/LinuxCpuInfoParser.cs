@@ -139,7 +139,7 @@ internal static class LinuxCpuInfoParser
             PhysicalCoreCount = physicalCoreCount,
             LogicalCoreCount = logicalCoreCount > 0 ? logicalCoreCount : null,
             NominalFrequencyHz = nominalFrequencyActual?.Hertz.RoundToLong(),
-            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong()
+            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong(),
         };
     }
 

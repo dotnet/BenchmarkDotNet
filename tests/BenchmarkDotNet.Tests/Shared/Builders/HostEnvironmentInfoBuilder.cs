@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Tests.Builders
             PhysicalCoreCount = 4,
             LogicalCoreCount = 8,
             NominalFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong(),
-            MaxFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong()
+            MaxFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong(),
         };
 
         private VirtualMachineHypervisor? virtualMachineHypervisor = HyperV.Default;

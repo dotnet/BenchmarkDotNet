@@ -42,7 +42,7 @@ namespace BenchmarkDotNet.IntegrationTests
             "// ### First Called: Benchmark", // MainTarget3
             "// ### First Called: IterationCleanup (5)", // MainTarget3
 
-            "// ### First Called: GlobalCleanup"
+            "// ### First Called: GlobalCleanup",
         ];
 
         private readonly string[] secondExpectedLogLines = [
@@ -65,7 +65,7 @@ namespace BenchmarkDotNet.IntegrationTests
             "// ### Second Called: Benchmark", // MainTarget3
             "// ### Second Called: IterationCleanup (5)", // MainTarget3
 
-            "// ### Second Called: GlobalCleanup"
+            "// ### Second Called: GlobalCleanup",
         ];
 
         public SetupAndCleanupTests(ITestOutputHelper output) : base(output) { }

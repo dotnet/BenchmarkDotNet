@@ -50,7 +50,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public enum NestedOne
         {
-            SampleValue = 1234
+            SampleValue = 1234,
         }
 
         [Fact]

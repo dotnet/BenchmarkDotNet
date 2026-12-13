@@ -10,7 +10,7 @@ internal struct Arm64RegisterValueAccumulator
         LookingForPattern,
         ExpectingMovk,
         ExpectingAdd,
-        LookingForPossibleLdr
+        LookingForPossibleLdr,
     }
 
     private State _state;

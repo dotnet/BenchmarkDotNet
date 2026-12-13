@@ -150,7 +150,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             AssertAllocations(toolchain, typeof(AllocatingGlobalSetupAndCleanup), new Dictionary<string, long>
             {
-                { nameof(AllocatingGlobalSetupAndCleanup.AllocateNothing), 0 }
+                { nameof(AllocatingGlobalSetupAndCleanup.AllocateNothing), 0 },
             });
         }
 
@@ -165,7 +165,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             AssertAllocations(toolchain, typeof(EmptyBenchmark), new Dictionary<string, long>
             {
-                { nameof(EmptyBenchmark.EmptyMethod), 0 }
+                { nameof(EmptyBenchmark.EmptyMethod), 0 },
             });
         }
 
@@ -190,7 +190,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             AssertAllocations(toolchain, typeof(TimeConsumingBenchmark), new Dictionary<string, long>
             {
-                { nameof(TimeConsumingBenchmark.TimeConsuming), 0 }
+                { nameof(TimeConsumingBenchmark.TimeConsuming), 0 },
             },
             iterationCount: 10); // 1 iteration is not enough to repro the problem
         }
@@ -206,7 +206,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             AssertAllocations(toolchain, typeof(NoBoxing), new Dictionary<string, long>
             {
-                { nameof(NoBoxing.ReturnsValueType), 0 }
+                { nameof(NoBoxing.ReturnsValueType), 0 },
             });
         }
 
@@ -229,7 +229,7 @@ namespace BenchmarkDotNet.IntegrationTests
             {
                 { nameof(NonAllocatingAsynchronousBenchmarks.CompletedTask), 0 },
                 { nameof(NonAllocatingAsynchronousBenchmarks.CompletedTaskOfT), 0 },
-                { nameof(NonAllocatingAsynchronousBenchmarks.CompletedValueTaskOfT), 0 }
+                { nameof(NonAllocatingAsynchronousBenchmarks.CompletedValueTaskOfT), 0 },
             });
         }
 
@@ -254,7 +254,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             AssertAllocations(toolchain, typeof(WithOperationsPerInvokeBenchmarks), new Dictionary<string, long>
             {
-                { nameof(WithOperationsPerInvokeBenchmarks.WithOperationsPerInvoke), objectAllocationOverhead + IntPtr.Size }
+                { nameof(WithOperationsPerInvokeBenchmarks.WithOperationsPerInvoke), objectAllocationOverhead + IntPtr.Size },
             });
         }
 
@@ -285,7 +285,7 @@ namespace BenchmarkDotNet.IntegrationTests
             long arraySizeOverhead = IntPtr.Size; // array length
             AssertAllocations(toolchain, typeof(TimeConsuming), new Dictionary<string, long>
             {
-                { nameof(TimeConsuming.SixtyFourBytesArray), 64 + objectAllocationOverhead + arraySizeOverhead }
+                { nameof(TimeConsuming.SixtyFourBytesArray), 64 + objectAllocationOverhead + arraySizeOverhead },
             });
         }
 
@@ -353,7 +353,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             AssertAllocations(toolchain, typeof(MultiThreadedAllocation), new Dictionary<string, long>
             {
-                { nameof(MultiThreadedAllocation.Allocate), memoryAllocatedPerArray * MultiThreadedAllocation.ThreadsCount }
+                { nameof(MultiThreadedAllocation.Allocate), memoryAllocatedPerArray * MultiThreadedAllocation.ThreadsCount },
             });
         }
 

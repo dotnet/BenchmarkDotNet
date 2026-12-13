@@ -58,7 +58,7 @@ namespace BenchmarkDotNet.Tests.Attributes
         {
             A = 1,
             B,
-            C
+            C,
         }
 
         [Flags]
@@ -66,7 +66,7 @@ namespace BenchmarkDotNet.Tests.Attributes
         {
             A = 0b001,
             B = 0b010,
-            C = 0b100
+            C = 0b100,
         }
 
         [SuppressMessage("ReSharper", "InconsistentNaming")]

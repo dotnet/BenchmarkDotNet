@@ -216,7 +216,7 @@ namespace BenchmarkDotNet.Running
                         var definition = new ParameterDefinition(member.Name, member.IsStatic, isArgument: false, member.ParameterType, member.Attribute.Priority);
 
                         return new ParameterValues(definition, getValidValues(member.Attribute, definition));
-                    })];
+                    }),];
 
             var parameters = GetValues<ParamsAttribute>((attribute, definition) => GetValidValues(attribute.Values, definition, "[Params]", declarationErrors));
 
@@ -359,7 +359,7 @@ namespace BenchmarkDotNet.Running
         private static IReadOnlyList<ParameterValue> GetValidValues(object?[] values, ParameterDefinition definition, string origin, List<ValidationError> declarationErrors)
             => [.. values
                 .Where(value => !SmartParamBuilder.RefusesNull(origin, definition, value, declarationErrors))
-                .Select(value => new ParameterValue.Constant(value, definition.ParameterType))];
+                .Select(value => new ParameterValue.Constant(value, definition.ParameterType)),];
 
         private static async ValueTask<(MemberInfo source, object?[] values)?> GetValidValuesForParamsSourceAsync(Type sourceType, string sourceName, List<ValidationError> declarationErrors, CancellationToken cancellationToken)
         {

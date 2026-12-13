@@ -64,7 +64,7 @@ public class ParamsAttributeAnalyzer : DiagnosticAnalyzer
         {
             IFieldSymbol fieldSymbol => fieldSymbol.Type,
             IPropertySymbol propertySymbol => propertySymbol.Type,
-            _ => null
+            _ => null,
         };
         if (fieldOrPropertyType is null)
         {

@@ -49,7 +49,7 @@ namespace BenchmarkDotNet.IntegrationTests
             InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
             InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
             InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-            Job.Default.GetToolchain()
+            Job.Default.GetToolchain(),
         ];
 
         public static TheoryData<IToolchain, bool> GetToolchainsWithConsumeTasksSynchronously()

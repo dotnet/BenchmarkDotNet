@@ -176,7 +176,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         invokeCountArg,
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -247,7 +247,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -292,7 +292,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -336,7 +336,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();

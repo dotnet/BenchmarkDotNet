@@ -20,7 +20,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 "GlobalSetup method Setup has incorrect access modifiers.",
                 "Benchmark method NonPublic has incorrect access modifiers.",
                 "Benchmark method Generic is generic.",
-                "Benchmark method TakesAnArgument has incorrect signature."
+                "Benchmark method TakesAnArgument has incorrect signature.",
             })
             {
                 Assert.Contains(summary.ValidationErrors, error => error.Message.StartsWith(expected));

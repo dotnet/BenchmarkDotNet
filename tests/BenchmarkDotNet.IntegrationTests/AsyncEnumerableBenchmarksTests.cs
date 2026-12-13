@@ -15,7 +15,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
         InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
         InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-        Job.Default.GetToolchain()
+        Job.Default.GetToolchain(),
     ];
 
     // InProcessNoEmitToolchain does not support custom async enumerables or [AsyncCallerType].
@@ -23,7 +23,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
     [
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-        Job.Default.GetToolchain()
+        Job.Default.GetToolchain(),
     ];
 
     [Theory]

@@ -9,7 +9,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public enum CustomEnumConsumable
     {
-        Default = 0
+        Default = 0,
     }
 
 

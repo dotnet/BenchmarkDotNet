@@ -283,7 +283,7 @@ namespace BenchmarkDotNet.Tests.Running
                     "Benchmark method Generic is generic.\nGeneric Benchmark methods are not supported.",
                     "Benchmark method NonPublic has incorrect access modifiers.\nMethod must be public.",
                     "Benchmark method TakesAnArgument has incorrect signature.\nMethod shouldn't have any arguments.",
-                    "GlobalSetup method Setup has incorrect access modifiers.\nMethod must be public."
+                    "GlobalSetup method Setup has incorrect access modifiers.\nMethod must be public.",
                 ],
                 runInfo.DeclarationErrors.Select(error => error.Message).OrderBy(message => message));
 
@@ -344,7 +344,7 @@ namespace BenchmarkDotNet.Tests.Running
                 [
                     "[Arguments] on Run provides null for the Int32 parameter 'a', which is a value type - null is not one of its values.",
                     "[Arguments] on Run provides null for the Int64 parameter 'b', which is a value type - null is not one of its values.",
-                    "Benchmark Run has invalid number of defined arguments provided with [Arguments]! 3 instead of 2."
+                    "Benchmark Run has invalid number of defined arguments provided with [Arguments]! 3 instead of 2.",
                 ],
                 runInfo.DeclarationErrors.Select(error => error.Message).OrderBy(message => message));
         }

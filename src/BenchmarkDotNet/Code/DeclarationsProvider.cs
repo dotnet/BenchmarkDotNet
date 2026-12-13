@@ -23,7 +23,7 @@ namespace BenchmarkDotNet.Code
         {
             None,
             GlobalSetup,
-            GlobalCleanup
+            GlobalCleanup,
         }
 
         protected BenchmarkCase Benchmark { get; } = benchmark;
@@ -308,7 +308,7 @@ namespace BenchmarkDotNet.Code
         [
             $"public {typeof(WorkloadValueTaskSource).GetCorrectCSharpTypeName()} {WorkloadValueTaskSourceFieldName};",
             $"public {typeof(IClock).GetCorrectCSharpTypeName()} {ClockFieldName};",
-            $"public long {InvokeCountFieldName};"
+            $"public long {InvokeCountFieldName};",
         ];
 
         protected override string GetExtraGlobalSetupImpl()

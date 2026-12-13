@@ -354,7 +354,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             FieldDeclarationSyntax field => context.SemanticModel.GetDeclaredSymbol(field.Declaration.Variables[0]),
             PropertyDeclarationSyntax property => context.SemanticModel.GetDeclaredSymbol(property),
-            _ => null
+            _ => null,
         };
 
         if (symbol == null)
@@ -466,7 +466,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             IMethodSymbol method => method.ReturnType,
             IPropertySymbol property => property.Type,
-            _ => null
+            _ => null,
         };
 
         if (returnType == null || returnType.TypeKind == TypeKind.Error)

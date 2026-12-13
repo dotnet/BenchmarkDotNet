@@ -35,7 +35,7 @@ namespace BenchmarkDotNet.IntegrationTests
             "// ### Called: Benchmark", // MainTarget3
             "// ### Called: IterationCleanup (5)", // MainTarget3
 
-            "// ### Called: GlobalCleanup"
+            "// ### Called: GlobalCleanup",
         ];
 
         public AllSetupAndCleanupTest(ITestOutputHelper output) : base(output) { }

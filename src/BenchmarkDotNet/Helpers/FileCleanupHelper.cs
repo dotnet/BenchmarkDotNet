@@ -88,7 +88,7 @@ internal static class FileCleanupHelper
     {
         RecurseSubdirectories = false,
         IgnoreInaccessible = true,
-        AttributesToSkip = FileAttributes.ReparsePoint
+        AttributesToSkip = FileAttributes.ReparsePoint,
     };
 
     private static IEnumerable<FileInfo> EnumerateFiles(DirectoryInfo directory)

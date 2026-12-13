@@ -200,7 +200,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var summaries = BenchmarkRunner.Run([
                 BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark), config),
-                BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark2), config)
+                BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark2), config),
             ]);
             var summary = summaries[0];
             Assert.True(summary.HasCriticalValidationErrors);

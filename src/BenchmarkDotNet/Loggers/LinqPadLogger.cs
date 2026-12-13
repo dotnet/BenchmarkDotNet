@@ -81,7 +81,7 @@ namespace BenchmarkDotNet.Loggers
                 { LogKind.Info, "#808000" },
                 { LogKind.Error, "#FF0000" },
                 { LogKind.Warning, "#FFFF00" },
-                { LogKind.Hint, "#008080" }
+                { LogKind.Hint, "#008080" },
             };
 
         private static IReadOnlyDictionary<LogKind, string> CreateLightScheme() =>
@@ -95,7 +95,7 @@ namespace BenchmarkDotNet.Loggers
                 { LogKind.Info, "#808000" },
                 { LogKind.Error, "#FF0000" },
                 { LogKind.Warning, "#FFFF00" },
-                { LogKind.Hint, "#008080" }
+                { LogKind.Hint, "#008080" },
             };
     }
 }

@@ -33,7 +33,7 @@ namespace BenchmarkDotNet.Tests.Mocks
                 IterationCleanupAction = () => default,
                 BenchmarkName = "",
                 Host = default!,
-                InProcessDiagnoserHandler = default!
+                InProcessDiagnoserHandler = default!,
             };
         }
 

@@ -178,7 +178,7 @@ internal class PowerRequestsParser
         Reason,
         RequesterName,
         RequesterType,
-        RequestType
+        RequestType,
     }
 
     private readonly struct Token(TokenType tokenType, string value)

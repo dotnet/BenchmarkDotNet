@@ -24,6 +24,6 @@ namespace BenchmarkDotNet.Diagnosers
         /// <summary>
         /// implements some separate logic, that can be executed at any time
         /// </summary>
-        SeparateLogic
+        SeparateLogic,
     }
 }

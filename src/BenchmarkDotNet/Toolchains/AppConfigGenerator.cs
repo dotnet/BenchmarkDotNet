@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.Toolchains
             "gcAllowVeryLargeObjects",
             "GCHeapCount",
             "GCNoAffinitize",
-            "GCHeapAffinitizeMask"
+            "GCHeapAffinitizeMask",
         ];
 
         internal static async ValueTask GenerateAsync(Job job, TextReader source, TextWriter destination, IResolver resolver, CancellationToken cancellationToken)

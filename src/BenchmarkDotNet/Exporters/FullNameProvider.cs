@@ -40,7 +40,7 @@ namespace BenchmarkDotNet.Exporters
             { typeof(double?), "double?" },
             { typeof(decimal?), "decimal?" },
             { typeof(bool?), "bool?" },
-            { typeof(char?), "char?" }
+            { typeof(char?), "char?" },
         };
 
         [PublicAPI("used by the dotnet/performance repository")]

@@ -12,7 +12,7 @@ namespace BenchmarkDotNet.Attributes
         /// <summary>
         /// WebAssembly
         /// </summary>
-        Browser
+        Browser,
     }
 
     [PublicAPI]

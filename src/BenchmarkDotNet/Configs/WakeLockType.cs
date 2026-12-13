@@ -15,6 +15,6 @@ namespace BenchmarkDotNet.Configs
         /// <summary>
         /// Forces the display to be on while benchmarks are running.
         /// </summary>
-        Display
+        Display,
     }
 }

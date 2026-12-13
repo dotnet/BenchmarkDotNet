@@ -15,7 +15,7 @@ namespace BenchmarkDotNet.Diagnosers
                 new[]
                 {
                     new EventPipeProvider("Microsoft-DotNETCore-SampleProfiler", EventLevel.Informational),
-                    new EventPipeProvider(DotNetRuntimeProviderName, EventLevel.Informational, (long) ClrTraceEventParser.Keywords.Default)
+                    new EventPipeProvider(DotNetRuntimeProviderName, EventLevel.Informational, (long) ClrTraceEventParser.Keywords.Default),
                 }
             },
             { EventPipeProfile.GcVerbose,
@@ -38,7 +38,7 @@ namespace BenchmarkDotNet.Diagnosers
                         eventLevel: EventLevel.Informational,
                         keywords: (long) ClrTraceEventParser.Keywords.GC |
                                   (long) ClrTraceEventParser.Keywords.Exception
-                    )
+                    ),
                 }
             },
             { EventPipeProfile.Jit,
@@ -50,7 +50,7 @@ namespace BenchmarkDotNet.Diagnosers
                         keywords: (long) ClrTraceEventParser.Keywords.Jit |
                                   (long) ClrTraceEventParser.Keywords.JitTracing |
                                   (long) ClrTraceEventParser.Keywords.Exception
-                    )
+                    ),
                 }
             },
         };

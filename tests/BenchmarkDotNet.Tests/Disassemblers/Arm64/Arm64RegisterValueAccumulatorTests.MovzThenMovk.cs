@@ -73,7 +73,7 @@ public partial class Arm64RegisterValueAccumulatorTests
         var instructions = new[]
         {
             Arm64TestInstructions.Movz(X0, 0x1234),    // movz x0, #0x1234
-            Arm64TestInstructions.Movk(X0, 0x5678, 32) // movk x0, #0x5678, lsl #32
+            Arm64TestInstructions.Movk(X0, 0x5678, 32), // movk x0, #0x5678, lsl #32
         };
 
         // Act

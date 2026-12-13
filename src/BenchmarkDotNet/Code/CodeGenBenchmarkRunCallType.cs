@@ -21,5 +21,5 @@ public enum CodeGenBenchmarkRunCallType
     /// This is for AOT runtimes where reflection may not exist or the benchmark types
     /// could be trimmed out when they are not directly referenced.
     /// </remarks>
-    Direct
+    Direct,
 }

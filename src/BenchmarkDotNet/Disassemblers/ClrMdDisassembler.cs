@@ -26,7 +26,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     Environments.Platform.X86 or Environments.Platform.X64 => 4096,
                     Environments.Platform.Arm64 => 0x100000000,
-                    var platform => throw new NotSupportedException($"{platform} is not supported")
+                    var platform => throw new NotSupportedException($"{platform} is not supported"),
                 };
             throw new NotSupportedException($"{System.Runtime.InteropServices.RuntimeInformation.OSDescription} is not supported");
         }
@@ -114,7 +114,7 @@ namespace BenchmarkDotNet.Disassemblers
             {
                 Methods = filteredMethods,
                 AddressToNameMapping = state.AddressToNameMapping,
-                PointerSize = (uint) IntPtr.Size
+                PointerSize = (uint) IntPtr.Size,
             };
         }
 
@@ -214,7 +214,7 @@ namespace BenchmarkDotNet.Disassemblers
             {
                 Maps = maps,
                 Name = method.Signature ?? "",
-                NativeCode = method.NativeCode
+                NativeCode = method.NativeCode,
             };
         }
 
@@ -253,7 +253,7 @@ namespace BenchmarkDotNet.Disassemblers
                     ? [new ILToNativeMap() { StartAddress = hotColdInfo.HotStart, EndAddress = hotColdInfo.HotStart + hotColdInfo.HotSize, ILOffset = -1 }]
                     : [
                           new ILToNativeMap() { StartAddress = hotColdInfo.HotStart, EndAddress = hotColdInfo.HotStart + hotColdInfo.HotSize, ILOffset = -1 },
-                          new ILToNativeMap() { StartAddress = hotColdInfo.ColdStart, EndAddress = hotColdInfo.ColdStart + hotColdInfo.ColdSize, ILOffset = -1 }
+                          new ILToNativeMap() { StartAddress = hotColdInfo.ColdStart, EndAddress = hotColdInfo.ColdStart + hotColdInfo.ColdSize, ILOffset = -1 },
                       ];
             }
 

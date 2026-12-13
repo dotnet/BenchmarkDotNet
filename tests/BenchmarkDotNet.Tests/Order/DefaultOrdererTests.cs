@@ -21,7 +21,7 @@ namespace BenchmarkDotNet.Tests.Order
             new Job(),
             new ParameterInstances(
             [
-                new ParameterInstance(new ParameterDefinition("P", isStatic: false, isArgument: false, parameterType: typeof(object), 0), parameter, SummaryStyle.Default)
+                new ParameterInstance(new ParameterDefinition("P", isStatic: false, isArgument: false, parameterType: typeof(object), 0), parameter, SummaryStyle.Default),
             ]),
             DefaultConfig.Instance.AddLogicalGroupRules(rules).CreateImmutableConfig()
         );
@@ -37,7 +37,7 @@ namespace BenchmarkDotNet.Tests.Order
                 CreateBenchmarkCase("A", 1),
                 CreateBenchmarkCase("B", 1),
                 CreateBenchmarkCase("A", 2),
-                CreateBenchmarkCase("B", 2)
+                CreateBenchmarkCase("B", 2),
             }.ToImmutableArray();
             string[] sortedBenchmarkCases = DefaultOrderer.Instance.GetSummaryOrder(benchmarkCases, summary).Select(GetId).ToArray();
             Assert.Equal(["A1", "A2", "B1", "B2"], sortedBenchmarkCases);
@@ -57,7 +57,7 @@ namespace BenchmarkDotNet.Tests.Order
                 CreateBenchmarkCase("A", 1, rules),
                 CreateBenchmarkCase("B", 1, rules),
                 CreateBenchmarkCase("A", 2, rules),
-                CreateBenchmarkCase("B", 2, rules)
+                CreateBenchmarkCase("B", 2, rules),
             }.ToImmutableArray();
             string[] sortedBenchmarkCases = DefaultOrderer.Instance.GetSummaryOrder(benchmarkCases, summary).Select(GetId).ToArray();
             Assert.Equal(["A1", "B1", "A2", "B2"], sortedBenchmarkCases);

@@ -570,7 +570,7 @@ namespace BenchmarkDotNet.Tests
         public enum Colour
         {
             Red = 1,
-            Green = 2
+            Green = 2,
         }
 
         public class MismatchedEnumSource

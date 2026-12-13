@@ -124,7 +124,7 @@ namespace BenchmarkDotNet.Toolchains
                 RedirectStandardInput = false,
                 RedirectStandardError = true,
                 CreateNoWindow = true,
-                WorkingDirectory = null // by default it's null
+                WorkingDirectory = null, // by default it's null
             };
             start.SetEnvironmentVariables(benchmarkCase, resolver);
             return start;

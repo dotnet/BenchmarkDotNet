@@ -16,7 +16,7 @@ namespace BenchmarkDotNet.Samples
                 AddJob(Job.Default.WithRuntime(CoreRuntime.Core80)
                     .WithEnvironmentVariables([
                         new EnvironmentVariable("DOTNET_JitNoInline", "1"),
-                        new EnvironmentVariable("COMPlus_JitNoInline", "1")
+                        new EnvironmentVariable("COMPlus_JitNoInline", "1"),
                     ])
                     .WithId("Inlining disabled"));
             }

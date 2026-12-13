@@ -15,7 +15,7 @@ public class InProcessEnvironmentInfoTests(ITestOutputHelper output) : Benchmark
     public static TheoryData<IToolchain> GetToolchains() =>
     [
         InProcessEmitToolchain.Default,
-        InProcessNoEmitToolchain.Default
+        InProcessNoEmitToolchain.Default,
     ];
 
     [Theory]

@@ -198,7 +198,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                 Arguments = "--info",
                 ArtifactsPaths = ArtifactsPaths.Empty,
                 BuildPartition = BuildPartition.Empty,
-                Timeout = TimeSpan.FromMinutes(1)
+                Timeout = TimeSpan.FromMinutes(1),
             };
 
             string sdkPath = (await ExecuteAsync(cliCommand, cancellationToken).ConfigureAwait(false))

@@ -131,7 +131,7 @@ namespace BenchmarkDotNet.Exporters
                         codeWithCounters.Add(new CodeWithCounters
                         {
                             Code = instruction,
-                            SumPerCounter = totalsPerCounter
+                            SumPerCounter = totalsPerCounter,
                         });
                     }
 
@@ -154,7 +154,7 @@ namespace BenchmarkDotNet.Exporters
 
                             return sum;
                         }
-                    )
+                    ),
                 });
             }
 

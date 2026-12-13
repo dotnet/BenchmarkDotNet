@@ -536,7 +536,7 @@ namespace BenchmarkDotNet.Extensions
                     // An indexer takes arguments and is never a parameter member.
                     PropertyInfo property when property.GetIndexParameters().Length == 0 => property.PropertyType,
                     FieldInfo field => field.FieldType,
-                    _ => null
+                    _ => null,
                 };
 
                 if (memberType != parameterType || member.Name != name)
