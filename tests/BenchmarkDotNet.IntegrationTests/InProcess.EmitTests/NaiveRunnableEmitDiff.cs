@@ -1,10 +1,10 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Loggers;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using Mono.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 {

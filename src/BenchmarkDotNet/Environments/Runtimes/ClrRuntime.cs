@@ -1,3 +1,4 @@
+using System.Reflection;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Jobs;
@@ -5,7 +6,6 @@ using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Framework;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Environments
 {

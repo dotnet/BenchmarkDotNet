@@ -1,9 +1,9 @@
+using System.Collections.Frozen;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Validators;
 using Microsoft.Diagnostics.Tracing.Session;
-using System.Collections.Frozen;
 
 namespace BenchmarkDotNet.Diagnostics.Windows
 {

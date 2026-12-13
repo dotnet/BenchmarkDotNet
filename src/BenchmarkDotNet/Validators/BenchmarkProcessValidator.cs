@@ -1,9 +1,9 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
 using JetBrains.Annotations;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators
 {

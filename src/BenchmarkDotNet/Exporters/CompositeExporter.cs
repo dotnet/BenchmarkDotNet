@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Exporters;
 

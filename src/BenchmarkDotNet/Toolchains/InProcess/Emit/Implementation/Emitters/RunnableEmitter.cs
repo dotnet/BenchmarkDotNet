@@ -1,3 +1,7 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -8,10 +12,6 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Properties;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Diagnostics;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 #if NET9_0_OR_GREATER
 using System.Runtime.Loader;
 #endif

@@ -1,3 +1,4 @@
+using System.Text;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Disassemblers;
 using BenchmarkDotNet.Extensions;
@@ -5,7 +6,6 @@ using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using System.Text;
 
 namespace BenchmarkDotNet.Exporters
 {

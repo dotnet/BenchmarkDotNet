@@ -1,7 +1,7 @@
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Portability;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Running
 {

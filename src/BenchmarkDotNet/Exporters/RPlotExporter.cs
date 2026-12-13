@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Exporters.Csv;
 using BenchmarkDotNet.Extensions;
@@ -6,7 +7,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Properties;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Toolchains.Parameters;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Exporters
 {

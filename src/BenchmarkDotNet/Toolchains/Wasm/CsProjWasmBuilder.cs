@@ -1,9 +1,9 @@
+using System.Xml.Linq;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CsProj;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains.Wasm
 {

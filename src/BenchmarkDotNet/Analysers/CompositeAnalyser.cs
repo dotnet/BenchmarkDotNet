@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Reports;
 using System.Collections.Immutable;
+using BenchmarkDotNet.Reports;
 
 namespace BenchmarkDotNet.Analysers
 {

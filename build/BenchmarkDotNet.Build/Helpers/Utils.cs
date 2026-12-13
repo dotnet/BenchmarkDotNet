@@ -1,10 +1,10 @@
-using Cake.Common;
-using Cake.Common.Tools.DotNet;
-using Octokit;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using Cake.Common;
+using Cake.Common.Tools.DotNet;
+using Octokit;
 
 namespace BenchmarkDotNet.Build.Helpers;
 

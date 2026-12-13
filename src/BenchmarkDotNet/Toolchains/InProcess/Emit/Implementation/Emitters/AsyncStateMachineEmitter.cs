@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Helpers.Reflection.Emit;
 using System.Diagnostics;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Helpers.Reflection.Emit;
 using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;

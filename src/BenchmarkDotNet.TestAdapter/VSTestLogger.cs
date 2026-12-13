@@ -1,6 +1,6 @@
+using System.Text;
 using BenchmarkDotNet.Loggers;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel.Logging;
-using System.Text;
 
 namespace BenchmarkDotNet.TestAdapter
 {

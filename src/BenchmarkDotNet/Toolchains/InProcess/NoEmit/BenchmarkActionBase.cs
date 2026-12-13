@@ -1,6 +1,6 @@
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using Perfolizer.Horology;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 

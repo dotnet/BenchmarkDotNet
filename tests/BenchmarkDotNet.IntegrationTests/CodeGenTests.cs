@@ -1,10 +1,10 @@
+using System.Diagnostics;
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
-using System.Diagnostics;
-using System.Reflection;
 
 namespace BenchmarkDotNet.IntegrationTests;
 

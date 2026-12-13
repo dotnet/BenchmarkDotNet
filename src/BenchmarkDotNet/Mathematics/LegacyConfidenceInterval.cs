@@ -1,9 +1,9 @@
-using BenchmarkDotNet.Helpers;
-using JetBrains.Annotations;
-using Perfolizer.Mathematics.Common;
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Text;
+using BenchmarkDotNet.Helpers;
+using JetBrains.Annotations;
+using Perfolizer.Mathematics.Common;
 
 namespace BenchmarkDotNet.Mathematics;
 

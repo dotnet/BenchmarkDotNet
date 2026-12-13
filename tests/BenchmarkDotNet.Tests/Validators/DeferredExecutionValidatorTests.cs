@@ -1,7 +1,7 @@
+using System.Collections;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Collections;
 
 namespace BenchmarkDotNet.Tests.Validators
 {

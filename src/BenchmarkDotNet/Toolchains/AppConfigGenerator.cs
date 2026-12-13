@@ -1,8 +1,8 @@
+using System.Diagnostics;
+using System.Xml.Linq;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
-using System.Diagnostics;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains
 {

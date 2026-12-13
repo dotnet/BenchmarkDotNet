@@ -1,7 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Reports;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Extensions
 {

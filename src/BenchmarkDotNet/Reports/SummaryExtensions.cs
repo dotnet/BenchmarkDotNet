@@ -1,8 +1,8 @@
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Reports
 {

@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
@@ -9,8 +11,6 @@ using JetBrains.Annotations;
 using Perfolizer.Horology;
 using Perfolizer.Models;
 using Perfolizer.Perfonar.Tables;
-using System.Collections.Immutable;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Reports
 {

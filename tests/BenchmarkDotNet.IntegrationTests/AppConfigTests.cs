@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Attributes;
 using System.Configuration;
+using BenchmarkDotNet.Attributes;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

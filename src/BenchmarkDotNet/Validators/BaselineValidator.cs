@@ -1,6 +1,6 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Order;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Validators
 {

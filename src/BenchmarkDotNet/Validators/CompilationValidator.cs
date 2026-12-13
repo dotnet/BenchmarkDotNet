@@ -1,9 +1,9 @@
+using System.Collections.Immutable;
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
 using Microsoft.CodeAnalysis.CSharp;
-using System.Collections.Immutable;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators
 {

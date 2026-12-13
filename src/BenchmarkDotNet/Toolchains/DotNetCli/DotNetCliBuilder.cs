@@ -1,10 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.DotNetCli
 {

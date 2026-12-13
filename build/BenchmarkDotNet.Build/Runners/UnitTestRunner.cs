@@ -1,9 +1,9 @@
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Build.Helpers;
 using Cake.Common.Diagnostics;
 using Cake.Common.Tools.DotNet;
 using Cake.Common.Tools.DotNet.Test;
 using Cake.Core.IO;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.Build.Runners;
 

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
@@ -5,8 +7,6 @@ using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Diagnostics;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.InProcess
 {

@@ -1,7 +1,7 @@
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Tests.Validators
 {

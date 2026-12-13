@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Text;
 using BenchmarkDotNet.EventProcessors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Reports;
@@ -7,9 +10,6 @@ using BenchmarkDotNet.Toolchains.Results;
 using BenchmarkDotNet.Validators;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Perfolizer.Mathematics.Histograms;
-using System.Diagnostics;
-using System.Globalization;
-using System.Text;
 
 namespace BenchmarkDotNet.TestAdapter
 {
