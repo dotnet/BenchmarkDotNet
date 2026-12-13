@@ -14,7 +14,7 @@ public class DisassemblerModelSerializationTests
     {
         // Arrange
         var model = new ClrMdArgs(
-            processId: 100, //  ProcessID field is not serialized/deserialized.
+            processId: 100, // ProcessID field is not serialized/deserialized.
             typeName: "TypeName", //  TypeName field is not serialized/deserialized.
             methodName: "MethodName",
             printSource: true,

@@ -112,6 +112,6 @@ namespace BenchmarkDotNet.Jobs
         public const string MonoWasmAot11_0 = "monowasmaot11.0";
 
         // Still experimental
-        //public const string CoreWasm11_0 = "corewasm11.0";
+        // public const string CoreWasm11_0 = "corewasm11.0";
     }
 }

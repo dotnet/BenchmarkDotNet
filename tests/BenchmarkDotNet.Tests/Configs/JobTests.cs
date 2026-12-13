@@ -460,7 +460,7 @@ namespace BenchmarkDotNet.Tests.Configs
             {
                 jobModeOfT = typeof(JobMode<>).MakeGenericType(type);
             }
-            catch (ArgumentException) //  violates the constraint of type parameter 'T'.
+            catch (ArgumentException) // violates the constraint of type parameter 'T'.
             {
                 return false;
             }

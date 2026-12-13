@@ -61,7 +61,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             }
         }
 
-        //Code is inspired by https://github.com/Microsoft/perfview/blob/master/src/PerfView/PerfViewData.cs#L5719-L5944
+        // Code is inspired by https://github.com/Microsoft/perfview/blob/master/src/PerfView/PerfViewData.cs#L5719-L5944
         private IEnumerable<Metric> Parse(TraceLog traceLog)
         {
             var stackSource = new MutableTraceEventStackSource(traceLog);
