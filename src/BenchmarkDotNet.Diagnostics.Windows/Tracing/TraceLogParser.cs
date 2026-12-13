@@ -149,7 +149,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 
                 if (overheadIterations.Length > 0) // we skip the overhead phase for long-running benchmarks
                 {
-                    result -= (overhead / (double) overheadIterations.Length);
+                    result -= overhead / (double) overheadIterations.Length;
                 }
 
                 result /= totalOperationsPerIteration.Value;
