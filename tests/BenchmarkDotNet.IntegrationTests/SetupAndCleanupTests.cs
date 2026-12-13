@@ -113,7 +113,6 @@ namespace BenchmarkDotNet.IntegrationTests
             [Benchmark]
             public void FirstBenchmark() => Console.WriteLine(FirstBenchmarkCalled);
 
-
             [IterationSetup(Target = nameof(SecondBenchmark))]
             public void SecondIterationSetup() => Console.WriteLine(SecondIterationSetupCalled + " (" + ++setupCounter + ")");
 

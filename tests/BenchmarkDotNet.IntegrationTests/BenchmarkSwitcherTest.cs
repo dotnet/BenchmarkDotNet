@@ -123,7 +123,6 @@ namespace BenchmarkDotNet.IntegrationTests
             Assert.DoesNotContain("BenchmarkDotNet.IntegrationTests.ClassA.Method2", logger.GetLog());
         }
 
-
         [Fact]
         public void WhenDisableLogFileWeDontWriteToFile()
         {
@@ -429,8 +428,6 @@ namespace BenchmarkDotNet.IntegrationTests
             return default;
         }
     }
-
-
 }
 
 namespace BenchmarkDotNet.NOTIntegrationTests

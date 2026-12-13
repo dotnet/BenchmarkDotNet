@@ -227,7 +227,6 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             var projectName = Path.GetFileNameWithoutExtension(projectPath);
 
-
             var extraName = isDllGatherer
                 ? "gather-"
                 : "";

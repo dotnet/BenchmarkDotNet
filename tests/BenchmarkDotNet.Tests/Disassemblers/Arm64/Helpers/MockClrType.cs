@@ -14,7 +14,6 @@ internal class MockClrType : IClrType
 
     public string? Name { get; }
 
-
     #region NotImplemented
     public ulong AssemblyLoadContextAddress
         => throw new NotImplementedException();

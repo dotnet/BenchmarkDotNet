@@ -17,7 +17,6 @@ using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using JetBrains.Annotations;
 using Perfolizer.Horology;
 
-
 namespace BenchmarkDotNet.IntegrationTests
 {
     public class InProcessTest : BenchmarkTestExecutor
@@ -320,7 +319,6 @@ namespace BenchmarkDotNet.IntegrationTests
             }
 #endif
         }
-
 
         [Fact]
         public void InProcessNoEmitRunsOnCallerThreadWhenConfigured()

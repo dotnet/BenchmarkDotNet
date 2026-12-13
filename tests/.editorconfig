@@ -5,6 +5,9 @@ root = false
 #------------------------------------------------------------------------------
 [*.cs]
 
+# StyleCop.CSharp.ReadabilityRules
+dotnet_diagnostic.SA1131.severity = none # SA1131: Use readable conditions
+
 # StyleCop.CSharp.NamingRules
 dotnet_diagnostic.SA1314.severity = none # SA1314: Type parameter names should begin with T
 

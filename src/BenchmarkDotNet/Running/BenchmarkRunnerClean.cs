@@ -737,8 +737,6 @@ namespace BenchmarkDotNet.Running
                 }
 
                 runInfos.Add(benchmarkRunInfo.WithBenchmarks(validBenchmarks.ToArray()));
-
-
             }
             return (runInfos.ToArray(), validationErrors);
         }

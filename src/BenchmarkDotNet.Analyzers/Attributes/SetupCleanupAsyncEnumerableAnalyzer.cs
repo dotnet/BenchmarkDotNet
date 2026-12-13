@@ -131,5 +131,4 @@ public class SetupCleanupAsyncEnumerableAnalyzer : DiagnosticAnalyzer
             attributeShortName,
             methodSymbol.Name));
     }
-
 }

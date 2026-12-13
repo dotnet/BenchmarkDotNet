@@ -64,6 +64,5 @@ namespace BenchmarkDotNet.IntegrationTests
                     throw new InvalidOperationException("The JETBRAINS_DPA_AGENT_ENABLE env var was not set to one");
             }
         }
-
     }
 }

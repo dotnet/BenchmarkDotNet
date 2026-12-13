@@ -356,7 +356,6 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 Alignment = Alignment.LowerRight,
             };
 
-
             return [versionAnnotation];
         }
 
@@ -382,7 +381,6 @@ namespace BenchmarkDotNet.Exporters.Plotting
             public double Mean => this.Values.DefaultIfEmpty(0d).Average();
 
             public double StdError => StandardError(this.Values);
-
 
             private static (int MidPoint, double Median) CalculateMedian(ReadOnlySpan<double> values)
             {

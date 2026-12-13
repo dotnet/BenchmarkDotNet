@@ -32,7 +32,6 @@ public partial class Arm64RegisterValueAccumulatorTests
         // accumulator.RegisterId.Should().Be(Arm64RegisterId.Invalid);
     }
 
-
     [Fact]
     public void MovzThenTbz_ShouldResetValue()
     {

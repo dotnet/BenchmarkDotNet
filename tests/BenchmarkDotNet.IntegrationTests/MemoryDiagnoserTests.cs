@@ -448,6 +448,5 @@ namespace BenchmarkDotNet.IntegrationTests
                 .Distinct()
                 .Sum(field => GetSize(field.FieldType));
         }
-
     }
 }

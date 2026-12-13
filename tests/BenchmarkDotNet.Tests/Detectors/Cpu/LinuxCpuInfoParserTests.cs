@@ -43,7 +43,6 @@ public class LinuxCpuInfoParserTests(ITestOutputHelper output)
         Output.AssertEqual(expected, actual);
     }
 
-
     [Fact]
     public void RealOneProcessorTwoCoresTest()
     {

@@ -34,7 +34,6 @@ namespace BenchmarkDotNet.IntegrationTests
         #endregion
         #region Generic Type Tests
 
-
 #pragma warning disable BDN1000
         /// <summary>
         /// Tests for <see cref="BenchmarkRunner.Run{T}"/> method
@@ -146,8 +145,6 @@ namespace BenchmarkDotNet.IntegrationTests
                 Assert.Contains(GetValidationErrorForType(typeof(EmptyBenchmark)), logger.GetLog());
                 Assert.Contains(GetValidationErrorForType(typeof(EmptyBenchmark2)), logger.GetLog());
             }
-
-
         }
 
         [Theory]
@@ -165,6 +162,7 @@ namespace BenchmarkDotNet.IntegrationTests
         }
         #endregion
         #region BenchmarkRunInfo Tests
+
         /// <summary>
         /// Tests for BenchmarkRunner.Run(BenchmarkRunInfo) method
         /// </summary>

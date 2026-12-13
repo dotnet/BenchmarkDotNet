@@ -125,7 +125,6 @@ namespace BenchmarkDotNet.Configs
                 mergeDictionary[exporterName] = exporter;
             }
 
-
             foreach (var diagnoser in uniqueDiagnosers)
                 foreach (var exporter in diagnoser.Exporters)
                 {
@@ -138,7 +137,6 @@ namespace BenchmarkDotNet.Configs
                 }
 
             var result = mergeDictionary.Values.ToList();
-
 
             var hardwareCounterDiagnoser = uniqueDiagnosers.OfType<IHardwareCountersDiagnoser>().SingleOrDefault();
             var disassemblyDiagnoser = uniqueDiagnosers.OfType<DisassemblyDiagnoser>().SingleOrDefault();

@@ -578,7 +578,6 @@ internal sealed class JitListener : EventListener
                     && name == eventName
                     && declaringTypeName == eventNamespace;
 
-
         // True when the runtime compiles this type's methods into a SHARED (__Canon) body rather than their own
         // MethodDesc — i.e. any generic argument is a reference type, at any depth (Bench<KVP<string, int>> qualifies).
         private static bool IsCanonicalized(Type type)

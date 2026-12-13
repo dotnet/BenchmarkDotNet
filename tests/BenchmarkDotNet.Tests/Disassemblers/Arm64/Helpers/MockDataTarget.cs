@@ -25,7 +25,6 @@ internal class MockDataTarget : IDataTarget
     public ImmutableArray<IClrInfo> ClrVersions
         => throw new NotImplementedException();
 
-
     public IFileLocator? FileLocator
         => throw new NotImplementedException();
 

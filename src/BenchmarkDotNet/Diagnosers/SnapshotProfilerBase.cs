@@ -37,7 +37,6 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             ? RunMode.None
             : ProfileSingleIteration ? RunMode.ExtraIteration : RunMode.ExtraRun;
 
-
     public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken)
     {
         var logger = parameters.Config.GetCompositeLogger();
@@ -186,7 +185,6 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             logger.WriteLineError(e.ToString());
         }
     }
-
 
     private void Attach(DiagnoserActionParameters parameters, string snapshotFile)
     {

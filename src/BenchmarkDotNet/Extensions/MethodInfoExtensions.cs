@@ -19,6 +19,5 @@ internal static class MethodInfoExtensions
     {
         return (T) methodInfo.CreateDelegate(typeof(T), target);
     }
-
 }
 #endif

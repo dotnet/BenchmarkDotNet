@@ -75,7 +75,6 @@ public class ParamsAllValuesAttributeAnalyzer : DiagnosticAnalyzer
         if (attributeTarget is FieldDeclarationSyntax fieldDeclarationSyntax)
         {
             fieldOrPropertyTypeSyntax = fieldDeclarationSyntax.Declaration.Type;
-
         }
         else if (attributeTarget is PropertyDeclarationSyntax propertyDeclarationSyntax)
         {

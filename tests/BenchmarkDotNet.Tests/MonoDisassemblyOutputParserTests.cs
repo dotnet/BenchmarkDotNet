@@ -273,7 +273,6 @@ operable program or batch file.
             Check(input, expected, "Foo");
         }
 
-
         private static void Check(string input, DisassemblyResult expected, string methodName)
         {
             var disassemblyResult = MonoDisassembler.OutputParser.Parse(

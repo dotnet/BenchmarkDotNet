@@ -86,7 +86,6 @@ namespace BenchmarkDotNet.Tests.Mocks
             [],
             config.SummaryStyle);
 
-
         public static Summary CreateSummary(IConfig config, bool hugeSd, Metric[] metrics)
             => CreateSummary<MockBenchmarkClass>(config, hugeSd, metrics);
 

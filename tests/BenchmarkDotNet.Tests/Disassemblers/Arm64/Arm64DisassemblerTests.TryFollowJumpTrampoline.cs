@@ -93,7 +93,6 @@ public partial class Arm64DisassemblerTests
         target.Should().Be(ExpectedResultAddress);
     }
 
-
     [Fact]
     public void TryFollowJumpTrampoline_StubPrecode_WithoutDmbIshLd()
     {
@@ -215,7 +214,6 @@ public partial class Arm64DisassemblerTests
         // Assert
         result.Should().BeFalse();
     }
-
 
     [Fact]
     public void TryFollowJumpTrampoline_NonStubHead_ShouldReturnFalse()

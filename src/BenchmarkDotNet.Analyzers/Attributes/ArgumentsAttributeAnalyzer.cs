@@ -475,7 +475,6 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
         }
     }
 
-
     // The element type the fixer retypes the source to, carried on the diagnostic so the fix does not have to
     // work it out a second time from a different starting point.
     internal const string ElementTypeKey = "ElementType";

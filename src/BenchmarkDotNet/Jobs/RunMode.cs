@@ -64,7 +64,6 @@ namespace BenchmarkDotNet.Jobs
             IterationCount = 500,
         }.Freeze();
 
-
         public RunMode() : this("") { }
 
         private RunMode(string id) : base(id) { }

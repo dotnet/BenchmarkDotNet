@@ -254,7 +254,6 @@ public sealed class Arm64Asm : Asm
             writer.WriteEndObject();
         }
     }
-
 }
 
 public sealed class MonoCode : SourceCode
