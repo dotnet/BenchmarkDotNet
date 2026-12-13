@@ -40,7 +40,8 @@ namespace BenchmarkDotNet.Analysers
         /// <param name="upperOutliers">All upper outliers</param>
         /// <param name="cultureInfo">CultureInfo</param>
         /// <returns>The message</returns>
-        [PublicAPI, Pure]
+        [PublicAPI]
+        [Pure]
         public static string GetMessage(double[] actualOutliers, double[] allOutliers, double[] lowerOutliers, double[] upperOutliers, CultureInfo cultureInfo)
         {
             if (allOutliers.Length == 0)
