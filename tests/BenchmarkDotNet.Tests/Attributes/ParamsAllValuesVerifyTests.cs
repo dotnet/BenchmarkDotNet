@@ -56,7 +56,9 @@ namespace BenchmarkDotNet.Tests.Attributes
 
         public enum TestEnum
         {
-            A = 1, B, C
+            A = 1,
+            B,
+            C
         }
 
         [Flags]
