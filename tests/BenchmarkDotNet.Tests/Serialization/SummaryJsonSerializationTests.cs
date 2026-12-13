@@ -32,10 +32,10 @@ public class SummarySerializationTests
         // Arrange
         var data = new Dictionary<string, object>
         {
-            { "Statistic1", float.NaN},
+            { "Statistic1", float.NaN },
             { "Statistic2", float.NegativeInfinity },
             { "Statistic3", float.PositiveInfinity },
-            { "Statistic4", double.NaN},
+            { "Statistic4", double.NaN },
             { "Statistic5", double.NegativeInfinity },
             { "Statistic6", double.PositiveInfinity }
         };

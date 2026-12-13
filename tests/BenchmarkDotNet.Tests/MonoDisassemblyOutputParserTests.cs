@@ -222,11 +222,11 @@ operable program or batch file.
                                 SourceCodes = input
                                     .Split('\r', '\n')
                                     .Where(line => !string.IsNullOrWhiteSpace(line))
-                                    .Select(line => new MonoCode{ Text = line })
-                                    .ToArray()
-                            }
-                        ]
-                    }
+                                    .Select(line => new MonoCode { Text = line })
+                                    .ToArray(),
+                            },
+                        ],
+                    },
                 ],
                 Errors =
                 [

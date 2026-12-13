@@ -18,12 +18,12 @@ public class JobIdTests
 
     public static TheoryData<string, Job> GetTheoryData() => new()
     {
-        {"InProcess", Job.InProcess },
+        { "InProcess", Job.InProcess },
 
         // If baseJob don't have id. Set "InProcess".
-        {"InProcess", InProcessAttribute.GetJob(Job.Default, InProcessToolchainType.Auto, true) },
+        { "InProcess", InProcessAttribute.GetJob(Job.Default, InProcessToolchainType.Auto, true) },
 
         // If baseJob has exisiting id, it should not be overwritten.
-        {"Dry", InProcessAttribute.GetJob(Job.Dry, InProcessToolchainType.Auto, true) },
+        { "Dry", InProcessAttribute.GetJob(Job.Dry, InProcessToolchainType.Auto, true) },
     };
 }
