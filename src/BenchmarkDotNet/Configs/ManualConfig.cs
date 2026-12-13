@@ -18,7 +18,7 @@ namespace BenchmarkDotNet.Configs
 {
     public class ManualConfig : IConfig
     {
-        private readonly static Conclusion[] emptyConclusion = [];
+        private static readonly Conclusion[] emptyConclusion = [];
 
         private readonly List<IColumnProvider> columnProviders = [];
         private readonly List<IExporter> exporters = [];

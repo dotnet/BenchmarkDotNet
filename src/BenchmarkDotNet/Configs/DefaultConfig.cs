@@ -22,7 +22,7 @@ namespace BenchmarkDotNet.Configs
 
         public static readonly IConfig Default = new DefaultConfig();
 
-        private readonly static Conclusion[] emptyConclusion = [];
+        private static readonly Conclusion[] emptyConclusion = [];
 
         private static IConfig? customDefaultConfig = null;
 
