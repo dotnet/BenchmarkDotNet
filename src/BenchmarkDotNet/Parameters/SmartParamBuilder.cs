@@ -182,7 +182,12 @@ namespace BenchmarkDotNet.Parameters
             }
         }
 
-        private enum ElementReading { SingleValue, ArgumentArray, ArgumentTuple }
+        private enum ElementReading
+        {
+            SingleValue,
+            ArgumentArray,
+            ArgumentTuple
+        }
 
         // Whether a source declared to yield this element can feed these parameters, and if so how a row is read.
         //

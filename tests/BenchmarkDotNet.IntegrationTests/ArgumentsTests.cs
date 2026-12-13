@@ -956,7 +956,14 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public enum Action
             {
-                It, Is, A, Duplicate, Of, System, Dot, Action
+                It,
+                Is,
+                A,
+                Duplicate,
+                Of,
+                System,
+                Dot,
+                Action
             }
 
             [Benchmark]
@@ -1015,7 +1022,8 @@ namespace BenchmarkDotNet.IntegrationTests
             [Flags]
             public enum SomeEnum : long
             {
-                First = 0, Last = 1
+                First = 0,
+                Last = 1
             }
 
             [Benchmark]

@@ -567,7 +567,11 @@ namespace BenchmarkDotNet.Tests
             Assert.Contains("Green", benchmark.DisplayInfo);
         }
 
-        public enum Colour { Red = 1, Green = 2 }
+        public enum Colour
+        {
+            Red = 1,
+            Green = 2
+        }
 
         public class MismatchedEnumSource
         {
