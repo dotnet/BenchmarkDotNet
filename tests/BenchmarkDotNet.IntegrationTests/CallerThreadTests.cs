@@ -98,7 +98,7 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
         public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken)
         {
             tracker.Record("Exporter.ExportAsync");
-            return new();
+            return default;
         }
     }
 
@@ -135,7 +135,7 @@ public class CallerThreadTests(ITestOutputHelper output) : BenchmarkTestExecutor
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken)
         {
             tracker.Record($"Diagnoser.HandleAsync({signal})");
-            return new();
+            return default;
         }
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)

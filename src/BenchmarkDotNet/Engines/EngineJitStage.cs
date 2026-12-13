@@ -225,7 +225,7 @@ internal sealed class EngineJitStage : EngineStage
     }
 
     private IterationData GetOverheadIterationData(long invokeCount)
-        => new(IterationMode.Overhead, IterationStage.Jitting, iterationIndex, invokeCount, 1, () => new(), () => new(), parameters.OverheadActionNoUnroll);
+        => new(IterationMode.Overhead, IterationStage.Jitting, iterationIndex, invokeCount, 1, () => default, () => default, parameters.OverheadActionNoUnroll);
 
     private IterationData GetWorkloadIterationData(long invokeCount)
         => new(IterationMode.Workload, IterationStage.Jitting, iterationIndex, invokeCount, 1, parameters.IterationSetupAction, parameters.IterationCleanupAction, parameters.WorkloadActionNoUnroll);

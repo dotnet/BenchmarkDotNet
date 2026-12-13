@@ -33,5 +33,5 @@ public sealed class NoAcknowledgementConsoleHost : IHost
     public async ValueTask SendSignalAsync(HostSignal hostSignal)
         => WriteLine(Engine.Signals.ToMessage(hostSignal));
 
-    public ValueTask Yield() => new();
+    public ValueTask Yield() => default;
 }

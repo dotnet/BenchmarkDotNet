@@ -405,7 +405,7 @@ namespace BenchmarkDotNet.Tests.Validators
 
             public readonly struct SpanEnumerable
             {
-                public SpanEnumerator GetAsyncEnumerator(CancellationToken cancellationToken = default) => new();
+                public SpanEnumerator GetAsyncEnumerator(CancellationToken cancellationToken = default) => default;
             }
 
             public struct SpanEnumerator

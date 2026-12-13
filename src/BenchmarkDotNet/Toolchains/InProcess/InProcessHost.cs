@@ -76,7 +76,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
         public ValueTask SendSignalAsync(HostSignal hostSignal)
             => diagnoser.HandleAsync(hostSignal, diagnoserActionParameters!, CancellationToken);
 
-        public ValueTask Yield() => new();
+        public ValueTask Yield() => default;
 
         // Keep in sync with Broker.
         internal void HandleInProcessDiagnoserResults(BenchmarkCase benchmarkCase, CompositeInProcessDiagnoser compositeInProcessDiagnoser)

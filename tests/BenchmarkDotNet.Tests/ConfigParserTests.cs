@@ -145,7 +145,7 @@ namespace BenchmarkDotNet.Tests
 
         public class CustomExporter : ExporterBase
         {
-            public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken) => new();
+            public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken) => default;
         }
 
         public class NotAnExporter { }
@@ -154,7 +154,7 @@ namespace BenchmarkDotNet.Tests
         {
             public ExporterWithoutParameterlessCtor(int _) { }
 
-            public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken) => new();
+            public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken) => default;
         }
 
         [Fact]

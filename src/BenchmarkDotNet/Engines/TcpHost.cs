@@ -96,5 +96,5 @@ internal sealed class TcpHost : IHost
         }
     }
 
-    public ValueTask Yield() => new();
+    public ValueTask Yield() => default;
 }

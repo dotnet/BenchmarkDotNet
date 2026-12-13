@@ -35,7 +35,7 @@ public sealed class BenchmarkActionVoid : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         callback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -80,7 +80,7 @@ public unsafe class BenchmarkActionVoidPointer : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         callback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -128,7 +128,7 @@ public class BenchmarkActionByRef<T> : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         callback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -176,7 +176,7 @@ public class BenchmarkActionByRefReadonly<T> : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         callback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -222,7 +222,7 @@ public class BenchmarkAction<T> : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         callback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -731,7 +731,7 @@ public sealed class BenchmarkActionBlockingTask : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         blockingCallback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -781,7 +781,7 @@ public sealed class BenchmarkActionBlockingTask<T> : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         blockingCallback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -831,7 +831,7 @@ public sealed class BenchmarkActionBlockingValueTask : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         blockingCallback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)
@@ -881,7 +881,7 @@ public sealed class BenchmarkActionBlockingValueTask<T> : BenchmarkActionBase
     private ValueTask InvokeOnce()
     {
         blockingCallback();
-        return new();
+        return default;
     }
 
     private ValueTask<ClockSpan> WorkloadActionUnroll(long invokeCount, IClock clock)

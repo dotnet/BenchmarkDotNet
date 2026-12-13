@@ -328,7 +328,7 @@ public class OpenMetricsExporter : ExporterBase
 
         public override int GetHashCode()
         {
-            var hash = new HashCode();
+            HashCode hash = default;
             hash.Add(Name);
             hash.Add(value);
 

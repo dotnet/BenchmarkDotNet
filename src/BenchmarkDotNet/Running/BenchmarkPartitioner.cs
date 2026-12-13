@@ -54,7 +54,7 @@ namespace BenchmarkDotNet.Running
 
             public int GetHashCode(BenchmarkCase obj)
             {
-                var hashCode = new HashCode();
+                HashCode hashCode = default;
                 hashCode.Add(obj.GetToolchain());
                 hashCode.Add(obj.Descriptor.Type.Assembly.Location);
                 hashCode.Add(obj.Descriptor.WorkloadMethod.GetCustomAttributes(false).OfType<STAThreadAttribute>().Any());

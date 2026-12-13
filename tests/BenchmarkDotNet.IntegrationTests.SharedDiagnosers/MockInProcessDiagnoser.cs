@@ -31,7 +31,7 @@ public abstract class BaseMockInProcessDiagnoser(RunMode runMode) : IInProcessDi
 
     public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode;
 
-    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
     public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
 
@@ -88,7 +88,7 @@ public sealed class MockInProcessDiagnoserHandler : IInProcessDiagnoserHandler
         {
             _result = $"{Interlocked.Increment(ref s_order)} {_result}";
         }
-        return new();
+        return default;
     }
 
     public string SerializeResults() => _result;
