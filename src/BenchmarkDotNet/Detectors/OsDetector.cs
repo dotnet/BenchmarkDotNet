@@ -98,7 +98,6 @@ public class OsDetector
     /// On Windows, this method returns UBR (Update Build Revision) based on Registry.
     /// Returns null if the value is not available
     /// </summary>
-    /// <returns></returns>
     private static int? GetWindowsUbr()
     {
         if (IsWindows())
