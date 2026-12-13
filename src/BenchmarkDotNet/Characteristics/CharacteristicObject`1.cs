@@ -20,6 +20,7 @@ namespace BenchmarkDotNet.Characteristics
             {
                 result.Apply(other);
             }
+
             return (T) result;
         }
 

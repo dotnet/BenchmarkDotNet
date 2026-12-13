@@ -40,6 +40,7 @@ public abstract class BenchmarkActionBase : IBenchmarkAction
         {
             return instance == null ? OverheadStatic : OverheadInstance;
         }
+
         return method.IsStatic
             ? method.CreateDelegate<Action>()
             : method.CreateDelegate<Action>(instance);

@@ -20,6 +20,7 @@ internal sealed class LegacyMonoExecutor(LegacyMonoSettings settings) : Executor
         {
             start.EnvironmentVariables["MONO_PATH"] = settings.MonoBclPath.FullName;
         }
+
         return start;
     }
 

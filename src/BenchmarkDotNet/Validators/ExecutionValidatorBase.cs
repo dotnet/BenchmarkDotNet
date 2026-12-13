@@ -56,6 +56,7 @@ public abstract class ExecutionValidatorBase : IValidator
                     errors.Add(new ValidationError(TreatsWarningsAsErrors, $"[{GetAttributeName(typeof(T))}] for '{benchmark.DisplayInfo}' returned null", benchmark));
                     return false;
                 }
+
                 await DynamicAwaitHelper.AwaitResult(result, awaitableInfo).ConfigureAwait(false);
             }
         }
@@ -91,8 +92,10 @@ public abstract class ExecutionValidatorBase : IValidator
                 args = null;
                 return false;
             }
+
             argsList.Add(param.Value);
         }
+
         try
         {
             Toolchains.InProcess.NoEmit.InProcessNoEmitRunner.FillMembers(benchmarkTypeInstance, benchmark, cancellationToken);
@@ -103,6 +106,7 @@ public abstract class ExecutionValidatorBase : IValidator
             args = null;
             return false;
         }
+
         args = argsList.Count > 0 ? [.. argsList] : null;
         return true;
     }

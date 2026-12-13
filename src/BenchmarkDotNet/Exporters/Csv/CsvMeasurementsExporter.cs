@@ -52,6 +52,7 @@ namespace BenchmarkDotNet.Exporters.Csv
                             await writer.WriteAsync(realSeparator, cancellationToken).ConfigureAwait(false);
                         }
                     }
+
                     await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
                 }
             }

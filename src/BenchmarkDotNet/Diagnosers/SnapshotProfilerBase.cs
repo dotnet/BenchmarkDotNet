@@ -64,6 +64,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
                 Stop(logger);
                 break;
         }
+
         return default;
     }
 
@@ -109,6 +110,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             logger.WriteLineError(ex.ToString());
             return;
         }
+
         // Following exceptions are expected to be thrown.
         // https://github.com/JetBrains/profiler-self-api/blob/02f8410d26c184cb50ddaead6fcce89d7f34517c/JetBrains.Profiler.SelfApi/src/Impl/PrerequisiteBase.cs#L188-L202
         catch (Exception ex)

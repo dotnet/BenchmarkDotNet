@@ -96,11 +96,13 @@ namespace BenchmarkDotNet.Order
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByParams);
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByMethod);
             }
+
             if (hasDescriptorBaselines)
             {
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByParams);
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByJob);
             }
+
             if (hasJobBaselines && hasDescriptorBaselines)
             {
                 implicitRules.Remove(BenchmarkLogicalGroupRule.ByMethod);
@@ -202,6 +204,7 @@ namespace BenchmarkDotNet.Order
                     if (compare != 0)
                         return compare;
                 }
+
                 return string.CompareOrdinal(x.DisplayInfo, y.DisplayInfo);
             }
         }

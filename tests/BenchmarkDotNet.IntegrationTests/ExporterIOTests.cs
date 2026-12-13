@@ -56,6 +56,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     await exporter.ExportAsync(mockSummary, NullLogger.Instance, CancellationToken.None);
                     Assert.Equal(2, exporter.ExportCount);
                 }
+
                 var savedFiles = Directory.EnumerateFiles(Path.GetDirectoryName(filePath)!, Path.GetFileNameWithoutExtension(filePath) + "*");
                 Assert.Equal(2, savedFiles.Count());
             }

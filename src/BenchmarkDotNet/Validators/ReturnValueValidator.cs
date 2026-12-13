@@ -31,10 +31,12 @@ namespace BenchmarkDotNet.Validators
                         {
                             continue;
                         }
+
                         if (!TryFillParamsAndGetArgs(benchmark, benchmarkTypeInstance, errors, out var args, cancellationToken))
                         {
                             continue;
                         }
+
                         if (await TryToCallSetupOrCleanup<GlobalSetupAttribute>(benchmark, benchmarkTypeInstance, benchmark.Descriptor.GlobalSetupMethod, errors, cancellationToken).ConfigureAwait())
                         {
                             if (await TryToCallSetupOrCleanup<IterationSetupAttribute>(benchmark, benchmarkTypeInstance, benchmark.Descriptor.IterationSetupMethod, errors, cancellationToken).ConfigureAwait())
@@ -44,8 +46,10 @@ namespace BenchmarkDotNet.Validators
                                 {
                                     results.Add((benchmark, result));
                                 }
+
                                 await TryToCallSetupOrCleanup<IterationCleanupAttribute>(benchmark, benchmarkTypeInstance, benchmark.Descriptor.IterationCleanupMethod, errors, cancellationToken).ConfigureAwait();
                             }
+
                             await TryToCallSetupOrCleanup<GlobalCleanupAttribute>(benchmark, benchmarkTypeInstance, benchmark.Descriptor.GlobalCleanupMethod, errors, cancellationToken).ConfigureAwait();
                         }
                     }
@@ -78,6 +82,7 @@ namespace BenchmarkDotNet.Validators
                     errors.Add(new ValidationError(false, $"Benchmark '{benchmark.DisplayInfo}' returns by-ref-like value, skipping return value validation.", benchmark));
                     return default;
                 }
+
                 if (workloadMethod.ReturnType.IsAwaitable(out var awaitableInfo))
                 {
                     var result = workloadMethod.Invoke(benchmarkTypeInstance, args);
@@ -86,6 +91,7 @@ namespace BenchmarkDotNet.Validators
                         errors.Add(new ValidationError(TreatsWarningsAsErrors, $"Awaitable benchmark '{benchmark.DisplayInfo}' returned null", benchmark));
                         return default;
                     }
+
                     return await DynamicAwaitHelper.AwaitResult(result, awaitableInfo).ConfigureAwait(false);
                 }
                 else if (workloadMethod.ReturnType.IsAsyncEnumerable(out var asyncEnumerableInfo))
@@ -95,18 +101,21 @@ namespace BenchmarkDotNet.Validators
                         errors.Add(new ValidationError(false, $"Async enumerable benchmark '{benchmark.DisplayInfo}' yields by-ref-like elements, skipping return value validation.", benchmark));
                         return default;
                     }
+
                     var result = workloadMethod.Invoke(benchmarkTypeInstance, args);
                     if (result is null)
                     {
                         errors.Add(new ValidationError(TreatsWarningsAsErrors, $"Async enumerable benchmark '{benchmark.DisplayInfo}' returned null", benchmark));
                         return default;
                     }
+
                     List<object?> items = [];
                     // Mirrors real benchmark execution.
                     await foreach (var item in DynamicAwaitHelper.EnumerateBenchmarkAsync(result, asyncEnumerableInfo).ConfigureAwait(false))
                     {
                         items.Add(item);
                     }
+
                     return (true, items);
                 }
                 else

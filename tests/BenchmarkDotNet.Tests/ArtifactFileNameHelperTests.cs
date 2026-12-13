@@ -64,6 +64,7 @@ namespace System.Buffers.Tests
             {
                 ret = item;
             }
+
             return ret;
         }
 

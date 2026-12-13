@@ -232,6 +232,7 @@ namespace BenchmarkDotNet.Running
 
                 parameters.Add(new ParameterValues(definition, SmartParamBuilder.CreateForParams(definition, read.source, read.values, declarationErrors)));
             }
+
             parameters.AddRange(GetValues<ParamsAllValuesAttribute>((_, definition) =>
                 GetValidValues(GetAllValidValues(definition.ParameterType), definition, "[ParamsAllValues]", declarationErrors)));
 
@@ -253,6 +254,7 @@ namespace BenchmarkDotNet.Running
                         expanded.Add(new ParameterInstances([.. instances.Items, new(parameter.Definition, value, summaryStyle)]));
                     }
                 }
+
                 (cases, expanded) = (expanded, cases);
             }
 
@@ -450,6 +452,7 @@ namespace BenchmarkDotNet.Running
                 {
                     items.Add(item);
                 }
+
                 return [.. items];
             }
 

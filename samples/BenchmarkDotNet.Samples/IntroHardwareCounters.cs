@@ -39,6 +39,7 @@ namespace BenchmarkDotNet.Samples
                 int t = (data[i] - 128) >> 31;
                 sum += ~t & data[i];
             }
+
             return sum;
         }
 

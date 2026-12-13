@@ -86,6 +86,7 @@ namespace BenchmarkDotNet.Diagnosers
                     AppDomain.CurrentDomain.FirstChanceException -= OnFirstChanceException;
                     break;
             }
+
             return default;
         }
 

@@ -84,6 +84,7 @@ public class SynchronizationContextCaptureTests
         {
             drained.Add(error);
         }
+
         return drained;
     }
 

@@ -575,6 +575,7 @@ namespace BenchmarkDotNet.ConsoleArguments
             {
                 yield return Attributes.InProcessAttribute.GetJob(baseJob, Attributes.InProcessToolchainType.Auto, true);
             }
+
             // --cli, --packages and --freshPackages configure a toolchain without selecting one, so with no --runtimes or --corerun to
             // attach them to they are ignored. Creating a job for the host runtime instead would either add a run
             // nobody asked for or override the one the benchmark declares.

@@ -26,6 +26,7 @@ namespace BenchmarkDotNet.Validators
                 {
                     referencedAssemblies = [];
                 }
+
                 foreach (var referencedAssemblyName in referencedAssemblies)
                 {
                     var referencedAssembly = Assembly.Load(referencedAssemblyName);

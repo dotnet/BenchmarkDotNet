@@ -344,6 +344,7 @@ namespace BenchmarkDotNet.Extensions
                 info = null;
                 return false;
             }
+
             var awaiterType = getAwaiterMethod.ReturnType;
             var getResultMethod = awaiterType
                 .GetMethods(BindingFlags.Public | BindingFlags.Instance)
@@ -356,6 +357,7 @@ namespace BenchmarkDotNet.Extensions
                 info = null;
                 return false;
             }
+
             info = new AwaitableInfo(awaiterType, getAwaiterMethod, getResultMethod, isCompletedProperty, getResultMethod.ReturnType);
             return true;
         }
@@ -392,6 +394,7 @@ namespace BenchmarkDotNet.Extensions
                         IsInterfaceDispatch: type.IsInterface);
                     return true;
                 }
+
                 // A public pattern `GetAsyncEnumerator` was found but its return type doesn't satisfy
                 // the await-foreach enumerator pattern. Roslyn commits to the pattern method once it's
                 // found and reports an error rather than silently falling back to `IAsyncEnumerable<T>`,
@@ -399,6 +402,7 @@ namespace BenchmarkDotNet.Extensions
                 info = null;
                 return false;
             }
+
             // 2. Fallback: no pattern method on the source — bind via the `IAsyncEnumerable<T>` interface
             //    if the source implements it (typically an explicit interface implementation).
             foreach (var iface in type.GetInterfaces())
@@ -409,6 +413,7 @@ namespace BenchmarkDotNet.Extensions
                     return true;
                 }
             }
+
             info = null;
             return false;
         }
@@ -444,6 +449,7 @@ namespace BenchmarkDotNet.Extensions
                 elementType = type.GetGenericArguments()[0];
                 return true;
             }
+
             foreach (var iface in type.GetInterfaces())
             {
                 if (iface.IsGenericType && iface.GetGenericTypeDefinition() == typeof(IAsyncEnumerable<>))
@@ -452,6 +458,7 @@ namespace BenchmarkDotNet.Extensions
                     return true;
                 }
             }
+
             elementType = null;
             return false;
         }
@@ -473,6 +480,7 @@ namespace BenchmarkDotNet.Extensions
                 if (iface.IsGenericType && iface.GetGenericTypeDefinition() == interfaceDefinition)
                     found.Add(iface);
             }
+
             return found.Count;
         }
 
@@ -493,6 +501,7 @@ namespace BenchmarkDotNet.Extensions
                     }
                 }
             }
+
             elementType = null;
             return false;
         }
@@ -544,6 +553,7 @@ namespace BenchmarkDotNet.Extensions
                 if (found is null || found.DeclaringType!.IsAssignableFrom(member.DeclaringType))
                     found = member;
             }
+
             return found;
         }
 

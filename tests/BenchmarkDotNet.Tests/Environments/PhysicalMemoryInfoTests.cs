@@ -291,6 +291,7 @@ namespace BenchmarkDotNet.Tests.Environments
                 BinaryPrimitives.WriteUInt32LittleEndian(formatted.AsSpan(0x54), extendedSpeed);
                 BinaryPrimitives.WriteUInt32LittleEndian(formatted.AsSpan(0x58), extendedConfiguredSpeed);
             }
+
             return WithStrings(formatted, strings ?? []);
         }
 
@@ -303,6 +304,7 @@ namespace BenchmarkDotNet.Tests.Environments
                 bytes.AddRange(System.Text.Encoding.ASCII.GetBytes(s));
                 bytes.Add(0);
             }
+
             if (strings.Length == 0)
                 bytes.Add(0);
             bytes.Add(0);

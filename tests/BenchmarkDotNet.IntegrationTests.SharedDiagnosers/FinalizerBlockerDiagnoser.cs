@@ -101,6 +101,7 @@ public sealed class FinalizerBlockerDiagnoserHandler : IInProcessDiagnoserHandle
                 Stop();
                 break;
         }
+
         return default;
     }
 

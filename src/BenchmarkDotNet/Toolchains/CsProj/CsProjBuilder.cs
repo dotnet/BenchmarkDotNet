@@ -455,6 +455,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 {
                     reason = buildResult.ErrorMessage;
                 }
+
                 logger.WriteLineWarning($"Failed to gather assembly references, reason:{Environment.NewLine}{reason}");
 
                 // With kept files a props file from a previous run would otherwise be imported by the real build.

@@ -426,6 +426,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     await callback();
                 }
+
                 return startedClock.GetElapsed();
             }
 

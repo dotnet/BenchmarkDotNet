@@ -151,6 +151,7 @@ namespace BenchmarkDotNet.Extensions
                 {
                     KillProcessUnix(childId, timeout);
                 }
+
                 KillProcessUnix(process.Id, timeout);
             }
         }
@@ -205,6 +206,7 @@ namespace BenchmarkDotNet.Extensions
                 processOutputReader.BeginRead();
                 process.WaitForExit((int) timeout.TotalMilliseconds);
             }
+
             return (process.HasExited ? process.ExitCode : -1, processOutputReader.GetOutputText());
         }
 
@@ -276,6 +278,7 @@ namespace BenchmarkDotNet.Extensions
                     // Callers use AsyncProcessOutputReader, so it's not really necessary anyway.
                     return;
                 }
+
                 throw;
             }
 

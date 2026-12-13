@@ -163,6 +163,7 @@ public sealed class WeaveAssemblyTask : Microsoft.Build.Utilities.Task
                 Log.LogWarning($"Assembly weaving failed. Benchmark methods found requiring NoInlining: {benchmarkMethodsImplAdjusted}. Error:{Environment.NewLine}{e}");
             }
         }
+
         return !Log.HasLoggedErrors;
     }
 
@@ -219,6 +220,7 @@ public sealed class WeaveAssemblyTask : Microsoft.Build.Utilities.Task
                 return true;
             }
         }
+
         return false;
     }
 }

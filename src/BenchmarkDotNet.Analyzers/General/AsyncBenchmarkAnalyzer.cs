@@ -81,6 +81,7 @@ public class AsyncBenchmarkAnalyzer : DiagnosticAnalyzer
                             break;
                         }
                     }
+
                     if (hasBenchmarkAttribute)
                         break;
                 }

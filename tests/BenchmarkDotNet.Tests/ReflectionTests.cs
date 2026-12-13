@@ -241,6 +241,7 @@ namespace BenchmarkDotNet.Tests
             public static explicit operator StackOnlyStruct<T>(WithExplicitCastToStackOnlyStruct<T> instance)
                 => new StackOnlyStruct<T> { Span = instance.Array };
         }
+
         // The declared-type and cross-kind assertions below all fail without their part of the lookup. The
         // same-kind most-derived ones cannot: reflection is documented as returning members in no particular
         // order, but every runtime tested yields the derived member first, so a first match passes here too.

@@ -176,6 +176,7 @@ internal static class AnalyzerHelper
         {
             return false;
         }
+
         for (ITypeSymbol? current = type; current != null; current = current.BaseType)
         {
             if (SymbolEqualityComparer.Default.Equals(current, baseType))
@@ -183,6 +184,7 @@ internal static class AnalyzerHelper
                 return true;
             }
         }
+
         return false;
     }
 
@@ -315,6 +317,7 @@ internal static class AnalyzerHelper
                 return argumentList.Arguments[nameIndex].Expression.GetLocation();
             }
         }
+
         return attributeData.GetLocation();
     }
 
@@ -405,6 +408,7 @@ internal static class AnalyzerHelper
         {
             return true;
         }
+
         return isEnum && conversion.IsExplicit;
     }
 
@@ -432,6 +436,7 @@ internal static class AnalyzerHelper
             {
                 return maybeArrayExpression;
             }
+
             Debug.Assert(index < arrayCreationExpressionSyntax.Initializer.Expressions.Count);
             return arrayCreationExpressionSyntax.Initializer.Expressions[index];
         }

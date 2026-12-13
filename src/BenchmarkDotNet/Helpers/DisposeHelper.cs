@@ -19,6 +19,7 @@ internal static class DisposeHelper
                 exceptions.Add(ex);
             }
         }
+
         switch (exceptions)
         {
             case [var exception]:

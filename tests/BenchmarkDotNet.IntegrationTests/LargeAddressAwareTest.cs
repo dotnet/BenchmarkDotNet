@@ -53,6 +53,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 ++jobCount;
                 config.AddJob(Job.Dry.WithRuntime(ClrRuntime.Net472).WithPlatform(Platform.X86).WithGcServer(false).WithLargeAddressAware().WithId("X86"));
             }
+
             config.AddColumnProvider(DefaultColumnProviders.Instance)
                   .AddLogger(new OutputLogger(output));
 

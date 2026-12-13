@@ -103,6 +103,7 @@ namespace BenchmarkDotNet.Diagnosers
                         clrMdArgs.TypeName = runnableType.FullName!;
                         clrMdArgs.TypeHandle = runnableType.TypeHandle.Value;
                     }
+
                     results.Add(benchmark, ClrMdDisassembler.AttachAndDisassemble(clrMdArgs));
                     break;
                 case HostSignal.SeparateLogic when ShouldUseMonoDisassembler(benchmark):
@@ -199,14 +200,17 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 yield return new GithubMarkdownDisassemblyExporter(results, config);
             }
+
             if (config.ExportHtml)
             {
                 yield return new HtmlDisassemblyExporter(results, config);
             }
+
             if (config.ExportCombinedDisassemblyReport)
             {
                 yield return new CombinedDisassemblyExporter(results, config);
             }
+
             if (config.ExportDiff)
             {
                 yield return new GithubMarkdownDiffDisassemblyExporter(results, config);

@@ -19,6 +19,7 @@ namespace BenchmarkDotNet.Diagnosers
 
                 return speedscopeFileName;
             }
+
             // Below comment come from https://github.com/dotnet/diagnostics/blob/2c23d3265dd8f642a8d6cf4bb8a135a5ff8b00c2/src/Tools/dotnet-trace/TraceFileFormatConverter.cs#L42
             // TODO: On a broken/truncated trace, the exception we get from TraceEvent is a plain System.Exception type because it gets caught and rethrown inside TraceEvent.
             // We should probably modify TraceEvent to throw a better exception.

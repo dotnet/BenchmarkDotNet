@@ -89,6 +89,7 @@ internal static class BenchmarkActionFactory
                     targetMethod,
                     unrollFactor);
             }
+
             if (resultType.IsGenericType && resultType.GetGenericTypeDefinition() == typeof(ConfiguredCancelableAsyncEnumerable<>))
             {
                 return Create(
@@ -97,6 +98,7 @@ internal static class BenchmarkActionFactory
                     targetMethod,
                     unrollFactor);
             }
+
             throw new NotSupportedException(
                 $"Default {nameof(BenchmarkActionFactory)} does not support custom async enumerables besides IAsyncEnumerable<T> and ConfiguredCancelableAsyncEnumerable<T>");
         }

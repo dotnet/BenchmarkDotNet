@@ -123,6 +123,7 @@ public sealed class IntelAsm : Asm
             {
                 writer.WriteBase64String(BytesKey, codeWriter.Bytes.ToArray());
             }
+
             writer.WriteEndObject();
         }
 
@@ -251,6 +252,7 @@ public sealed class Arm64Asm : Asm
                 writer.WriteNumber(Arm64AddressKey, instruction.Address);
                 writer.WriteBase64String(Arm64BytesKey, instruction.Bytes);
             }
+
             writer.WriteEndObject();
         }
     }
