@@ -18,7 +18,7 @@ namespace BenchmarkDotNet.Disassemblers
                 disassembler.EnableInstructionDetails = true;
                 disassembler.DisassembleSyntax = Map(syntax);
 
-                Arm64RegisterValueAccumulator accumulator = new();
+                Arm64RegisterValueAccumulator accumulator = default;
                 accumulator.Init(state.Runtime);
 
                 Arm64Instruction[] instructions = disassembler.Disassemble(code, (long) startAddress);

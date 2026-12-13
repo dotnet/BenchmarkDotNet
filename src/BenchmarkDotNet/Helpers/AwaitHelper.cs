@@ -35,7 +35,7 @@ public static class AwaitHelper
             awaiter.UnsafeOnCompleted(awaiterCallback);
 
             // The fastest way to wait for completion is to spin a bit before waiting on the event. This is the same logic that Task.GetAwaiter().GetResult() uses.
-            var spinner = new SpinWait();
+            SpinWait spinner = default;
             while (!resetEvent.IsSet)
             {
                 if (spinner.NextSpinWillYield)

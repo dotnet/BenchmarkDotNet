@@ -17,7 +17,7 @@ public partial class Arm64DisassemblerTests
         Arm64RegisterId registerId = Arm64RegisterId.ARM64_REG_X0,
         Arm64RegisterValueAccumulator.State state = Arm64RegisterValueAccumulator.State.ExpectingMovk)
     {
-        var valueAccumulator = new Arm64RegisterValueAccumulator();
+        Arm64RegisterValueAccumulator valueAccumulator = default;
         valueAccumulator.Init(clrRuntime);
         valueAccumulator.Reset(state: state, registerId: registerId, value: initialValue);
 

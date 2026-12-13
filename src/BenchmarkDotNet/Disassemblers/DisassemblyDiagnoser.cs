@@ -285,7 +285,7 @@ namespace BenchmarkDotNet.Diagnosers
         {
             if (signal != BenchmarkSignal.AfterEngine)
             {
-                return new();
+                return default;
             }
 
             var clrMdArgs = _clrMdArgs;
@@ -293,7 +293,7 @@ namespace BenchmarkDotNet.Diagnosers
             clrMdArgs.TypeName = args.BenchmarkInstance.GetType().FullName!;
             clrMdArgs.TypeHandle = args.BenchmarkInstance.GetType().TypeHandle.Value;
             _result = DisassemblyDiagnoser.GetClrMdDisassembler().AttachAndDisassemble(clrMdArgs);
-            return new();
+            return default;
         }
 
         string IInProcessDiagnoserHandler.SerializeResults()

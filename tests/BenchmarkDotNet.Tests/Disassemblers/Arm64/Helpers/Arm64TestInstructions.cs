@@ -37,7 +37,7 @@ internal static class Arm64TestInstructions
 
     public static Arm64Instruction Ldr(Arm64RegisterX destination, Arm64RegisterX baseRegister, Arm64RegisterX indexRegister)
     {
-        var dummyMemoryExtend = new Arm64MemoryExtend();  // Use dummy IArm64MemoryExtend. Because it's not used.
+        Arm64MemoryExtend dummyMemoryExtend = default;  // Use dummy IArm64MemoryExtend. Because it's not used.
         var memoryAccessor = new Arm64RegisterXExtendMemoryAccessor(baseRegister, indexRegister, dummyMemoryExtend);
         return Arm64InstructionFactory.LDR(destination, memoryAccessor).ToCapstoneArm64Instruction();
     }

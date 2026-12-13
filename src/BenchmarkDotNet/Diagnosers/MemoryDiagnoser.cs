@@ -28,7 +28,7 @@ namespace BenchmarkDotNet.Diagnosers
         public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters) => AsyncEnumerable.Empty<ValidationError>();
 
         // the action takes places in other process, and the values are gathered by Engine
-        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {

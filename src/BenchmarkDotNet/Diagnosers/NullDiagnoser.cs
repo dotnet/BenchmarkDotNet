@@ -19,7 +19,7 @@ internal sealed class NullDiagnoser : IDiagnoser
     public IEnumerable<IAnalyser> Analysers => [];
     public void DisplayResults(ILogger logger) { }
     public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.None;
-    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
     public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
     public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters) => AsyncEnumerable.Empty<ValidationError>();
 }

@@ -72,7 +72,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 Start(parameters);
             else if (signal == HostSignal.AfterProcessExit)
                 Stop(parameters);
-            return new();
+            return default;
         }
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)

@@ -348,13 +348,13 @@ namespace BenchmarkDotNet.Tests.Engine
             return new()
             {
                 WorkloadMethods = [],
-                GlobalSetupAction = () => new(),
-                GlobalCleanupAction = () => new(),
+                GlobalSetupAction = () => default,
+                GlobalCleanupAction = () => default,
                 Host = host,
                 OverheadActionUnroll = emptyAction,
                 OverheadActionNoUnroll = emptyAction,
-                IterationCleanupAction = () => new(),
-                IterationSetupAction = () => new(),
+                IterationCleanupAction = () => default,
+                IterationSetupAction = () => default,
                 WorkloadActionUnroll = emptyAction,
                 WorkloadActionNoUnroll = emptyAction,
                 TargetJob = job,

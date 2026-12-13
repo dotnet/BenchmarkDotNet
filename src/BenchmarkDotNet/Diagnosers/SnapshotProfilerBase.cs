@@ -47,7 +47,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
         if (!IsSupported(runtime))
         {
             logger.WriteLineError($"Runtime '{runtime}' is not supported by dotMemory");
-            return new();
+            return default;
         }
 
         switch (signal)
@@ -65,7 +65,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
                 Stop(logger);
                 break;
         }
-        return new();
+        return default;
     }
 
     public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)

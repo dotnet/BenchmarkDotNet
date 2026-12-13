@@ -85,7 +85,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken)
             {
                 ExportCalled = true;
-                return new();
+                return default;
             }
         }
     }

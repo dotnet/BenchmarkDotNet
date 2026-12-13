@@ -426,7 +426,7 @@ namespace BenchmarkDotNet.IntegrationTests
         public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken)
         {
             exported = true;
-            return new();
+            return default;
         }
     }
 

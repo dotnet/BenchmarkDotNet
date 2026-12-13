@@ -34,7 +34,7 @@ namespace BenchmarkDotNet.Diagnosers
         public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.ExtraIteration;
 
         [MethodImpl(CodeGenHelper.AggressiveOptimizationOption)]
-        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
@@ -86,7 +86,7 @@ namespace BenchmarkDotNet.Diagnosers
                     AppDomain.CurrentDomain.FirstChanceException -= OnFirstChanceException;
                     break;
             }
-            return new();
+            return default;
         }
 
         void IInProcessDiagnoserHandler.Initialize(string? serializedConfig) { }

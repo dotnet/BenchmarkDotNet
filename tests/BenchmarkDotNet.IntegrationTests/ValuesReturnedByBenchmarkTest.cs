@@ -25,7 +25,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
 #if NETFRAMEWORK
             [Benchmark]
-            public System.Windows.Point? TypeFromCustomFrameworkAssembly() => new System.Windows.Point();
+            public System.Windows.Point? TypeFromCustomFrameworkAssembly() => default(System.Windows.Point);
 
             [Benchmark]
             public Diagnostics.Windows.InliningDiagnoser TypeFromCustomDependency() => new Diagnostics.Windows.InliningDiagnoser();
@@ -50,7 +50,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public DateTime ReturnNonDefaultValueForValueType() => DateTime.UtcNow;
 
             [Benchmark]
-            public Result<DateTime> ReturnGenericValueType() => new Result<DateTime>();
+            public Result<DateTime> ReturnGenericValueType() => default(Result<DateTime>);
 
             [Benchmark]
             public Jit ReturnEnum() => Jit.RyuJit;
@@ -66,7 +66,7 @@ namespace BenchmarkDotNet.IntegrationTests
             private ReadOnlyStruct readOnlyStructField;
 
             [Benchmark]
-            public ReadOnlyStruct ReturnReadOnlyStruct() => new ReadOnlyStruct();
+            public ReadOnlyStruct ReturnReadOnlyStruct() => default(ReadOnlyStruct);
 
             [Benchmark]
             public ref ReadOnlyStruct ReturnReadOnlyStructByRef() => ref readOnlyStructField;
@@ -81,7 +81,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public ImmutableArray<int> TypeFromNetStandardNuGetPackage() => [];
 
             [Benchmark]
-            public ValueTuple<int> TypeInTwoDlls() => new ValueTuple<int>();
+            public ValueTuple<int> TypeInTwoDlls() => default(ValueTuple<int>);
 
             public struct Result<T>
             {
