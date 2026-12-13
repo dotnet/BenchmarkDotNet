@@ -11,8 +11,7 @@ namespace BenchmarkDotNet.Tests
         [Fact]
         public void UserCanDefineCustomSummaryStyle()
         {
-            var summaryStyle = new SummaryStyle
-            (
+            var summaryStyle = new SummaryStyle(
                 cultureInfo: CultureInfo.InvariantCulture,
                 printUnitsInHeader: true,
                 printUnitsInContent: false,
