@@ -91,6 +91,7 @@ public class OsDetector
     }
 
     // TODO: Introduce a common util API for registry calls, use it also in BenchmarkDotNet.Toolchains.CsProj.GetCurrentVersionBasedOnWindowsRegistry
+
     /// <summary>
     /// On Windows, this method returns UBR (Update Build Revision) based on Registry.
     /// Returns null if the value is not available

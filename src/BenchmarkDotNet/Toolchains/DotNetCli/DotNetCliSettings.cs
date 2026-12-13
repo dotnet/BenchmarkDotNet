@@ -9,13 +9,16 @@ public abstract record DotNetCliSettings : ISettings
 {
     /// <summary>The path to the dotnet cli to use. If null, the system dotnet will be used.</summary>
     public FileInfo? CliPath { get; init; }
+
     /// <summary>The directory to restore packages to.</summary>
     public DirectoryInfo? PackagesPath { get; init; }
+
     /// <summary>
     /// Restores packages into an empty folder inside each build's directory instead of the NuGet global packages folder,
     /// so that a package rebuilt locally without changing its version is picked up. Ignored when <see cref="PackagesPath"/> is set.
     /// </summary>
     public bool UseFreshPackages { get; init; }
+
     /// <summary>The target framework moniker to build for. If blank, the toolchain derives it from the runtime.</summary>
     public string TargetFrameworkMoniker { get; init; } = "";
 

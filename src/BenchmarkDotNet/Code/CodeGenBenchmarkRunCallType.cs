@@ -14,6 +14,7 @@ public enum CodeGenBenchmarkRunCallType
     /// We have some jitting diagnosers and we want them to catch all the informations.
     /// </remarks>
     Reflection,
+
     /// <summary>
     /// Uses a switch to select the benchmark to call Run directly.
     /// </summary>
