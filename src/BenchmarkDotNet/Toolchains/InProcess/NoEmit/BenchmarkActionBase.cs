@@ -20,6 +20,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 
 // DONTTOUCH: Be VERY CAREFUL when changing the code.
 // Please, ensure that the implementation is in sync with content of BenchmarkType.txt
+
 /// <summary>Base class that provides reusable API for final implementations.</summary>
 public abstract class BenchmarkActionBase : IBenchmarkAction
 {

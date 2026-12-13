@@ -24,6 +24,7 @@ namespace BenchmarkDotNet.Environments
         public const string BenchmarkDotNetCaption = "BenchmarkDotNet";
 
         // TODO: API to GlobalSetup the logger.
+
         /// <summary>
         /// Logger to use when there's no config available.
         /// </summary>
