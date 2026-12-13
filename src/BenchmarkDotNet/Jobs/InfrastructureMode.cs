@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Jobs
         public IToolchain? Toolchain
         {
             get { return ToolchainCharacteristic[this]; }
+
             set
             {
                 ToolchainCharacteristic[this] = value;
@@ -50,6 +51,7 @@ namespace BenchmarkDotNet.Jobs
         public Runtime? Runtime
         {
             get { return RuntimeCharacteristic[this]; }
+
             set
             {
                 // The toolchain and runtime are coupled. Setting the runtime clears any explicitly set toolchain,

@@ -36,6 +36,7 @@ namespace BenchmarkDotNet.Tests
     public class ConfigParserTests
     {
         public ITestOutputHelper Output { get; }
+
         public static TheoryData<string, IExporter[]> Exporters => new()
         {
             { "csv", [CsvExporter.Default] },

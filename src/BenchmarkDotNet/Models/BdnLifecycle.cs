@@ -34,6 +34,7 @@ internal class BdnLifecycle : LifecycleInfo, IEquatable<BdnLifecycle>, IComparab
     public override int GetHashCode() => HashCode.Combine(LaunchIndex, IterationMode, IterationStage);
 
     public static bool operator ==(BdnLifecycle? left, BdnLifecycle? right) => Equals(left, right);
+
     public static bool operator !=(BdnLifecycle? left, BdnLifecycle? right) => !Equals(left, right);
 
     public int CompareTo(BdnLifecycle? other)

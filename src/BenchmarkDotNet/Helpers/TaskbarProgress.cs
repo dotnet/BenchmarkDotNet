@@ -74,12 +74,16 @@ namespace BenchmarkDotNet.Helpers
                 // ITaskbarList
                 [PreserveSig]
                 void HrInit();
+
                 [PreserveSig]
                 void AddTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void DeleteTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void ActivateTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void SetActiveAlt(IntPtr hwnd);
 
@@ -90,6 +94,7 @@ namespace BenchmarkDotNet.Helpers
                 // ITaskbarList3
                 [PreserveSig]
                 void SetProgressValue(IntPtr hwnd, ulong ullCompleted, ulong ullTotal);
+
                 [PreserveSig]
                 void SetProgressState(IntPtr hwnd, TaskbarProgressState state);
             }

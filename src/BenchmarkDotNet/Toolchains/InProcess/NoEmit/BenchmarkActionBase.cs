@@ -27,7 +27,9 @@ public abstract class BenchmarkActionBase : IBenchmarkAction
     public required Func<ValueTask> InvokeSingle { get; init; }
     public required Func<long, IClock, ValueTask<ClockSpan>> InvokeUnroll { get; init; }
     public required Func<long, IClock, ValueTask<ClockSpan>> InvokeNoUnroll { get; init; }
+
     public virtual void Setup() { }
+
     public virtual void Cleanup() { }
 
     protected static TDelegate CreateWorkload<TDelegate>(object? targetInstance, MethodInfo workloadMethod) where TDelegate : Delegate
@@ -66,5 +68,6 @@ public abstract class BenchmarkActionBase : IBenchmarkAction
 
     // must be kept in sync with Runnable_X.Overhead
     internal static void OverheadStatic() { }
+
     private void OverheadInstance() { }
 }

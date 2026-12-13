@@ -45,17 +45,27 @@ namespace BenchmarkDotNet.Configs
     public abstract class DebugConfig : IConfig
     {
         private static readonly Conclusion[] emptyConclusion = [];
+
         public abstract IEnumerable<Job> GetJobs();
 
         public IEnumerable<IValidator> GetValidators() => [];
+
         public IEnumerable<IColumnProvider> GetColumnProviders() => DefaultColumnProviders.Instance;
+
         public IEnumerable<IExporter> GetExporters() => [];
+
         public IEnumerable<ILogger> GetLoggers() => [ConsoleLogger.Default];
+
         public IEnumerable<IDiagnoser> GetDiagnosers() => [];
+
         public IEnumerable<IAnalyser> GetAnalysers() => [];
+
         public IEnumerable<HardwareCounter> GetHardwareCounters() => [];
+
         public IEnumerable<EventProcessor> GetEventProcessors() => [];
+
         public IEnumerable<IFilter> GetFilters() => [];
+
         public IEnumerable<IColumnHidingRule> GetColumnHidingRules() => [];
 
         public IOrderer Orderer => DefaultOrderer.Instance;
@@ -70,6 +80,7 @@ namespace BenchmarkDotNet.Configs
         public string? Title => null; // the title derived from the benchmarked types will be used if the user does not specify it in explicit way
 
         public CultureInfo? CultureInfo => null;
+
         public IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules() => [];
 
         public ConfigOptions Options => ConfigOptions.KeepBenchmarkFiles | ConfigOptions.DisableOptimizationsValidator;

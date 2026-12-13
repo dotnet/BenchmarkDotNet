@@ -183,6 +183,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             [Benchmark]
             public void Method1() { }
+
             [Benchmark]
             public void Method2() { }
         }
@@ -191,10 +192,13 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             [Benchmark]
             public void Method1() { }
+
             [Benchmark]
             public void Method2() { }
+
             [Benchmark]
             public void Method3() { }
+
             [Benchmark]
             public void Method4() { }
         }

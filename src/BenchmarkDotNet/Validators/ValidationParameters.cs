@@ -17,6 +17,7 @@ namespace BenchmarkDotNet.Validators
 
         // Note: Following implicit operators are expected to be used for test projects.
         public static implicit operator ValidationParameters(BenchmarkCase[] benchmarksCase) => new ValidationParameters(benchmarksCase, DefaultConfig.Instance.CreateImmutableConfig());
+
         public static implicit operator ValidationParameters(BenchmarkRunInfo benchmarkRunInfo) => new ValidationParameters(benchmarkRunInfo.BenchmarksCases, benchmarkRunInfo.Config);
     }
 }

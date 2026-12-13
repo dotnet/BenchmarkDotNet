@@ -19,6 +19,7 @@ namespace BenchmarkDotNet.Code
         protected static readonly string StartClockSyncCode = $"{typeof(StartedClock).GetCorrectCSharpTypeName()} startedClock = {typeof(ClockExtensions).GetCorrectCSharpTypeName()}.Start(clock);";
         protected static readonly string ReturnSyncCode = $"return new {CoreReturnType}(startedClock.GetElapsed());";
         private static readonly string ReturnCompletedValueTask = $"return new {typeof(ValueTask).GetCorrectCSharpTypeName()}();";
+
         private enum ExtraImplKind
         {
             None,
@@ -88,6 +89,7 @@ namespace BenchmarkDotNet.Code
             => string.Join($"{Environment.NewLine}            ", parts.Where(p => !string.IsNullOrEmpty(p)));
 
         protected virtual string GetExtraGlobalSetupImpl() => string.Empty;
+
         protected virtual string GetExtraGlobalCleanupImpl() => string.Empty;
 
         protected abstract SmartStringBuilder ReplaceCore(SmartStringBuilder smartStringBuilder);

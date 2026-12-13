@@ -56,6 +56,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public Jit ReturnEnum() => Jit.RyuJit;
 
             private int intergerField = 123;
+
             [Benchmark]
             public ref int ReturnByRef() => ref intergerField;
 
@@ -63,6 +64,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public ref readonly int ReturnByReadonlyRef() => ref intergerField;
 
             public readonly struct ReadOnlyStruct { }
+
             private ReadOnlyStruct readOnlyStructField;
 
             [Benchmark]

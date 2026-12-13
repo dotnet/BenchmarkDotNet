@@ -24,7 +24,9 @@ namespace BenchmarkDotNet.Diagnosers
         public IEnumerable<string> Ids => [DiagnoserId];
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
+
         public void DisplayResults(ILogger logger) { }
+
         public IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters) => AsyncEnumerable.Empty<ValidationError>();
 
         // the action takes places in other process, and the values are gathered by Engine
@@ -64,6 +66,7 @@ namespace BenchmarkDotNet.Diagnosers
             public string Unit => "Count";
             public bool TheGreaterTheBetter => false;
             public int PriorityInCategory { get; }
+
             public bool GetIsAvailable(Metric metric) => metric.Value > 0;
         }
     }

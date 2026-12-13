@@ -99,8 +99,10 @@ namespace BenchmarkDotNet.Columns
         public static readonly IColumn[] AllStatistics = [Mean, StdErr, StdDev, OperationsPerSecond, Min, Q1, Median, Q3, Max];
 
         private readonly Func<Statistics, double> calc;
+
         public string Id => nameof(StatisticColumn) + "." + ColumnName;
         public string ColumnName { get; }
+
         private readonly Priority priority;
         private readonly IStatisticColumn? parentColumn;
 
@@ -122,6 +124,7 @@ namespace BenchmarkDotNet.Columns
             => Format(summary, benchmarkCase.Config, summary[benchmarkCase]?.ResultStatistics, style);
 
         public bool IsAvailable(Summary summary) => true;
+
         public bool AlwaysShow => true;
         public ColumnCategory Category => ColumnCategory.Statistics;
         public int PriorityInCategory => (int) priority;

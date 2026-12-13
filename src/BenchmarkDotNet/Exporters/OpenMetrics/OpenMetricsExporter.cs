@@ -15,6 +15,7 @@ namespace BenchmarkDotNet.Exporters.OpenMetrics;
 public class OpenMetricsExporter : ExporterBase
 {
     private const string MetricPrefix = "benchmark_";
+
     protected override string FileExtension => "metrics";
     protected override string FileCaption => "openmetrics";
 
@@ -251,6 +252,7 @@ public class OpenMetricsExporter : ExporterBase
         internal string Help { get; }
         internal string Type { get; }
         internal string Unit { get; }
+
         private readonly ImmutableSortedDictionary<string, string> labels;
         private readonly double value;
 

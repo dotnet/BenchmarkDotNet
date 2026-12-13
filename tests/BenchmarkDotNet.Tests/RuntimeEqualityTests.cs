@@ -14,7 +14,9 @@ public class RuntimeEqualityTests
         private string Extra { get; } = extra;
 
         public override IToolchain GetDefaultToolchain(BenchmarkCase benchmarkCase) => throw new NotImplementedException();
+
         public override bool Equals(object? obj) => obj is CustomRuntime other && base.Equals(other) && Extra == other.Extra;
+
         public override int GetHashCode() => HashCode.Combine(base.GetHashCode(), Extra);
     }
 

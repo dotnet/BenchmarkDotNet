@@ -26,14 +26,23 @@ namespace BenchmarkDotNet.Samples
         }
 
         [Benchmark] public void A1() => Thread.Sleep(10); // Will be benchmarked
+
         [Benchmark] public void A2() => Thread.Sleep(10); // Will be benchmarked
+
         [Benchmark] public void A3() => Thread.Sleep(10); // Will be benchmarked
+
         [Benchmark] public void B1() => Thread.Sleep(10); // Will be benchmarked
+
         [Benchmark] public void B2() => Thread.Sleep(10);
+
         [Benchmark] public void B3() => Thread.Sleep(10);
+
         [Benchmark] public void C1() => Thread.Sleep(10); // Will be benchmarked
+
         [Benchmark] public void C2() => Thread.Sleep(10);
+
         [Benchmark] public void C3() => Thread.Sleep(10);
+
         [Benchmark] public void Aaa() => Thread.Sleep(10);
     }
 }

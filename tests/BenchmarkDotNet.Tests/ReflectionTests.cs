@@ -275,8 +275,10 @@ namespace BenchmarkDotNet.Tests
             public string Field = "";
             public static string StaticField = "";
             public int Typed;
+
             public string PropertyHiddenByField { get; set; } = "";
             public static string StaticPropertyHiddenByField { get; set; } = "";
+
             public string FieldHiddenByProperty = "";
         }
 
@@ -287,6 +289,7 @@ namespace BenchmarkDotNet.Tests
             public new string Typed = "";
             public new string PropertyHiddenByField = "";
             public static new string StaticPropertyHiddenByField = "";
+
             public new string FieldHiddenByProperty { get; set; } = "";
 
             public string this[int index] => "";

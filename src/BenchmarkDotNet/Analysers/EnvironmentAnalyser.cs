@@ -11,6 +11,7 @@ namespace BenchmarkDotNet.Analysers
     public class EnvironmentAnalyser : AnalyserBase
     {
         public override string Id => "Environment";
+
         public static readonly IAnalyser Default = new EnvironmentAnalyser();
 
         private EnvironmentAnalyser()

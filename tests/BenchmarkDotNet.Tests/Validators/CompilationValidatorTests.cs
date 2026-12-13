@@ -126,9 +126,13 @@ namespace BenchmarkDotNet.Tests.Validators
         }
 
         private class PrivateNestedClass { }
+
         private protected class PrivateProtectedNestedClass { }
+
         private class PrivateClass { }
+
         private protected class PrivateProtectedClass { }
+
         protected internal class ProtectedInternalClass
         {
             protected internal class ProtectedInternalNestedClass { }

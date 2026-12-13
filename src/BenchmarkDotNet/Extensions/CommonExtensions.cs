@@ -35,7 +35,9 @@ namespace BenchmarkDotNet.Extensions
         }
 
         public static bool IsNullOrEmpty<T>([NotNullWhen(false)] this IReadOnlyCollection<T>? value) => value == null || value.Count == 0;
+
         public static bool IsEmpty<T>(this IReadOnlyCollection<T> value) => value.Count == 0;
+
         public static bool IsEmpty<T>(this IEnumerable<T> value) => !value.Any();
 
         public static IEnumerable<T> WhereNotNull<T>(this IEnumerable<T?> values) => values.Where(value => value != null).Cast<T>();
@@ -62,6 +64,7 @@ namespace BenchmarkDotNet.Extensions
 #endif
 
         public static double Sqr(this double x) => x * x;
+
         public static double Pow(this double x, double k) => Math.Pow(x, k);
 
 #if NETSTANDARD

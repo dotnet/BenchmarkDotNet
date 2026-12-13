@@ -151,10 +151,13 @@ public class SourceReturnTypeValidatorTests
         object System.Collections.IEnumerator.Current => null!;
 
         public IEnumerator<T> GetEnumerator() => new OneValue<T>();
+
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         public bool MoveNext() => ++index == 0;
+
         public void Reset() => index = -1;
+
         public void Dispose() { }
     }
 
@@ -250,10 +253,13 @@ public class SourceReturnTypeValidatorTests
     public class TwoElementTypes : IEnumerable<int>, IEnumerable<string>
     {
         IEnumerator<int> IEnumerable<int>.GetEnumerator() => Ints().GetEnumerator();
+
         IEnumerator<string> IEnumerable<string>.GetEnumerator() => Strings().GetEnumerator();
+
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => Ints().GetEnumerator();
 
         private static List<int> Ints() => [1, 2];
+
         private static List<string> Strings() => ["a"];
     }
 

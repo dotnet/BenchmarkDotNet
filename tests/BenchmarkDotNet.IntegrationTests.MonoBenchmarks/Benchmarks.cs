@@ -29,6 +29,8 @@ public class MonoBenchmark
 public class AccurateAllocations
 {
     [Benchmark] public byte[] EightBytesArray() => new byte[8];
+
     [Benchmark] public byte[] SixtyFourBytesArray() => new byte[64];
+
     [Benchmark] public Task<int> AllocateTask() => Task.FromResult(-12345);
 }
