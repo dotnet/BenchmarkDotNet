@@ -396,7 +396,6 @@ namespace BenchmarkDotNet.Exporters.Plotting
             /// <summary>
             /// Calculate the mid points.
             /// </summary>
-            /// <returns></returns>
             public (double Min, double Q1, double Median, double Q3, double Max, double[] Outliers) CalculateBoxPlotStatistics()
             {
                 var values = this.Values.ToArray();
