@@ -166,7 +166,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     await benchmarkAction.InvokeUnroll(0, clock);
                     Assert.Equal(1, BenchmarkAllCases.Counter);
                     await benchmarkAction.InvokeUnroll(11, clock);
-                    Assert.Equal(BenchmarkAllCases.Counter, 1 + unrollFactor * 11);
+                    Assert.Equal(BenchmarkAllCases.Counter, 1 + (unrollFactor * 11));
                 }
             }
             finally

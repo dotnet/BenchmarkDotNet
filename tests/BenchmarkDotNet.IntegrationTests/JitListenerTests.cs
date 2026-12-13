@@ -432,27 +432,27 @@ public class JitListenerTests
     // affect another's starting state. In a DisableOptimizations build these are JITted at minopts and never tier; in
     // an optimized build they reach OptimizedTier1.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long Cold(long x) => x * x + 1;
+    private static long Cold(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long AlreadyTier1(long x) => x * x + 1;
+    private static long AlreadyTier1(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long AlreadyTier0(long x) => x * x + 1;
+    private static long AlreadyTier0(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long AlreadyTier0DelayedCallCounting(long x) => x * x + 1;
+    private static long AlreadyTier0DelayedCallCounting(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-    private static long NoOptimization(long x) => x * x + 1;
+    private static long NoOptimization(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining | CodeGenHelper.AggressiveOptimizationOption)]
-    private static long AggressiveOptimization(long x) => x * x + 1;
+    private static long AggressiveOptimization(long x) => (x * x) + 1;
     // Two distinct methods watched together by one listener (JitStage_MultipleMethods).
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long MultiFirst(long x) => x * x + 1;
+    private static long MultiFirst(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long MultiSecond(long x) => x * x + 1;
+    private static long MultiSecond(long x) => (x * x) + 1;
     // Watched together but invoked at different rates (JitStage_MultipleMethodsUnevenInvocationRates).
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long MultiUnevenFast(long x) => x * x + 1;
+    private static long MultiUnevenFast(long x) => (x * x) + 1;
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long MultiUnevenSlow(long x) => x * x + 1;
+    private static long MultiUnevenSlow(long x) => (x * x) + 1;
 
     // Generic stand-ins. GenericBench is instantiated over one value type and one reference type by separate tests, so
     // each test drives a distinct instantiation and can't tier another's up. SharedGenericBench is separate from it so
@@ -460,50 +460,50 @@ public class JitListenerTests
     private static class GenericBench<T>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
     }
     private static class SharedGenericBench<T>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
     }
     // Two value-type instantiations, driven against each other by JitStage_DistinctValueTypeInstantiationsAreNotConfused.
     private static class DistinctBench<T>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
     }
     // Mixed reference/value arguments (JitStage_GenericTypeWithMixedArguments).
     private static class PairBench<T1, T2>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
     }
     // Two canonicalized instantiations differing only in their value-type argument, driven against each other by
     // JitStage_DistinctCanonicalizedInstantiationsAreNotConfused.
     private static class DistinctPairBench<T1, T2>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
     }
     // Never driven — JitListener_ThrowsForGenericMethod only needs its MethodInfo.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static long GenericMethod<T>(long x) => x * x + 1;
+    private static long GenericMethod<T>(long x) => (x * x) + 1;
     // Overload pairs, driven against each other by the *OverloadsAreNotConfused tests. Each pair shares a name and a
     // declaring type and differs only in its parameter type — i.e. only in its metadata token.
     private static class OverloadBench
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(int x) => x * x + 1;
+        internal static long Method(int x) => (x * x) + 1;
     }
     private static class OverloadPairBench<T1, T2>
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(long x) => x * x + 1;
+        internal static long Method(long x) => (x * x) + 1;
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static long Method(int x) => x * x + 1;
+        internal static long Method(int x) => (x * x) + 1;
     }
 
     // A loop long enough to cross the OSR back-edge threshold so these methods are On-Stack-Replaced where OSR is

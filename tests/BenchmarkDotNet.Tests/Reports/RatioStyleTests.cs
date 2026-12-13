@@ -103,8 +103,8 @@ namespace BenchmarkDotNet.Tests.Reports
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 1, 1, measurementValue),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 2, 1, measurementValue + noise),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 3, 1, measurementValue - noise),
-                new Measurement(1, IterationMode.Workload, IterationStage.Result, 4, 1, measurementValue + 2 * noise),
-                new Measurement(1, IterationMode.Workload, IterationStage.Result, 5, 1, measurementValue - 3 * noise),
+                new Measurement(1, IterationMode.Workload, IterationStage.Result, 4, 1, measurementValue + (2 * noise)),
+                new Measurement(1, IterationMode.Workload, IterationStage.Result, 5, 1, measurementValue - (3 * noise)),
             };
             var executeResult = new ExecuteResult(measurements, default);
             return new BenchmarkReport(true, benchmarkCase, buildResult, [executeResult], []);

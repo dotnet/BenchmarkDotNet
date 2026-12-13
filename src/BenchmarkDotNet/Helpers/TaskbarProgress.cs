@@ -41,7 +41,7 @@ namespace BenchmarkDotNet.Helpers
 
         internal void SetProgress(float progressValue)
         {
-            bool isValidRange = progressValue >= 0 & progressValue <= 1;
+            bool isValidRange = (progressValue >= 0) & (progressValue <= 1);
             if (!isValidRange)
             {
                 throw new ArgumentOutOfRangeException(nameof(progressValue), "progressValue must be between 0 and 1 inclusive.");
