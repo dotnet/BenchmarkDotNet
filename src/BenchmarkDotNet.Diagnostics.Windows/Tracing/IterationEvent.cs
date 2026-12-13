@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Text;
 using Microsoft.Diagnostics.Tracing;
 
+#pragma warning disable SA1300 // Element should begin with upper-case letter
+
 namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 {
     public sealed class IterationEvent : TraceEvent
@@ -19,7 +21,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
         protected override Delegate? Target
         {
             get => target;
-            set => target = (Action<IterationEvent>?) value;
+            set => target = (Action<IterationEvent>?)value;
         }
 
         public override string[] PayloadNames => payloadNames ?? (payloadNames = [nameof(TotalOperations)]);
