@@ -1,6 +1,8 @@
 using System.Text;
 using Microsoft.Diagnostics.Tracing;
 
+#pragma warning disable SA1300 // Element should begin with upper-case letter
+
 namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 {
     public sealed class BenchmarkEvent : TraceEvent

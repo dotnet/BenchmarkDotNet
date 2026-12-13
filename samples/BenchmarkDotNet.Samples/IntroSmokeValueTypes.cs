@@ -3,6 +3,9 @@ using BenchmarkDotNet.Environments;
 
 namespace BenchmarkDotNet.Samples;
 
+#pragma warning disable SA1129 // SA1129: Do not use default value type constructor
+#pragma warning disable SA1132 // SA1132: Do not combine fields
+
 [MemoryDiagnoser, DisassemblyDiagnoser]
 public class IntroSmokeValueTypes
 {
