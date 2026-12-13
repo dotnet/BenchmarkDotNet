@@ -100,8 +100,8 @@ public class PerfonarTests(ITestOutputHelper output)
                 Root().Add(
                     Enumerable.Range(0, 20).Select(index =>
                         Job(RuntimeMoniker.Net70, Jit.RyuJit, index).Add(
-                            Benchmark("Foo", index * 10 + 1 + "ns", index * 10 + 2 + "ns", index * 10 + 3 + "ns"),
-                            Benchmark("Bar", index * 10 + 6 + "ns", index * 10 + 7 + "ns", index * 10 + 8 + "ns")
+                            Benchmark("Foo", (index * 10) + 1 + "ns", (index * 10) + 2 + "ns", (index * 10) + 3 + "ns"),
+                            Benchmark("Bar", (index * 10) + 6 + "ns", (index * 10) + 7 + "ns", (index * 10) + 8 + "ns")
                         )).ToArray()),
                 GetDefaultTableConfig()
             )

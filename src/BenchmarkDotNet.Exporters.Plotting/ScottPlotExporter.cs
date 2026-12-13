@@ -409,8 +409,8 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 var (q1Index, q1) = midPoint > 0 ? CalculateMedian(s.Slice(0, midPoint)) : (midPoint, median);
                 var (q3Index, q3) = midPoint + 1 < s.Length ? CalculateMedian(s.Slice(midPoint + 1)) : (midPoint, median);
                 var iqr = q3 - q1;
-                var lowerFence = q1 - 1.5d * iqr;
-                var upperFence = q3 + 1.5d * iqr;
+                var lowerFence = q1 - (1.5d * iqr);
+                var upperFence = q3 + (1.5d * iqr);
                 var outliers = values.Where(v => v < lowerFence || v > upperFence).ToArray();
                 var nonOutliers = values.Where(v => v >= lowerFence && v <= upperFence).ToArray();
                 return (

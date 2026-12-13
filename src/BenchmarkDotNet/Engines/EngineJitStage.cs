@@ -53,7 +53,7 @@ internal sealed class EngineJitStage : EngineStage
     {
         int nudgeMultiplier = JitInfo.TieredDelay > TimeSpan.Zero ? 2 : 1;
         int count = JitInfo.IsTiered
-            ? JitInfo.MaxTierPromotions * JitInfo.TieredCallCountThreshold * nudgeMultiplier + 2
+            ? (JitInfo.MaxTierPromotions * JitInfo.TieredCallCountThreshold * nudgeMultiplier) + 2
             : 1;
         if (evaluateOverhead)
         {

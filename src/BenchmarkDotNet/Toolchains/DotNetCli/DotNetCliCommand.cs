@@ -292,7 +292,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                         backslashCount++;
                         continue;
                     case '"':
-                        builder.Append('\\', backslashCount * 2 + 1);
+                        builder.Append('\\', (backslashCount * 2) + 1);
                         builder.Append('"');
                         break;
                     default:
