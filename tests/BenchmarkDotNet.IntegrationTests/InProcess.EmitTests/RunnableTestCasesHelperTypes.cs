@@ -12,7 +12,6 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
         Default = 0,
     }
 
-
     public struct CustomStructNonConsumable
     {
     }

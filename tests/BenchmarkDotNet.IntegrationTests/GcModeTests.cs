@@ -161,5 +161,4 @@ namespace BenchmarkDotNet.IntegrationTests
             return new long[2147483648 / sizeof(long)]; // 2GB is the default limit
         }
     }
-
 }

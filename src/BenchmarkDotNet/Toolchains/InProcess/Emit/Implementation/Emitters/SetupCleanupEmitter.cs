@@ -72,7 +72,6 @@ internal partial class RunnableEmitter
         ilBuilder.Emit(OpCodes.Ret);
     }
 
-
     private void EmitAsyncSetupCleanup(string methodName, MethodInfo methodToCall, SetupCleanupKind kind)
     {
         if (IsRuntimeAsync(methodToCall))

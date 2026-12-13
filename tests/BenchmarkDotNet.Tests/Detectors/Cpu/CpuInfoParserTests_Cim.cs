@@ -7,7 +7,6 @@ public class CimCpuInfoParserTests_Cim(ITestOutputHelper output)
 {
     private ITestOutputHelper Output { get; } = output;
 
-
     [Fact]
     public void EmptyTest()
     {
@@ -15,7 +14,6 @@ public class CimCpuInfoParserTests_Cim(ITestOutputHelper output)
         CpuInfo expected = new CpuInfo();
         Output.AssertEqual(expected, actual);
     }
-
 
     [Fact]
     public void MalformedTest()

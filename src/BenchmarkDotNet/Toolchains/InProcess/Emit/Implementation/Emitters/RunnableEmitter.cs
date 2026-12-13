@@ -465,7 +465,6 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                 .SetNoInliningImplementationFlag()
                 .SetNoOptimizationImplementationFlag();
 
-
             var ilBuilder = trickTheJitMethod.GetILGenerator();
 
             /*

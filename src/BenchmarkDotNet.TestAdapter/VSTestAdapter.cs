@@ -121,7 +121,6 @@ namespace BenchmarkDotNet.TestAdapter
                 }
             }
 
-
             cts = null;
         }
 

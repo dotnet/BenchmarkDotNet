@@ -496,9 +496,7 @@ namespace BenchmarkDotNet.Tests.Configs
                 var ct = System.Threading.Thread.CurrentThread;
                 ct.CurrentCulture = currentCulture;
                 ct.CurrentUICulture = currentUICulture;
-
             }
-
         }
     }
 }
