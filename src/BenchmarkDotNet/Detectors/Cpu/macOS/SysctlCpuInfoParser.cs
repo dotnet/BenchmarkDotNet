@@ -3,7 +3,7 @@ using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using Perfolizer.Models;
 
-namespace BenchmarkDotNet.Detectors.Cpu.macOS;
+namespace BenchmarkDotNet.Detectors.Cpu.MacOS;
 
 internal static class SysctlCpuInfoParser
 {

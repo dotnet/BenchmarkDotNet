@@ -8,7 +8,8 @@ namespace BenchmarkDotNet.Attributes
     {
         Windows,
         Linux,
-        macOS,
+        MacOS,
+
         /// <summary>
         /// WebAssembly
         /// </summary>
@@ -44,7 +45,7 @@ namespace BenchmarkDotNet.Attributes
                     return OSPlatform.Windows;
                 case OS.Linux:
                     return OSPlatform.Linux;
-                case OS.macOS:
+                case OS.MacOS:
                     return OSPlatform.OSX;
                 case OS.Browser:
                     return browser;
