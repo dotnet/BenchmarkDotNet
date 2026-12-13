@@ -9,7 +9,8 @@ namespace BenchmarkDotNet.Samples
     public class IntroHardwareCounters
     {
         private const int N = 32767;
-        private readonly int[] sorted, unsorted;
+        private readonly int[] sorted;
+        private readonly int[] unsorted;
 
         public IntroHardwareCounters()
         {

@@ -14,7 +14,8 @@ namespace BenchmarkDotNet.Loggers
         private readonly bool readStandardError;
 
         private static readonly TimeSpan FinishEventTimeout = TimeSpan.FromSeconds(1);
-        private readonly TaskCompletionSource<object?> stdOutFinishTcs, errorFinishTcs;
+        private readonly TaskCompletionSource<object?> stdOutFinishTcs;
+        private readonly TaskCompletionSource<object?> errorFinishTcs;
         private readonly Channel<string>? outputChannel;
         private readonly ConcurrentQueue<string>? output;
         private readonly ConcurrentQueue<string>? error;
