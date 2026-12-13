@@ -19,7 +19,12 @@ namespace BenchmarkDotNet.Code
         protected static readonly string StartClockSyncCode = $"{typeof(StartedClock).GetCorrectCSharpTypeName()} startedClock = {typeof(ClockExtensions).GetCorrectCSharpTypeName()}.Start(clock);";
         protected static readonly string ReturnSyncCode = $"return new {CoreReturnType}(startedClock.GetElapsed());";
         private static readonly string ReturnCompletedValueTask = $"return new {typeof(ValueTask).GetCorrectCSharpTypeName()}();";
-        private enum ExtraImplKind { None, GlobalSetup, GlobalCleanup }
+        private enum ExtraImplKind
+        {
+            None,
+            GlobalSetup,
+            GlobalCleanup
+        }
 
         protected BenchmarkCase Benchmark { get; } = benchmark;
         protected Descriptor Descriptor => Benchmark.Descriptor;

@@ -8,7 +8,12 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
 internal partial class RunnableEmitter
 {
-    private enum SetupCleanupKind { Other, GlobalSetup, GlobalCleanup }
+    private enum SetupCleanupKind
+    {
+        Other,
+        GlobalSetup,
+        GlobalCleanup
+    }
 
     private void EmitSetupCleanup(string methodName, MethodInfo? methodToCall, SetupCleanupKind kind)
     {
