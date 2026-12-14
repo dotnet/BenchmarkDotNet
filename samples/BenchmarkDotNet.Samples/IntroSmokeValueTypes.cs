@@ -8,7 +8,7 @@ public class IntroSmokeValueTypes
 {
     [Benchmark] public Jit ReturnEnum() => Jit.RyuJit;
 
-    [Benchmark] public DateTime ReturnDateTime() => new DateTime();
+    [Benchmark] public DateTime ReturnDateTime() => default;
 
     [Benchmark] public DateTime? ReturnNullableDateTime() => new DateTime();
 
