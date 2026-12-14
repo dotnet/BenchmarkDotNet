@@ -339,7 +339,7 @@ namespace BenchmarkDotNet.Tests
         {
             internal string ResolvePathForBinaries(BuildPartition buildPartition, string programName)
             {
-                return base.GetBuildArtifactsDirectoryPath(buildPartition, programName);
+                return GetBuildArtifactsDirectoryPath(buildPartition, programName);
             }
 
             internal void CopyRequiredFiles(ArtifactsPaths artifactsPaths) => CopyAllRequiredFiles(artifactsPaths);
