@@ -154,7 +154,7 @@ namespace BenchmarkDotNet.IntegrationTests
             }
 
             [ParamsSource(nameof(StringValues))]
-            public required string _ { get; set; }
+            public required string DummyProperty { get; set; }
 
             [Benchmark]
             public void Method() { }
