@@ -18,7 +18,7 @@ namespace BenchmarkDotNet.Tests
     public class CsProjBuilderTests
     {
         private FileInfo TestAssemblyFileInfo = new FileInfo(typeof(CsProjBuilderTests).Assembly.Location);
-        private const string runtimeHostConfigurationOptionChunk = """
+        private const string RuntimeHostConfigurationOptionChunk = """
             <ItemGroup>
               <RuntimeHostConfigurationOption Include="System.Runtime.Loader.UseRidGraph" Value="true" />
             </ItemGroup>
@@ -167,11 +167,11 @@ namespace BenchmarkDotNet.Tests
         {
             string source = $"""
                 <Project Sdk="Microsoft.NET.Sdk">
-                {runtimeHostConfigurationOptionChunk}
+                {RuntimeHostConfigurationOptionChunk}
                 </Project>
                 """;
 
-            AssertCopiedSettings(source, runtimeHostConfigurationOptionChunk);
+            AssertCopiedSettings(source, RuntimeHostConfigurationOptionChunk);
         }
 
         [Fact]

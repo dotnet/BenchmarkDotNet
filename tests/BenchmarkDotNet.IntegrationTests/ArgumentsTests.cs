@@ -588,15 +588,15 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public class WithStringToReadOnlySpan
         {
-            private const string expectedString = "very nice string";
+            private const string ExpectedString = "very nice string";
 
             [Benchmark]
-            [Arguments(expectedString)]
+            [Arguments(ExpectedString)]
             public void AcceptsReadOnlySpan(ReadOnlySpan<char> notString)
             {
                 string aString = notString.ToString();
 
-                if (aString != expectedString)
+                if (aString != ExpectedString)
                     throw new ArgumentException("Invalid value");
             }
         }
@@ -607,11 +607,11 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public class WithStringFromArgumentsSourceToReadOnlySpan
         {
-            private const string expectedString = "very nice string";
+            private const string ExpectedString = "very nice string";
 
             public IEnumerable<string> GetString()
             {
-                yield return expectedString;
+                yield return ExpectedString;
             }
 
             [Benchmark]
@@ -620,7 +620,7 @@ namespace BenchmarkDotNet.IntegrationTests
             {
                 string aString = notString.ToString();
 
-                if (aString != expectedString)
+                if (aString != ExpectedString)
                     throw new ArgumentException("Invalid value");
             }
         }
