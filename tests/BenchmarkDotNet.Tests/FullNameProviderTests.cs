@@ -96,6 +96,28 @@ namespace BenchmarkDotNet.Tests
         [Fact]
         public void VoidTypeAsArgumentIsTranslatedToSystemDotVoid()
             => AssertBenchmarkName<WithVoidTypeAsArgument>("BenchmarkDotNet.Tests.WithVoidTypeAsArgument.GetConverter(typeToConvert: typeof(System.Void), expectedConverter: typeof(System.ComponentModel.TypeConverter))");
+
+        [Fact]
+        public void NestedTypesInsideGenericTypesAreSupported()
+        {
+            AssertBenchmarkName<GenericOuter<int>.NonGenericInner>("BenchmarkDotNet.Tests.GenericOuter<Int32>+NonGenericInner.Method");
+            AssertBenchmarkName<GenericOuter<int>.GenericInner<string>>("BenchmarkDotNet.Tests.GenericOuter<Int32>+GenericInner<String>.Method");
+            AssertBenchmarkName<GenericOuter<int>.NonGenericInner.DeepGenericInner<long>>(
+                "BenchmarkDotNet.Tests.GenericOuter<Int32>+NonGenericInner+DeepGenericInner<Int64>.Method");
+        }
+
+        [Fact]
+        public void NestedTypeInsideGenericTypeAsArgumentIsSupported()
+            => AssertBenchmarkName<WithNestedGenericTypeAsArgument>(
+                "BenchmarkDotNet.Tests.WithNestedGenericTypeAsArgument.Method(type: typeof(System.Collections.Generic.List<Int32>+Enumerator))");
+
+        [Fact]
+        public void GetTypeNameSupportsNestedTypesInsideGenericTypes()
+        {
+            Assert.Equal("Enumerator", FullNameProvider.GetTypeName(typeof(List<int>.Enumerator)));
+            Assert.Equal("NonGenericInner", FullNameProvider.GetTypeName(typeof(GenericOuter<int>.NonGenericInner)));
+            Assert.Equal("GenericInner<String>", FullNameProvider.GetTypeName(typeof(GenericOuter<int>.GenericInner<string>)));
+        }
     }
 
     public class Level0
@@ -282,5 +304,33 @@ namespace BenchmarkDotNet.Tests
         [Benchmark]
         [Arguments(typeof(void), typeof(TypeConverter))]
         public TypeConverter GetConverter(Type typeToConvert, Type expectedConverter) => TypeDescriptor.GetConverter(typeToConvert);
+    }
+
+    public class GenericOuter<T>
+    {
+        public class NonGenericInner
+        {
+            [Benchmark]
+            public void Method() { }
+
+            public class DeepGenericInner<U>
+            {
+                [Benchmark]
+                public void Method() { }
+            }
+        }
+
+        public class GenericInner<U>
+        {
+            [Benchmark]
+            public void Method() { }
+        }
+    }
+
+    public class WithNestedGenericTypeAsArgument
+    {
+        [Benchmark]
+        [Arguments(typeof(List<int>.Enumerator))]
+        public string Method(Type type) => type.Name;
     }
 }

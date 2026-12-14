@@ -4,6 +4,7 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
 using System.Collections;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 
@@ -65,11 +66,21 @@ namespace BenchmarkDotNet.Exporters
 
         private static string GetNestedTypes(Type type)
         {
+            if (!type.IsNested || type.DeclaringType == null)
+                return string.Empty;
+
+            var genericArguments = new Stack<Type>(type.GetGenericArguments());
+            if (TryGetOwnGenericArity(type, out _, out int ownArity) && ownArity <= genericArguments.Count)
+            {
+                for (int i = 0; i < ownArity; i++)
+                    genericArguments.Pop();
+            }
+
             string nestedTypes = "";
-            Type child = type, parent = type.DeclaringType!;
+            Type child = type, parent = type.DeclaringType;
             while (child.IsNested && parent != null)
             {
-                nestedTypes = parent.Name + "+" + nestedTypes;
+                nestedTypes = FormatNestedTypeName(parent, genericArguments) + "+" + nestedTypes;
 
                 child = parent;
                 parent = parent.DeclaringType!;
@@ -78,13 +89,46 @@ namespace BenchmarkDotNet.Exporters
             return nestedTypes;
         }
 
-        internal static string GetTypeName(Type type)
+        private static string FormatNestedTypeName(Type type, Stack<Type> genericArguments)
         {
-            if (!type.IsGenericType)
+            if (!TryGetOwnGenericArity(type, out string mainName, out int arity) || arity > genericArguments.Count)
                 return type.Name;
 
-            string mainName = type.Name.Substring(0, type.Name.IndexOf('`'));
-            string args = string.Join(", ", type.GetGenericArguments().Select(GetTypeName).ToArray());
+            var typeParameters = Enumerable
+                .Range(0, arity)
+                .Select(_ => genericArguments.Pop())
+                .Reverse();
+            string args = string.Join(", ", typeParameters.Select(GetTypeName));
+
+            return $"{mainName}<{args}>";
+        }
+
+        private static bool TryGetOwnGenericArity(Type type, out string mainName, out int arity)
+        {
+            int backtickIndex = type.Name.IndexOf('`');
+            if (backtickIndex >= 0
+                && int.TryParse(type.Name.Substring(backtickIndex + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out arity)
+                && arity > 0)
+            {
+                mainName = type.Name.Substring(0, backtickIndex);
+                return true;
+            }
+
+            mainName = type.Name;
+            arity = 0;
+            return false;
+        }
+
+        internal static string GetTypeName(Type type)
+        {
+            if (!type.IsGenericType || !TryGetOwnGenericArity(type, out string mainName, out int arity))
+                return type.Name;
+
+            Type[] allArgs = type.GetGenericArguments();
+            if (arity > allArgs.Length)
+                return type.Name;
+
+            string args = string.Join(", ", allArgs.Skip(allArgs.Length - arity).Select(GetTypeName));
 
             return $"{mainName}<{args}>";
         }
@@ -187,10 +231,11 @@ namespace BenchmarkDotNet.Exporters
             if (type.IsNullable())
                 return $"{GetTypeArgumentName(Nullable.GetUnderlyingType(type)!)}?";
 
+            string typeName = GetNestedTypes(type) + GetTypeName(type);
             if (type.Namespace.IsNotBlank())
-                return $"{type.Namespace}.{GetTypeName(type)}";
+                return $"{type.Namespace}.{typeName}";
 
-            return GetTypeName(type);
+            return typeName;
         }
     }
 }

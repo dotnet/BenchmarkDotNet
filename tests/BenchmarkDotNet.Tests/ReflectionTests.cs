@@ -143,6 +143,19 @@ namespace BenchmarkDotNet.Tests
             CheckCorrectDisplayName("List<ReflectionTests>", typeof(List<ReflectionTests>));
         }
 
+        [Fact]
+        public void GetDisplayNameSupportsNestedTypesInsideGenericTypes()
+        {
+            CheckCorrectDisplayName("Enumerator", typeof(List<int>.Enumerator));
+            CheckCorrectDisplayName("List<Enumerator>", typeof(List<List<int>.Enumerator>));
+            CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<byte, sbyte>.NonGeneric2));
+            CheckCorrectDisplayName("Generic3<Int16, Int32, Int64>",
+                typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>));
+            CheckCorrectDisplayName("NonGeneric4",
+                typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>.NonGeneric4));
+            CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<,>.NonGeneric2));
+        }
+
         [AssertionMethod]
         private static void CheckCorrectDisplayName(string expectedName, Type type)
         {

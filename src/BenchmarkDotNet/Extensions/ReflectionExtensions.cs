@@ -1,5 +1,6 @@
 using BenchmarkDotNet.Attributes;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -151,8 +152,17 @@ namespace BenchmarkDotNet.Extensions
             if (!typeInfo.IsGenericType)
                 return typeInfo.Name;
 
-            string mainName = typeInfo.Name.Substring(0, typeInfo.Name.IndexOf('`'));
-            string args = string.Join(", ", typeInfo.GetGenericArguments().Select(GetDisplayName).ToArray());
+            int backtickIndex = typeInfo.Name.IndexOf('`');
+            if (backtickIndex < 0)
+                return typeInfo.Name;
+
+            string mainName = typeInfo.Name.Substring(0, backtickIndex);
+            Type[] allArgs = typeInfo.GetGenericArguments();
+            int arity = int.TryParse(typeInfo.Name.Substring(backtickIndex + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsedArity)
+                && parsedArity > 0 && parsedArity <= allArgs.Length
+                ? parsedArity
+                : allArgs.Length;
+            string args = string.Join(", ", allArgs.Skip(allArgs.Length - arity).Select(GetDisplayName));
             return $"{mainName}<{args}>";
         }
 
