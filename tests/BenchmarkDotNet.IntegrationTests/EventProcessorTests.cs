@@ -42,7 +42,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var benchmarkTypeAndMethods = new List<(Type Type, string[] MethodNames)>
             {
-                (typeof(ClassA), new[]{ nameof(ClassA.Method1), nameof(ClassA.Method2) })
+                (typeof(ClassA), new[] { nameof(ClassA.Method1), nameof(ClassA.Method2) }),
             };
 
             int eventIndex = 6;
@@ -84,8 +84,8 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var benchmarkTypeAndMethods = new List<(Type Type, string[] MethodNames)>
             {
-                (typeof(ClassA), new[]{ nameof(ClassA.Method1), nameof(ClassA.Method2) }),
-                (typeof(ClassB), new[]{ nameof(ClassB.Method1), nameof(ClassB.Method2), nameof(ClassB.Method3), nameof(ClassB.Method4) })
+                (typeof(ClassA), new[] { nameof(ClassA.Method1), nameof(ClassA.Method2) }),
+                (typeof(ClassB), new[] { nameof(ClassB.Method1), nameof(ClassB.Method2), nameof(ClassB.Method3), nameof(ClassB.Method4) }),
             };
 
             int eventIndex = 6;
