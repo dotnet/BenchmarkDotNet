@@ -278,7 +278,7 @@ namespace BenchmarkDotNet.Tests
         public static IEnumerable<object> Values =>
         [
             uint.MinValue,
-            (uint)12345, // same value used by other tests to compare the perf
+            12345u, // same value used by other tests to compare the perf
             uint.MaxValue,
         ];
 
