@@ -132,7 +132,8 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new ParameterInstances([
                                 new ParameterInstance(new ParameterDefinition("param1", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
                                 new ParameterInstance(new ParameterDefinition("param2", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
-                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default)                            ]),
+                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
+                            ]),
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
                         [
@@ -151,7 +152,8 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new ParameterInstances([
                                 new ParameterInstance(new ParameterDefinition("param1", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
                                 new ParameterInstance(new ParameterDefinition("param2", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
-                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default)                            ]),
+                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
+                            ]),
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
                         [
