@@ -27,7 +27,7 @@ public class ConflictingNamesTests(ITestOutputHelper output) : BenchmarkTestExec
     {
         [Params(1)] public int Run { get; set; }
         [Params(2)] public int GetFieldsContainer { get; set; }
-        [Params(3)] public int fieldsContainer { get; set; }
+        [Params(3)] public int FieldsContainer { get; set; }
         [Params(4)] public int TrickTheJIT { get; set; }
         [Params(5)] public int Overhead { get; set; }
         [Params(6)] public int OverheadActionUnroll { get; set; }
@@ -53,7 +53,7 @@ public class ConflictingNamesTests(ITestOutputHelper output) : BenchmarkTestExec
         // An argument, so that the benchmark actually has a fields container.
         [Benchmark]
         [Arguments(17)]
-        public int System(int argument) => Run + GetFieldsContainer + fieldsContainer + TrickTheJIT + Overhead
+        public int System(int argument) => Run + GetFieldsContainer + FieldsContainer + TrickTheJIT + Overhead
             + OverheadActionUnroll + OverheadActionNoUnroll + WorkloadActionUnroll + WorkloadActionNoUnroll
             + ForDisassemblyDiagnoser + GlobalCleanup + IterationCleanup
             + StartWorkload + WorkloadCore + argument;
