@@ -153,8 +153,8 @@ public partial class BelongsToGroupTests
             Arm64InstructionFactory.CBZ(X0, 0x100),                        // CBZ_64_compbranch
             // Arm64InstructionFactory.RETAASPPC(0x100),                   // RETAASPPC_only_miscbranch
             // Arm64InstructionFactory.RETABSPPC(0x100),                   // RETAASPPC_only_miscbranch
-            Arm64InstructionFactory.TBNZ(X0, imm:0x10, label: 0x20),       // TBNZ_only_testbranch
-            Arm64InstructionFactory.TBZ(X0, imm:0x10, label: 0x20),        // TBZ_only_testbranch
+            Arm64InstructionFactory.TBNZ(X0, imm: 0x10, label: 0x20),      // TBNZ_only_testbranch
+            Arm64InstructionFactory.TBZ(X0, imm: 0x10, label: 0x20),       // TBZ_only_testbranch
         ];
 
         private static InstructionTestData ToInstructionTestData(uint rawInstruction)

@@ -134,12 +134,12 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
     {
         public static TheoryData<uint, string> TestData01 => new()
         {
-            { Arm64InstructionFactory.B(0x8),                     "b #8" }, // Label value that lower than 0x10 use decimal format.
-            { Arm64InstructionFactory.B(0x100),                   "b #0x100" },
-            { Arm64InstructionFactory.MOVZ(W0, 0x8),              "movz w0, #0x8" },
-            { Arm64InstructionFactory.MOVZ(X0, 0x100),            "movz x0, #0x100" },
-            { Arm64InstructionFactory.MOVZ(X0, 0xFFF),            "movz x0, #0xfff" },
-            { Arm64InstructionFactory.MOVZ(X0, 0x100, amount:16), "movz x0, #0x100, lsl #16" },
+            { Arm64InstructionFactory.B(0x8),                      "b #8" }, // Label value that lower than 0x10 use decimal format.
+            { Arm64InstructionFactory.B(0x100),                    "b #0x100" },
+            { Arm64InstructionFactory.MOVZ(W0, 0x8),               "movz w0, #0x8" },
+            { Arm64InstructionFactory.MOVZ(X0, 0x100),             "movz x0, #0x100" },
+            { Arm64InstructionFactory.MOVZ(X0, 0xFFF),             "movz x0, #0xfff" },
+            { Arm64InstructionFactory.MOVZ(X0, 0x100, amount: 16), "movz x0, #0x100, lsl #16" },
 
             // TODO: `Gee.External.Capstone` seems not support negative label offset and wrong text is outputted.
             // { Arm64InstructionFactory.B(-8),                      "b #-8"}, // Gee.External.Capstone don't support minus label offset.
