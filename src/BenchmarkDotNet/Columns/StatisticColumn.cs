@@ -84,17 +84,17 @@ namespace BenchmarkDotNet.Columns
         [PublicAPI]
         public static IColumn CiLower(ConfidenceLevel level) => new StatisticColumn(
             $"CI{level} Lower", $"Lower bound of {level} confidence interval",
-            s => new ConfidenceInterval(s.Mean, s.StandardError, s.N, level).Lower, Priority.Additional);
+            s => s.GetConfidenceInterval(level).Lower, Priority.Additional);
 
         [PublicAPI]
         public static IColumn CiUpper(ConfidenceLevel level) => new StatisticColumn(
             $"CI{level} Upper", $"Upper bound of {level} confidence interval",
-            s => new ConfidenceInterval(s.Mean, s.StandardError, s.N, level).Upper, Priority.Additional);
+            s => s.GetConfidenceInterval(level).Upper, Priority.Additional);
 
         [PublicAPI]
         public static IColumn CiError(ConfidenceLevel level) => new StatisticColumn(
             $"CI{level} Margin", $"Half of {level} confidence interval",
-            s => new ConfidenceInterval(s.Mean, s.StandardError, s.N, level).Margin, Priority.Additional);
+            s => s.GetConfidenceInterval(level).Margin, Priority.Additional);
 
 
         public static readonly IColumn[] AllStatistics = [Mean, StdErr, StdDev, OperationsPerSecond, Min, Q1, Median, Q3, Max];
