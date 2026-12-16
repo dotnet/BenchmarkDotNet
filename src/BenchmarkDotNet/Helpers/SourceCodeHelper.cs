@@ -39,7 +39,7 @@ namespace BenchmarkDotNet.Helpers
                 case BigInteger bigInteger:
                     return $"System.Numerics.BigInteger.Parse(\"{bigInteger.ToString(CultureInfo.InvariantCulture)}\", System.Globalization.CultureInfo.InvariantCulture)";
                 case DateTime dateTime:
-                    return $"System.DateTime.Parse(\"{dateTime.ToString(CultureInfo.InvariantCulture)}\", System.Globalization.CultureInfo.InvariantCulture)";
+                    return $"new System.DateTime({dateTime.Ticks.ToString(CultureInfo.InvariantCulture)}L, System.DateTimeKind.{dateTime.Kind})";
                 case Guid guid:
                     return $"System.Guid.Parse(\"{guid.ToString()}\")";
                 // Multi-dimensional arrays are more complex, we only need single-dimension support for now.

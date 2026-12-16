@@ -935,7 +935,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public IEnumerable<object> DateTimeValues()
             {
-                yield return new DateTime(2018, 8, 15);
+                yield return new DateTime(2018, 8, 15, 10, 20, 30, 456, DateTimeKind.Utc).AddTicks(7);
             }
 
             [Benchmark]
@@ -944,7 +944,7 @@ namespace BenchmarkDotNet.IntegrationTests
             {
                 DateTime expected = DateTimeValues().OfType<DateTime>().Single();
 
-                if (expected != passed)
+                if (expected != passed || expected.Kind != passed.Kind)
                     throw new ArgumentException("The DateTime has wrong value!");
             }
         }

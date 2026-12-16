@@ -37,6 +37,17 @@ namespace BenchmarkDotNet.Tests
             Assert.Equal($"System.Guid.Parse(\"{guidAsString}\")", SourceCodeHelper.ToSourceCode(Guid.Parse(guidAsString)));
         }
 
+        [Theory]
+        [InlineData(DateTimeKind.Unspecified)]
+        [InlineData(DateTimeKind.Utc)]
+        [InlineData(DateTimeKind.Local)]
+        public void SupportsDateTime(DateTimeKind kind)
+        {
+            var dateTime = new DateTime(2018, 8, 15, 10, 20, 30, 456, kind).AddTicks(7);
+
+            Assert.Equal($"new System.DateTime({dateTime.Ticks}L, System.DateTimeKind.{kind})", SourceCodeHelper.ToSourceCode(dateTime));
+        }
+
         [Fact]
         public void CanEscapeJson()
         {
