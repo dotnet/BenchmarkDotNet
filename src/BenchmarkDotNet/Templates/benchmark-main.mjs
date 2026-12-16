@@ -173,6 +173,8 @@ class FileStdOutTransport {
     constructor(ipcDirectory) {
         this.ipcDirectory = ipcDirectory;
         this.ackCounter = 0;
+        this.cancellationSignaled = false;
+        this.closed = false;
         this.onmessage = null;
         this.onerror = null;
         this.onclose = null;
@@ -190,17 +192,32 @@ class FileStdOutTransport {
     }
 
     checkCancellation() {
+        if (this.cancellationSignaled)
+            return true;
+
         const cancelFile = `${this.ipcDirectory}/cancel.txt`;
+        let content;
         try {
-            const content = read(cancelFile);
-            if (content !== undefined && content !== null) {
-                this.onmessage?.("CANCEL");
-                return true;
-            }
+            content = read(cancelFile);
         } catch (e) {
             // File doesn't exist - not cancelled
+            return false;
         }
-        return false;
+
+        if (content === undefined || content === null)
+            return false;
+
+        // Notify only once. Cancellation must not abort the acknowledgment handshake.
+        if (this.onmessage) {
+            try {
+                this.onmessage("CANCEL");
+            } catch (e) {
+                // Keep the flag unset so the next poll retries the notification.
+                return true;
+            }
+            this.cancellationSignaled = true;
+        }
+        return true;
     }
 
     send(msg) {
@@ -238,11 +255,10 @@ class FileStdOutTransport {
 
         // Poll for acknowledgment asynchronously and forward through onmessage
         (async () => {
-            while (true) {
-                // Check for cancellation while waiting
-                if (this.checkCancellation()) {
-                    return; // Exit early if cancelled
-                }
+            while (!this.closed) {
+                // Forward the cancellation notification, but keep waiting for the acknowledgment.
+                // The child blocks until the ack arrives, so returning here would deadlock it.
+                this.checkCancellation();
 
                 try {
                     // Try to read the acknowledgment file
@@ -262,6 +278,7 @@ class FileStdOutTransport {
     }
 
     close() {
+        this.closed = true;
         if (this.cancellationCheckInterval) {
             clearInterval(this.cancellationCheckInterval);
             this.cancellationCheckInterval = null;
