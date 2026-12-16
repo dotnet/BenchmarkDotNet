@@ -210,6 +210,30 @@ public class PerformanceCoresDetectorTests
             Assert.False(job.HasValue(EnvironmentMode.AffinityCharacteristic));
     }
 
+    [Theory]
+    [InlineData(0b0011UL, 0UL)]
+    [InlineData(0b1111UL, 0UL)]
+    [InlineData(0b1_0011UL, 0b1_0000UL)]
+    [InlineData(0b1111_0000UL, 0b1111_0000UL)]
+    public void AffinityIsCheckedAgainstTheDetectedPerformanceCores(ulong affinity, ulong expectedNonPerformanceCores)
+    {
+        var result = new PerformanceCoresResult(PerformanceCoresStatus.Detected, 0b1111UL);
+
+        Assert.Equal(expectedNonPerformanceCores, PerformanceCoresDetector.GetNonPerformanceCores(affinity, result));
+    }
+
+    [Theory]
+    [InlineData((int) PerformanceCoresStatus.Homogeneous)]
+    [InlineData((int) PerformanceCoresStatus.Unavailable)]
+    [InlineData((int) PerformanceCoresStatus.Unknown)]
+    public void AffinityIsNotRejectedWhenThePerformanceCoresAreNotDetected(int statusValue)
+    {
+        var status = (PerformanceCoresStatus) statusValue; // the enum is internal, so it can't be a parameter of a public test
+        var result = new PerformanceCoresResult(status, Reason: status == PerformanceCoresStatus.Unavailable ? "reason" : null);
+
+        Assert.Equal(0UL, PerformanceCoresDetector.GetNonPerformanceCores(0b1111_0000UL, result));
+    }
+
     /// <summary>
     /// Creates a SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX entry of type RelationProcessorCore with a single GROUP_AFFINITY.
     /// </summary>

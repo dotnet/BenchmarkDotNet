@@ -689,9 +689,29 @@ namespace BenchmarkDotNet.Tests
         }
 
         [Fact]
-        public void PerformanceCoresCanNotBeCombinedWithAffinity()
+        public void PerformanceCoresCanBeCombinedWithAnAffinityOfPerformanceCores()
         {
-            var config = ConfigParser.Parse(["--performanceCores", "--affinity", "1"], new OutputLogger(Output)).config;
+            var performanceCores = PerformanceCoresDetector.Detect();
+            // without detected performance cores (homogeneous CPU, unsupported OS) any mask is accepted
+            ulong affinity = performanceCores.Status == PerformanceCoresStatus.Detected ? performanceCores.Mask : 1;
+
+            var config = ConfigParser.Parse(["--performanceCores", "--affinity", affinity.ToString()], new OutputLogger(Output)).config;
+
+            Assert.NotNull(config);
+            Assert.Equal(new IntPtr(unchecked((long) affinity)), config.GetJobs().Single().Environment.Affinity);
+        }
+
+        [Fact]
+        public void PerformanceCoresRejectAnAffinityWithOtherProcessors()
+        {
+            var performanceCores = PerformanceCoresDetector.Detect();
+            ulong otherProcessors = ~performanceCores.Mask & (IntPtr.Size == 8 ? ulong.MaxValue : uint.MaxValue);
+            if (performanceCores.Status != PerformanceCoresStatus.Detected || otherProcessors == 0)
+                return; // needs a machine with detected performance cores, the check itself is covered by PerformanceCoresDetectorTests
+
+            ulong affinity = performanceCores.Mask | (otherProcessors & (~otherProcessors + 1)); // adds the lowest other processor
+
+            var config = ConfigParser.Parse(["--performanceCores", "--affinity", affinity.ToString()], new OutputLogger(Output)).config;
 
             Assert.Null(config);
         }

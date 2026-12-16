@@ -294,7 +294,13 @@ namespace BenchmarkDotNet.ConsoleArguments
                 return;
 
             var result = PerformanceCoresDetector.Detect();
-            if (result.Status == PerformanceCoresStatus.Detected)
+            if (options.Affinity.HasValue)
+            {
+                // The provided mask is used as is, Validate has already checked it against the detected performance cores.
+                if (result.Status == PerformanceCoresStatus.Unavailable)
+                    logger.WriteLineWarning(PerformanceCoresDetector.GetUnavailableMessage(result, "The affinity mask can't be checked against them."));
+            }
+            else if (result.Status == PerformanceCoresStatus.Detected)
                 logger.WriteLineInfo($"// Affinitizing the benchmark process to the performance cores (mask 0x{result.Mask:X}).");
             else if (result.Status == PerformanceCoresStatus.Unavailable)
                 logger.WriteLineWarning(PerformanceCoresDetector.GetUnavailableMessage(result));
@@ -428,16 +434,21 @@ namespace BenchmarkDotNet.ConsoleArguments
                 return false;
             }
 
-            if (options.PerformanceCores && options.Affinity.HasValue)
-            {
-                logger.WriteLineError("--performanceCores can't be combined with --affinity.");
-                return false;
-            }
-
             if (options.Affinity.HasValue && !ProcessExtensions.TryConvertAffinity(options.Affinity.Value, IntPtr.Size, out _))
             {
                 logger.WriteLineError($"The provided affinity mask 0x{options.Affinity.Value:X} does not fit into the {IntPtr.Size * 8} bit process that hosts the benchmarks. Use a mask of at most 32 bits or run in a 64 bit process.");
                 return false;
+            }
+
+            if (options.PerformanceCores && options.Affinity.HasValue)
+            {
+                var performanceCores = PerformanceCoresDetector.Detect();
+                ulong nonPerformanceCores = PerformanceCoresDetector.GetNonPerformanceCores(options.Affinity.Value, performanceCores);
+                if (nonPerformanceCores != 0)
+                {
+                    logger.WriteLineError($"The provided affinity mask 0x{options.Affinity.Value:X} contains processors that are not performance cores available to the process (0x{nonPerformanceCores:X}). The performance cores are 0x{performanceCores.Mask:X}.");
+                    return false;
+                }
             }
 
             return true;
@@ -529,6 +540,7 @@ namespace BenchmarkDotNet.ConsoleArguments
             if (baseJob != Job.Dry && options.Outliers != OutlierMode.RemoveUpper)
                 baseJob = baseJob.WithOutlierMode(options.Outliers);
 
+            // With --performanceCores too, the provided mask wins: Validate has checked that it contains only performance cores.
             if (options.Affinity.HasValue && ProcessExtensions.TryConvertAffinity(options.Affinity.Value, IntPtr.Size, out var affinity))
                 baseJob = baseJob.WithAffinity(affinity);
             else if (options.PerformanceCores && PerformanceCoresDetector.TryGetPerformanceCoresAffinity(out var performanceCoresAffinity))

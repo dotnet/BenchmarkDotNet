@@ -64,8 +64,16 @@ internal static class PerformanceCoresDetector
             logger.WriteLineWarning(GetUnavailableMessage(result));
     }
 
-    internal static string GetUnavailableMessage(PerformanceCoresResult result)
-        => $"// The CPU has performance and efficiency cores, but {result.Reason}. No affinity is going to be set.";
+    internal static string GetUnavailableMessage(PerformanceCoresResult result, string consequence = "No affinity is going to be set.")
+        => $"// The CPU has performance and efficiency cores, but {result.Reason}. {consequence}";
+
+    /// <summary>
+    /// Returns the processors of <paramref name="affinity"/> that are not performance cores available to the process.
+    /// Returns 0 unless the performance cores were <see cref="PerformanceCoresStatus.Detected"/>:
+    /// on a homogeneous CPU every core is a performance core, otherwise the mask can't be checked.
+    /// </summary>
+    internal static ulong GetNonPerformanceCores(ulong affinity, PerformanceCoresResult result)
+        => result.Status == PerformanceCoresStatus.Detected ? affinity & ~result.Mask : 0;
 
     private static PerformanceCoresResult DetectCore()
     {
