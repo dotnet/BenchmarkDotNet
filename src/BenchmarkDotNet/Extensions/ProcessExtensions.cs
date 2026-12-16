@@ -38,7 +38,7 @@ namespace BenchmarkDotNet.Extensions
         // Captured before the first change: in-process toolchains pin the host process itself,
         // so reading it later would stop the old affinity from being restored.
         // Windows reports 0 when the process has threads in more than one processor group.
-        private static readonly Lazy<long?> InitialHostAffinity = new (() =>
+        private static readonly Lazy<long?> InitialHostAffinity = new(() =>
         {
             using var current = Process.GetCurrentProcess();
             return current.TryGetAffinity() is IntPtr affinity && affinity != IntPtr.Zero ? affinity.ToInt64() : null;

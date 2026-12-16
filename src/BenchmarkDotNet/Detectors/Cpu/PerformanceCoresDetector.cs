@@ -25,7 +25,7 @@ internal static class PerformanceCoresDetector
     private const int MaxLinuxCpuIndex = 8191;
 
     // The hardware does not change while the process is running, so it is probed only once.
-    private static readonly Lazy<PerformanceCoresResult> CachedResult = new (DetectCore);
+    private static readonly Lazy<PerformanceCoresResult> CachedResult = new(DetectCore);
 
     private static int unavailableWarningWritten;
 
@@ -84,7 +84,7 @@ internal static class PerformanceCoresDetector
             // This is a best-effort probe, any failure means "unknown".
         }
 
-        return new (PerformanceCoresStatus.Unknown);
+        return new(PerformanceCoresStatus.Unknown);
     }
 
     /// <summary>
@@ -97,16 +97,16 @@ internal static class PerformanceCoresDetector
         IReadOnlyList<(int Group, int Processor, int Rank)> cores, bool topRankOnly, ulong? processAffinity, int pointerSize)
     {
         if (cores.Count == 0)
-            return new (PerformanceCoresStatus.Unknown);
+            return new(PerformanceCoresStatus.Unknown);
 
         int minRank = cores.Min(c => c.Rank);
         int maxRank = cores.Max(c => c.Rank);
         if (minRank == maxRank)
-            return new (PerformanceCoresStatus.Homogeneous);
+            return new(PerformanceCoresStatus.Homogeneous);
 
         // The affinity mask applies to the primary group of the benchmark process, which isn't necessarily group 0.
         if (cores.Any(c => c.Group != 0))
-            return new (PerformanceCoresStatus.Unavailable, Reason: "the machine has more than one processor group");
+            return new(PerformanceCoresStatus.Unavailable, Reason: "the machine has more than one processor group");
 
         int threshold = topRankOnly ? maxRank : minRank + 1;
         ulong mask = 0;
@@ -120,8 +120,8 @@ internal static class PerformanceCoresDetector
             mask &= processAffinity.Value;
 
         return mask == 0
-            ? new (PerformanceCoresStatus.Unavailable, Reason: "none of the performance cores is available to the process")
-            : new (PerformanceCoresStatus.Detected, mask);
+            ? new(PerformanceCoresStatus.Unavailable, Reason: "none of the performance cores is available to the process")
+            : new(PerformanceCoresStatus.Detected, mask);
     }
 
     private static ulong? GetCurrentProcessAffinity()
