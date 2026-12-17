@@ -1,8 +1,8 @@
 using BenchmarkDotNet.Configs;
 
 #pragma warning disable SA1300 // Element should begin with upper-case letter
-
 namespace BenchmarkDotNet.Diagnostics.dotMemory;
+#pragma warning restore SA1300
 
 [AttributeUsage(AttributeTargets.Class)]
 public class DotMemoryDiagnoserAttribute : Attribute, IConfigSource
