@@ -18,7 +18,8 @@ namespace BenchmarkDotNet.Diagnosers
                     new EventPipeProvider(DotNetRuntimeProviderName, EventLevel.Informational, (long) ClrTraceEventParser.Keywords.Default),
                 }
             },
-            { EventPipeProfile.GcVerbose,
+            {
+                EventPipeProfile.GcVerbose,
                 new[]
                 {
                     new EventPipeProvider(
@@ -30,7 +31,8 @@ namespace BenchmarkDotNet.Diagnosers
                     ),
                 }
             },
-            { EventPipeProfile.GcCollect,
+            {
+                EventPipeProfile.GcCollect,
                 new[]
                 {
                     new EventPipeProvider(
@@ -41,7 +43,8 @@ namespace BenchmarkDotNet.Diagnosers
                     ),
                 }
             },
-            { EventPipeProfile.Jit,
+            {
+                EventPipeProfile.Jit,
                 new[]
                 {
                     new EventPipeProvider(

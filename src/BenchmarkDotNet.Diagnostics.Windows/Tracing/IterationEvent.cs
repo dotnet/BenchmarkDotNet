@@ -19,7 +19,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
         protected override Delegate? Target
         {
             get => TargetEvent;
-            set => TargetEvent = (Action<IterationEvent>?)value;
+            set => TargetEvent = (Action<IterationEvent>?) value;
         }
 
         public override string[] PayloadNames => payloadNames ?? (payloadNames = [nameof(TotalOperations)]);
