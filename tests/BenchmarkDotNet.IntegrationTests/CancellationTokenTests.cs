@@ -1,3 +1,4 @@
+using AwesomeAssertions;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
@@ -188,6 +189,8 @@ public class CancellationTokenTests(ITestOutputHelper output) : BenchmarkTestExe
             .WithOption(ConfigOptions.GenerateMSBuildBinLog, false);
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await BenchmarkRunner.RunAsync<SimpleBenchmark>(config, cancellationToken: cts.Token));
+
+        logger.GetLog().Should().NotContain("did not finish within");
     }
 
     public class BenchmarkWithCancellationToken
