@@ -89,24 +89,20 @@ namespace BenchmarkDotNet.IntegrationTests
             if (EnvRequirementChecker.GetSkip(EnvRequirement.NonGitHubDraftPR) != null)
                 yield break;
 
-            yield return new(RuntimeMoniker.MonoWasm10_0, "node");
+            yield return new(TestDefaults.MonoWasm, "node");
+            yield return new(TestDefaults.CoreWasm, "node");
 
             if (IsV8Supported())
             {
-                yield return new(RuntimeMoniker.MonoWasm10_0, "v8");
-                yield return new(RuntimeMoniker.MonoWasmAot10_0, "v8");
-
-                // CoreWasm is not tested yet because it is still experimental.
-                // yield return new(RuntimeMoniker.CoreWasm11_0, "v8");
+                yield return new(TestDefaults.MonoWasm, "v8");
+                yield return new(TestDefaults.MonoWasmAot, "v8");
+                yield return new(TestDefaults.CoreWasm, "v8");
             }
 
             // WASM AOT does not build on Windows arm64: the mono-aot-cross toolchain runs but does not emit the
             // *_compiled_methods.txt token file, so WasmApp.Common.targets fails. It works on Linux arm64.
             if (EnvRequirementChecker.GetSkip(EnvRequirement.NonWindowsArm) == null)
-                yield return new(RuntimeMoniker.MonoWasmAot10_0, "node");
-
-            // CoreWasm is not tested yet because it is still experimental.
-            // yield return new(RuntimeMoniker.CoreWasm11_0, "node");
+                yield return new(TestDefaults.MonoWasmAot, "node");
         }
 
         public static IEnumerable<TheoryDataRow<string>> WasmSupportsInProcessDiagnosers()
