@@ -62,6 +62,7 @@ public class UnitTestRunner(BuildContext context)
                 => args.Append("--no-launch-profile")
                        // Separate `dotnet run` options from the test app arguments.
                        .Append("--")
+                       .AppendSwitchQuoted("--results-directory", TestOutputDirectory.FullPath)
                        .Append("--report-xunit-trx")
                        .AppendSwitchQuoted("--report-xunit-trx-filename", System.IO.Path.GetFileName(logFile.FullPath))
                        .Append("--no-ansi")
