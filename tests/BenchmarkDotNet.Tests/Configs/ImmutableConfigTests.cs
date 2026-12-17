@@ -389,6 +389,37 @@ namespace BenchmarkDotNet.Tests.Configs
             Assert.Equal(TimeSpan.FromSeconds(2), final.BuildTimeout);
         }
 
+        [Theory]
+        [InlineData(30, 120, 30)]
+        [InlineData(120, 30, 30)]
+        [InlineData(300, 120, 300)]
+        [InlineData(120, 300, 300)]
+        [InlineData(30, 60, 60)]
+        [InlineData(60, 30, 60)]
+        [InlineData(120, 120, 120)]
+        public void CustomTimeoutHasPrecedenceOverDefaultInBothDirections(int leftSeconds, int rightSeconds, int expectedSeconds)
+        {
+            var left = ManualConfig.CreateEmpty().WithBuildTimeout(TimeSpan.FromSeconds(leftSeconds));
+            var right = ManualConfig.CreateEmpty().WithBuildTimeout(TimeSpan.FromSeconds(rightSeconds));
+
+            left.Add(right);
+
+            var final = ImmutableConfigBuilder.Create(left);
+            Assert.Equal(TimeSpan.FromSeconds(expectedSeconds), final.BuildTimeout);
+        }
+
+        [Fact]
+        public void UnionPreservesShorterCustomBuildTimeoutWhenMergedWithDefaultConfig()
+        {
+            TimeSpan customTimeout = TimeSpan.FromSeconds(30);
+            var globalConfig = ManualConfig.CreateEmpty().WithBuildTimeout(customTimeout);
+            var localAttributeConfig = ManualConfig.CreateEmpty();
+
+            var union = ManualConfig.Union(globalConfig, localAttributeConfig);
+
+            Assert.Equal(customTimeout, union.BuildTimeout);
+        }
+
         [Fact]
         public void WhenWakeLockIsNotSpecifiedTheDefaultValueIsUsed()
         {
