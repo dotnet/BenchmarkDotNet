@@ -104,6 +104,9 @@ namespace BenchmarkDotNet.Tests
             AssertBenchmarkName<GenericOuter<int>.GenericInner<string>>("BenchmarkDotNet.Tests.GenericOuter<Int32>+GenericInner<String>.Method");
             AssertBenchmarkName<GenericOuter<int>.NonGenericInner.DeepGenericInner<long>>(
                 "BenchmarkDotNet.Tests.GenericOuter<Int32>+NonGenericInner+DeepGenericInner<Int64>.Method");
+            AssertBenchmarkName<SimpleGeneric<List<int>.Enumerator>>(
+                "BenchmarkDotNet.Tests.SimpleGeneric<List<Int32>+Enumerator>.Method");
+            AssertBenchmarkName<InternalNestedBenchmark>("BenchmarkDotNet.Tests.FullNameProviderTests+InternalNestedBenchmark.Method");
         }
 
         [Fact]
@@ -117,6 +120,12 @@ namespace BenchmarkDotNet.Tests
             Assert.Equal("Enumerator", FullNameProvider.GetTypeName(typeof(List<int>.Enumerator)));
             Assert.Equal("NonGenericInner", FullNameProvider.GetTypeName(typeof(GenericOuter<int>.NonGenericInner)));
             Assert.Equal("GenericInner<String>", FullNameProvider.GetTypeName(typeof(GenericOuter<int>.GenericInner<string>)));
+        }
+
+        internal class InternalNestedBenchmark
+        {
+            [Benchmark]
+            public void Method() { }
         }
     }
 

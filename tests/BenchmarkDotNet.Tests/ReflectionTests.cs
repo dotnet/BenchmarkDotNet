@@ -148,13 +148,21 @@ namespace BenchmarkDotNet.Tests
         {
             CheckCorrectDisplayName("Enumerator", typeof(List<int>.Enumerator));
             CheckCorrectDisplayName("List<Enumerator>", typeof(List<List<int>.Enumerator>));
+            CheckCorrectDisplayName("Enumerator[]", typeof(List<int>.Enumerator[]));
             CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<byte, sbyte>.NonGeneric2));
             CheckCorrectDisplayName("Generic3<Int16, Int32, Int64>",
                 typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>));
             CheckCorrectDisplayName("NonGeneric4",
                 typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>.NonGeneric4));
             CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<,>.NonGeneric2));
+            CheckCorrectDisplayName("Void", typeof(void));
+            CheckCorrectDisplayName("Void*", typeof(void*));
+            CheckCorrectDisplayName("PrivateNested", typeof(PrivateNested));
+            CheckCorrectDisplayName("List<PrivateNested>", typeof(List<PrivateNested>));
+            CheckCorrectDisplayName("List<PrivateNested>[]", typeof(List<PrivateNested>[]));
         }
+
+        private class PrivateNested { }
 
         [AssertionMethod]
         private static void CheckCorrectDisplayName(string expectedName, Type type)
