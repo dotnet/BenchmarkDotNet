@@ -31,7 +31,8 @@ namespace BenchmarkDotNet.Running
 
         [PublicAPI] public BenchmarkSwitcher(Assembly[] assemblies) => this.assemblies.AddRange(assemblies);
 
-        [PublicAPI] public BenchmarkSwitcher With(Type type)
+        [PublicAPI]
+        public BenchmarkSwitcher With(Type type)
         {
             types.Add(type);
             return this;
@@ -45,7 +46,8 @@ namespace BenchmarkDotNet.Running
             return this;
         }
 
-        [PublicAPI] public BenchmarkSwitcher With(Assembly assembly)
+        [PublicAPI]
+        public BenchmarkSwitcher With(Assembly assembly)
         {
             assemblies.Add(assembly);
             return this;

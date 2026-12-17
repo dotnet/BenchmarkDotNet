@@ -255,17 +255,17 @@ namespace BenchmarkDotNet.Diagnosers
             }
 
             await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
-                {
-                    CliPath = new FileInfo(Path.Combine(toolPath, "dotnet-symbol")),
-                    Arguments = $"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\"",
-                },
+            {
+                CliPath = new FileInfo(Path.Combine(toolPath, "dotnet-symbol")),
+                Arguments = $"--recurse-subdirectories --symbols \"{dotnetPath}/dotnet\" \"{dotnetPath}/lib*.so\"",
+            },
                 cancellationToken)
                 .ConfigureAwait(false);
 
             await DotNetCliCommandExecutor.ExecuteAsync(cliCommand with
-                {
-                    Arguments = $"tool uninstall dotnet-symbol --tool-path \"{toolPath}\"",
-                },
+            {
+                Arguments = $"tool uninstall dotnet-symbol --tool-path \"{toolPath}\"",
+            },
                 cancellationToken)
                 .ConfigureAwait(false);
         }
