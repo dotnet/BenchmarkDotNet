@@ -76,6 +76,9 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             { OpCodes.Leave_S, OpCodes.Leave },
         };
 
+        /// <param name="roslynAssemblyPath"></param>
+        /// <param name="emittedAssemblyPath"></param>
+        /// <param name="logger"></param>
         /// <param name="ignoreAggressiveOptimization">
         /// Set when the compiled assembly comes from the Roslyn toolchain, which doesn't weave AggressiveOptimization in.
         /// </param>
