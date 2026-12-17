@@ -1,5 +1,6 @@
 using BenchmarkDotNet.Attributes;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
@@ -36,19 +37,34 @@ namespace BenchmarkDotNet.Extensions
         /// (with <c>unboundGenericDefinition</c>, a generic type definition is written in its unbound form <c>List&lt;&gt;</c>
         /// instead of with its type parameter names <c>List&lt;T&gt;</c>, as <c>typeof</c> requires)
         /// </summary>
-        internal static string GetCorrectCSharpTypeName(this Type type, bool includeNamespace = true, bool includeGenericArgumentsNamespace = true, bool prefixWithGlobal = true, bool unboundGenericDefinition = false)
+        internal static string GetCorrectCSharpTypeName(
+            this Type type,
+            bool includeNamespace = true,
+            bool includeGenericArgumentsNamespace = true,
+            bool prefixWithGlobal = true,
+            bool unboundGenericDefinition = false,
+            bool includeDeclaringTypes = true,
+            string nestedTypeSeparator = ".",
+            bool usePublicBaseType = true,
+            bool useVoidKeyword = true)
         {
-            while (!(type.IsPublic || type.IsNestedPublic) && type.BaseType != null)
-                type = type.BaseType;
+            if (usePublicBaseType)
+            {
+                while (!(type.IsPublic || type.IsNestedPublic) && type.BaseType != null)
+                    type = type.BaseType;
+            }
 
             // the reflection is missing information about types passed by ref (ie ref ValueTuple<int> is reported as NON generic type)
             if (type.IsByRef && !type.IsGenericType)
                 type = type.GetElementType() ?? throw new NullReferenceException(nameof(type.GetElementType)); // https://github.com/dotnet/corefx/issues/29975#issuecomment-393134330
 
-            if (type == typeof(void))
-                return "void";
-            if (type == typeof(void*))
-                return "void*";
+            if (useVoidKeyword)
+            {
+                if (type == typeof(void))
+                    return "void";
+                if (type == typeof(void*))
+                    return "void*";
+            }
 
             string prefix = "";
 
@@ -65,7 +81,16 @@ namespace BenchmarkDotNet.Extensions
 
             if (type.IsArray)
             {
-                var typeName = GetCorrectCSharpTypeName(type.GetElementType()!, includeNamespace, includeGenericArgumentsNamespace, prefixWithGlobal);
+                var typeName = GetCorrectCSharpTypeName(
+                    type.GetElementType()!,
+                    includeNamespace,
+                    includeGenericArgumentsNamespace,
+                    prefixWithGlobal,
+                    unboundGenericDefinition: false,
+                    includeDeclaringTypes,
+                    nestedTypeSeparator,
+                    usePublicBaseType,
+                    useVoidKeyword);
                 var parts = typeName.Split(['['], count: 2);
 
                 string repr = parts[0] + '[' + new string(',', type.GetArrayRank() - 1) + ']';
@@ -75,24 +100,46 @@ namespace BenchmarkDotNet.Extensions
                 return repr;
             }
 
-            return prefix + string.Join(".", GetNestedTypeNames(type, includeGenericArgumentsNamespace, prefixWithGlobal, unboundGenericDefinition && type.IsGenericTypeDefinition).Reverse());
+            var nestedTypeNames = GetNestedTypeNames(
+                type,
+                includeGenericArgumentsNamespace,
+                prefixWithGlobal,
+                unboundGenericDefinition && type.IsGenericTypeDefinition,
+                includeDeclaringTypes,
+                nestedTypeSeparator,
+                usePublicBaseType,
+                useVoidKeyword);
+
+            return prefix + (includeDeclaringTypes
+                ? string.Join(nestedTypeSeparator, nestedTypeNames.Reverse())
+                : nestedTypeNames.First());
         }
 
         // from most nested to least
-        private static IEnumerable<string> GetNestedTypeNames(Type type, bool includeGenericArgumentsNamespace, bool prefixWithGlobal, bool unbound)
+        private static IEnumerable<string> GetNestedTypeNames(
+            Type type,
+            bool includeGenericArgumentsNamespace,
+            bool prefixWithGlobal,
+            bool unbound,
+            bool includeDeclaringTypes,
+            string nestedTypeSeparator,
+            bool usePublicBaseType,
+            bool useVoidKeyword)
         {
             var allTypeParameters = new Stack<Type>(type.GetGenericArguments());
 
-            Type currentType = type;
+            Type? currentType = type;
             while (currentType != null)
             {
                 string name = currentType.Name.Replace("&", string.Empty);
 
-                if (name.Contains('`'))
+                int backtickIndex = name.IndexOf('`');
+                if (backtickIndex >= 0
+                    && int.TryParse(name.Substring(backtickIndex + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out int parameterCount)
+                    && parameterCount > 0
+                    && parameterCount <= allTypeParameters.Count)
                 {
-                    var parts = name.Split('`');
-                    var mainName = parts[0];
-                    var parameterCount = int.Parse(parts[1]);
+                    string mainName = name.Substring(0, backtickIndex);
 
                     var typeParameters = Enumerable
                         .Range(0, parameterCount)
@@ -101,19 +148,37 @@ namespace BenchmarkDotNet.Extensions
 
                     var args = unbound
                         ? new string(',', parameterCount - 1)
-                        : string.Join(", ", typeParameters.Select(T => GetCorrectCSharpTypeName(T, includeGenericArgumentsNamespace, includeGenericArgumentsNamespace, prefixWithGlobal)));
+                        : string.Join(", ", typeParameters.Select(T => GetCorrectCSharpTypeName(
+                            T,
+                            includeGenericArgumentsNamespace,
+                            includeGenericArgumentsNamespace,
+                            prefixWithGlobal,
+                            unboundGenericDefinition: false,
+                            includeDeclaringTypes,
+                            nestedTypeSeparator,
+                            usePublicBaseType,
+                            useVoidKeyword)));
                     name = $"{mainName}<{args}>";
                 }
 
                 yield return name;
-                currentType = currentType.DeclaringType!;
+                if (!includeDeclaringTypes)
+                    yield break;
+
+                currentType = currentType.DeclaringType;
             }
         }
 
         /// <summary>
         /// returns simple, human friendly display name
         /// </summary>
-        internal static string GetDisplayName(this Type type) => GetDisplayName(type.GetTypeInfo());
+        internal static string GetDisplayName(this Type type) => type.GetCorrectCSharpTypeName(
+            includeNamespace: false,
+            includeGenericArgumentsNamespace: false,
+            prefixWithGlobal: false,
+            includeDeclaringTypes: false,
+            usePublicBaseType: false,
+            useVoidKeyword: false);
 
         /// <summary>
         /// Returns a display name per type, aligned with <paramref name="types"/>. When more than one
@@ -141,19 +206,6 @@ namespace BenchmarkDotNet.Extensions
             }
 
             return displayNames;
-        }
-
-        /// <summary>
-        /// returns simple, human friendly display name
-        /// </summary>
-        private static string GetDisplayName(this TypeInfo typeInfo)
-        {
-            if (!typeInfo.IsGenericType)
-                return typeInfo.Name;
-
-            string mainName = typeInfo.Name.Substring(0, typeInfo.Name.IndexOf('`'));
-            string args = string.Join(", ", typeInfo.GetGenericArguments().Select(GetDisplayName).ToArray());
-            return $"{mainName}<{args}>";
         }
 
         internal static IEnumerable<MethodInfo> GetAllMethods(this Type type)
