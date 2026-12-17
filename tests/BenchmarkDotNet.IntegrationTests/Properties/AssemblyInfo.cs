@@ -1,4 +1,7 @@
 using BenchmarkDotNet.IntegrationTests.Xunit;
+using Xunit.Sdk;
 
-[assembly: CollectionBehavior(CollectionBehavior.CollectionPerAssembly, DisableTestParallelization = true)]
-[assembly: TestCollectionOrderer(CustomTestCollectionOrderer.TypeName, CustomTestCollectionOrderer.AssembyName)]
+[assembly: CaptureConsole]
+[assembly: CollectionBehavior(CollectionBehavior.CollectionPerAssembly)]
+[assembly: Parallelization(Mode = ParallelMode.None)]
+[assembly: TestCollectionOrderer(typeof(CustomTestCollectionOrderer))]
