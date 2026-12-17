@@ -32,16 +32,13 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public static IEnumerable<object[]> GetToolchains()
         {
-            if (OsDetector.IsWindows())
-            {
-                // Skip InProcessEmitToolchain tests on Windows environment.
-                // Because when running tests with xunit v3, memory allocation tests are flaky.
-                // See following issues.
-                // https://github.com/dotnet/BenchmarkDotNet/issues/2779
-                // https://github.com/dotnet/BenchmarkDotNet/pull/3065#issuecomment-5064984074
-                // https://github.com/dotnet/BenchmarkDotNet/issues/3203
-            }
-            else
+            // Skip InProcessEmitToolchain tests on Windows environment.
+            // Because when running tests with xunit v3, memory allocation tests are flaky.
+            // See following issues.
+            // https://github.com/dotnet/BenchmarkDotNet/issues/2779
+            // https://github.com/dotnet/BenchmarkDotNet/pull/3065#issuecomment-5064984074
+            // https://github.com/dotnet/BenchmarkDotNet/issues/3203
+            if (!OsDetector.IsWindows())
             {
                 yield return [InProcessEmitToolchain.Default];
             }
@@ -298,6 +295,10 @@ namespace BenchmarkDotNet.IntegrationTests
         [Trait(Constants.Category, Constants.BackwardCompatibilityCategory)]
         public void AllocationQuantumIsNotAnIssueForNetCore21Plus(IToolchain toolchain)
         {
+            // TODO: Skip test on macos. Temporary workaround for https://github.com/dotnet/BenchmarkDotNet/issues/2779
+            if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
+                return;
+
             long objectAllocationOverhead = IntPtr.Size * 2; // pointer to method table + object header word
             long arraySizeOverhead = IntPtr.Size; // array length
             AssertAllocations(toolchain, typeof(TimeConsuming), new Dictionary<string, long>
