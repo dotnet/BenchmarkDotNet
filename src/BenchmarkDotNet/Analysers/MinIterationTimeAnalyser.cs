@@ -10,6 +10,7 @@ namespace BenchmarkDotNet.Analysers
         private static readonly TimeInterval MinSufficientIterationTime = 100 * TimeInterval.Millisecond;
 
         public override string Id => "MinIterationTime";
+
         public static readonly IAnalyser Default = new MinIterationTimeAnalyser();
 
         private MinIterationTimeAnalyser()

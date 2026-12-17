@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Immutable;
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Configs;
@@ -8,9 +11,6 @@ using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Validators;
-using System.Collections;
-using System.Collections.Immutable;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Running
 {
@@ -216,7 +216,7 @@ namespace BenchmarkDotNet.Running
                         var definition = new ParameterDefinition(member.Name, member.IsStatic, isArgument: false, member.ParameterType, member.Attribute.Priority);
 
                         return new ParameterValues(definition, getValidValues(member.Attribute, definition));
-                    })];
+                    }),];
 
             var parameters = GetValues<ParamsAttribute>((attribute, definition) => GetValidValues(attribute.Values, definition, "[Params]", declarationErrors));
 
@@ -232,6 +232,7 @@ namespace BenchmarkDotNet.Running
 
                 parameters.Add(new ParameterValues(definition, SmartParamBuilder.CreateForParams(definition, read.source, read.values, declarationErrors)));
             }
+
             parameters.AddRange(GetValues<ParamsAllValuesAttribute>((_, definition) =>
                 GetValidValues(GetAllValidValues(definition.ParameterType), definition, "[ParamsAllValues]", declarationErrors)));
 
@@ -253,6 +254,7 @@ namespace BenchmarkDotNet.Running
                         expanded.Add(new ParameterInstances([.. instances.Items, new(parameter.Definition, value, summaryStyle)]));
                     }
                 }
+
                 (cases, expanded) = (expanded, cases);
             }
 
@@ -359,7 +361,7 @@ namespace BenchmarkDotNet.Running
         private static IReadOnlyList<ParameterValue> GetValidValues(object?[] values, ParameterDefinition definition, string origin, List<ValidationError> declarationErrors)
             => [.. values
                 .Where(value => !SmartParamBuilder.RefusesNull(origin, definition, value, declarationErrors))
-                .Select(value => new ParameterValue.Constant(value, definition.ParameterType))];
+                .Select(value => new ParameterValue.Constant(value, definition.ParameterType)),];
 
         private static async ValueTask<(MemberInfo source, object?[] values)?> GetValidValuesForParamsSourceAsync(Type sourceType, string sourceName, List<ValidationError> declarationErrors, CancellationToken cancellationToken)
         {
@@ -450,6 +452,7 @@ namespace BenchmarkDotNet.Running
                 {
                     items.Add(item);
                 }
+
                 return [.. items];
             }
 

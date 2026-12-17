@@ -53,12 +53,13 @@ internal sealed class EngineJitStage : EngineStage
     {
         int nudgeMultiplier = JitInfo.TieredDelay > TimeSpan.Zero ? 2 : 1;
         int count = JitInfo.IsTiered
-            ? JitInfo.MaxTierPromotions * JitInfo.TieredCallCountThreshold * nudgeMultiplier + 2
+            ? (JitInfo.MaxTierPromotions * JitInfo.TieredCallCountThreshold * nudgeMultiplier) + 2
             : 1;
         if (evaluateOverhead)
         {
             count += 1;
         }
+
         return count;
     }
 
@@ -72,11 +73,13 @@ internal sealed class EngineJitStage : EngineStage
                 lastMeasurement = measurement;
             }
         }
+
         if (enumerator.MoveNext())
         {
             iterationData = enumerator.Current;
             return true;
         }
+
         iterationData = default;
         return false;
     }
@@ -93,6 +96,7 @@ internal sealed class EngineJitStage : EngineStage
         {
             yield return GetOverheadIterationData(1);
         }
+
         yield return GetWorkloadIterationData(userInvokeCount);
 
         JitTieringMode jitTieringMode = parameters.TargetJob.ResolveValue(RunMode.JitTieringModeCharacteristic, parameters.Resolver);
@@ -189,6 +193,7 @@ internal sealed class EngineJitStage : EngineStage
                             yield return GetWorkloadIterationData(nudgeCalls);
                             advanced = listener.WaitForTierUp(tierCount, EventDeliveryLag, parameters.Host.CancellationToken);
                         }
+
                         // Settle the callees the nudges pushed, and catch a tier-up published just after the last nudge's window.
                         advanced = listener.WaitForQuiescentTierUp(tierCount, parameters.Host.CancellationToken);
                         if (!advanced)
@@ -225,7 +230,7 @@ internal sealed class EngineJitStage : EngineStage
     }
 
     private IterationData GetOverheadIterationData(long invokeCount)
-        => new(IterationMode.Overhead, IterationStage.Jitting, iterationIndex, invokeCount, 1, () => new(), () => new(), parameters.OverheadActionNoUnroll);
+        => new(IterationMode.Overhead, IterationStage.Jitting, iterationIndex, invokeCount, 1, () => default, () => default, parameters.OverheadActionNoUnroll);
 
     private IterationData GetWorkloadIterationData(long invokeCount)
         => new(IterationMode.Workload, IterationStage.Jitting, iterationIndex, invokeCount, 1, parameters.IterationSetupAction, parameters.IterationCleanupAction, parameters.WorkloadActionNoUnroll);

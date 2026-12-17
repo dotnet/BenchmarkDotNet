@@ -1,13 +1,13 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Filters;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -33,7 +33,6 @@ namespace BenchmarkDotNet.IntegrationTests
          */
         #endregion
         #region Generic Type Tests
-
 
 #pragma warning disable BDN1000
         /// <summary>
@@ -146,8 +145,6 @@ namespace BenchmarkDotNet.IntegrationTests
                 Assert.Contains(GetValidationErrorForType(typeof(EmptyBenchmark)), logger.GetLog());
                 Assert.Contains(GetValidationErrorForType(typeof(EmptyBenchmark2)), logger.GetLog());
             }
-
-
         }
 
         [Theory]
@@ -163,8 +160,10 @@ namespace BenchmarkDotNet.IntegrationTests
             Assert.DoesNotContain(summary.ValidationErrors, validationError => validationError.Message == GetValidationErrorForType(typeof(NotEmptyBenchmark)));
             Assert.DoesNotContain(GetValidationErrorForType(typeof(NotEmptyBenchmark)), logger.GetLog());
         }
+
         #endregion
         #region BenchmarkRunInfo Tests
+
         /// <summary>
         /// Tests for BenchmarkRunner.Run(BenchmarkRunInfo) method
         /// </summary>
@@ -200,7 +199,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var summaries = BenchmarkRunner.Run([
                 BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark), config),
-                BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark2), config)
+                BenchmarkConverter.TypeToBenchmarks(typeof(EmptyBenchmark2), config),
             ]);
             var summary = summaries[0];
             Assert.True(summary.HasCriticalValidationErrors);
@@ -254,7 +253,6 @@ namespace BenchmarkDotNet.IntegrationTests
         [InlineData([new string[] { " " }])]
         public void AssemblyWithoutBenchmarks_ThrowsValidationError_WhenNoBenchmarksFound(string[]? args)
         {
-
             // Create a mock assembly with no benchmark types
             var assemblyName = new AssemblyName("MockAssembly");
             var assemblyBuilder = AssemblyBuilder.DefineDynamicAssembly(assemblyName, AssemblyBuilderAccess.Run);

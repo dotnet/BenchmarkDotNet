@@ -1,5 +1,7 @@
 using BenchmarkDotNet.Configs;
 
+#pragma warning disable SA1300 // Element should begin with upper-case letter
+
 namespace BenchmarkDotNet.Diagnostics.dotTrace;
 
 [AttributeUsage(AttributeTargets.Class)]

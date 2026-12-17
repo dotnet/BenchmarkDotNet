@@ -86,7 +86,7 @@ namespace BenchmarkDotNet.Engines
                 return false;
             }
 
-            if (iterationCounter >= maxIterationCount || isOverhead && iterationCounter >= MaxOverheadIterationCount)
+            if (iterationCounter >= maxIterationCount || (isOverhead && iterationCounter >= MaxOverheadIterationCount))
             {
                 iterationData = default;
                 return false;

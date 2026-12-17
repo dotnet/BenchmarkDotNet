@@ -1,8 +1,8 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Reports;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests
 {
@@ -11,8 +11,7 @@ namespace BenchmarkDotNet.Tests
         [Fact]
         public void UserCanDefineCustomSummaryStyle()
         {
-            var summaryStyle = new SummaryStyle
-            (
+            var summaryStyle = new SummaryStyle(
                 cultureInfo: CultureInfo.InvariantCulture,
                 printUnitsInHeader: true,
                 printUnitsInContent: false,

@@ -57,7 +57,7 @@ namespace BenchmarkDotNet.Columns
         public const string CodeSize = "Code Size";
         public const string Exceptions = "Exceptions";
 
-        //Characteristics:
+        // Characteristics:
         public const string Id = "Id";
 
         public const string MaxRelativeError = "MaxRelativeError";

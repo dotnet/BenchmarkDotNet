@@ -24,7 +24,7 @@ namespace BenchmarkDotNet.Tests.Reports
                     (1, pp1),
                     (2, pp2),
                     (3, pp3),
-                    (4, pp4)
+                    (4, pp4),
                 ];
             }
         }
@@ -42,7 +42,7 @@ namespace BenchmarkDotNet.Tests.Reports
             { "Min=   0.0000", new TestData([0.0000], 1, 1, 2, 3, 4) },
             { "Empty", new TestData([], 1, 1, 2, 3, 4) },
             { "NaN", new TestData([double.NaN], 1, 1, 2, 3, 4) },
-            { "Infinity", new TestData([double.PositiveInfinity], 1, 1, 2, 3, 4) }
+            { "Infinity", new TestData([double.PositiveInfinity], 1, 1, 2, 3, 4) },
         };
 
         [UsedImplicitly]

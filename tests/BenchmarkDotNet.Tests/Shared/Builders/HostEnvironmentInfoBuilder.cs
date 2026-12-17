@@ -1,9 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Portability;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Tests.Builders
 {
@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Tests.Builders
             PhysicalCoreCount = 4,
             LogicalCoreCount = 8,
             NominalFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong(),
-            MaxFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong()
+            MaxFrequencyHz = Frequency.FromMHz(3100).Hertz.RoundToLong(),
         };
 
         private VirtualMachineHypervisor? virtualMachineHypervisor = HyperV.Default;

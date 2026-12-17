@@ -1,6 +1,6 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Reports;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Engines
 {
@@ -12,6 +12,7 @@ namespace BenchmarkDotNet.Engines
         protected int iterationIndex;
 
         internal abstract List<Measurement> GetMeasurementList();
+
         internal abstract bool GetShouldRunIteration(List<Measurement> measurements, out IterationData iterationData);
 
         public virtual void Dispose() { }

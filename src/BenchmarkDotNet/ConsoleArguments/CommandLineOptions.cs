@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.ConsoleArguments.ListBenchmarks;
 using BenchmarkDotNet.Diagnosers;
@@ -8,7 +9,6 @@ using CommandLine;
 using CommandLine.Text;
 using JetBrains.Annotations;
 using Perfolizer.Mathematics.OutlierDetection;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.ConsoleArguments
 {

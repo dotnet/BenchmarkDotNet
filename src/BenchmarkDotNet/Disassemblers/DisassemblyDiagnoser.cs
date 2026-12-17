@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Columns;
@@ -17,8 +19,6 @@ using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
 using Perfolizer.Metrology;
-using System.ComponentModel;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Diagnosers
 {
@@ -36,7 +36,7 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 Platform.X86 or Platform.X64 => new IntelDisassembler(),
                 Platform.Arm64 => new Arm64Disassembler(),
-                var platform => throw new NotSupportedException($"{platform} is not supported")
+                var platform => throw new NotSupportedException($"{platform} is not supported"),
             };
 
         private readonly MonoDisassembler monoDisassembler = new();
@@ -103,6 +103,7 @@ namespace BenchmarkDotNet.Diagnosers
                         clrMdArgs.TypeName = runnableType.FullName!;
                         clrMdArgs.TypeHandle = runnableType.TypeHandle.Value;
                     }
+
                     results.Add(benchmark, ClrMdDisassembler.AttachAndDisassemble(clrMdArgs));
                     break;
                 case HostSignal.SeparateLogic when ShouldUseMonoDisassembler(benchmark):
@@ -199,14 +200,17 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 yield return new GithubMarkdownDisassemblyExporter(results, config);
             }
+
             if (config.ExportHtml)
             {
                 yield return new HtmlDisassemblyExporter(results, config);
             }
+
             if (config.ExportCombinedDisassemblyReport)
             {
                 yield return new CombinedDisassemblyExporter(results, config);
             }
+
             if (config.ExportDiff)
             {
                 yield return new GithubMarkdownDiffDisassemblyExporter(results, config);
@@ -265,6 +269,7 @@ namespace BenchmarkDotNet.Diagnosers
             public string Unit => SizeUnit.B.Abbreviation;
             public bool TheGreaterTheBetter => false;
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric) => true;
         }
     }
@@ -285,7 +290,7 @@ namespace BenchmarkDotNet.Diagnosers
         {
             if (signal != BenchmarkSignal.AfterEngine)
             {
-                return new();
+                return default;
             }
 
             var clrMdArgs = _clrMdArgs;
@@ -293,7 +298,7 @@ namespace BenchmarkDotNet.Diagnosers
             clrMdArgs.TypeName = args.BenchmarkInstance.GetType().FullName!;
             clrMdArgs.TypeHandle = args.BenchmarkInstance.GetType().TypeHandle.Value;
             _result = DisassemblyDiagnoser.GetClrMdDisassembler().AttachAndDisassemble(clrMdArgs);
-            return new();
+            return default;
         }
 
         string IInProcessDiagnoserHandler.SerializeResults()

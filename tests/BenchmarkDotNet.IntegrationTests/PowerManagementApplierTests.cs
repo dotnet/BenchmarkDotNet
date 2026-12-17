@@ -1,10 +1,10 @@
+using System.Globalization;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Globalization;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

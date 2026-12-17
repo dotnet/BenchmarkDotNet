@@ -1,7 +1,7 @@
+using System.Net.Sockets;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Validators;
-using System.Net.Sockets;
 
 namespace BenchmarkDotNet.Engines;
 
@@ -58,8 +58,14 @@ internal sealed class TcpHost : IHost
         outWriter.Dispose();
         inReader.Dispose();
         cancellationTokenSource.Dispose();
-        try { readTask.GetAwaiter().GetResult(); }
-        catch { /* Stream may have been closed during dispose. */ }
+        try
+        {
+            readTask.GetAwaiter().GetResult();
+        }
+        catch
+        {
+            /* Stream may have been closed during dispose. */
+        }
     }
 
     public void WriteLine()
@@ -96,5 +102,5 @@ internal sealed class TcpHost : IHost
         }
     }
 
-    public ValueTask Yield() => new();
+    public ValueTask Yield() => default;
 }

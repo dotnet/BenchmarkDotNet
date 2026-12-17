@@ -1,3 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.ConsoleArguments;
 using BenchmarkDotNet.ConsoleArguments.ListBenchmarks;
@@ -11,9 +14,6 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
 using Perfolizer.Mathematics.OutlierDetection;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Running
 {
@@ -31,17 +31,35 @@ namespace BenchmarkDotNet.Running
 
         [PublicAPI] public BenchmarkSwitcher(Assembly[] assemblies) => this.assemblies.AddRange(assemblies);
 
-        [PublicAPI] public BenchmarkSwitcher With(Type type) { types.Add(type); return this; }
+        [PublicAPI]
+        public BenchmarkSwitcher With(Type type)
+        {
+            types.Add(type);
+            return this;
+        }
 
         [PublicAPI]
         [SuppressMessage("ReSharper", "ParameterHidesMember")]
-        public BenchmarkSwitcher With(Type[] types) { this.types.AddRange(types); return this; }
+        public BenchmarkSwitcher With(Type[] types)
+        {
+            this.types.AddRange(types);
+            return this;
+        }
 
-        [PublicAPI] public BenchmarkSwitcher With(Assembly assembly) { assemblies.Add(assembly); return this; }
+        [PublicAPI]
+        public BenchmarkSwitcher With(Assembly assembly)
+        {
+            assemblies.Add(assembly);
+            return this;
+        }
 
         [PublicAPI]
         [SuppressMessage("ReSharper", "ParameterHidesMember")]
-        public BenchmarkSwitcher With(Assembly[] assemblies) { this.assemblies.AddRange(assemblies); return this; }
+        public BenchmarkSwitcher With(Assembly[] assemblies)
+        {
+            this.assemblies.AddRange(assemblies);
+            return this;
+        }
 
         [PublicAPI] public static BenchmarkSwitcher FromTypes(Type[] types) => new(types);
 
@@ -191,6 +209,7 @@ namespace BenchmarkDotNet.Running
                 logger.WriteError("To use apples-to-apples comparison you must specify at least two Job objects.");
                 return [];
             }
+
             var baselineJob = jobs.SingleOrDefault(job => job.Meta.Baseline);
             if (baselineJob == default)
             {

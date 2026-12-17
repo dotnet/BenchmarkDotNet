@@ -16,6 +16,7 @@ namespace BenchmarkDotNet.Helpers
                         if (lineParts.Length >= 2)
                             values[lineParts[0].Trim()] = lineParts[1].Trim();
                     }
+
             return values;
         }
 

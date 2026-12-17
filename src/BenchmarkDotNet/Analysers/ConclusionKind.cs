@@ -2,6 +2,8 @@ namespace BenchmarkDotNet.Analysers
 {
     public enum ConclusionKind
     {
-        Error, Warning, Hint
+        Error,
+        Warning,
+        Hint,
     }
 }

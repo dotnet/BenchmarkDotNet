@@ -1,3 +1,7 @@
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -5,10 +9,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Mono;
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Disassemblers
 {
@@ -94,7 +94,7 @@ namespace BenchmarkDotNet.Disassemblers
                             Maps = [new Map { SourceCodes = instructions.ToArray() }],
                             CommandLine = commandLine,
                         },
-                    ]
+                    ],
                 };
             }
 
@@ -115,18 +115,18 @@ namespace BenchmarkDotNet.Disassemblers
                                     SourceCodes = input
                                         .Where(line => line.IsNotBlank())
                                         .Select(line => new MonoCode { Text = line })
-                                        .ToArray()
-                                }
+                                        .ToArray(),
+                                },
                             ],
-                            CommandLine = commandLine
-                        }
+                            CommandLine = commandLine,
+                        },
                     ],
                     Errors = [message],
                 };
             }
 
-            //line example 1:  0:   48 83 ec 28             sub    $0x28,%rsp
-            //line example 2: 0000000000000000  subq    $0x28, %rsp
+            // line example 1:  0:   48 83 ec 28             sub    $0x28,%rsp
+            // line example 2: 0000000000000000  subq    $0x28, %rsp
             private static readonly Regex InstructionRegex = new Regex(@"\s*(?<address>[0-9a-f]+)(\:\s+([0-9a-f]{2}\s+)+)?\s+(?<instruction>.*)\s*", RegexOptions.Compiled);
 
             private static bool TryParseInstruction(string line, [NotNullWhen(true)] out MonoCode? instruction)

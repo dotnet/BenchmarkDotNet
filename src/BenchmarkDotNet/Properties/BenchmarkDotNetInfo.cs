@@ -1,6 +1,6 @@
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using Perfolizer.Models;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Properties
 {
@@ -21,7 +21,7 @@ namespace BenchmarkDotNet.Properties
         public EngineInfo GetBdnEngineInfo() => new()
         {
             Name = BenchmarkDotNetCaption,
-            Version = BrandVersion
+            Version = BrandVersion,
         };
 
         public Version AssemblyVersion { get; }

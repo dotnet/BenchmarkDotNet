@@ -1,10 +1,10 @@
 using Gee.External.Capstone;
 using Gee.External.Capstone.Arm64;
 #if !NET
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
-using System.Runtime.InteropServices;
 using RuntimeInformation = BenchmarkDotNet.Portability.RuntimeInformation;
 #endif
 
@@ -40,7 +40,7 @@ internal static class CapstoneFactory
                 Platform.X86 => "win-x86",
                 Platform.X64 => "win-x64",
                 Platform.Arm64 => "win-arm64",
-                _ => null
+                _ => null,
             };
             var assembly = typeof(CapstoneDisassembler).Assembly;
             string location = ShadowCopyHelper.TryGetOriginalLocation(assembly, out var originalLocation) ? originalLocation : assembly.Location;

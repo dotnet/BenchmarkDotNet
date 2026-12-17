@@ -31,9 +31,15 @@ namespace BenchmarkDotNet.Samples
         [Benchmark]
         public void Sample()
         {
-            ShouldGetInlined(); ShouldGetInlined(); ShouldGetInlined();
-            ShouldGetInlined(); ShouldGetInlined(); ShouldGetInlined();
-            ShouldGetInlined(); ShouldGetInlined(); ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
+            ShouldGetInlined();
         }
 
         private void ShouldGetInlined() { }

@@ -31,6 +31,7 @@ namespace BenchmarkDotNet.Columns
         public int PriorityInCategory => 0;
         public bool IsNumeric => false;
         public UnitType UnitType => UnitType.Dimensionless;
+
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase, SummaryStyle style) => GetValue(summary, benchmarkCase);
 
         public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => !benchmarkCase.Job.HasValue(characteristic);
@@ -43,6 +44,7 @@ namespace BenchmarkDotNet.Columns
                 {
                     return false;
                 }
+
                 if (nameof(Job).Equals(ColumnName))
                 {
                     return summary.BenchmarksCases.Any(x => x.Job.HasValue(CharacteristicObject.IdCharacteristic));

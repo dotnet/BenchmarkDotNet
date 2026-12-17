@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
@@ -9,8 +11,6 @@ using JetBrains.Annotations;
 using Perfolizer.Horology;
 using Perfolizer.Models;
 using Perfolizer.Perfonar.Tables;
-using System.Collections.Immutable;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Reports
 {
@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Reports
 
         private ImmutableDictionary<BenchmarkCase, BenchmarkReport> ReportMap { get; }
         private BaseliningStrategy BaseliningStrategy { get; }
+
         private bool? isMultipleRuntimes;
 
         public Summary(
@@ -177,8 +178,8 @@ namespace BenchmarkDotNet.Reports
                     new PerfonarColumnDefinition(".benchmark") { Cloud = "secondary" },
                     new PerfonarColumnDefinition(".job") { Cloud = "secondary", Compressed = true },
                     new PerfonarColumnDefinition("=center"),
-                    new PerfonarColumnDefinition("=spread")
-                ]
+                    new PerfonarColumnDefinition("=spread"),
+                ],
             };
         }
 

@@ -1,11 +1,11 @@
+using System.Collections;
+using System.Reflection;
+using System.Text;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Collections;
-using System.Reflection;
-using System.Text;
 
 namespace BenchmarkDotNet.Exporters
 {
@@ -40,7 +40,7 @@ namespace BenchmarkDotNet.Exporters
             { typeof(double?), "double?" },
             { typeof(decimal?), "decimal?" },
             { typeof(bool?), "bool?" },
-            { typeof(char?), "char?" }
+            { typeof(char?), "char?" },
         };
 
         [PublicAPI("used by the dotnet/performance repository")]

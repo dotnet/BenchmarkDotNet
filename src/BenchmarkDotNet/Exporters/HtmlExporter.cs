@@ -36,6 +36,7 @@ namespace BenchmarkDotNet.Exporters
             {
                 await writer.WriteLineAsync(Escape(infoLine), cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteLineAsync(Escape(summary.AllRuntimes), cancellationToken).ConfigureAwait(false);
             await writer.WriteAsync("</code></pre>", cancellationToken).ConfigureAwait(false);
             await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
@@ -75,6 +76,7 @@ namespace BenchmarkDotNet.Exporters
                 await PrintLineAsync(table, line, writer, "<td>", "</td>", cancellationToken).ConfigureAwait(false);
                 await writer.WriteAsync("</tr>", cancellationToken).ConfigureAwait(false);
             }
+
             await writer.WriteAsync("</tbody>", cancellationToken).ConfigureAwait(false);
 
             await writer.WriteLineAsync("</table>", cancellationToken).ConfigureAwait(false);

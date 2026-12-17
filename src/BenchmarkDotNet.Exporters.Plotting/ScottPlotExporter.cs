@@ -134,7 +134,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 <BenchmarkName>-<MethodName>-<JobName>-timelineSmooth.png*/
             }
 
-            return new();
+            return default;
         }
 
         /// <summary>
@@ -198,7 +198,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 .Select((label, index) => new LegendItem()
                 {
                     LabelText = label,
-                    FillColor = legendPalette[label]
+                    FillColor = legendPalette[label],
                 })
                 .ToList();
 
@@ -239,7 +239,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                     Position = ticks[index].Position,
                     Value = d.Mean,
                     Error = d.StdError,
-                    FillColor = legendPalette[d.JobId]
+                    FillColor = legendPalette[d.JobId],
                 });
             plt.Add.Bars(bars.ToList());
 
@@ -274,7 +274,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 .Select((label, index) => new LegendItem()
                 {
                     LabelText = label,
-                    FillColor = legendPalette[label]
+                    FillColor = legendPalette[label],
                 })
                 .ToList();
 
@@ -321,7 +321,7 @@ namespace BenchmarkDotNet.Exporters.Plotting
                     BoxMax = j.Stats.Q3,
                     WhiskerMin = j.Stats.Min,
                     WhiskerMax = j.Stats.Max,
-                    BoxMiddle = j.Stats.Median
+                    BoxMiddle = j.Stats.Median,
                 })
                     .ToList();
                 plt.Add.Boxes(boxes);
@@ -349,13 +349,12 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 {
                     Text = version,
                     FontSize = 14,
-                    ForeColor = new Color(0, 0, 0, 100)
+                    ForeColor = new Color(0, 0, 0, 100),
                 },
                 OffsetY = 10,
                 OffsetX = 20,
-                Alignment = Alignment.LowerRight
+                Alignment = Alignment.LowerRight,
             };
-
 
             return [versionAnnotation];
         }
@@ -383,7 +382,6 @@ namespace BenchmarkDotNet.Exporters.Plotting
 
             public double StdError => StandardError(this.Values);
 
-
             private static (int MidPoint, double Median) CalculateMedian(ReadOnlySpan<double> values)
             {
                 int n = values.Length;
@@ -398,7 +396,6 @@ namespace BenchmarkDotNet.Exporters.Plotting
             /// <summary>
             /// Calculate the mid points.
             /// </summary>
-            /// <returns></returns>
             public (double Min, double Q1, double Median, double Q3, double Max, double[] Outliers) CalculateBoxPlotStatistics()
             {
                 var values = this.Values.ToArray();
@@ -409,8 +406,8 @@ namespace BenchmarkDotNet.Exporters.Plotting
                 var (q1Index, q1) = midPoint > 0 ? CalculateMedian(s.Slice(0, midPoint)) : (midPoint, median);
                 var (q3Index, q3) = midPoint + 1 < s.Length ? CalculateMedian(s.Slice(midPoint + 1)) : (midPoint, median);
                 var iqr = q3 - q1;
-                var lowerFence = q1 - 1.5d * iqr;
-                var upperFence = q3 + 1.5d * iqr;
+                var lowerFence = q1 - (1.5d * iqr);
+                var upperFence = q3 + (1.5d * iqr);
                 var outliers = values.Where(v => v < lowerFence || v > upperFence).ToArray();
                 var nonOutliers = values.Where(v => v >= lowerFence && v <= upperFence).ToArray();
                 return (

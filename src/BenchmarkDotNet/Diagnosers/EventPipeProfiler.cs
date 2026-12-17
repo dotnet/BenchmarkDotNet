@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Diagnostics.Tracing;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
@@ -9,8 +11,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
 using Microsoft.Diagnostics.NETCore.Client;
-using System.Collections.Immutable;
-using System.Diagnostics.Tracing;
 
 namespace BenchmarkDotNet.Diagnosers
 {

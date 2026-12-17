@@ -1,6 +1,6 @@
+using System.Text;
 using BenchmarkDotNet.Loggers;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel.Logging;
-using System.Text;
 
 namespace BenchmarkDotNet.TestAdapter
 {
@@ -37,7 +37,7 @@ namespace BenchmarkDotNet.TestAdapter
             {
                 LogKind.Error => TestMessageLevel.Error,
                 LogKind.Warning => TestMessageLevel.Warning,
-                _ => currentLevel
+                _ => currentLevel,
             };
         }
 

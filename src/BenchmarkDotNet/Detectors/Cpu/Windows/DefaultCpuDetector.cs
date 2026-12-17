@@ -1,9 +1,9 @@
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Extensions;
 using Microsoft.Win32;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.System.SystemInformation;
@@ -44,7 +44,7 @@ internal class DefaultCpuDetector : ICpuDetector
             GetProcessorInfoFromRegistry(processorModelNames, ref maxFrequency, ref nominalFrequency);
 
             // Gets other CPU information by using Win32 API.
-            var data = GetLogicalProcessorInformation() ?? new CpuData();
+            CpuData data = GetLogicalProcessorInformation() ?? default;
 
             string? processorName = processorModelNames.Count > 0
                 ? string.Join(", ", processorModelNames)
@@ -159,6 +159,7 @@ internal class DefaultCpuDetector : ICpuDetector
                         {
                             activeProcessorCount += group.GroupInfo[i].ActiveProcessorCount;
                         }
+
                         break;
 
                     // Other types are skipped.

@@ -1,3 +1,4 @@
+using System.Text;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains;
 
@@ -133,12 +133,12 @@ public abstract class BuilderBase : IBuilder
     /// <summary>
     /// generates NuGet.Config file to make sure that BDN is using the right NuGet feeds
     /// </summary>
-    [PublicAPI] protected virtual ValueTask GenerateNuGetConfigAsync(ArtifactsPaths artifactsPaths, CancellationToken cancellationToken) => new();
+    [PublicAPI] protected virtual ValueTask GenerateNuGetConfigAsync(ArtifactsPaths artifactsPaths, CancellationToken cancellationToken) => default;
 
     /// <summary>
     /// generates .csproj file with a reference to the project with benchmarks
     /// </summary>
-    [PublicAPI] protected virtual ValueTask GenerateProjectAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken) => new();
+    [PublicAPI] protected virtual ValueTask GenerateProjectAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, ILogger logger, CancellationToken cancellationToken) => default;
 
     /// <summary>
     /// generates a script can be used when debugging compilation issues

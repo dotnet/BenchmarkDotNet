@@ -47,9 +47,9 @@ namespace BenchmarkDotNet.Tests.Analysers
             for (int i = 0; i < 1000; i++)
                 values.Add(2000);
             for (int i = 0; i < lowerOutliers; i++)
-                values.Add(1500 - i * 100);
+                values.Add(1500 - (i * 100));
             for (int i = 0; i < upperOutliers; i++)
-                values.Add(2500 + i * 100);
+                values.Add(2500 + (i * 100));
             values.Sort();
             var s = new Statistics(values);
             var cultureInfo = TestCultureInfo.Instance;

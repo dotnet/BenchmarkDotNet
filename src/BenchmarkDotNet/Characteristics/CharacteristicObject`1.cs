@@ -1,5 +1,5 @@
-using JetBrains.Annotations;
 using System.Diagnostics.CodeAnalysis;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Characteristics
 {
@@ -20,6 +20,7 @@ namespace BenchmarkDotNet.Characteristics
             {
                 result.Apply(other);
             }
+
             return (T) result;
         }
 

@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Xml.Linq;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -10,15 +12,13 @@ using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.CsProj;
 using BenchmarkDotNet.Toolchains.NetCoreApp;
 using JetBrains.Annotations;
-using System.Reflection;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Tests
 {
     public class CsProjBuilderTests
     {
         private FileInfo TestAssemblyFileInfo = new FileInfo(typeof(CsProjBuilderTests).Assembly.Location);
-        private const string runtimeHostConfigurationOptionChunk = """
+        private const string RuntimeHostConfigurationOptionChunk = """
             <ItemGroup>
               <RuntimeHostConfigurationOption Include="System.Runtime.Loader.UseRidGraph" Value="true" />
             </ItemGroup>
@@ -167,11 +167,11 @@ namespace BenchmarkDotNet.Tests
         {
             string source = $"""
                 <Project Sdk="Microsoft.NET.Sdk">
-                {runtimeHostConfigurationOptionChunk}
+                {RuntimeHostConfigurationOptionChunk}
                 </Project>
                 """;
 
-            AssertCopiedSettings(source, runtimeHostConfigurationOptionChunk);
+            AssertCopiedSettings(source, RuntimeHostConfigurationOptionChunk);
         }
 
         [Fact]
@@ -197,7 +197,7 @@ namespace BenchmarkDotNet.Tests
             const string programName = "testProgram";
             var config = ManualConfig.CreateEmpty().CreateImmutableConfig();
 
-            //Simulate loading an assembly from a stream
+            // Simulate loading an assembly from a stream
             var benchmarkDotNetAssembly = typeof(MockFactory.MockBenchmarkClass).GetTypeInfo().Assembly;
             var streamLoadedAssembly = Assembly.Load(File.ReadAllBytes(benchmarkDotNetAssembly.Location));
             var assemblyType = streamLoadedAssembly.GetRunnableBenchmarks().Select(type => type).First();
@@ -339,7 +339,7 @@ namespace BenchmarkDotNet.Tests
         {
             internal string ResolvePathForBinaries(BuildPartition buildPartition, string programName)
             {
-                return base.GetBuildArtifactsDirectoryPath(buildPartition, programName);
+                return GetBuildArtifactsDirectoryPath(buildPartition, programName);
             }
 
             internal void CopyRequiredFiles(ArtifactsPaths artifactsPaths) => CopyAllRequiredFiles(artifactsPaths);

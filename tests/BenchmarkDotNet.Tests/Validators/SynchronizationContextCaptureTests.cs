@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Tests.Validators;
 
@@ -84,6 +84,7 @@ public class SynchronizationContextCaptureTests
         {
             drained.Add(error);
         }
+
         return drained;
     }
 
@@ -125,9 +126,13 @@ public class SynchronizationContextCaptureTests
         public IEnumerable<string> Ids => [message];
         public IEnumerable<IExporter> Exporters => [];
         public IEnumerable<IAnalyser> Analysers => [];
+
         public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.None;
+
         public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
+
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
+
         public void DisplayResults(ILogger logger) { }
 
         public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)

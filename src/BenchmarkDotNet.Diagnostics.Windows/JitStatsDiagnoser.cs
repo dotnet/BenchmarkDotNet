@@ -68,6 +68,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             public UnitType UnitType => UnitType.Dimensionless;
             public string Unit => "Count";
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric) => true;
         }
 
@@ -83,6 +84,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             public UnitType UnitType => UnitType.Dimensionless;
             public string Unit => "Count";
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric) => true;
         }
 
@@ -98,6 +100,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
             public UnitType UnitType => UnitType.Size;
             public string Unit => SizeUnit.B.Abbreviation;
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric) => true;
         }
     }

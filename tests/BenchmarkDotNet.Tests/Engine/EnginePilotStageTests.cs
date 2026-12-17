@@ -41,7 +41,7 @@ namespace BenchmarkDotNet.Tests.Engine
             var job = new Job
             {
                 Infrastructure = { Clock = new MockClock(clockFrequency) },
-                Accuracy = { MaxRelativeError = maxRelativeError }
+                Accuracy = { MaxRelativeError = maxRelativeError },
             }.Freeze();
             var engine = new MockEngine(output, job, data => data.invokeCount * operationTime);
             var pilotStage = EnginePilotStage.GetStage(1, 1, 1, engine.Parameters);
@@ -56,7 +56,7 @@ namespace BenchmarkDotNet.Tests.Engine
             var job = new Job
             {
                 Infrastructure = { Clock = new MockClock(Frequency.MHz) },
-                Run = { IterationTime = iterationTime }
+                Run = { IterationTime = iterationTime },
             }.Freeze();
             var engine = new MockEngine(output, job, data => data.invokeCount * operationTime);
             var pilotStage = EnginePilotStage.GetStage(1, 1, 1, engine.Parameters);

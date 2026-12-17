@@ -1,8 +1,8 @@
+using System.IO.Hashing;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Jobs;
 using Newtonsoft.Json;
-using System.IO.Hashing;
 
 namespace BenchmarkDotNet.Samples
 {

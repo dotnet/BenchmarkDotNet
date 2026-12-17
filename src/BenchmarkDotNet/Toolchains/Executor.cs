@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
@@ -9,8 +11,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.ComponentModel;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Toolchains
 {
@@ -124,7 +124,7 @@ namespace BenchmarkDotNet.Toolchains
                 RedirectStandardInput = false,
                 RedirectStandardError = true,
                 CreateNoWindow = true,
-                WorkingDirectory = null // by default it's null
+                WorkingDirectory = null, // by default it's null
             };
             start.SetEnvironmentVariables(benchmarkCase, resolver);
             return start;

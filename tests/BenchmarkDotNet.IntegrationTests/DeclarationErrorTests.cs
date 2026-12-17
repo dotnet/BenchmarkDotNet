@@ -20,7 +20,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 "GlobalSetup method Setup has incorrect access modifiers.",
                 "Benchmark method NonPublic has incorrect access modifiers.",
                 "Benchmark method Generic is generic.",
-                "Benchmark method TakesAnArgument has incorrect signature."
+                "Benchmark method TakesAnArgument has incorrect signature.",
             })
             {
                 Assert.Contains(summary.ValidationErrors, error => error.Message.StartsWith(expected));
@@ -34,7 +34,9 @@ namespace BenchmarkDotNet.IntegrationTests
             [GlobalSetup] private void Setup() { }
 
             [Benchmark] private void NonPublic() { }
+
             [Benchmark] public void Generic<T>() { }
+
             [Benchmark] public void TakesAnArgument(int x) { }
         }
 #pragma warning restore BDN1103, BDN1104, BDN1400

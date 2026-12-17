@@ -69,7 +69,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             public IEnumerable<int> NumberParams =>
             [
-                50
+                50,
             ];
         }
     }

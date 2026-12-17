@@ -1,6 +1,6 @@
+using System.Collections.ObjectModel;
 using BenchmarkDotNet.Analyzers.BenchmarkRunner;
 using BenchmarkDotNet.Analyzers.Tests.Fixtures;
-using System.Collections.ObjectModel;
 using Xunit;
 
 namespace BenchmarkDotNet.Analyzers.Tests.AnalyzerTests.BenchmarkRunner;

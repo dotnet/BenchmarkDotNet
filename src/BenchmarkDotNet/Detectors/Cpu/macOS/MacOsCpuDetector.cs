@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Helpers;
 using Perfolizer.Models;
 
-namespace BenchmarkDotNet.Detectors.Cpu.macOS;
+namespace BenchmarkDotNet.Detectors.Cpu.MacOS;
 
 /// <summary>
 /// CPU information from output of the `sysctl -a` command.

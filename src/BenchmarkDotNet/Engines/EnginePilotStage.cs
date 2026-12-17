@@ -10,7 +10,7 @@ namespace BenchmarkDotNet.Engines
     [AggressivelyOptimizeMethods]
     internal abstract class EnginePilotStage(long invokeCount, int unrollFactor, int minInvokeCount, EngineParameters parameters) : EngineStage(IterationStage.Pilot, IterationMode.Workload, parameters)
     {
-        internal const long MaxInvokeCount = (long.MaxValue / 2 + 1) / 2;
+        internal const long MaxInvokeCount = ((long.MaxValue / 2) + 1) / 2;
 
         internal long invokeCount = invokeCount;
         internal int unrollFactor = unrollFactor;

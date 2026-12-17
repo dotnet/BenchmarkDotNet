@@ -36,7 +36,7 @@ public class InProcessAttribute(
         {
             InProcessToolchainType.Emit => InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = executeOnSeparateThread }),
             InProcessToolchainType.NoEmit => InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = executeOnSeparateThread }),
-            _ => throw new ArgumentOutOfRangeException(nameof(toolchainType))
+            _ => throw new ArgumentOutOfRangeException(nameof(toolchainType)),
         };
 
         var job = baseJob.WithToolchain(toolchain);

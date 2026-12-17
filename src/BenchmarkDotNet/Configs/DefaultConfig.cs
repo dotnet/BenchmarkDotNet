@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Detectors;
@@ -12,7 +13,6 @@ using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Configs
 {
@@ -22,7 +22,7 @@ namespace BenchmarkDotNet.Configs
 
         public static readonly IConfig Default = new DefaultConfig();
 
-        private readonly static Conclusion[] emptyConclusion = [];
+        private static readonly Conclusion[] emptyConclusion = [];
 
         private static IConfig? customDefaultConfig = null;
 
@@ -114,6 +114,7 @@ namespace BenchmarkDotNet.Configs
                 {
                     root = Directory.GetCurrentDirectory();
                 }
+
                 return Path.Combine(root, "BenchmarkDotNet.Artifacts");
             }
         }

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Loggers;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Tests.Infra;
 using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Attributes
 {
@@ -56,7 +56,9 @@ namespace BenchmarkDotNet.Tests.Attributes
 
         public enum TestEnum
         {
-            A = 1, B, C
+            A = 1,
+            B,
+            C,
         }
 
         [Flags]
@@ -64,7 +66,7 @@ namespace BenchmarkDotNet.Tests.Attributes
         {
             A = 0b001,
             B = 0b010,
-            C = 0b100
+            C = 0b100,
         }
 
         [SuppressMessage("ReSharper", "InconsistentNaming")]

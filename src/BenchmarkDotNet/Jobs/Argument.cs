@@ -1,5 +1,5 @@
-using JetBrains.Annotations;
 using System.Text;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Jobs
 {
@@ -133,7 +133,7 @@ namespace BenchmarkDotNet.Jobs
             {
                 0 => string.Empty,
                 1 => values[0],
-                _ => string.Join(";", values)
+                _ => string.Join(";", values),
             };
 
             return $"/p:{name}={value}";

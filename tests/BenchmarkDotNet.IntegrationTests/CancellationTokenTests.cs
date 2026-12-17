@@ -5,8 +5,8 @@ using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
-using BenchmarkDotNet.IntegrationTests.Xunit;
 using BenchmarkDotNet.IntegrationTests.WasmBenchmarks;
+using BenchmarkDotNet.IntegrationTests.Xunit;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
@@ -247,7 +247,8 @@ public class CancellationTokenTests(ITestOutputHelper output) : BenchmarkTestExe
             {
                 cts.Cancel();
             }
-            return new();
+
+            return default;
         }
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];

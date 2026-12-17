@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Exporters.Csv;
 using BenchmarkDotNet.Extensions;
@@ -6,13 +7,13 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Properties;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Toolchains.Parameters;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Exporters
 {
     public class RPlotExporter : IExporter, IExporterDependencies
     {
         public static readonly IExporter Default = new RPlotExporter();
+
         public string Name => nameof(RPlotExporter);
 
         private const string ImageExtension = ".png";
@@ -55,7 +56,7 @@ namespace BenchmarkDotNet.Exporters
                 RedirectStandardError = true,
                 CreateNoWindow = true,
                 FileName = rscriptPath,
-                Arguments = $"\"{scriptFullPath}\" \"{csvFullPath}\""
+                Arguments = $"\"{scriptFullPath}\" \"{csvFullPath}\"",
             };
             using var process = new Process { StartInfo = start };
             // When large R scripts are generated then ran, ReadToEnd()
@@ -160,6 +161,7 @@ namespace BenchmarkDotNet.Exporters
                     // Never mind
                 }
             }
+
             return null;
         }
     }

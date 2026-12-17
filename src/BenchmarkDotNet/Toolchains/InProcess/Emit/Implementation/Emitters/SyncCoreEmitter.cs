@@ -1,8 +1,8 @@
+using System.Reflection;
+using System.Reflection.Emit;
 using BenchmarkDotNet.Helpers.Reflection.Emit;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Reflection;
-using System.Reflection.Emit;
 using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
@@ -38,7 +38,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         invokeCountArg,
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -77,6 +77,7 @@ internal partial class RunnableEmitter
                     {
                         ilBuilder.Emit(OpCodes.Ldarg_0);
                     }
+
                     ilBuilder.EmitLdLocals(argLocals);
                     ilBuilder.Emit(OpCodes.Call, methodToCall);
 
@@ -87,6 +88,7 @@ internal partial class RunnableEmitter
                     }
                 }
             }
+
             ilBuilder.EmitLoopEndFromArgToZero(loopStartLabel, loopHeadLabel, invokeCountArg);
 
             /*

@@ -1,7 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Environments
 {
@@ -145,6 +145,7 @@ namespace BenchmarkDotNet.Environments
                     rest = value[prefix.Length..];
                     return true;
                 }
+
                 rest = string.Empty;
                 return false;
             }

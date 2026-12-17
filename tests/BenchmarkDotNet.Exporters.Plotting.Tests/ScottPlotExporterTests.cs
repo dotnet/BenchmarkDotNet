@@ -1,8 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Tests.Mocks;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Exporters.Plotting.Tests
 {
@@ -96,7 +96,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -108,7 +110,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -120,7 +124,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -132,7 +138,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -182,7 +190,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class MethodBaseline_Methods
             {
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -192,7 +202,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -201,7 +213,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class MethodBaseline_MethodsJobs
             {
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -212,7 +226,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -223,7 +239,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class JobBaseline_MethodsJobs
             {
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -234,7 +252,9 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -245,6 +265,7 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class MethodJobBaseline_MethodsJobs
             {
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -255,6 +276,7 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
                 [Params(2, 10)] public int Param;
 
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -265,6 +287,7 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class Invalid_TwoMethodBaselines
             {
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark(Baseline = true)] public void Bar() { }
             }
 #pragma warning restore BDN1107
@@ -274,6 +297,7 @@ namespace BenchmarkDotNet.Exporters.Plotting.Tests
             public class Invalid_TwoJobBaselines
             {
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 

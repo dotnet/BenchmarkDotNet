@@ -84,7 +84,7 @@ namespace BenchmarkDotNet.Loggers
                 { LogKind.Info, ConsoleColor.DarkYellow },
                 { LogKind.Error, ConsoleColor.Red },
                 { LogKind.Warning, ConsoleColor.Yellow },
-                { LogKind.Hint, ConsoleColor.DarkCyan }
+                { LogKind.Hint, ConsoleColor.DarkCyan },
             };
 
         [PublicAPI]

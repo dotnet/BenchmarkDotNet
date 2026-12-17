@@ -1,8 +1,8 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Diagnosers;
 
@@ -26,11 +26,12 @@ public struct InProcessDiagnoserRouter
         {
             return default;
         }
+
         return new()
         {
             handler = Init((IInProcessDiagnoserHandler) Activator.CreateInstance(data.HandlerType)!, data.SerializedConfig!),
             index = index,
-            runMode = diagnoser.GetRunMode(benchmarkCase)
+            runMode = diagnoser.GetRunMode(benchmarkCase),
         };
     }
 

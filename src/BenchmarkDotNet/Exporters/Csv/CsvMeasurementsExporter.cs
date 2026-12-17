@@ -10,6 +10,7 @@ namespace BenchmarkDotNet.Exporters.Csv
     public class CsvMeasurementsExporter : ExporterBase
     {
         public static readonly CsvMeasurementsExporter Default = new CsvMeasurementsExporter(CsvSeparator.CurrentCulture, SummaryStyle.Default);
+
         [PublicAPI] public static CsvMeasurementsExporter WithStyle(SummaryStyle style) => new CsvMeasurementsExporter(CsvSeparator.CurrentCulture, style);
 
         private static readonly CharacteristicPresenter Presenter = CharacteristicPresenter.SummaryPresenter;
@@ -17,6 +18,7 @@ namespace BenchmarkDotNet.Exporters.Csv
         private static readonly Lazy<MeasurementColumn[]> Columns = new Lazy<MeasurementColumn[]>(BuildColumns);
 
         private readonly CsvSeparator separator;
+
         public CsvMeasurementsExporter(CsvSeparator separator, SummaryStyle? style = null)
         {
             this.separator = separator;
@@ -52,6 +54,7 @@ namespace BenchmarkDotNet.Exporters.Csv
                             await writer.WriteAsync(realSeparator, cancellationToken).ConfigureAwait(false);
                         }
                     }
+
                     await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
                 }
             }
@@ -67,7 +70,7 @@ namespace BenchmarkDotNet.Exporters.Csv
                 new MeasurementColumn("Gen_0", (_, report, __) => report.GcStats.Gen0Collections.ToString(summary.GetCultureInfo())),
                 new MeasurementColumn("Gen_1", (_, report, __) => report.GcStats.Gen1Collections.ToString(summary.GetCultureInfo())),
                 new MeasurementColumn("Gen_2", (_, report, __) => report.GcStats.Gen2Collections.ToString(summary.GetCultureInfo())),
-                new MeasurementColumn("Allocated_Bytes", (_, report, __) => report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase)?.ToString(summary.GetCultureInfo()) ?? MetricColumn.UnknownRepresentation)
+                new MeasurementColumn("Allocated_Bytes", (_, report, __) => report.GcStats.GetBytesAllocatedPerOperation(report.BenchmarkCase)?.ToString(summary.GetCultureInfo()) ?? MetricColumn.UnknownRepresentation),
             };
 
             return columns.ToArray();
@@ -81,7 +84,7 @@ namespace BenchmarkDotNet.Exporters.Csv
                 new MeasurementColumn("Target", (summary, report, m) => report.BenchmarkCase.Descriptor.Type.Name + "." + report.BenchmarkCase.Descriptor.WorkloadMethodDisplayInfo),
                 new MeasurementColumn("Target_Namespace", (summary, report, m) => report.BenchmarkCase.Descriptor.Type.Namespace ?? ""),
                 new MeasurementColumn("Target_Type", (summary, report, m) => report.BenchmarkCase.Descriptor.Type.Name),
-                new MeasurementColumn("Target_Method", (summary, report, m) => report.BenchmarkCase.Descriptor.WorkloadMethodDisplayInfo)
+                new MeasurementColumn("Target_Method", (summary, report, m) => report.BenchmarkCase.Descriptor.WorkloadMethodDisplayInfo),
             };
 
             // Job

@@ -27,13 +27,13 @@ namespace BenchmarkDotNet.Tests.Mocks
                 WorkloadActionNoUnroll = emptyAction,
                 OverheadActionUnroll = emptyAction,
                 OverheadActionNoUnroll = emptyAction,
-                GlobalSetupAction = () => new(),
-                GlobalCleanupAction = () => new(),
-                IterationSetupAction = () => new(),
-                IterationCleanupAction = () => new(),
+                GlobalSetupAction = () => default,
+                GlobalCleanupAction = () => default,
+                IterationSetupAction = () => default,
+                IterationCleanupAction = () => default,
                 BenchmarkName = "",
                 Host = default!,
-                InProcessDiagnoserHandler = default!
+                InProcessDiagnoserHandler = default!,
             };
         }
 
@@ -57,10 +57,12 @@ namespace BenchmarkDotNet.Tests.Mocks
                 var measurement = RunIteration(iterationData);
                 measurements.Add(measurement);
             }
+
             return measurements;
         }
 
         public void WriteLine() => output.WriteLine("");
+
         public void WriteLine(string line) => output.WriteLine(line);
 
         public IResolver Resolver => new CompositeResolver(BenchmarkRunnerClean.DefaultResolver, EngineResolver.Instance);

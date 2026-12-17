@@ -1,3 +1,7 @@
+using System.Collections.Immutable;
+using System.Reflection;
+using System.Text;
+using System.Xml.Linq;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
@@ -6,10 +10,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.DotNetCli;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
-using System.Reflection;
-using System.Text;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains.CsProj
 {
@@ -442,7 +442,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 BuildPartition = buildPartition,
                 Timeout = buildPartition.Timeout,
                 LogOutput = this.LogOutput,
-                IsDllGatherer = true
+                IsDllGatherer = true,
             };
 
             BuildResult buildResult = await buildCommand
@@ -455,6 +455,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 {
                     reason = buildResult.ErrorMessage;
                 }
+
                 logger.WriteLineWarning($"Failed to gather assembly references, reason:{Environment.NewLine}{reason}");
 
                 // With kept files a props file from a previous run would otherwise be imported by the real build.
@@ -605,7 +606,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         {
             ".csproj",
             ".fsproj",
-            ".vbproj"
+            ".vbproj",
         };
 
         private static bool ShouldIgnoreDirectory(DirectoryInfo directory)
@@ -699,7 +700,7 @@ namespace BenchmarkDotNet.Toolchains.CsProj
         {
             RecurseSubdirectories = false,
             IgnoreInaccessible = true,
-            AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden
+            AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden,
         };
 
         private static IEnumerable<FileInfo> EnumerateProjectFiles(DirectoryInfo directory)

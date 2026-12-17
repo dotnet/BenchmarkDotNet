@@ -1,11 +1,11 @@
-using BenchmarkDotNet.Environments;
-using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Running;
-using BenchmarkDotNet.Toolchains.DotNetCli;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
+using BenchmarkDotNet.Environments;
+using BenchmarkDotNet.Jobs;
+using BenchmarkDotNet.Running;
+using BenchmarkDotNet.Toolchains.DotNetCli;
 
 namespace BenchmarkDotNet.Validators
 {
@@ -20,6 +20,7 @@ namespace BenchmarkDotNet.Validators
                 yield return cliPathError;
                 yield break;
             }
+
             var requiredSdkVersion = benchmark.GetRuntime().Version;
             if (requiredSdkVersion != null && !GetInstalledDotNetSdks(customDotNetCliPath).Any(sdk => sdk >= requiredSdkVersion))
             {
@@ -34,7 +35,7 @@ namespace BenchmarkDotNet.Validators
             var requiredSdkVersion = targetRuntime.Version;
 
             var installedVersionString = cachedFrameworkSdks.Value.FirstOrDefault();
-            if (installedVersionString == null || Version.TryParse(installedVersionString, out var installedVersion) && installedVersion < requiredSdkVersion)
+            if (installedVersionString == null || (Version.TryParse(installedVersionString, out var installedVersion) && installedVersion < requiredSdkVersion))
             {
                 yield return new ValidationError(true, $"The required .NET Framework SDK version {requiredSdkVersion} or higher is not installed.", benchmark);
             }
@@ -72,7 +73,7 @@ namespace BenchmarkDotNet.Validators
             {
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             try

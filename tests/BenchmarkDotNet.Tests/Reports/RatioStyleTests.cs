@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
@@ -11,7 +12,6 @@ using BenchmarkDotNet.Tests.Helpers;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Tests.Reports
 {
@@ -43,7 +43,7 @@ namespace BenchmarkDotNet.Tests.Reports
         private static readonly IDictionary<string, TestData> Data = new Dictionary<string, TestData>
         {
             { "Percentage", new TestData(RatioStyle.Percentage, [100, 15, 115], 1, ["baseline", "-85%", "+15%"]) },
-            { "Trend", new TestData(RatioStyle.Trend, [100, 15, 115], 1, ["baseline", "6.84x faster", "1.15x slower"]) }
+            { "Trend", new TestData(RatioStyle.Trend, [100, 15, 115], 1, ["baseline", "6.84x faster", "1.15x slower"]) },
         };
 
         [UsedImplicitly]
@@ -103,8 +103,8 @@ namespace BenchmarkDotNet.Tests.Reports
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 1, 1, measurementValue),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 2, 1, measurementValue + noise),
                 new Measurement(1, IterationMode.Workload, IterationStage.Result, 3, 1, measurementValue - noise),
-                new Measurement(1, IterationMode.Workload, IterationStage.Result, 4, 1, measurementValue + 2 * noise),
-                new Measurement(1, IterationMode.Workload, IterationStage.Result, 5, 1, measurementValue - 3 * noise)
+                new Measurement(1, IterationMode.Workload, IterationStage.Result, 4, 1, measurementValue + (2 * noise)),
+                new Measurement(1, IterationMode.Workload, IterationStage.Result, 5, 1, measurementValue - (3 * noise)),
             };
             var executeResult = new ExecuteResult(measurements, default);
             return new BenchmarkReport(true, benchmarkCase, buildResult, [executeResult], []);

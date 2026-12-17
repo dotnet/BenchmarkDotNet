@@ -69,12 +69,12 @@ chmarkDotNet_Samples_CPU_Cpu_Atomics_NoLock:
 
                                     new MonoCode { Text = "movq\t(%rsp), %r15" },
                                     new MonoCode { Text = "addq\t$0x8, %rsp" },
-                                    new MonoCode { Text = "retq" }
-                                ]
-                            }
-                        ]
-                    }
-                ]
+                                    new MonoCode { Text = "retq" },
+                                ],
+                            },
+                        ],
+                    },
+                ],
             };
 
             Check(input, expected, "NoLock");
@@ -180,11 +180,11 @@ Disassembly of section .text:
                                     new MonoCode { Text = "mov    0x10(%rsp),%r15" },
                                     new MonoCode { Text = "add    $0x28,%rsp" },
                                     new MonoCode { Text = "retq" },
-                                ]
-                            }
-                        ]
-                    }
-                ]
+                                ],
+                            },
+                        ],
+                    },
+                ],
             };
 
             Check(input, expected, "NoLock");
@@ -222,18 +222,18 @@ operable program or batch file.
                                 SourceCodes = input
                                     .Split('\r', '\n')
                                     .Where(line => !string.IsNullOrWhiteSpace(line))
-                                    .Select(line => new MonoCode{ Text = line })
-                                    .ToArray()
-                            }
-                        ]
-                    }
+                                    .Select(line => new MonoCode { Text = line })
+                                    .ToArray(),
+                            },
+                        ],
+                    },
                 ],
                 Errors =
                 [
                     @"It's impossible to get Mono disasm because you don't have some required tools:
 'as' is not recognized as an internal or external command
-'x86_64-w64-mingw32-objdump.exe' is not recognized as an internal or external command"
-                ]
+'x86_64-w64-mingw32-objdump.exe' is not recognized as an internal or external command",
+                ],
             };
 
             Check(input, expected, "Foo");
@@ -259,20 +259,19 @@ operable program or batch file.
                                     .Split('\r', '\n')
                                     .Where(line => !string.IsNullOrWhiteSpace(line))
                                     .Select(line => new MonoCode { Text = line })
-                                    .ToArray()
-                            }
-                        ]
-                    }
+                                    .ToArray(),
+                            },
+                        ],
+                    },
                 ],
                 Errors =
                 [
-                    @"It's impossible to find assembly instructions in the mono output"
-                ]
+                    @"It's impossible to find assembly instructions in the mono output",
+                ],
             };
 
             Check(input, expected, "Foo");
         }
-
 
         private static void Check(string input, DisassemblyResult expected, string methodName)
         {

@@ -1,8 +1,8 @@
+using System.Runtime.CompilerServices;
+using System.Text;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Loggers;
-using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace BenchmarkDotNet.Reports
 {
@@ -27,6 +27,7 @@ namespace BenchmarkDotNet.Reports
                         paramsOnLine = 0;
                     }
                 }
+
                 if (paramsOnLine != 0)
                     await writer.WriteLineAsync(cancellationToken).ConfigureAwait(false);
             }
@@ -90,6 +91,7 @@ namespace BenchmarkDotNet.Reports
             {
                 AddPadding(table, line, leftDel, rightDel, columnIndex, buffer);
             }
+
             var isLastColumn = columnIndex == table.ColumnCount - 1;
             buffer.Append(isLastColumn ? rightDel.TrimEnd() : rightDel);
 
@@ -114,6 +116,7 @@ namespace BenchmarkDotNet.Reports
             {
                 AddPadding(table, line, leftDel, rightDel, columnIndex, buffer);
             }
+
             var isLastColumn = columnIndex == table.ColumnCount - 1;
             buffer.Append(isLastColumn ? rightDel.TrimEnd() : rightDel);
 

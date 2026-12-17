@@ -1,7 +1,7 @@
+using System.Text;
 using BenchmarkDotNet.Tests.Infra;
 using Perfolizer.Helpers;
 using Perfolizer.Models;
-using System.Text;
 
 namespace BenchmarkDotNet.Tests.Detectors.Cpu;
 

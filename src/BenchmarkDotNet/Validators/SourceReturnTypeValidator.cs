@@ -1,6 +1,6 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Extensions;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators;
 
@@ -67,7 +67,7 @@ public class SourceReturnTypeValidator : IValidator
                 $"{prefix}, which is neither IEnumerable<T> nor IAsyncEnumerable<T>. The non-generic IEnumerable is not enough on its own. Please, return IEnumerable<T> or IAsyncEnumerable<T>."),
             > 1 => new ValidationError(TreatsWarningsAsErrors,
                 $"{prefix}, which has more than one enumerable shape, so BenchmarkDotNet cannot tell which one to read the values from. Please, return a single IEnumerable<T> or IAsyncEnumerable<T>."),
-            _ => null
+            _ => null,
         };
     }
 }

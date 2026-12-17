@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Code
@@ -19,7 +19,13 @@ namespace BenchmarkDotNet.Code
         protected static readonly string StartClockSyncCode = $"{typeof(StartedClock).GetCorrectCSharpTypeName()} startedClock = {typeof(ClockExtensions).GetCorrectCSharpTypeName()}.Start(clock);";
         protected static readonly string ReturnSyncCode = $"return new {CoreReturnType}(startedClock.GetElapsed());";
         private static readonly string ReturnCompletedValueTask = $"return new {typeof(ValueTask).GetCorrectCSharpTypeName()}();";
-        private enum ExtraImplKind { None, GlobalSetup, GlobalCleanup }
+
+        private enum ExtraImplKind
+        {
+            None,
+            GlobalSetup,
+            GlobalCleanup,
+        }
 
         protected BenchmarkCase Benchmark { get; } = benchmark;
         protected Descriptor Descriptor => Benchmark.Descriptor;
@@ -83,6 +89,7 @@ namespace BenchmarkDotNet.Code
             => string.Join($"{Environment.NewLine}            ", parts.Where(p => !string.IsNullOrEmpty(p)));
 
         protected virtual string GetExtraGlobalSetupImpl() => string.Empty;
+
         protected virtual string GetExtraGlobalCleanupImpl() => string.Empty;
 
         protected abstract SmartStringBuilder ReplaceCore(SmartStringBuilder smartStringBuilder);
@@ -303,7 +310,7 @@ namespace BenchmarkDotNet.Code
         [
             $"public {typeof(WorkloadValueTaskSource).GetCorrectCSharpTypeName()} {WorkloadValueTaskSourceFieldName};",
             $"public {typeof(IClock).GetCorrectCSharpTypeName()} {ClockFieldName};",
-            $"public long {InvokeCountFieldName};"
+            $"public long {InvokeCountFieldName};",
         ];
 
         protected override string GetExtraGlobalSetupImpl()
@@ -322,14 +329,17 @@ namespace BenchmarkDotNet.Code
             {
                 return false;
             }
+
             if (Descriptor.WorkloadMethod.GetAsyncMethodBuilderAttribute() is not { } attr)
             {
                 return false;
             }
+
             if (attr.GetType().GetProperty(nameof(AsyncMethodBuilderAttribute.BuilderType), BindingFlags.Public | BindingFlags.Instance)?.GetValue(attr) is not Type builderType)
             {
                 return false;
             }
+
             asyncMethodBuilderAttribute = $"[{typeof(AsyncMethodBuilderAttribute).GetCorrectCSharpTypeName()}(typeof({builderType.GetCorrectCSharpTypeName(unboundGenericDefinition: true)}))]";
             return true;
         }
@@ -340,6 +350,7 @@ namespace BenchmarkDotNet.Code
             {
                 return asyncCallerTypeAttribute.AsyncCallerType;
             }
+
             if (hasAsyncMethodBuilderAttribute
                 || returnType.HasAsyncMethodBuilderAttribute()
                 // Task and Task<T> are not annotated with their builder type, the C# compiler special-cases them.
@@ -348,6 +359,7 @@ namespace BenchmarkDotNet.Code
             {
                 return returnType;
             }
+
             // Fallback to Task if the return type is Task or any awaitable type that is not a custom task-like type.
             return typeof(Task);
         }
@@ -453,6 +465,7 @@ namespace BenchmarkDotNet.Code
             {
                 return $"await {workloadMethodCall}";
             }
+
             var resultTypeName = resultType.GetCorrectCSharpTypeName();
             return $"""
             {resultTypeName} result = await {workloadMethodCall}

@@ -14,7 +14,7 @@ public class DisassemblerModelSerializationTests
     {
         // Arrange
         var model = new ClrMdArgs(
-            processId: 100, //  ProcessID field is not serialized/deserialized.
+            processId: 100, // ProcessID field is not serialized/deserialized.
             typeName: "TypeName", //  TypeName field is not serialized/deserialized.
             methodName: "MethodName",
             printSource: true,
@@ -170,7 +170,7 @@ public class DisassemblerModelSerializationTests
                     Text = "MonoCodeText2",
                     InstructionPointer = 2,
                 },
-            ]
+            ],
         };
 
         // Act
@@ -203,7 +203,7 @@ public class DisassemblerModelSerializationTests
                             InstructionPointer = 1,
                             Text = "MonoCode1",
                         },
-                    ]
+                    ],
                 },
                 new Map()
                 {
@@ -214,9 +214,9 @@ public class DisassemblerModelSerializationTests
                             InstructionPointer = 2,
                             Text = "MonoCode2",
                         },
-                    ]
+                    ],
                 },
-            ]
+            ],
         };
 
         // Act
@@ -242,9 +242,9 @@ public class DisassemblerModelSerializationTests
             Errors = ["Error1", "Error2", "Error3"],
             Methods =
             [
-                new DisassembledMethod{Name= "Method1" },
-                new DisassembledMethod{Name= "Method2" },
-                new DisassembledMethod{Name= "Method3" },
+                new DisassembledMethod { Name= "Method1" },
+                new DisassembledMethod { Name= "Method2" },
+                new DisassembledMethod { Name= "Method3" },
             ],
             PointerSize = 1,
         };

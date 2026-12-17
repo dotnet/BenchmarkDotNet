@@ -59,27 +59,27 @@ namespace BenchmarkDotNet.Reports
                     Type = FullNameProvider.GetTypeName(BenchmarkCase.Descriptor.Type),
                     Method = BenchmarkCase.Descriptor.WorkloadMethod.Name,
                     Parameters = BenchmarkCase.Parameters.PrintInfo,
-                    HardwareIntrinsics = this.GetHardwareIntrinsicsInfo()
+                    HardwareIntrinsics = this.GetHardwareIntrinsicsInfo(),
                 },
                 Job = new BdnJob
                 {
                     Environment = BenchmarkCase.Job.Environment.ToPerfonar(),
                     Infrastructure = BenchmarkCase.Job.Infrastructure.ToPerfonar(),
-                    Execution = BenchmarkCase.Job.Run.ToPerfonar()
-                }
+                    Execution = BenchmarkCase.Job.Run.ToPerfonar(),
+                },
             };
 
             var lifecycles = AllMeasurements.GroupBy(m => new BdnLifecycle
             {
                 LaunchIndex = m.LaunchIndex,
                 IterationMode = m.IterationMode,
-                IterationStage = m.IterationStage
+                IterationStage = m.IterationStage,
             }).OrderBy(x => x.Key).ToList();
             foreach (var lifecycleGroup in lifecycles)
             {
                 var measurementsEntry = new EntryInfo
                 {
-                    Lifecycle = lifecycleGroup.Key
+                    Lifecycle = lifecycleGroup.Key,
                 };
 
                 foreach (var measurement in lifecycleGroup.ToList())
@@ -89,9 +89,10 @@ namespace BenchmarkDotNet.Reports
                         IterationIndex = measurement.IterationIndex,
                         InvocationCount = measurement.Operations,
                         Value = measurement.Nanoseconds / measurement.Operations,
-                        Unit = TimeUnit.Nanosecond
+                        Unit = TimeUnit.Nanosecond,
                     });
                 }
+
                 entry.Add(measurementsEntry);
             }
 

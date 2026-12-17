@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Helpers;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Validators
 {

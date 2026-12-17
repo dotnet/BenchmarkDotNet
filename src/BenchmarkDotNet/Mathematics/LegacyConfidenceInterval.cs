@@ -1,9 +1,9 @@
-using BenchmarkDotNet.Helpers;
-using JetBrains.Annotations;
-using Perfolizer.Mathematics.Common;
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Text;
+using BenchmarkDotNet.Helpers;
+using JetBrains.Annotations;
+using Perfolizer.Mathematics.Common;
 
 namespace BenchmarkDotNet.Mathematics;
 
@@ -72,7 +72,7 @@ public enum LegacyConfidenceLevel
     /// <summary>
     /// 99.9% confidence interval
     /// </summary>
-    [PublicAPI] L999
+    [PublicAPI] L999,
 }
 
 public static class ConfidenceLevelExtensions

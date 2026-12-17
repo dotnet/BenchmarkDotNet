@@ -10,6 +10,7 @@ internal static class ThreadExtensions
         {
             return false;
         }
+
         try
         {
             thread.Priority = priority;

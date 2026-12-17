@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Extensions;
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Threading.Channels;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Loggers
 {
@@ -14,7 +14,8 @@ namespace BenchmarkDotNet.Loggers
         private readonly bool readStandardError;
 
         private static readonly TimeSpan FinishEventTimeout = TimeSpan.FromSeconds(1);
-        private readonly TaskCompletionSource<object?> stdOutFinishTcs, errorFinishTcs;
+        private readonly TaskCompletionSource<object?> stdOutFinishTcs;
+        private readonly TaskCompletionSource<object?> errorFinishTcs;
         private readonly Channel<string>? outputChannel;
         private readonly ConcurrentQueue<string>? output;
         private readonly ConcurrentQueue<string>? error;
@@ -193,7 +194,7 @@ namespace BenchmarkDotNet.Loggers
             Created,
             Started,
             Stopped,
-            Disposed
+            Disposed,
         }
     }
 }

@@ -14,6 +14,7 @@ namespace BenchmarkDotNet.Tests.Mocks
         public Frequency Frequency { get; }
 
         private long counter;
+
         public long GetTimestamp() => counter++;
     }
 }

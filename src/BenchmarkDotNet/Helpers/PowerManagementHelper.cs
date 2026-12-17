@@ -26,7 +26,7 @@ namespace BenchmarkDotNet.Helpers
             }
         }
 
-        internal unsafe static string CurrentPlanFriendlyName
+        internal static unsafe string CurrentPlanFriendlyName
         {
             get
             {

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Engines;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CoreRun;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Extensions
 {
@@ -151,6 +151,7 @@ namespace BenchmarkDotNet.Extensions
                 {
                     KillProcessUnix(childId, timeout);
                 }
+
                 KillProcessUnix(process.Id, timeout);
             }
         }
@@ -196,7 +197,7 @@ namespace BenchmarkDotNet.Extensions
                     UseShellExecute = false,
                     CreateNoWindow = true,
                 },
-                EnableRaisingEvents = true
+                EnableRaisingEvents = true,
             };
             using var processOutputReader = new AsyncProcessOutputReader(process, readStandardError: false);
             using (new ProcessCleanupHelper(process, processOutputReader, NullLogger.Instance))
@@ -205,6 +206,7 @@ namespace BenchmarkDotNet.Extensions
                 processOutputReader.BeginRead();
                 process.WaitForExit((int) timeout.TotalMilliseconds);
             }
+
             return (process.HasExited ? process.ExitCode : -1, processOutputReader.GetOutputText());
         }
 
@@ -217,7 +219,7 @@ namespace BenchmarkDotNet.Extensions
                 RedirectStandardOutput = false,
                 RedirectStandardError = false,
                 UseShellExecute = false,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             using (var process = Process.Start(startInfo)!)
@@ -276,6 +278,7 @@ namespace BenchmarkDotNet.Extensions
                     // Callers use AsyncProcessOutputReader, so it's not really necessary anyway.
                     return;
                 }
+
                 throw;
             }
 

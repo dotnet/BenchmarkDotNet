@@ -1,6 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Characteristics;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Jobs
 {

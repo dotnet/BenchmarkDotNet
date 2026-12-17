@@ -31,7 +31,7 @@ public abstract class BaseMockInProcessDiagnoser(RunMode runMode) : IInProcessDi
 
     public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode;
 
-    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
     public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
 
@@ -55,7 +55,7 @@ public abstract class BaseMockInProcessDiagnoser(RunMode runMode) : IInProcessDi
         RunMode.NoOverhead => BenchmarkSignal.AfterActualRun,
         RunMode.ExtraIteration => BenchmarkSignal.AfterExtraIteration,
         RunMode.ExtraRun => BenchmarkSignal.AfterActualRun,
-        _ => BenchmarkSignal.SeparateLogic
+        _ => BenchmarkSignal.SeparateLogic,
     };
 
     public void DeserializeResults(BenchmarkCase benchmarkCase, string serializedResults)
@@ -88,7 +88,8 @@ public sealed class MockInProcessDiagnoserHandler : IInProcessDiagnoserHandler
         {
             _result = $"{Interlocked.Increment(ref s_order)} {_result}";
         }
-        return new();
+
+        return default;
     }
 
     public string SerializeResults() => _result;
@@ -96,5 +97,7 @@ public sealed class MockInProcessDiagnoserHandler : IInProcessDiagnoserHandler
 
 // Diagnosers are made unique per-type rather than per-instance, so we have to create separate types to test multiple.
 public sealed class MockInProcessDiagnoser1(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }
+
 public sealed class MockInProcessDiagnoser2(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }
+
 public sealed class MockInProcessDiagnoser3(RunMode runMode) : BaseMockInProcessDiagnoser(runMode) { }

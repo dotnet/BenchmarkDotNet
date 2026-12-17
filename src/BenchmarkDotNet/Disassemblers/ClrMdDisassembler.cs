@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Extensions;
@@ -5,12 +6,10 @@ using BenchmarkDotNet.Filters;
 using BenchmarkDotNet.Portability;
 using Microsoft.Diagnostics.Runtime;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Disassemblers
 {
     internal abstract class ClrMdDisassembler
-
     {
         private static readonly ulong MinValidAddress = GetMinValidAddress();
 
@@ -26,7 +25,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     Environments.Platform.X86 or Environments.Platform.X64 => 4096,
                     Environments.Platform.Arm64 => 0x100000000,
-                    var platform => throw new NotSupportedException($"{platform} is not supported")
+                    var platform => throw new NotSupportedException($"{platform} is not supported"),
                 };
             throw new NotSupportedException($"{System.Runtime.InteropServices.RuntimeInformation.OSDescription} is not supported");
         }
@@ -66,6 +65,7 @@ namespace BenchmarkDotNet.Disassemblers
                 // https://github.com/microsoft/clrmd/issues/1034
                 return DataTarget.CreateSnapshotAndAttach(processId);
             }
+
             throw new NotSupportedException($"{System.Runtime.InteropServices.RuntimeInformation.OSDescription} is not supported");
         }
 
@@ -114,7 +114,7 @@ namespace BenchmarkDotNet.Disassemblers
             {
                 Methods = filteredMethods,
                 AddressToNameMapping = state.AddressToNameMapping,
-                PointerSize = (uint) IntPtr.Size
+                PointerSize = (uint) IntPtr.Size,
             };
         }
 
@@ -214,7 +214,7 @@ namespace BenchmarkDotNet.Disassemblers
             {
                 Maps = maps,
                 Name = method.Signature ?? "",
-                NativeCode = method.NativeCode
+                NativeCode = method.NativeCode,
             };
         }
 
@@ -233,6 +233,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     throw new EndOfStreamException($"Tried to read {size} bytes for {currentMethod.Signature}, got only {totalBytesRead}");
                 }
+
                 totalBytesRead += bytesRead;
             } while (totalBytesRead != size);
 
@@ -253,7 +254,7 @@ namespace BenchmarkDotNet.Disassemblers
                     ? [new ILToNativeMap() { StartAddress = hotColdInfo.HotStart, EndAddress = hotColdInfo.HotStart + hotColdInfo.HotSize, ILOffset = -1 }]
                     : [
                           new ILToNativeMap() { StartAddress = hotColdInfo.HotStart, EndAddress = hotColdInfo.HotStart + hotColdInfo.HotSize, ILOffset = -1 },
-                          new ILToNativeMap() { StartAddress = hotColdInfo.ColdStart, EndAddress = hotColdInfo.ColdStart + hotColdInfo.ColdSize, ILOffset = -1 }
+                          new ILToNativeMap() { StartAddress = hotColdInfo.ColdStart, EndAddress = hotColdInfo.ColdStart + hotColdInfo.ColdSize, ILOffset = -1 },
                       ];
             }
 
@@ -331,6 +332,7 @@ namespace BenchmarkDotNet.Disassemblers
                     {
                         state.AddressToNameMapping.Add(address, $"MD_{methodDescriptor.Signature}");
                     }
+
                     return;
                 }
 
@@ -339,6 +341,7 @@ namespace BenchmarkDotNet.Disassemblers
                 {
                     state.AddressToNameMapping.Add(address, $"MT_{methodTableName}");
                 }
+
                 return;
             }
 

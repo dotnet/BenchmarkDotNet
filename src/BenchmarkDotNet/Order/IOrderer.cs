@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Order
 {

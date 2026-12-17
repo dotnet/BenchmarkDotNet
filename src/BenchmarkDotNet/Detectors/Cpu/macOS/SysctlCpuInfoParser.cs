@@ -1,9 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using Perfolizer.Models;
-using System.Diagnostics.CodeAnalysis;
 
-namespace BenchmarkDotNet.Detectors.Cpu.macOS;
+namespace BenchmarkDotNet.Detectors.Cpu.MacOS;
 
 internal static class SysctlCpuInfoParser
 {
@@ -35,7 +35,7 @@ internal static class SysctlCpuInfoParser
             PhysicalCoreCount = physicalCoreCount,
             LogicalCoreCount = logicalCoreCount,
             NominalFrequencyHz = nominalFrequency,
-            MaxFrequencyHz = maxFrequency
+            MaxFrequencyHz = maxFrequency,
         };
     }
 

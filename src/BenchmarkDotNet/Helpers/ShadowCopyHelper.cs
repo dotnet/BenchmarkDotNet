@@ -1,6 +1,6 @@
-using BenchmarkDotNet.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Helpers;
 

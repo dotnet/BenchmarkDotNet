@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Extensions;
-using Perfolizer.Horology;
 using System.Globalization;
 using System.Text;
+using BenchmarkDotNet.Extensions;
+using Perfolizer.Horology;
 
 namespace BenchmarkDotNet.Helpers
 {
