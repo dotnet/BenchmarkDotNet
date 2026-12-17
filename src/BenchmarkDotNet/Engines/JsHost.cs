@@ -74,20 +74,7 @@ public sealed partial class JsHost : IHost
 
         SendSignal(Engine.Signals.ToMessage(hostSignal));
 
-        string? acknowledgment;
-        try
-        {
-            acknowledgment = await source.Task.WaitAsync(CancellationToken).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (CancellationToken.IsCancellationRequested)
-        {
-            // Cancellation is a normal wind-down: stop waiting for the acknowledgment and return,
-            // so the caller can still send AfterAll and exit. Throwing here would escape
-            // BeforeAnythingElseAsync, which runs outside the try/finally that sends AfterAll.
-            s_signalAckTaskSource = null;
-            return;
-        }
-
+        string? acknowledgment = await source.Task.ConfigureAwait(false);
         if (acknowledgment != Engine.Signals.Acknowledgment
             && !(acknowledgment is null && hostSignal == HostSignal.AfterAll)) // an early EOF, but still valid
         {

@@ -228,9 +228,6 @@ namespace BenchmarkDotNet.Toolchains.Wasm
                     // Preserve pre-async-refactor behavior: log a message and let ProcessCleanupHelper
                     // force-kill the process tree rather than propagating the timeout to the caller.
                     logger.WriteLineInfo($"// The benchmarking process did not finish within {settings.ProcessTimeoutMinutes} minutes, it's going to get force killed now.");
-
-                    // Surface the cancellation instead of reporting a hung process as a (failed) result.
-                    cancellationToken.ThrowIfCancellationRequested();
                 }
 
                 results = broker.Results;
