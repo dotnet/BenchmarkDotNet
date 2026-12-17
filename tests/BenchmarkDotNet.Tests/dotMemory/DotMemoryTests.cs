@@ -4,8 +4,8 @@ using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 
 #pragma warning disable SA1300 // SA1300: Element should begin with upper-case letter
-
 namespace BenchmarkDotNet.Tests.dotMemory;
+#pragma warning restore SA1300
 
 public class DotMemoryTests
 {

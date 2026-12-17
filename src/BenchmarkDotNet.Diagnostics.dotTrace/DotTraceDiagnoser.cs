@@ -6,8 +6,8 @@ using BenchmarkDotNet.Helpers;
 using JetBrains.Profiler.SelfApi;
 
 #pragma warning disable SA1300 // Element should begin with upper-case letter
-
 namespace BenchmarkDotNet.Diagnostics.dotTrace;
+#pragma warning restore SA1300
 
 public class DotTraceDiagnoser(Uri? nugetUrl = null, string? downloadTo = null, bool profileSingleIteration = false) : SnapshotProfilerBase(profileSingleIteration)
 {
