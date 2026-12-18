@@ -2,11 +2,11 @@
   "profiles": {
     "Default": {
       "commandName": "Project",
-      "commandLineArgs": ""
+      "commandLineArgs": "--show-live-output on"
     },
     "Run filtered tests": {
       "commandName": "Project",
-      "commandLineArgs": "--filter ScottPlotExporterTests --output Detailed"
+      "commandLineArgs": "--filter ScottPlotExporterTests --output Detailed --show-live-output on"
     },
     "--list-test json": {
       "commandName": "Project",
