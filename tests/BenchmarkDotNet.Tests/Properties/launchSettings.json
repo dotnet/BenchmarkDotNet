@@ -2,11 +2,11 @@
   "profiles": {
     "Default": {
       "commandName": "Project",
-      "commandLineArgs": ""
+      "commandLineArgs": "--show-live-output on"
     },
     "Run filtered tests": {
       "commandName": "Project",
-      "commandLineArgs": "--filter ConfigParserTests --output Detailed"
+      "commandLineArgs": "--filter ConfigParserTests --output Detailed --show-live-output on"
     },
     "--list-test json": {
       "commandName": "Project",
