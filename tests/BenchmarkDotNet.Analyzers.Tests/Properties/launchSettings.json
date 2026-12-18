@@ -2,11 +2,11 @@
   "profiles": {
     "Default": {
       "commandName": "Project",
-      "commandLineArgs": ""
+      "commandLineArgs": "--show-live-output on"
     },
     "--list-test json": {
       "commandName": "Project",
-      "commandLineArgs": "--list-test json"
+      "commandLineArgs": "--list-test json --show-live-output on"
     },
     "--info": {
       "commandName": "Project",
