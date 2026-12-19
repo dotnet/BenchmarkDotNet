@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace BenchmarkDotNet.Tests.XUnit;
 
 public class FactEnvSpecificAttribute : FactAttribute
@@ -12,5 +14,10 @@ public class FactEnvSpecificAttribute : FactAttribute
         string? skip = EnvRequirementChecker.GetSkip(requirements);
         if (skip != null)
             Skip = $"{skip} ({reason})";
+    }
+
+    public FactEnvSpecificAttribute([CallerFilePath] string? sourceFilePath = null, [CallerLineNumber] int sourceLineNumber = -1)
+        : base(sourceFilePath, sourceLineNumber)
+    {
     }
 }
