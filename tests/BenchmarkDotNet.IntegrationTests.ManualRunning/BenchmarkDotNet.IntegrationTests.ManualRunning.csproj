@@ -47,7 +47,7 @@
     <ProjectReference Include="..\..\src\BenchmarkDotNet.Diagnostics.dotMemory\BenchmarkDotNet.Diagnostics.dotMemory.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="xunit.v3" Version="4.0.5-pre.3" />
   </ItemGroup>
   <Import Project="..\..\build\common.targets" />
 </Project>
