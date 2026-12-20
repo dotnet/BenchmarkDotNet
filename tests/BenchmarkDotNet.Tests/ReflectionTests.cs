@@ -144,6 +144,21 @@ namespace BenchmarkDotNet.Tests
         }
 
         [Fact]
+        public void DisplayNamesPreserveArrayAndByRefModifiers()
+        {
+            CheckCorrectDisplayName("Int32&", typeof(int).MakeByRefType());
+            CheckCorrectDisplayName("Int32[*]", typeof(int).MakeArrayType(1));
+            CheckCorrectDisplayName("List<Int32[*]>", typeof(List<>).MakeGenericType(typeof(int).MakeArrayType(1)));
+        }
+
+        [Fact]
+        public void ArrayRanksStayOutsideGenericArguments()
+        {
+            CheckCorrectDisplayName("List<Int32[]>[]", typeof(List<int[]>[]));
+            CheckCorrectTypeName("global::System.Collections.Generic.List<global::System.Int32[]>[][,]", typeof(List<int[]>[][,]));
+        }
+
+        [Fact]
         public void GetDisplayNameSupportsNestedTypesInsideGenericTypes()
         {
             CheckCorrectDisplayName("Enumerator", typeof(List<int>.Enumerator));

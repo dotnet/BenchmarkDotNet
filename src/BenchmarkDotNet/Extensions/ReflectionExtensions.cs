@@ -46,8 +46,19 @@ namespace BenchmarkDotNet.Extensions
             bool includeDeclaringTypes = true,
             string nestedTypeSeparator = ".",
             bool usePublicBaseType = true,
-            bool useVoidKeyword = true)
+            bool useCSharpSyntax = true)
         {
+            string FormatElementType(Type elementType) => GetCorrectCSharpTypeName(
+                elementType,
+                includeNamespace,
+                includeGenericArgumentsNamespace,
+                prefixWithGlobal,
+                unboundGenericDefinition: false,
+                includeDeclaringTypes,
+                nestedTypeSeparator,
+                usePublicBaseType,
+                useCSharpSyntax);
+
             if (usePublicBaseType)
             {
                 while (!(type.IsPublic || type.IsNestedPublic) && type.BaseType != null)
@@ -56,9 +67,13 @@ namespace BenchmarkDotNet.Extensions
 
             // the reflection is missing information about types passed by ref (ie ref ValueTuple<int> is reported as NON generic type)
             if (type.IsByRef && !type.IsGenericType)
+            {
                 type = type.GetElementType() ?? throw new NullReferenceException(nameof(type.GetElementType)); // https://github.com/dotnet/corefx/issues/29975#issuecomment-393134330
+                if (!useCSharpSyntax)
+                    return FormatElementType(type) + "&";
+            }
 
-            if (useVoidKeyword)
+            if (useCSharpSyntax)
             {
                 if (type == typeof(void))
                     return "void";
@@ -81,23 +96,20 @@ namespace BenchmarkDotNet.Extensions
 
             if (type.IsArray)
             {
-                var typeName = GetCorrectCSharpTypeName(
-                    type.GetElementType()!,
-                    includeNamespace,
-                    includeGenericArgumentsNamespace,
-                    prefixWithGlobal,
-                    unboundGenericDefinition: false,
-                    includeDeclaringTypes,
-                    nestedTypeSeparator,
-                    usePublicBaseType,
-                    useVoidKeyword);
-                var parts = typeName.Split(['['], count: 2);
+                // Read ranks from the outside in. Brackets inside generic arguments belong to the element type.
+                string ranks = "";
+                do
+                {
+                    var elementType = type.GetElementType()!;
+                    int rank = type.GetArrayRank();
+                    ranks += !useCSharpSyntax && rank == 1 && type != elementType.MakeArrayType()
+                        ? "[*]"
+                        : "[" + new string(',', rank - 1) + "]";
+                    type = elementType;
+                }
+                while (type.IsArray);
 
-                string repr = parts[0] + '[' + new string(',', type.GetArrayRank() - 1) + ']';
-
-                if (parts.Length == 2) return repr + '[' + parts[1];
-
-                return repr;
+                return FormatElementType(type) + ranks;
             }
 
             var nestedTypeNames = GetNestedTypeNames(
@@ -108,7 +120,7 @@ namespace BenchmarkDotNet.Extensions
                 includeDeclaringTypes,
                 nestedTypeSeparator,
                 usePublicBaseType,
-                useVoidKeyword);
+                useCSharpSyntax);
 
             return prefix + (includeDeclaringTypes
                 ? string.Join(nestedTypeSeparator, nestedTypeNames.Reverse())
@@ -124,7 +136,7 @@ namespace BenchmarkDotNet.Extensions
             bool includeDeclaringTypes,
             string nestedTypeSeparator,
             bool usePublicBaseType,
-            bool useVoidKeyword)
+            bool useCSharpSyntax)
         {
             var allTypeParameters = new Stack<Type>(type.GetGenericArguments());
 
@@ -157,7 +169,7 @@ namespace BenchmarkDotNet.Extensions
                             includeDeclaringTypes,
                             nestedTypeSeparator,
                             usePublicBaseType,
-                            useVoidKeyword)));
+                            useCSharpSyntax)));
                     name = $"{mainName}<{args}>";
                 }
 
@@ -178,7 +190,7 @@ namespace BenchmarkDotNet.Extensions
             prefixWithGlobal: false,
             includeDeclaringTypes: false,
             usePublicBaseType: false,
-            useVoidKeyword: false);
+            useCSharpSyntax: false);
 
         /// <summary>
         /// Returns a display name per type, aligned with <paramref name="types"/>. When more than one

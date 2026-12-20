@@ -115,6 +115,11 @@ namespace BenchmarkDotNet.Tests
                 "BenchmarkDotNet.Tests.WithNestedGenericTypeAsArgument.Method(type: typeof(System.Collections.Generic.List<Int32>+Enumerator))");
 
         [Fact]
+        public void TypeArgumentsPreserveArrayAndByRefModifiers()
+            => AssertBenchmarkName<WithModifiedTypeArguments>(
+                "BenchmarkDotNet.Tests.WithModifiedTypeArguments.Method(vector: typeof(System.Int32[]), array: typeof(System.Int32[*]), byRef: typeof(System.Int32&))");
+
+        [Fact]
         public void GetTypeNameSupportsNestedTypesInsideGenericTypes()
         {
             Assert.Equal("Enumerator", FullNameProvider.GetTypeName(typeof(List<int>.Enumerator)));
@@ -341,5 +346,17 @@ namespace BenchmarkDotNet.Tests
         [Benchmark]
         [Arguments(typeof(List<int>.Enumerator))]
         public string Method(Type type) => type.Name;
+    }
+
+    public class WithModifiedTypeArguments
+    {
+        [Benchmark]
+        [ArgumentsSource(nameof(Data))]
+        public void Method(Type vector, Type array, Type byRef) { }
+
+        public IEnumerable<object[]> Data()
+        {
+            yield return [typeof(int[]), typeof(int).MakeArrayType(1), typeof(int).MakeByRefType()];
+        }
     }
 }

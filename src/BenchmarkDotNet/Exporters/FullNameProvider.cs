@@ -53,7 +53,7 @@ namespace BenchmarkDotNet.Exporters
             prefixWithGlobal: false,
             nestedTypeSeparator: "+",
             usePublicBaseType: false,
-            useVoidKeyword: false);
+            useCSharpSyntax: false);
 
         internal static string GetTypeName(Type type) => type.GetDisplayName();
 
