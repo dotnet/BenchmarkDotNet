@@ -9,6 +9,7 @@ using Perfolizer.Mathematics.Common;
 using Perfolizer.Mathematics.Multimodality;
 using Perfolizer.Metrology;
 using Pragmastat.Metrology;
+using System.Globalization;
 
 namespace BenchmarkDotNet.Columns
 {
@@ -79,6 +80,7 @@ namespace BenchmarkDotNet.Columns
         public static readonly IColumn P85 = CreatePercentileColumn(85, Column.P85, s => s.Percentiles.P85);
         public static readonly IColumn P90 = CreatePercentileColumn(90, Column.P90, s => s.Percentiles.P90);
         public static readonly IColumn P95 = CreatePercentileColumn(95, Column.P95, s => s.Percentiles.P95);
+        public static readonly IColumn P99_9 = CreatePercentileColumn(99.9, Column.P99_9, s => s.Percentiles.Percentile(99.9));
         public static readonly IColumn P100 = CreatePercentileColumn(100, Column.P100, s => s.Percentiles.P100);
 
         [PublicAPI]
@@ -164,7 +166,7 @@ namespace BenchmarkDotNet.Columns
 
         public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => false;
 
-        private static IColumn CreatePercentileColumn(int percentiles, string columnName, Func<Statistics, double> calc) => new StatisticColumn(
-            columnName, "Percentile " + percentiles, calc, Priority.Percentiles);
+        private static IColumn CreatePercentileColumn(double percentiles, string columnName, Func<Statistics, double> calc) => new StatisticColumn(
+            columnName, "Percentile " + percentiles.ToString(CultureInfo.InvariantCulture), calc, Priority.Percentiles);
     }
 }

@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Columns
         public const string P85 = "P85";
         public const string P90 = "P90";
         public const string P95 = "P95";
+        public const string P99_9 = "P99.9";
         public const string P100 = "P100";
 
         public const string Categories = "Categories";
