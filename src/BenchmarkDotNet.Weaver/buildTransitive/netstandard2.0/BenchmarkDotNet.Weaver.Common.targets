@@ -12,9 +12,18 @@
     <BenchmarkDotNetShouldWeaveAssemblies Condition="'$(BenchmarkDotNetShouldWeaveAssemblies)' == ''">true</BenchmarkDotNetShouldWeaveAssemblies>
     <BenchmarkDotNetWeaveAssembliesAfterTargets Condition="'$(BenchmarkDotNetWeaveAssembliesAfterTargets)' == ''">CoreCompile</BenchmarkDotNetWeaveAssembliesAfterTargets>
     <BenchmarkDotNetWeaveAssembliesBeforeTargets Condition="'$(BenchmarkDotNetWeaveAssembliesBeforeTargets)' == ''">CopyFilesToOutputDirectory</BenchmarkDotNetWeaveAssembliesBeforeTargets>
-    <BenchmarkDotNetWeaveAssemblyPath Condition="'$(BenchmarkDotNetWeaveAssemblyPath)' == ''">$(IntermediateOutputPath)$(TargetName)$(TargetExt)</BenchmarkDotNetWeaveAssemblyPath>
-    <BenchmarkDotNetWeaveAssembliesStampFile Condition="'$(BenchmarkDotNetWeaveAssembliesStampFile)' == ''">$(IntermediateOutputPath)BenchmarkDotNetWeaver.stamp</BenchmarkDotNetWeaveAssembliesStampFile>
   </PropertyGroup>
+
+  <!--
+    These defaults are resolved when the build runs rather than when the project is evaluated. A Directory.Build.targets is
+    imported after this file and may still change IntermediateOutputPath, which moves the assembly that is compiled.
+  -->
+  <Target Name="_BenchmarkDotNetResolveWeavePaths">
+    <PropertyGroup>
+      <BenchmarkDotNetWeaveAssemblyPath Condition="'$(BenchmarkDotNetWeaveAssemblyPath)' == ''">@(IntermediateAssembly)</BenchmarkDotNetWeaveAssemblyPath>
+      <BenchmarkDotNetWeaveAssembliesStampFile Condition="'$(BenchmarkDotNetWeaveAssembliesStampFile)' == ''">$(IntermediateOutputPath)BenchmarkDotNetWeaver.stamp</BenchmarkDotNetWeaveAssembliesStampFile>
+    </PropertyGroup>
+  </Target>
 
   <!--
     Weave the intermediate (obj) assembly after it is compiled but before it is copied to the output
@@ -24,6 +33,7 @@
   <Target Name="BenchmarkDotNetWeaveAssemblies"
       AfterTargets="$(BenchmarkDotNetWeaveAssembliesAfterTargets)"
       BeforeTargets="$(BenchmarkDotNetWeaveAssembliesBeforeTargets)"
+      DependsOnTargets="_BenchmarkDotNetResolveWeavePaths"
       Condition="'$(BenchmarkDotNetShouldWeaveAssemblies)' == 'true' and '$(SkipCompilerExecution)' != 'true'"
       Inputs="$(BenchmarkDotNetWeaveAssemblyPath);$(BenchmarkDotNetWeaverTaskAssembly)"
       Outputs="$(BenchmarkDotNetWeaveAssembliesStampFile)">
