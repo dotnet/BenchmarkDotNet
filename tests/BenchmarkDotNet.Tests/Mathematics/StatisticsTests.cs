@@ -149,6 +149,43 @@ public class StatisticsTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void FractionalPercentileTest()
+    {
+        var summary = new Statistics(Enumerable.Range(1, 30));
+
+        AssertEqual(29.971, summary.Percentiles.Percentile(99.9));
+        AssertEqual(summary.Percentiles.P95, summary.Percentiles.Percentile(95));
+        AssertEqual(summary.Percentiles.P95, summary.Percentiles.Percentile(95.0));
+    }
+
+    [Fact]
+    public void FractionalPercentileWithLargeSampleTest()
+    {
+        var summary = new Statistics(Enumerable.Range(0, 1001));
+        var percentiles = summary.Percentiles;
+        double actual = percentiles.Percentile(99.9);
+
+        AssertEqual(999, actual);
+        Assert.InRange(actual, percentiles.P95, percentiles.P100);
+    }
+
+    [Fact]
+    public void FractionalPercentileWithN1Test()
+    {
+        var summary = new Statistics(42);
+
+        AssertEqual(42, summary.Percentiles.Percentile(99.9));
+    }
+
+    [Fact]
+    public void FractionalPercentileWithConstantValuesTest()
+    {
+        var summary = new Statistics(Enumerable.Repeat(7, 30));
+
+        AssertEqual(7, summary.Percentiles.Percentile(99.9));
+    }
+
+    [Fact]
     public void PercentileValuesWithN30Test()
     {
         var summary = new Statistics(Enumerable.Range(1, 30));

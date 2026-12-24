@@ -25,6 +25,7 @@ Third, if you want to be sure that measurements are repeatable, set the `LaunchC
 And last, don't forget to include the columns into the config.
 They are not included by default (as said above, these are not too useful for most of the benchmarks).
 There're predefined `StatisticColumn.P0`..`StatisticColumn.P100` for absolute timing percentiles.
+Use `StatisticColumn.P99_9` to include the 99.9th percentile.
 
 ### Example
 

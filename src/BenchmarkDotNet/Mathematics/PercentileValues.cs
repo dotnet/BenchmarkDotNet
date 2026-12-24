@@ -9,7 +9,9 @@ namespace BenchmarkDotNet.Mathematics
 {
     public class PercentileValues
     {
-        [PublicAPI] public double Percentile(int percentile) => SimpleQuantileEstimator.Instance.Quantile(new Sample(SortedValues), percentile / 100.0);
+        [PublicAPI] public double Percentile(int percentile) => Percentile((double) percentile);
+
+        [PublicAPI] public double Percentile(double percentile) => SimpleQuantileEstimator.Instance.Quantile(new Sample(SortedValues), percentile / 100.0);
 
         private IReadOnlyList<double> SortedValues { get; }
 
