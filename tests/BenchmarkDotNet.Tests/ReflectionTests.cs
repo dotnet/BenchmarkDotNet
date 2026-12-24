@@ -143,6 +143,42 @@ namespace BenchmarkDotNet.Tests
             CheckCorrectDisplayName("List<ReflectionTests>", typeof(List<ReflectionTests>));
         }
 
+        [Fact]
+        public void DisplayNamesPreserveArrayAndByRefModifiers()
+        {
+            CheckCorrectDisplayName("Int32&", typeof(int).MakeByRefType());
+            CheckCorrectDisplayName("Int32[*]", typeof(int).MakeArrayType(1));
+            CheckCorrectDisplayName("List<Int32[*]>", typeof(List<>).MakeGenericType(typeof(int).MakeArrayType(1)));
+        }
+
+        [Fact]
+        public void ArrayRanksStayOutsideGenericArguments()
+        {
+            CheckCorrectDisplayName("List<Int32[]>[]", typeof(List<int[]>[]));
+            CheckCorrectTypeName("global::System.Collections.Generic.List<global::System.Int32[]>[][,]", typeof(List<int[]>[][,]));
+        }
+
+        [Fact]
+        public void GetDisplayNameSupportsNestedTypesInsideGenericTypes()
+        {
+            CheckCorrectDisplayName("Enumerator", typeof(List<int>.Enumerator));
+            CheckCorrectDisplayName("List<Enumerator>", typeof(List<List<int>.Enumerator>));
+            CheckCorrectDisplayName("Enumerator[]", typeof(List<int>.Enumerator[]));
+            CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<byte, sbyte>.NonGeneric2));
+            CheckCorrectDisplayName("Generic3<Int16, Int32, Int64>",
+                typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>));
+            CheckCorrectDisplayName("NonGeneric4",
+                typeof(NestedGeneric1<byte, sbyte>.NonGeneric2.Generic3<short, int, long>.NonGeneric4));
+            CheckCorrectDisplayName("NonGeneric2", typeof(NestedGeneric1<,>.NonGeneric2));
+            CheckCorrectDisplayName("Void", typeof(void));
+            CheckCorrectDisplayName("Void*", typeof(void*));
+            CheckCorrectDisplayName("PrivateNested", typeof(PrivateNested));
+            CheckCorrectDisplayName("List<PrivateNested>", typeof(List<PrivateNested>));
+            CheckCorrectDisplayName("List<PrivateNested>[]", typeof(List<PrivateNested>[]));
+        }
+
+        private class PrivateNested { }
+
         [AssertionMethod]
         private static void CheckCorrectDisplayName(string expectedName, Type type)
         {
