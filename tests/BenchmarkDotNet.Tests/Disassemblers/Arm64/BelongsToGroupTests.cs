@@ -1,10 +1,10 @@
 using AsmArm64;
 using AwesomeAssertions;
 using BenchmarkDotNet.Disassemblers;
+using static AsmArm64.Arm64ConditionalKind;
+using static AsmArm64.Arm64InstructionFactory;
 using static AsmArm64.Arm64RegisterW;
 using static AsmArm64.Arm64RegisterX;
-using static AsmArm64.Arm64InstructionFactory;
-using static AsmArm64.Arm64ConditionalKind;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
@@ -67,14 +67,11 @@ public partial class BelongsToGroupTests
     {
         // Following instructions is based on
         // Capstone's group mapping at https://github.com/capstone-engine/capstone/blob/6.0.0-Alpha10/arch/AArch64/AArch64GenCSMappingInsn.inc
-        //
-        // Gee.External.Capstone internally use v4.0.2 mappings.
-        // https://github.com/capstone-engine/capstone/blob/4.0.2/arch/AArch64/AArch64MappingInsn.inc
         public static readonly TheoryData<uint> JumpInstructions =
         [
             B(0x100),                   // B_only_branch_imm:
             B(EQ, 0x100),               // B_only_condbranch:
-            BC(EQ, 0x100),              // BC_only_condbranch: // It's introduced at Armv9.2-A
+            BC(EQ, 0x100),              // BC_only_condbranch:
             BR(X0),                     // BR_64_branch_reg:
             BRAA(X0, X1),               // BRAA_64p_branch_reg:
             BRAAZ(X0),                  // BRAAZ_64_branch_reg:
@@ -114,18 +111,18 @@ public partial class BelongsToGroupTests
 
         public static readonly TheoryData<uint> BranchRelativeInstructions =
         [
-            B(0x100),                       // B_only_branch_imm
-            B(EQ, 0x100),                   // B_only_condbranch
-            BC(NE, 0x100),                  // BC_only_condbranch
-            BL(0x100),                      // BL_only_branch_imm
-            CBNZ(W0,0x100),                 // CBNZ_32_compbranch
-            CBNZ(X0,0x100),                 // CBNZ_64_compbranch
-            CBZ(W0,0x100),                  // CBZ_32_compbranch
-            CBZ(X0,0x100),                  // CBZ_64_compbranch
-            RETAASPPC(-0x100),              // RETAASPPC_only_miscbranch
-            RETABSPPC(-0x100),              // RETABSPPC_only_miscbranch
-            TBNZ(X0,imm:0x10, label: 0x20), // TBNZ_only_testbranch
-            TBZ(X0,imm:0x10, label: 0x20),  // TBZ_only_testbranch
+            B(0x100),                        // B_only_branch_imm
+            B(EQ, 0x100),                    // B_only_condbranch
+            BC(NE, 0x100),                   // BC_only_condbranch
+            BL(0x100),                       // BL_only_branch_imm
+            CBNZ(W0, 0x100),                 // CBNZ_32_compbranch
+            CBNZ(X0, 0x100),                 // CBNZ_64_compbranch
+            CBZ(W0, 0x100),                  // CBZ_32_compbranch
+            CBZ(X0, 0x100),                  // CBZ_64_compbranch
+            RETAASPPC(-0x100),               // RETAASPPC_only_miscbranch
+            RETABSPPC(-0x100),               // RETABSPPC_only_miscbranch
+            TBNZ(X0, imm:0x10, label: 0x20), // TBNZ_only_testbranch
+            TBZ(X0, imm:0x10, label: 0x20),  // TBZ_only_testbranch
         ];
     }
 }

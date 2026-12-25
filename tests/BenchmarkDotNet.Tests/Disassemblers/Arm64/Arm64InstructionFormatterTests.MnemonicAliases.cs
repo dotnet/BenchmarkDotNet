@@ -59,4 +59,3 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
         };
     }
 }
-

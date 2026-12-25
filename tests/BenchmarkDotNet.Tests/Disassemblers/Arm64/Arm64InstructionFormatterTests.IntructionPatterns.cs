@@ -1,10 +1,9 @@
 using AsmArm64;
 using AwesomeAssertions;
-using BenchmarkDotNet.Disassemblers;
+using static AsmArm64.Arm64InstructionFactory;
+using static AsmArm64.Arm64RegisterSP;
 using static AsmArm64.Arm64RegisterW;
 using static AsmArm64.Arm64RegisterX;
-using static AsmArm64.Arm64RegisterSP;
-using static AsmArm64.Arm64InstructionFactory;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
@@ -50,7 +49,7 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             { ADRP(X0, -0x1000),   "adrp x0, #-0x1000"},
 
             // Test case to validate instruction aliases.
-            { CMP(X0,0x00),        "cmp x0, #0"},
+            { CMP(X0, 0x00),        "cmp x0, #0"},
             { SUBS(XZR, X0, 0x00), "cmp x0, #0"}, // Resolved to CMP alias
 
             // Others

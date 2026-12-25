@@ -1,12 +1,11 @@
 using AsmArm64;
 using AwesomeAssertions;
-using BenchmarkDotNet.Diagnosers;
+using AwesomeAssertions.Execution;
 using BenchmarkDotNet.Disassemblers;
+using static AsmArm64.Arm64InstructionFactory;
+using static AsmArm64.Arm64RegisterSP;
 using static AsmArm64.Arm64RegisterW;
 using static AsmArm64.Arm64RegisterX;
-using static AsmArm64.Arm64RegisterSP;
-using static AsmArm64.Arm64InstructionFactory;
-using AwesomeAssertions.Execution;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
@@ -25,11 +24,11 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             LDR(W2, new Arm64ImmediateMemoryAccessor(X0, 8)),                // ldr w2, [x0, #8]
             CMP(W2, 0),                                                      // cmp w2, #0
             B(Arm64ConditionalKind.LE, 0x18),                                // b.le #0x18
-            ADD(X0,X0, 0x10),                                                // add x0, x0, #0x10
+            ADD(X0, X0, 0x10),                                               // add x0, x0, #0x10
             // M00_L00:
             LDR(W3, new Arm64BaseMemoryAccessor(X0), 4),                     // ldr w3, [x0], #4
-            ADD(W1,W3,W1),                                                   // add w1, w3, w1
-            SUB(W2,W2, 1),                                                   // sub w2, w2, #1
+            ADD(W1, W3, W1),                                                 // add w1, w3, w1
+            SUB(W2, W2, 1),                                                  // sub w2, w2, #1
             CBNZ(W2, -0x0C),                                                 // cbnz w2, #-0xC
             // M00_L01:
             MOV(W0, W1),                                                     // mov w0, w1

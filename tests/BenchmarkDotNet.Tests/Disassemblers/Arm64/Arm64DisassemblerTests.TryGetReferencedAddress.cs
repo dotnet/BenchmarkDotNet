@@ -2,8 +2,8 @@ using AsmArm64;
 using AwesomeAssertions;
 using BenchmarkDotNet.Disassemblers;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using static AsmArm64.Arm64RegisterX;
 using static AsmArm64.Arm64InstructionFactory;
+using static AsmArm64.Arm64RegisterX;
 using Arm64Disassembler = BenchmarkDotNet.Disassemblers.Arm64Disassembler;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;

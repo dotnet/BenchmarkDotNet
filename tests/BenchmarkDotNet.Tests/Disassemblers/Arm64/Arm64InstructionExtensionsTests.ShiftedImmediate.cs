@@ -1,9 +1,8 @@
 using AsmArm64;
 using AwesomeAssertions;
+using BenchmarkDotNet.Disassemblers;
 using static AsmArm64.Arm64InstructionFactory;
 using static AsmArm64.Arm64RegisterX;
-using BenchmarkDotNet.Disassemblers;
-
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 

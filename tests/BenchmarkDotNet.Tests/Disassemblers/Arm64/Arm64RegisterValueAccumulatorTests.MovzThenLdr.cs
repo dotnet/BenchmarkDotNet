@@ -142,8 +142,8 @@ public partial class Arm64RegisterValueAccumulatorTests
         var accumulator = CreateValueAccumulator(clrRuntime);
         var rawInstructions = new[]
         {
-            MOVZ(X0, MovzOffset),                             // movz x0, #0x1000
-            LDR(X1,  new Arm64ImmediateMemoryAccessor(X0,0)), // ldr x1, [x0]
+            MOVZ(X0, MovzOffset),                              // movz x0, #0x1000
+            LDR(X1,  new Arm64ImmediateMemoryAccessor(X0, 0)), // ldr x1, [x0]
         };
         var instructions = rawInstructions.ToArm64Instructions();
         PrintInstructions(instructions);
@@ -166,8 +166,8 @@ public partial class Arm64RegisterValueAccumulatorTests
         var accumulator = CreateValueAccumulator(clrRuntime);
         var rawInstructions = new[]
         {
-            MOVZ(X0, MovzOffset),                            // movz x0, #0x1000
-            LDR(X1, new Arm64ImmediateMemoryAccessor(X0,0)), // ldr x1, [x0]
+            MOVZ(X0, MovzOffset),                             // movz x0, #0x1000
+            LDR(X1, new Arm64ImmediateMemoryAccessor(X0, 0)), // ldr x1, [x0]
         };
         var instructions = rawInstructions.ToArm64Instructions();
         PrintInstructions(instructions);
@@ -181,4 +181,3 @@ public partial class Arm64RegisterValueAccumulatorTests
         accumulator.Value.Should().Be(0UL);
     }
 }
-
