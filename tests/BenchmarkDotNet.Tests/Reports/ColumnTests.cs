@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
@@ -6,7 +7,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Tests.Helpers;
 using BenchmarkDotNet.Tests.Mocks;
 using Perfolizer.Horology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Reports
 {

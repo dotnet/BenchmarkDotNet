@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Mathematics;
@@ -7,9 +8,6 @@ using JetBrains.Annotations;
 using Perfolizer.Horology;
 using Perfolizer.Mathematics.Common;
 using Perfolizer.Mathematics.Multimodality;
-using Perfolizer.Metrology;
-using Pragmastat.Metrology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Columns
 {
