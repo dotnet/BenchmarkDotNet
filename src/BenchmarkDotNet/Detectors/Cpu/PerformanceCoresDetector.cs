@@ -1,8 +1,8 @@
+using System.Diagnostics;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Detectors.Cpu.Windows;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Loggers;
-using System.Diagnostics;
-using System.Runtime.Versioning;
 using Windows.Win32.System.SystemInformation;
 
 namespace BenchmarkDotNet.Detectors.Cpu;
@@ -232,7 +232,7 @@ internal static class PerformanceCoresDetector
                 return;
 
             ref PROCESSOR_RELATIONSHIP core = ref info->Processor;
-            if (info->Size < GroupMaskOffset + core.GroupCount * sizeof(GROUP_AFFINITY))
+            if (info->Size < GroupMaskOffset + (core.GroupCount * sizeof(GROUP_AFFINITY)))
                 return; // malformed entry
 
             var groups = (GROUP_AFFINITY*) ((byte*) info + GroupMaskOffset);

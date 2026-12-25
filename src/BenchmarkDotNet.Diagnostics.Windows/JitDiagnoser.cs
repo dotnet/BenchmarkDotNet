@@ -25,7 +25,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                 Start(parameters);
             else if (signal == HostSignal.AfterAll)
                 Stop();
-            return new();
+            return default;
         }
 
         public virtual IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];

@@ -1,7 +1,7 @@
+using System.ComponentModel;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Wasm;
-using System.ComponentModel;
 
 namespace BenchmarkDotNet.Environments;
 

@@ -72,9 +72,9 @@ namespace BenchmarkDotNet.IntegrationTests
                         Platform = Platform.X64,
                         Gc =
                         {
-                            AllowVeryLargeObjects = true
-                        }
-                    }
+                            AllowVeryLargeObjects = true,
+                        },
+                    },
                 });
 
             CanExecute<CreateVeryLargeObjects>(config);
@@ -161,5 +161,4 @@ namespace BenchmarkDotNet.IntegrationTests
             return new long[2147483648 / sizeof(long)]; // 2GB is the default limit
         }
     }
-
 }

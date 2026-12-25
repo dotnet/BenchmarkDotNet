@@ -1,12 +1,11 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Tests.Helpers;
 
 public class DynamicAwaitHelperTests
 {
-
     // The caller's cancellation token must reach the source's [EnumeratorCancellation] for both element kinds:
     // reference types go through the covariance cast, value types through the reflection loop (+ GetAsyncEnumeratorArgs).
     // Only the source path takes a token at all - EnumerateBenchmarkAsync deliberately has none, because real
@@ -84,6 +83,7 @@ public class DynamicAwaitHelperTests
     private sealed class OptionalEnumerator
     {
         private bool moved;
+
         public int Current => 0;
 
         public ValueTask<bool> MoveNextAsync([System.Runtime.InteropServices.Optional] bool unused)
@@ -111,6 +111,7 @@ public class DynamicAwaitHelperTests
     private sealed class PatternEnumerator
     {
         private bool moved;
+
         public string Current => "pattern";
 
         public ValueTask<bool> MoveNextAsync()
@@ -124,6 +125,7 @@ public class DynamicAwaitHelperTests
     private sealed class InterfaceEnumerator : IAsyncEnumerator<string>
     {
         private bool moved;
+
         public string Current => "interface";
 
         public ValueTask<bool> MoveNextAsync()
@@ -252,7 +254,9 @@ public class DynamicAwaitHelperTests
     private sealed class PoliteEnumerator
     {
         private int index;
+
         public int Current => index;
+
         public PoliteAwaitable MoveNextAsync() => new(++index <= 2);
     }
 
@@ -265,7 +269,9 @@ public class DynamicAwaitHelperTests
     private readonly struct PoliteAwaiter(bool result) : INotifyCompletion
     {
         public bool IsCompleted => false;
+
         public bool GetResult() => result;
+
         public void OnCompleted(Action continuation) => ThreadPool.QueueUserWorkItem(_ => continuation());
     }
 
@@ -277,7 +283,9 @@ public class DynamicAwaitHelperTests
     private sealed class InterfaceAwaitedEnumerator
     {
         private int index;
+
         public int Current => index;
+
         public InterfaceAwaitable MoveNextAsync() => new(++index <= 2);
     }
 
@@ -290,6 +298,7 @@ public class DynamicAwaitHelperTests
     private interface IBoolAwaiter : INotifyCompletion
     {
         bool IsCompleted { get; }
+
         bool GetResult();
     }
 
@@ -298,7 +307,9 @@ public class DynamicAwaitHelperTests
     private sealed class BoolAwaiter(bool result) : IBoolAwaiter
     {
         public bool IsCompleted => false;
+
         public bool GetResult() => result;
+
         void INotifyCompletion.OnCompleted(Action continuation) => ThreadPool.QueueUserWorkItem(_ => continuation());
     }
 }

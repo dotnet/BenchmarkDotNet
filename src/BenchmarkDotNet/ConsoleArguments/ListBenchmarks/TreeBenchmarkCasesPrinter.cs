@@ -56,7 +56,7 @@ namespace BenchmarkDotNet.ConsoleArguments.ListBenchmarks
             for (var i = 0; i < numberOfChildren; i++)
             {
                 var child = node.Children[i];
-                var isLast = (i == (numberOfChildren - 1));
+                var isLast = i == (numberOfChildren - 1);
 
                 PrintChildNode(child, indent, isLast, logger);
             }

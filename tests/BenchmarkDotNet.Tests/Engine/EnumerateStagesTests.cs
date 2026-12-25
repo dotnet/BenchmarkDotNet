@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.Tests.Engine
         {
             { "Dry", Job.Dry },
             { "ColdStart", Job.Default.WithStrategy(RunStrategy.ColdStart) },
-            { "Monitoring", Job.Default.WithStrategy(RunStrategy.Monitoring) }
+            { "Monitoring", Job.Default.WithStrategy(RunStrategy.Monitoring) },
         };
 
         [UsedImplicitly]
@@ -159,6 +159,7 @@ namespace BenchmarkDotNet.Tests.Engine
                     {
                         Assert.Equal(invocationCount, iterationData.invokeCount);
                     }
+
                     var measurement = new Measurement(0, iterationData.mode, iterationData.stage, iterationData.index, iterationData.invokeCount, fastMeasurement.Nanoseconds);
                     stageMeasurements.Add(measurement);
                 }
@@ -186,6 +187,7 @@ namespace BenchmarkDotNet.Tests.Engine
                     {
                         jitWorkloadCount++;
                     }
+
                     var measurement = new Measurement(0, iterationData.mode, iterationData.stage, iterationData.index, iterationData.invokeCount, slowMeasurement.Nanoseconds);
                     stageMeasurements.Add(measurement);
                 }
@@ -219,6 +221,7 @@ namespace BenchmarkDotNet.Tests.Engine
                     {
                         jitWorkloadCount++;
                     }
+
                     var ns = jitWorkloadCount == 1 && stage is EngineJitStage ? slowFirst : fastRest;
                     stageMeasurements.Add(new Measurement(0, iterationData.mode, iterationData.stage, iterationData.index, iterationData.invokeCount, ns));
                 }
@@ -256,6 +259,7 @@ namespace BenchmarkDotNet.Tests.Engine
                     {
                         jitWorkloadCount++;
                     }
+
                     stageMeasurements.Add(new Measurement(0, iterationData.mode, iterationData.stage, iterationData.index, iterationData.invokeCount, slowMeasurement.Nanoseconds));
                 }
 
@@ -291,6 +295,7 @@ namespace BenchmarkDotNet.Tests.Engine
                     {
                         jitWorkloadCount++;
                     }
+
                     stageMeasurements.Add(new Measurement(0, iterationData.mode, iterationData.stage, iterationData.index, iterationData.invokeCount, fastMeasurement.Nanoseconds));
                 }
 
@@ -348,18 +353,18 @@ namespace BenchmarkDotNet.Tests.Engine
             return new()
             {
                 WorkloadMethods = [],
-                GlobalSetupAction = () => new(),
-                GlobalCleanupAction = () => new(),
+                GlobalSetupAction = () => default,
+                GlobalCleanupAction = () => default,
                 Host = host,
                 OverheadActionUnroll = emptyAction,
                 OverheadActionNoUnroll = emptyAction,
-                IterationCleanupAction = () => new(),
-                IterationSetupAction = () => new(),
+                IterationCleanupAction = () => default,
+                IterationSetupAction = () => default,
                 WorkloadActionUnroll = emptyAction,
                 WorkloadActionNoUnroll = emptyAction,
                 TargetJob = job,
                 BenchmarkName = "",
-                InProcessDiagnoserHandler = new([], host, Diagnosers.RunMode.None, null!)
+                InProcessDiagnoserHandler = new([], host, Diagnosers.RunMode.None, null!),
             };
         }
     }

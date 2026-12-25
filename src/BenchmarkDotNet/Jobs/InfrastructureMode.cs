@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using Perfolizer.Horology;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Jobs
 {
@@ -35,6 +35,7 @@ namespace BenchmarkDotNet.Jobs
         public IToolchain? Toolchain
         {
             get { return ToolchainCharacteristic[this]; }
+
             set
             {
                 ToolchainCharacteristic[this] = value;
@@ -50,6 +51,7 @@ namespace BenchmarkDotNet.Jobs
         public Runtime? Runtime
         {
             get { return RuntimeCharacteristic[this]; }
+
             set
             {
                 // The toolchain and runtime are coupled. Setting the runtime clears any explicitly set toolchain,
@@ -96,7 +98,7 @@ namespace BenchmarkDotNet.Jobs
 
         internal BdnInfrastructure ToPerfonar() => new()
         {
-            Runtime = HasValue(RuntimeCharacteristic) ? Runtime?.ToString() : null
+            Runtime = HasValue(RuntimeCharacteristic) ? Runtime?.ToString() : null,
         };
     }
 }

@@ -251,6 +251,7 @@ namespace BenchmarkDotNet.Jobs
                     throw new InvalidOperationException($"The '{variable.Key}' environment variables is defined twice");
                 keys.Add(variable.Key);
             }
+
             return job.WithCore(j => j.Environment.EnvironmentVariables = environmentVariables);
         }
 
@@ -290,6 +291,7 @@ namespace BenchmarkDotNet.Jobs
             => job.WithArguments([.. msBuildArguments.Select(a => new MsBuildArgument(a))]);
 
         // Accuracy
+
         /// <summary>
         /// Maximum acceptable error for a benchmark (by default, BenchmarkDotNet continue iterations until the actual error is less than the specified error).
         /// The default value is 0.02.
@@ -332,6 +334,7 @@ namespace BenchmarkDotNet.Jobs
 
         // Meta
         public static Job AsBaseline(this Job job) => job.WithCore(j => j.Meta.Baseline = true);
+
         public static Job WithBaseline(this Job job, bool value) => job.WithCore(j => j.Meta.Baseline = value);
 
         /// <summary>

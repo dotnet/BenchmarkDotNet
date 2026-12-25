@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Detectors;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
+using BenchmarkDotNet.Detectors;
 
 namespace BenchmarkDotNet.Helpers;
 

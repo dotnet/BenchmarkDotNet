@@ -1,10 +1,10 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -63,5 +63,4 @@ namespace BenchmarkDotNet.IntegrationTests
             }
         }
     }
-
 }

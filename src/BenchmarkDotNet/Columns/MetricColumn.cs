@@ -52,11 +52,13 @@ namespace BenchmarkDotNet.Columns
                 var measurement = SizeValue.FromBytes((long) metric.Value).ToMeasurement(style.CodeSizeUnit);
                 return UnitHelper.Format(measurement, numberFormat, cultureInfo, style.PrintUnitsInContent);
             }
+
             if (printUnits && descriptor.UnitType == UnitType.Size)
             {
                 var measurement = SizeValue.FromBytes((long) metric.Value).ToMeasurement(style.SizeUnit);
                 return UnitHelper.Format(measurement, numberFormat, cultureInfo, style.PrintUnitsInContent);
             }
+
             if (printUnits && descriptor.UnitType == UnitType.Time)
             {
                 if (numberFormat.IsBlank())

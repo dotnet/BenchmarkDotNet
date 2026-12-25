@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Attributes;
 using System.Reflection;
+using BenchmarkDotNet.Attributes;
 
 namespace BenchmarkDotNet.Running
 {
@@ -24,6 +24,7 @@ namespace BenchmarkDotNet.Running
                 attributes.AddRange(type.GetTypeInfo().GetCustomAttributes(typeof(BenchmarkCategoryAttribute), inherit).OfType<BenchmarkCategoryAttribute>());
                 attributes.AddRange(type.GetTypeInfo().Assembly.GetCustomAttributes().OfType<BenchmarkCategoryAttribute>());
             }
+
             if (attributes.Count == 0)
                 return [];
             return attributes.SelectMany(attr => attr.Categories).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();

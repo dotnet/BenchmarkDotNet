@@ -16,7 +16,7 @@ public partial class Arm64RegisterValueAccumulatorTests : Arm64DisassemblerTestB
 
     private static Arm64RegisterValueAccumulator CreateValueAccumulator(IClrRuntime? clrRuntime = null)
     {
-        var accumulator = new Arm64RegisterValueAccumulator();
+        Arm64RegisterValueAccumulator accumulator = default;
         accumulator.Init(clrRuntime ?? CreateMockClrRuntime()); // Note: Currently MockClrRuntime is not disposed.
         return accumulator;
     }

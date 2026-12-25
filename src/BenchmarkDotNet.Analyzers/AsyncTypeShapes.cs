@@ -96,6 +96,7 @@ internal static class AsyncTypeShapes
                 return true;
             }
         }
+
         return false;
     }
 
@@ -123,6 +124,7 @@ internal static class AsyncTypeShapes
         {
             found.Add(named);
         }
+
         foreach (var implemented in type.AllInterfaces)
         {
             if (SymbolEqualityComparer.Default.Equals(implemented.OriginalDefinition, interfaceDefinition))
@@ -130,6 +132,7 @@ internal static class AsyncTypeShapes
                 found.Add(implemented);
             }
         }
+
         return found.Count;
     }
 
@@ -148,6 +151,7 @@ internal static class AsyncTypeShapes
                 return true;
             }
         }
+
         return false;
     }
 
@@ -161,6 +165,7 @@ internal static class AsyncTypeShapes
                 return method.ReturnType;
             }
         }
+
         return null;
     }
 
@@ -174,6 +179,7 @@ internal static class AsyncTypeShapes
                 return true;
             }
         }
+
         return false;
     }
 
@@ -186,6 +192,7 @@ internal static class AsyncTypeShapes
                 return true;
             }
         }
+
         return false;
     }
 
@@ -198,6 +205,7 @@ internal static class AsyncTypeShapes
                 return false;
             }
         }
+
         return true;
     }
 }

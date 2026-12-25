@@ -1,12 +1,13 @@
+using System.Collections;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Order;
-using System.Collections;
 
 namespace BenchmarkDotNet.Jobs
 {
     internal class JobComparer : IComparer<Job>, IEqualityComparer<Job>
     {
         private readonly IComparer<string> Comparer;
+
         private static IComparer<string> NumericComparer =>
 #if NET10_0_OR_GREATER
             StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, System.Globalization.CompareOptions.NumericOrdering);
@@ -61,6 +62,7 @@ namespace BenchmarkDotNet.Jobs
                         return -1;
                     continue;
                 }
+
                 if (!y.HasValue(characteristic))
                 {
                     if (x.HasValue(characteristic))

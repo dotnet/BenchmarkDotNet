@@ -2,8 +2,8 @@ using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Running;
+using BenchmarkDotNet.Toolchains;
 using Perfolizer.Mathematics.OutlierDetection;
 
 namespace BenchmarkDotNet.Tests.Running
@@ -95,6 +95,7 @@ namespace BenchmarkDotNet.Tests.Running
         public class WithIterationCleanupOnly
         {
             [IterationCleanup] public void Cleanup() { }
+
             [Benchmark] public void Benchmark() { }
         }
 
@@ -215,13 +216,16 @@ namespace BenchmarkDotNet.Tests.Running
         {
             // BAC is not sorted in either descending or ascending way
             [Benchmark] public void B() { }
+
             [Benchmark] public void A() { }
+
             [Benchmark] public void C() { }
         }
 
         public partial class BAC_Partial
         {
             [Benchmark] public void B() { }
+
             [Benchmark] public void A() { }
         }
 
@@ -233,6 +237,7 @@ namespace BenchmarkDotNet.Tests.Running
         public partial class BAC_Partial_DifferentFiles
         {
             [Benchmark] public void A() { }
+
             [Benchmark] public void C() { }
         }
 
@@ -252,24 +257,28 @@ namespace BenchmarkDotNet.Tests.Running
         public class PrivateGlobalSetup
         {
             [GlobalSetup] private void X() { }
+
             [Benchmark] public void A() { }
         }
 
         public class PrivateGlobalCleanup
         {
             [GlobalCleanup] private void X() { }
+
             [Benchmark] public void A() { }
         }
 
         public class PrivateIterationSetup
         {
             [IterationSetup] private void X() { }
+
             [Benchmark] public void A() { }
         }
 
         public class PrivateIterationCleanup
         {
             [IterationCleanup] private void X() { }
+
             [Benchmark] public void A() { }
         }
 
@@ -283,7 +292,7 @@ namespace BenchmarkDotNet.Tests.Running
                     "Benchmark method Generic is generic.\nGeneric Benchmark methods are not supported.",
                     "Benchmark method NonPublic has incorrect access modifiers.\nMethod must be public.",
                     "Benchmark method TakesAnArgument has incorrect signature.\nMethod shouldn't have any arguments.",
-                    "GlobalSetup method Setup has incorrect access modifiers.\nMethod must be public."
+                    "GlobalSetup method Setup has incorrect access modifiers.\nMethod must be public.",
                 ],
                 runInfo.DeclarationErrors.Select(error => error.Message).OrderBy(message => message));
 
@@ -297,8 +306,11 @@ namespace BenchmarkDotNet.Tests.Running
             [GlobalSetup] private void Setup() { }
 
             [Benchmark] private void NonPublic() { }
+
             [Benchmark] public void Generic<T>() { }
+
             [Benchmark] public void TakesAnArgument(int x) { }
+
             [Benchmark] public void Fine() { }
         }
 #pragma warning restore BDN1103, BDN1104, BDN1400
@@ -344,7 +356,7 @@ namespace BenchmarkDotNet.Tests.Running
                 [
                     "[Arguments] on Run provides null for the Int32 parameter 'a', which is a value type - null is not one of its values.",
                     "[Arguments] on Run provides null for the Int64 parameter 'b', which is a value type - null is not one of its values.",
-                    "Benchmark Run has invalid number of defined arguments provided with [Arguments]! 3 instead of 2."
+                    "Benchmark Run has invalid number of defined arguments provided with [Arguments]! 3 instead of 2.",
                 ],
                 runInfo.DeclarationErrors.Select(error => error.Message).OrderBy(message => message));
         }

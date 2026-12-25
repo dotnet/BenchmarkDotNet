@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Helpers;
 using System.Globalization;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Extensions
 {

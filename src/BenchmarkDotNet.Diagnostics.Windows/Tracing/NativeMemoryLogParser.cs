@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
@@ -9,7 +10,6 @@ using Microsoft.Diagnostics.Tracing.Etlx;
 using Microsoft.Diagnostics.Tracing.Parsers.Kernel;
 using Microsoft.Diagnostics.Tracing.Stacks;
 using Perfolizer.Metrology;
-using System.Diagnostics.CodeAnalysis;
 using Address = System.UInt64;
 
 namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
@@ -40,7 +40,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             functionNames =
             [
                 nameof(EngineParameters.WorkloadActionUnroll),
-                nameof(EngineParameters.WorkloadActionNoUnroll)
+                nameof(EngineParameters.WorkloadActionNoUnroll),
             ];
         }
 
@@ -61,7 +61,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             }
         }
 
-        //Code is inspired by https://github.com/Microsoft/perfview/blob/master/src/PerfView/PerfViewData.cs#L5719-L5944
+        // Code is inspired by https://github.com/Microsoft/perfview/blob/master/src/PerfView/PerfViewData.cs#L5719-L5944
         private IEnumerable<Metric> Parse(TraceLog traceLog)
         {
             var stackSource = new MutableTraceEventStackSource(traceLog);
@@ -100,7 +100,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             long nativeLeakSize = 0;
             long totalAllocation = 0;
 
-            heapParser.HeapTraceAlloc += delegate (HeapAllocTraceData data)
+            heapParser.HeapTraceAlloc += data =>
             {
                 if (!start)
                 {
@@ -150,7 +150,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceFree += delegate (HeapFreeTraceData data)
+            heapParser.HeapTraceFree += data =>
             {
                 if (!start)
                 {
@@ -171,12 +171,13 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceReAlloc += delegate (HeapReallocTraceData data)
+            heapParser.HeapTraceReAlloc += data =>
             {
                 if (!start)
                 {
                     return;
                 }
+
                 // Reallocs that actually move stuff will cause a Alloc and delete event
                 // so there is nothing to do for those events. But when the address is
                 // the same we need to resize.
@@ -208,7 +209,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
                 }
             };
 
-            heapParser.HeapTraceDestroy += delegate (HeapTraceData data)
+            heapParser.HeapTraceDestroy += data =>
             {
                 if (!start)
                 {
@@ -269,7 +270,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
             return
             [
                 new Metric(AllocatedNativeMemoryDescriptor.Instance, memoryAllocatedPerOperation),
-                new Metric(NativeMemoryLeakDescriptor.Instance, memoryLeakPerOperation)
+                new Metric(NativeMemoryLeakDescriptor.Instance, memoryLeakPerOperation),
             ];
         }
 

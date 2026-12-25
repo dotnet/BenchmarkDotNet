@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
@@ -12,7 +13,6 @@ using Microsoft.Diagnostics.Tracing;
 using Microsoft.Diagnostics.Tracing.Parsers;
 using Microsoft.Diagnostics.Tracing.Parsers.Kernel;
 using Microsoft.Diagnostics.Tracing.Session;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Diagnostics.Windows
 {
@@ -106,7 +106,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows
                              | ClrTraceEventParser.Keywords.NGen
                              | ClrTraceEventParser.Keywords.Threading // extra
                              | ClrTraceEventParser.Keywords.ThreadTransfer), // extra
-                    new TraceEventProviderOptions { StacksEnabled = false }) // stacks are too expensive for our purposes
+                    new TraceEventProviderOptions { StacksEnabled = false }), // stacks are too expensive for our purposes
             };
 
             return new EtwProfilerConfig(

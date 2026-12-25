@@ -1,7 +1,7 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Runtime.CompilerServices;
 
 // BDN1701 is the analyzer that mirrors AwaitableAsyncEnumerableAmbiguityValidator. The test types in this
 // file intentionally exhibit the pattern this validator warns about, so suppress the analyzer here — the
@@ -18,19 +18,23 @@ public class AwaitableAsyncEnumerableAmbiguityValidatorTests
     public readonly struct DualShaped
     {
         public DualShapedAwaiter GetAwaiter() => default;
+
         public DualShapedEnumerator GetAsyncEnumerator() => default;
     }
 
     public readonly struct DualShapedAwaiter : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public int GetResult() => 0;
+
         public void OnCompleted(Action continuation) => continuation();
     }
 
     public struct DualShapedEnumerator
     {
         public int Current => 0;
+
         public DualShapedAwaitableBool MoveNextAsync() => default;
     }
 
@@ -42,7 +46,9 @@ public class AwaitableAsyncEnumerableAmbiguityValidatorTests
     public readonly struct DualShapedBoolAwaiter : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public bool GetResult() => false;
+
         public void OnCompleted(Action continuation) => continuation();
     }
 

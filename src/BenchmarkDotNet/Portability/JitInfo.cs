@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Environments;
 using System.Diagnostics;
+using BenchmarkDotNet.Environments;
 using static BenchmarkDotNet.Portability.RuntimeInformation;
 
 namespace BenchmarkDotNet.Portability;
@@ -84,6 +84,7 @@ internal static class JitInfo
         {
             return 0;
         }
+
         // Tier1
         int maxPromotions = 1;
         if (GetIsDPGO())
@@ -91,12 +92,14 @@ internal static class JitInfo
             // Instrumented tier
             ++maxPromotions;
         }
+
         if (GetIsOSR())
         {
             // On-stack-replacement *shouldn't* interfere with promotion velocity, but there is a bug where OSR may cause a method to be double instrumented.
             // https://github.com/dotnet/runtime/issues/117787#issuecomment-3090771091
             ++maxPromotions;
         }
+
         return maxPromotions;
 
         static bool GetIsDPGO() =>
@@ -134,20 +137,24 @@ internal static class JitInfo
         {
             return 0;
         }
+
         // AggressiveTiering was added in .Net 5.
         if (Environment.Version.Major >= 5 && IsEnvVarEnabled(EnvAggressiveTiering))
         {
             return 1;
         }
+
         if (TryParseEnvVar(EnvCallCountThreshold, out int callCountThreshold))
         {
             return Clamp(callCountThreshold);
         }
+
         // CallCountThreshold was added as a knob in .Net 8.
         if (Environment.Version.Major >= 8 && TryParseKnob(KnobCallCountThreshold, out callCountThreshold))
         {
             return Clamp(callCountThreshold);
         }
+
         // Default 30 if it's not configured.
         return 30;
 
@@ -170,11 +177,13 @@ internal static class JitInfo
         {
             return TimeSpan.Zero;
         }
+
         // AggressiveTiering was added in .Net 5.
         if (Environment.Version.Major >= 5 && IsEnvVarEnabled(EnvAggressiveTiering))
         {
             return TimeSpan.Zero;
         }
+
         return TimeSpan.FromMilliseconds(ApplySingleProcMultiplier(GetConfiguredDelayMs()));
 
         static int GetConfiguredDelayMs()
@@ -183,11 +192,13 @@ internal static class JitInfo
             {
                 return callCountDelay;
             }
+
             // CallCountingDelayMs was added as a knob in .Net 8.
             if (Environment.Version.Major >= 8 && TryParseKnob(KnobCallCountingDelayMs, out callCountDelay))
             {
                 return callCountDelay;
             }
+
             // Default 100 if it's not configured.
             return 100;
         }
@@ -200,11 +211,13 @@ internal static class JitInfo
             {
                 return delayMs;
             }
+
             int multiplier = TryParseEnvVar(EnvDelaySingleProcMultiplier, out int configured) ? configured : 10;
             if (multiplier <= 1)
             {
                 return delayMs;
             }
+
             long newDelayMs = (long) delayMs * multiplier;
             return newDelayMs > uint.MaxValue ? delayMs : newDelayMs;
         }
@@ -244,6 +257,7 @@ internal static class JitInfo
                 return true;
             }
         }
+
         return false;
     }
 

@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Extensions;
-using Perfolizer.Horology;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Numerics;
+using BenchmarkDotNet.Extensions;
+using Perfolizer.Horology;
 
 namespace BenchmarkDotNet.Helpers
 {
@@ -50,6 +50,7 @@ namespace BenchmarkDotNet.Helpers
                         {
                             elementsSourceCode[i] = ToSourceCode(array.GetValue(i));
                         }
+
                         return $"new {array.GetType().GetElementType()!.GetCorrectCSharpTypeName()}[] {{ {string.Join(", ", elementsSourceCode)} }}";
                     }
             }

@@ -10,6 +10,7 @@ public sealed record R2RSettings : DotNetCliSettings
 
     /// <summary>Optional path to a custom runtime pack.</summary>
     public DirectoryInfo? CustomRuntimePack { get; init; }
+
     /// <summary>Optional path to the Crossgen2 pack.</summary>
     public FileInfo? Crossgen2Pack { get; init; }
 

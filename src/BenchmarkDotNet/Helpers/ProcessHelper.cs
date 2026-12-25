@@ -1,8 +1,8 @@
-using BenchmarkDotNet.Detectors;
-using BenchmarkDotNet.Loggers;
 using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using BenchmarkDotNet.Detectors;
+using BenchmarkDotNet.Loggers;
 
 #if NETSTANDARD
 using BenchmarkDotNet.Extensions;
@@ -71,7 +71,7 @@ namespace BenchmarkDotNet.Helpers
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,
-                RedirectStandardError = includeErrors
+                RedirectStandardError = includeErrors,
             };
 
             foreach (var environmentVariable in environmentVariables ?? [])
@@ -143,6 +143,7 @@ namespace BenchmarkDotNet.Helpers
 
                     return null;
                 }
+
                 string output = process.StandardOutput.ReadToEnd();
                 process.WaitForExit();
                 return output;
@@ -159,7 +160,7 @@ namespace BenchmarkDotNet.Helpers
                     FileName = OsDetector.IsWindows() ? "where" : "which",
                     Arguments = commandName,
                     UseShellExecute = false,
-                    CreateNoWindow = true
+                    CreateNoWindow = true,
                 })!;
                 process.WaitForExit();
                 return process.ExitCode == 0;
@@ -177,7 +178,7 @@ namespace BenchmarkDotNet.Helpers
                     FileName = commandName,
                     Arguments = arguments,
                     UseShellExecute = false,
-                    CreateNoWindow = true
+                    CreateNoWindow = true,
                 })!;
                 process.WaitForExit();
                 return process.ExitCode == 0;

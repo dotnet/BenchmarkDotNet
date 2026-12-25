@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.Attributes;
 
@@ -75,7 +75,6 @@ public class ParamsAllValuesAttributeAnalyzer : DiagnosticAnalyzer
         if (attributeTarget is FieldDeclarationSyntax fieldDeclarationSyntax)
         {
             fieldOrPropertyTypeSyntax = fieldDeclarationSyntax.Declaration.Type;
-
         }
         else if (attributeTarget is PropertyDeclarationSyntax propertyDeclarationSyntax)
         {

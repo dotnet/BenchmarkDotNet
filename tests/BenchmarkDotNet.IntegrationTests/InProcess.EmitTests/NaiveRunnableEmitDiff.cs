@@ -1,10 +1,10 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Loggers;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using Mono.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 {
@@ -55,7 +55,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             ".ctor",
             // Hands Runner_<id> a reference to the fields container. The emitter has no counterpart: it assigns the
             // argument fields by reflection instead.
-            RunnableConstants.FieldsContainerGetterName
+            RunnableConstants.FieldsContainerGetterName,
         ];
 
         private static readonly IReadOnlyDictionary<OpCode, OpCode> AltOpCodes = new Dictionary<OpCode, OpCode>()
@@ -76,6 +76,9 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             { OpCodes.Leave_S, OpCodes.Leave },
         };
 
+        /// <param name="roslynAssemblyPath"></param>
+        /// <param name="emittedAssemblyPath"></param>
+        /// <param name="logger"></param>
         /// <param name="ignoreAggressiveOptimization">
         /// Set when the compiled assembly comes from the Roslyn toolchain, which doesn't weave AggressiveOptimization in.
         /// </param>
@@ -154,6 +157,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                         changed = true;
                     }
                 }
+
                 var targets = new HashSet<Instruction>();
                 foreach (var instr in result)
                 {
@@ -162,6 +166,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     else if (instr.Operand is Instruction[] ts)
                         foreach (var x in ts) targets.Add(x);
                 }
+
                 for (int k = result.Count - 1; k >= 0; k--)
                 {
                     if (!IsLeave(result[k]))
@@ -201,6 +206,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             {
                 target = (Instruction) target.Operand;
             }
+
             return target;
         }
 
@@ -323,6 +329,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     leftValue = leftType.FullName;
                     rightValue = rightType.FullName;
                 }
+
                 if (!Equals(leftValue, rightValue))
                     throw new InvalidOperationException($"No matching attribute for {left.AttributeType} ({owner})");
             }
@@ -460,12 +467,14 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
             {
                 return names;
             }
+
             foreach (var method in type.Methods)
             {
                 if (!IgnoredRunnableMethodNames.Contains(method.Name))
                 {
                     continue;
                 }
+
                 foreach (var attr in method.CustomAttributes)
                 {
                     if (attr.AttributeType.FullName == typeof(AsyncStateMachineAttribute).FullName
@@ -476,6 +485,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                     }
                 }
             }
+
             return names;
         }
 
@@ -590,7 +600,8 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
                 {
                     paired1.Add(instructions1[i]);
                     paired2.Add(instructions2[j]);
-                    i++; j++;
+                    i++;
+                    j++;
                 }
             }
 

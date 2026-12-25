@@ -1,8 +1,8 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Tests.XUnit;
 using JetBrains.Annotations;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests
 {
@@ -241,6 +241,7 @@ namespace BenchmarkDotNet.Tests
             public static explicit operator StackOnlyStruct<T>(WithExplicitCastToStackOnlyStruct<T> instance)
                 => new StackOnlyStruct<T> { Span = instance.Array };
         }
+
         // The declared-type and cross-kind assertions below all fail without their part of the lookup. The
         // same-kind most-derived ones cannot: reflection is documented as returning members in no particular
         // order, but every runtime tested yields the derived member first, so a first match passes here too.
@@ -274,8 +275,10 @@ namespace BenchmarkDotNet.Tests
             public string Field = "";
             public static string StaticField = "";
             public int Typed;
+
             public string PropertyHiddenByField { get; set; } = "";
             public static string StaticPropertyHiddenByField { get; set; } = "";
+
             public string FieldHiddenByProperty = "";
         }
 
@@ -286,6 +289,7 @@ namespace BenchmarkDotNet.Tests
             public new string Typed = "";
             public new string PropertyHiddenByField = "";
             public static new string StaticPropertyHiddenByField = "";
+
             public new string FieldHiddenByProperty { get; set; } = "";
 
             public string this[int index] => "";

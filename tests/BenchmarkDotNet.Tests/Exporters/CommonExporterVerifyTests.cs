@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
@@ -13,7 +14,6 @@ using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Tests.Reports;
 using BenchmarkDotNet.Tests.XUnit;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {
@@ -31,7 +31,7 @@ namespace BenchmarkDotNet.Tests.Exporters
         {
             { "", CultureInfo.InvariantCulture },
             { "ru-RU", new CultureInfo("ru-RU") },
-            { "en-US", new CultureInfo("en-US") }
+            { "en-US", new CultureInfo("en-US") },
         };
 
         [UsedImplicitly]
@@ -79,7 +79,7 @@ namespace BenchmarkDotNet.Tests.Exporters
 
         private static IEnumerable<IExporter> GetExporters()
         {
-            //todo add CsvExporter and CsvMeasurementsExporter (need to mock RuntimeInformation)
+            // todo add CsvExporter and CsvMeasurementsExporter (need to mock RuntimeInformation)
             yield return AsciiDocExporter.Default;
             yield return HtmlExporter.Default;
             yield return JsonExporter.Brief;

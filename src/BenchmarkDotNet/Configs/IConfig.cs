@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Diagnosers;
@@ -10,23 +11,33 @@ using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Configs
 {
     public interface IConfig
     {
         IEnumerable<IColumnProvider> GetColumnProviders();
+
         IEnumerable<IExporter> GetExporters();
+
         IEnumerable<ILogger> GetLoggers();
+
         IEnumerable<IDiagnoser> GetDiagnosers();
+
         IEnumerable<IAnalyser> GetAnalysers();
+
         IEnumerable<Job> GetJobs();
+
         IEnumerable<IValidator> GetValidators();
+
         IEnumerable<HardwareCounter> GetHardwareCounters();
+
         IEnumerable<IFilter> GetFilters();
+
         IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules();
+
         IEnumerable<EventProcessor> GetEventProcessors();
+
         IEnumerable<IColumnHidingRule> GetColumnHidingRules();
 
         IOrderer? Orderer { get; }

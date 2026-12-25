@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
@@ -8,7 +9,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Toolchains.Wasm
 {
@@ -176,7 +176,7 @@ namespace BenchmarkDotNet.Toolchains.Wasm
                 RedirectStandardOutput = true,
                 RedirectStandardInput = false, // not supported by WASM!
                 RedirectStandardError = true,
-                CreateNoWindow = true
+                CreateNoWindow = true,
             };
 
             start.SetEnvironmentVariables(benchmarkCase, resolver);

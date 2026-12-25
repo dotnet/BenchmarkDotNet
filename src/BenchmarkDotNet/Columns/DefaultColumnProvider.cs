@@ -50,6 +50,7 @@ namespace BenchmarkDotNet.Columns
                     settings.FillSettings(filled);
                     keys.UnionWith(filled.Keys);
                 }
+
                 return keys
                     .OrderBy(key => key, StringComparer.Ordinal)
                     .Select(key => (IColumn) new SettingsColumn(key));
@@ -63,7 +64,7 @@ namespace BenchmarkDotNet.Columns
                 yield return StatisticColumn.Mean;
                 yield return StatisticColumn.Error;
 
-                if (NeedToShow(summary, s => s.Percentiles.P95 > s.Mean + 3 * s.StandardDeviation))
+                if (NeedToShow(summary, s => s.Percentiles.P95 > s.Mean + (3 * s.StandardDeviation)))
                     yield return StatisticColumn.P95;
                 if (NeedToShow(summary, s => s.N >= 3 &&
                                              (!s.GetConfidenceInterval(ConfidenceLevel.L99).Contains(s.Median) ||

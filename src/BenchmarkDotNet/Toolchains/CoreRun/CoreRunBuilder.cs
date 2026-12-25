@@ -1,8 +1,8 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CsProj;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Toolchains.CoreRun
 {

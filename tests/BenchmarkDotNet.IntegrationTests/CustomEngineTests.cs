@@ -60,7 +60,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     return new RunResults(
                         [
                             new(1, IterationMode.Overhead, IterationStage.Actual, 1, 1, 1),
-                            new(1, IterationMode.Workload, IterationStage.Actual, 1, 1, 1)
+                            new(1, IterationMode.Workload, IterationStage.Actual, 1, 1, 1),
                         ],
                         OutlierMode.DontRemove,
                         default

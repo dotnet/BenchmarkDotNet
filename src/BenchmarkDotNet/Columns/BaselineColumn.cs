@@ -12,8 +12,11 @@ namespace BenchmarkDotNet.Columns
         public string ColumnName => Column.Baseline;
 
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase) => summary.IsBaseline(benchmarkCase) ? "Yes" : "No";
+
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase, SummaryStyle style) => GetValue(summary, benchmarkCase);
+
         public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => false;
+
         public bool IsAvailable(Summary summary) => true;
 
         public bool AlwaysShow => true;

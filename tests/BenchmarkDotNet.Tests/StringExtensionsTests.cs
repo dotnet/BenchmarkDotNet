@@ -1,6 +1,6 @@
+using System.Text;
 using AwesomeAssertions;
 using BenchmarkDotNet.Extensions;
-using System.Text;
 
 namespace BenchmarkDotNet.Tests
 {

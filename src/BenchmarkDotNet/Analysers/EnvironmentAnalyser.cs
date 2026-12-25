@@ -1,16 +1,17 @@
+using System.Reflection;
+using System.Text;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
-using System.Reflection;
-using System.Text;
 
 namespace BenchmarkDotNet.Analysers
 {
     public class EnvironmentAnalyser : AnalyserBase
     {
         public override string Id => "Environment";
+
         public static readonly IAnalyser Default = new EnvironmentAnalyser();
 
         private EnvironmentAnalyser()

@@ -1,10 +1,10 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Portability;
 using Perfolizer.Horology;
 using Perfolizer.Models;
-using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Detectors.Cpu.Linux;
 
@@ -71,6 +71,7 @@ internal static class LinuxCpuInfoParser
             {
                 nominalCpuFreq = nominalFrequency == 0 ? nominalCpuFreq : Math.Min(nominalFrequency, nominalCpuFreq);
             }
+
             if (nominalFrequencyBackupHasValue &&
                      double.TryParse(nominalFreqBackupValue, NumberStyles.Float, CultureInfo.InvariantCulture, out nominalCpuBackupFreq)
                      && nominalCpuBackupFreq > 0)
@@ -139,7 +140,7 @@ internal static class LinuxCpuInfoParser
             PhysicalCoreCount = physicalCoreCount,
             LogicalCoreCount = logicalCoreCount > 0 ? logicalCoreCount : null,
             NominalFrequencyHz = nominalFrequencyActual?.Hertz.RoundToLong(),
-            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong()
+            MaxFrequencyHz = maxFrequencyActual?.Hertz.RoundToLong(),
         };
     }
 

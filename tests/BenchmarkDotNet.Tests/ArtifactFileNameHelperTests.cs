@@ -1,10 +1,10 @@
+using System.Buffers.Tests;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Buffers.Tests;
 
 namespace BenchmarkDotNet.Tests
 {
@@ -64,6 +64,7 @@ namespace System.Buffers.Tests
             {
                 ret = item;
             }
+
             return ret;
         }
 

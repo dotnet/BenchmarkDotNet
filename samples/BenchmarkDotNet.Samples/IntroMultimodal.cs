@@ -13,8 +13,11 @@ namespace BenchmarkDotNet.Samples
             => Thread.Sleep((rnd.Next(n) + 1) * 100);
 
         [Benchmark] public void Unimodal() => Multimodal(1);
+
         [Benchmark] public void Bimodal() => Multimodal(2);
+
         [Benchmark] public void Trimodal() => Multimodal(3);
+
         [Benchmark] public void Quadrimodal() => Multimodal(4);
     }
 }

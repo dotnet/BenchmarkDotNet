@@ -1,7 +1,6 @@
+using System.Collections.ObjectModel;
 using BenchmarkDotNet.Analyzers.General;
 using BenchmarkDotNet.Analyzers.Tests.Fixtures;
-using System.Collections.ObjectModel;
-using Xunit;
 
 namespace BenchmarkDotNet.Analyzers.Tests.AnalyzerTests.General;
 
@@ -243,7 +242,7 @@ public class BenchmarkClassAnalyzerTests
         public static IEnumerable<ValueTupleDouble<string, int>> TypeArgumentsData =>
         [
             ("typeof(int), typeof(string)", 2),
-            ("typeof(int), typeof(string), typeof(bool)", 3)
+            ("typeof(int), typeof(string), typeof(bool)", 3),
         ];
 
         public static IEnumerable<int> TypeParametersListLengthEnumerableLocal
@@ -1948,14 +1947,14 @@ public class BenchmarkClassAnalyzerTests
         string[] nameColonUsages =
         [
             "",
-            "categories: "
+            "categories: ",
         ];
 
         string[] attributeUsagesBase =
         [
             "({0}new string[] {{ }})",
             "({0}new string[0])",
-            "({0}[ ])"
+            "({0}[ ])",
         ];
 
         foreach (var attributeUsageBase in attributeUsagesBase)
@@ -1975,14 +1974,14 @@ public class BenchmarkClassAnalyzerTests
         string[] nameColonUsages =
         [
             "",
-            "categories: "
+            "categories: ",
         ];
 
         string[] attributeUsagesBase =
         [
             "({0}new string[] {{ }})",
             "({0}new string[0])",
-            "({0}[ ])"
+            "({0}[ ])",
         ];
 
         foreach (var attributeUsageBase in attributeUsagesBase)
@@ -2003,14 +2002,14 @@ public class BenchmarkClassAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "categories: "
+                "categories: ",
             ];
 
             List<string> attributeUsagesBase = useParamsValues ? ["{{0}}"] : [];
 
             attributeUsagesBase.AddRange([
                                             "{0}new string[] {{{{ {{0}} }}}}",
-                                            "{0}[ {{0}} ]"
+                                            "{0}[ {{0}} ]",
                                          ]);
 
             foreach (var attributeUsageBase in attributeUsagesBase)

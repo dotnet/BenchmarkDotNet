@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Runtime;
 using BenchmarkDotNet.Detectors.Cpu;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Jobs;
@@ -5,8 +7,6 @@ using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Properties;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Diagnostics;
-using System.Runtime;
 
 namespace BenchmarkDotNet.Environments
 {
@@ -61,7 +61,9 @@ namespace BenchmarkDotNet.Environments
             : Configuration;
 
         [PublicAPI] protected string GetDebuggerFlag() => HasAttachedDebugger ? "[AttachedDebugger]" : "";
+
         [PublicAPI] protected string GetGcServerFlag() => IsServerGC ? "Server" : "Workstation";
+
         [PublicAPI] protected string GetGcConcurrentFlag() => IsConcurrentGC ? "Concurrent" : "Non-concurrent";
 
         internal string GetRuntimeInfo()

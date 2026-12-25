@@ -20,7 +20,7 @@ namespace BenchmarkDotNet.Tests.Columns
             {
                 "Foo" => [2, 2, 2],
                 "Bar" => [4, 4, 4],
-                _ => throw new InvalidOperationException()
+                _ => throw new InvalidOperationException(),
             });
 
             var ratioColumn = summary.GetColumns().FirstOrDefault(column => column.ColumnName == "Ratio");

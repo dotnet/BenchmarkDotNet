@@ -21,7 +21,7 @@ namespace BenchmarkDotNet.IntegrationTests
             {
                 { nameof(ExceptionCount.DoNothing), ("ExceptionFrequency", 0.0) },
                 { nameof(ExceptionCount.ThrowOneException), ("ExceptionFrequency", 1.0) },
-                { nameof(ExceptionCount.ThrowFromMultipleThreads), ("ExceptionFrequency", 100.0) }
+                { nameof(ExceptionCount.ThrowFromMultipleThreads), ("ExceptionFrequency", 100.0) },
             });
         }
 

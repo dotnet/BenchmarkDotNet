@@ -12,6 +12,7 @@ namespace BenchmarkDotNet.IntegrationTests
         [Fact]
         public void BenchmarksThatReturnTypeFromCustomPathDllAreSupported()
             => CanExecute<BenchmarkDotNet.IntegrationTests.CustomPaths.BenchmarksThatReturnTypeFromCustomPathDll>();
+
 #endif
         [Fact]
         public void FSharpIsSupported() => CanExecute<FSharpBenchmarks.Db>();

@@ -1,3 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.Text;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
@@ -17,19 +20,16 @@ using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.CoreRun;
-using BenchmarkDotNet.Toolchains.Mono;
-using BenchmarkDotNet.Toolchains.Wasm;
-using BenchmarkDotNet.Toolchains.NativeAot;
 using BenchmarkDotNet.Toolchains.Framework;
+using BenchmarkDotNet.Toolchains.Mono;
+using BenchmarkDotNet.Toolchains.NativeAot;
+using BenchmarkDotNet.Toolchains.NetCoreApp;
 using BenchmarkDotNet.Toolchains.R2R;
+using BenchmarkDotNet.Toolchains.Wasm;
 using CommandLine;
 using Perfolizer.Horology;
 using Perfolizer.Mathematics.OutlierDetection;
 using Perfolizer.Metrology;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using System.Text;
-using BenchmarkDotNet.Toolchains.NetCoreApp;
 
 namespace BenchmarkDotNet.ConsoleArguments
 {
@@ -50,7 +50,7 @@ namespace BenchmarkDotNet.ConsoleArguments
             { "short", Job.ShortRun },
             { "medium", Job.MediumRun },
             { "long", Job.LongRun },
-            { "verylong", Job.VeryLongRun }
+            { "verylong", Job.VeryLongRun },
         };
 
         [SuppressMessage("ReSharper", "StringLiteralTypo")]
@@ -74,7 +74,7 @@ namespace BenchmarkDotNet.ConsoleArguments
                 { "xml", new[] { XmlExporter.Default } },
                 { "briefxml", new[] { XmlExporter.Brief } },
                 { "fullxml", new[] { XmlExporter.Full } },
-                { "openmetrics", new[] { Exporters.OpenMetrics.OpenMetricsExporter.Default } }
+                { "openmetrics", new[] { Exporters.OpenMetrics.OpenMetricsExporter.Default } },
             };
 
         /// <summary>
@@ -606,6 +606,7 @@ namespace BenchmarkDotNet.ConsoleArguments
             {
                 yield return Attributes.InProcessAttribute.GetJob(baseJob, Attributes.InProcessToolchainType.Auto, true);
             }
+
             // --cli, --packages and --freshPackages configure a toolchain without selecting one, so with no --runtimes or --corerun to
             // attach them to they are ignored. Creating a job for the host runtime instead would either add a run
             // nobody asked for or override the one the benchmark declares.

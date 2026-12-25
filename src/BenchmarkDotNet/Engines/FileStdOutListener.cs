@@ -34,6 +34,7 @@ internal sealed class FileStdOutListener(string directory) : IpcListener
         {
             // Ignore cleanup errors - best effort
         }
+
         Directory.CreateDirectory(ipcDirectory);
 
         return new(new FileStdOutConnection(processOutputReader, ipcDirectory));

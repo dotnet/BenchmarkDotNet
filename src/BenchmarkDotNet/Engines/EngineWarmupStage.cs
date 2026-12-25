@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.Engines
         {
             var job = parameters.TargetJob;
             var count = job.ResolveValueAsNullable(RunMode.WarmupCountCharacteristic);
-            if (count.HasValue && count.Value != EngineResolver.ForceAutoWarmup || runStrategy == RunStrategy.Monitoring)
+            if ((count.HasValue && count.Value != EngineResolver.ForceAutoWarmup) || runStrategy == RunStrategy.Monitoring)
             {
                 return new EngineWarmupStageSpecific(count ?? 0, IterationMode.Workload, invokeCount, unrollFactor, parameters);
             }
@@ -54,6 +54,7 @@ namespace BenchmarkDotNet.Engines
                 iterationData = default;
                 return false;
             }
+
             if (n < minIterationCount)
             {
                 iterationData = GetIterationData();

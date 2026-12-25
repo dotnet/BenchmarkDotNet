@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Diagnosers;
@@ -12,13 +13,12 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Configs
 {
     public class ManualConfig : IConfig
     {
-        private readonly static Conclusion[] emptyConclusion = [];
+        private static readonly Conclusion[] emptyConclusion = [];
 
         private readonly List<IColumnProvider> columnProviders = [];
         private readonly List<IExporter> exporters = [];
@@ -34,16 +34,27 @@ namespace BenchmarkDotNet.Configs
         private readonly List<IColumnHidingRule> columnHidingRules = [];
 
         public IEnumerable<IColumnProvider> GetColumnProviders() => columnProviders;
+
         public IEnumerable<IExporter> GetExporters() => exporters;
+
         public IEnumerable<ILogger> GetLoggers() => loggers;
+
         public IEnumerable<IDiagnoser> GetDiagnosers() => diagnosers;
+
         public IEnumerable<IAnalyser> GetAnalysers() => analysers;
+
         public IEnumerable<IValidator> GetValidators() => validators;
+
         public IEnumerable<Job> GetJobs() => jobs;
+
         public IEnumerable<HardwareCounter> GetHardwareCounters() => hardwareCounters;
+
         public IEnumerable<IFilter> GetFilters() => filters;
+
         public IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules() => logicalGroupRules;
+
         public IEnumerable<EventProcessor> GetEventProcessors() => eventProcessors;
+
         public IEnumerable<IColumnHidingRule> GetColumnHidingRules() => columnHidingRules;
 
         [PublicAPI] public ConfigOptions Options { get; set; }
@@ -279,6 +290,7 @@ namespace BenchmarkDotNet.Configs
                 default:
                     throw new ArgumentOutOfRangeException();
             }
+
             return manualConfig;
         }
 
@@ -299,8 +311,12 @@ namespace BenchmarkDotNet.Configs
 
         private static WakeLockType GetWakeLock(WakeLockType current, WakeLockType other)
         {
-            if (current == DefaultConfig.Instance.WakeLock) { return other; }
-            if (other == DefaultConfig.Instance.WakeLock) { return current; }
+            if (current == DefaultConfig.Instance.WakeLock)
+                return other;
+
+            if (other == DefaultConfig.Instance.WakeLock)
+                return current;
+
             return current.CompareTo(other) > 0 ? current : other;
         }
     }

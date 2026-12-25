@@ -1,15 +1,16 @@
+using System.Collections.Immutable;
+using System.Composition;
 using BenchmarkDotNet.Analyzers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System.Collections.Immutable;
-using System.Composition;
 
 namespace BenchmarkDotNet.CodeFixers;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RuntimeAndToolchainCodeFixProvider)), Shared]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RuntimeAndToolchainCodeFixProvider))]
+[Shared]
 public class RuntimeAndToolchainCodeFixProvider : CodeFixProvider
 {
     // Mirrors the constants on BenchmarkDotNet.Analyzers.General.RuntimeAndToolchainAnalyzer (that type isn't referenced here).

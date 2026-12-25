@@ -1,10 +1,10 @@
+using System.Numerics;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
-using System.Numerics;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -41,7 +41,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public Task SimpleAsync(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
 
                 return Task.CompletedTask;
@@ -52,7 +52,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public ValueTask<int> SimpleValueTaskAsync(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
 
                 return new ValueTask<int>(0);
@@ -68,7 +68,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(ArgumentsProvider))]
             public void Simple(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -96,7 +96,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(typeof(ExternalClassWithArgumentsSource), nameof(ExternalClassWithArgumentsSource.TwoPrimitiveTypes))]
             public void TwoPrimitiveTypes(bool boolean, int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
 
@@ -133,6 +133,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }
+
         [Theory, MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
         public void ArgumentsFromSourceInAClosedGenericClassArePassedToBenchmarks(IToolchain toolchain) => CanExecute<WithArgumentsSourceInAClosedGenericClass>(toolchain);
 
@@ -258,7 +259,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(ref bool boolean, ref int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }
@@ -273,7 +274,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [Arguments(false, 2)]
             public void Simple(in bool boolean, in int number)
             {
-                if (boolean && number != 1 || !boolean && number != 2)
+                if ((boolean && number != 1) || (!boolean && number != 2))
                     throw new InvalidOperationException("Incorrect values were passed");
             }
         }
@@ -588,15 +589,15 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public class WithStringToReadOnlySpan
         {
-            private const string expectedString = "very nice string";
+            private const string ExpectedString = "very nice string";
 
             [Benchmark]
-            [Arguments(expectedString)]
+            [Arguments(ExpectedString)]
             public void AcceptsReadOnlySpan(ReadOnlySpan<char> notString)
             {
                 string aString = notString.ToString();
 
-                if (aString != expectedString)
+                if (aString != ExpectedString)
                     throw new ArgumentException("Invalid value");
             }
         }
@@ -607,11 +608,11 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public class WithStringFromArgumentsSourceToReadOnlySpan
         {
-            private const string expectedString = "very nice string";
+            private const string ExpectedString = "very nice string";
 
             public IEnumerable<string> GetString()
             {
-                yield return expectedString;
+                yield return ExpectedString;
             }
 
             [Benchmark]
@@ -620,7 +621,7 @@ namespace BenchmarkDotNet.IntegrationTests
             {
                 string aString = notString.ToString();
 
-                if (aString != expectedString)
+                if (aString != ExpectedString)
                     throw new ArgumentException("Invalid value");
             }
         }
@@ -956,7 +957,14 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public enum Action
             {
-                It, Is, A, Duplicate, Of, System, Dot, Action
+                It,
+                Is,
+                A,
+                Duplicate,
+                Of,
+                System,
+                Dot,
+                Action,
             }
 
             [Benchmark]
@@ -982,7 +990,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 First = 1 << 0,
                 Second = 1 << 1,
                 Third = 1 << 2,
-                Fourth = 1 << 3
+                Fourth = 1 << 3,
             }
 
             [Flags]
@@ -992,7 +1000,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 First = 1 << 0,
                 Second = 1 << 1,
                 Third = 1 << 2,
-                Fourth = 1 << 3
+                Fourth = 1 << 3,
             }
 
             [Benchmark]
@@ -1015,7 +1023,8 @@ namespace BenchmarkDotNet.IntegrationTests
             [Flags]
             public enum SomeEnum : long
             {
-                First = 0, Last = 1
+                First = 0,
+                Last = 1,
             }
 
             [Benchmark]
@@ -1090,6 +1099,7 @@ namespace BenchmarkDotNet.IntegrationTests
         public class WithStaticSources_EnumerableOfArrayOfObjects
         {
             public static IEnumerable<object[]> StaticMethod() { yield return new object[] { 1, "one" }; }
+
             public static IEnumerable<object[]> StaticProperty
             {
                 get
@@ -1133,7 +1143,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(Rows))]
             public void TwoArguments(int[] numbers, int[] more)
             {
-                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != numbers[0] * 10 + 1)
+                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != (numbers[0] * 10) + 1)
                     throw new ArgumentException("The argument values are incorrect!");
             }
         }
@@ -1245,7 +1255,7 @@ namespace BenchmarkDotNet.IntegrationTests
             [ArgumentsSource(nameof(Rows))]
             public void TwoArguments(int[] numbers, int[] more)
             {
-                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != numbers[0] * 10 + 1)
+                if (numbers.Length != 1 || more.Length != 2 || more[0] != numbers[0] * 10 || more[1] != (numbers[0] * 10) + 1)
                     throw new ArgumentException("The argument values are incorrect!");
             }
         }
@@ -1324,12 +1334,14 @@ namespace BenchmarkDotNet.IntegrationTests
                     throw new ArgumentException("The ParamFour value is incorrect!");
             }
         }
+
         public static class ExternalClassWithParamsSource
         {
             public static IEnumerable<int> PrimitiveTypeMethod()
             {
                 yield return 123;
             }
+
             public static IEnumerable<int> PrimitiveTypeProperty
             {
                 get
@@ -1337,10 +1349,12 @@ namespace BenchmarkDotNet.IntegrationTests
                     yield return 456;
                 }
             }
+
             public static IEnumerable<Version> NonPrimitiveTypeMethod()
             {
                 yield return new Version(1, 2, 3, 4);
             }
+
             public static IEnumerable<Version> NonPrimitiveTypeProperty
             {
                 get
@@ -1410,6 +1424,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     if (Disposable.Disposed != 0)
                         throw new ArgumentException("None should be disposed as only one was created and is still in use");
                 }
+
                 if (used.Id == 1)
                 {
                     if (Disposable.Created != 2)

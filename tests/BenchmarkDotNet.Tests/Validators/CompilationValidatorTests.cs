@@ -1,10 +1,10 @@
+using System.Reflection.Emit;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Reflection.Emit;
 
 namespace BenchmarkDotNet.Tests.Validators
 {
@@ -23,7 +23,7 @@ namespace BenchmarkDotNet.Tests.Validators
                         Job.Dry,
                         ParameterInstances.Empty,
                         config
-                        )
+                        ),
                 ], config);
 
             var errors = await CompilationValidator.FailOnError.ValidateAsync(parameters).Select(e => e.Message).ToArrayAsync();
@@ -45,7 +45,7 @@ namespace BenchmarkDotNet.Tests.Validators
                         new Descriptor(typeof(CompilationValidatorTests), method.Method),
                         Job.Dry,
                         ParameterInstances.Empty,
-                        config)
+                        config),
                 ], config);
 
             var errors = await CompilationValidator.FailOnError.ValidateAsync(parameters).Select(e => e.Message).ToArrayAsync();
@@ -126,9 +126,13 @@ namespace BenchmarkDotNet.Tests.Validators
         }
 
         private class PrivateNestedClass { }
+
         private protected class PrivateProtectedNestedClass { }
+
         private class PrivateClass { }
+
         private protected class PrivateProtectedClass { }
+
         protected internal class ProtectedInternalClass
         {
             protected internal class ProtectedInternalNestedClass { }

@@ -1,9 +1,9 @@
-using BenchmarkDotNet.Attributes.CompilerServices;
-using BenchmarkDotNet.Engines;
-using JetBrains.Annotations;
 using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Attributes.CompilerServices;
+using BenchmarkDotNet.Engines;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Helpers;
 
@@ -17,6 +17,7 @@ public static class AwaitHelper
         // We use thread static field so that each thread uses its own individual callback and reset event.
         [ThreadStatic]
         private static ValueTaskWaiter? ts_current;
+
         internal static ValueTaskWaiter Current => ts_current ??= new ValueTaskWaiter();
 
         // We cache the callback to prevent allocations for memory diagnoser.
@@ -35,7 +36,7 @@ public static class AwaitHelper
             awaiter.UnsafeOnCompleted(awaiterCallback);
 
             // The fastest way to wait for completion is to spin a bit before waiting on the event. This is the same logic that Task.GetAwaiter().GetResult() uses.
-            var spinner = new SpinWait();
+            SpinWait spinner = default;
             while (!resetEvent.IsSet)
             {
                 if (spinner.NextSpinWillYield)
@@ -43,6 +44,7 @@ public static class AwaitHelper
                     resetEvent.Wait();
                     return;
                 }
+
                 spinner.SpinOnce();
             }
         }
@@ -65,6 +67,7 @@ public static class AwaitHelper
         {
             ValueTaskWaiter.Current.Wait(awaiter);
         }
+
         awaiter.GetResult();
     }
 
@@ -76,6 +79,7 @@ public static class AwaitHelper
         {
             ValueTaskWaiter.Current.Wait(awaiter);
         }
+
         return awaiter.GetResult();
     }
 
@@ -85,6 +89,7 @@ public static class AwaitHelper
         {
             return typeof(AwaitHelper).GetMethod(nameof(GetResult), BindingFlags.Public | BindingFlags.Static, null, [taskType], null)!;
         }
+
         var genericTypeDefinition = taskType.GetGenericTypeDefinition();
         Type? compareType = genericTypeDefinition == typeof(ValueTask<>) ? typeof(ValueTask<>)
             : genericTypeDefinition == typeof(Task<>) ? typeof(Task<>)
@@ -93,6 +98,7 @@ public static class AwaitHelper
         {
             return null;
         }
+
         var resultType = taskType
             .GetMethod(nameof(Task.GetAwaiter), BindingFlags.Public | BindingFlags.Instance)!
             .ReturnType
@@ -115,6 +121,7 @@ public static class AwaitHelper
         {
             return type == typeof(ValueTask) || type == typeof(Task);
         }
+
         var genericTypeDefinition = type.GetGenericTypeDefinition();
         return genericTypeDefinition == typeof(ValueTask<>)
             || genericTypeDefinition == typeof(Task<>);
@@ -140,7 +147,9 @@ public static class AwaitHelper
     internal readonly struct YieldAwaiter : ICriticalNotifyCompletion
     {
         public YieldAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => false;
+
         public void GetResult() { }
 
         public void OnCompleted(Action continuation)
@@ -171,7 +180,9 @@ public static class AwaitHelper
     public readonly struct ConfiguredTaskAwaiter(Task task) : ICriticalNotifyCompletion
     {
         public ConfiguredTaskAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => task.IsCompleted;
+
         public void GetResult() => task.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -202,7 +213,9 @@ public static class AwaitHelper
     public readonly struct ConfiguredTaskAwaiter<TResult>(Task<TResult> task) : ICriticalNotifyCompletion
     {
         public ConfiguredTaskAwaiter<TResult> GetAwaiter() => this;
+
         public bool IsCompleted => task.IsCompleted;
+
         public TResult GetResult() => task.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -233,8 +246,11 @@ public static class AwaitHelper
     public readonly struct ConfiguredValueTaskAwaiter(ValueTask valueTask) : ICriticalNotifyCompletion
     {
         private readonly ValueTask _valueTask = valueTask;
+
         public ConfiguredValueTaskAwaiter GetAwaiter() => this;
+
         public bool IsCompleted => _valueTask.IsCompleted;
+
         public void GetResult() => _valueTask.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)
@@ -265,8 +281,11 @@ public static class AwaitHelper
     public readonly struct ConfiguredValueTaskAwaiter<TResult>(ValueTask<TResult> valueTask) : ICriticalNotifyCompletion
     {
         private readonly ValueTask<TResult> _valueTask = valueTask;
+
         public ConfiguredValueTaskAwaiter<TResult> GetAwaiter() => this;
+
         public bool IsCompleted => _valueTask.IsCompleted;
+
         public TResult GetResult() => _valueTask.GetAwaiter().GetResult();
 
         public void OnCompleted(Action continuation)

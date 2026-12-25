@@ -1,7 +1,7 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Running;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Samples
 {
@@ -33,7 +33,6 @@ namespace BenchmarkDotNet.Samples
 
             public IConfig Config { get; }
         }
-
 
         [Benchmark]
         public void Foo() { }

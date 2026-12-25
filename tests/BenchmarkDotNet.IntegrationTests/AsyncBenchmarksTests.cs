@@ -1,9 +1,9 @@
+using System.Threading.Tasks.Sources;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
-using System.Threading.Tasks.Sources;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -12,13 +12,21 @@ namespace BenchmarkDotNet.IntegrationTests
         private ManualResetValueTaskSourceCore<T> _core;
 
         T IValueTaskSource<T>.GetResult(short token) => _core.GetResult(token);
+
         void IValueTaskSource.GetResult(short token) => _core.GetResult(token);
+
         ValueTaskSourceStatus IValueTaskSource<T>.GetStatus(short token) => _core.GetStatus(token);
+
         ValueTaskSourceStatus IValueTaskSource.GetStatus(short token) => _core.GetStatus(token);
+
         void IValueTaskSource<T>.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         void IValueTaskSource.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         public void Reset() => _core.Reset();
+
         public short Token => _core.Version;
+
         public void SetResult(T result) => _core.SetResult(result);
     }
 
@@ -28,14 +36,22 @@ namespace BenchmarkDotNet.IntegrationTests
         private ManualResetValueTaskSourceCore<T> _core;
 
         T IValueTaskSource<T>.GetResult(short token) => _core.GetResult(token);
+
         void IValueTaskSource.GetResult(short token) => _core.GetResult(token);
+
         // Always return pending state so OnCompleted will be called.
         ValueTaskSourceStatus IValueTaskSource<T>.GetStatus(short token) => ValueTaskSourceStatus.Pending;
+
         ValueTaskSourceStatus IValueTaskSource.GetStatus(short token) => ValueTaskSourceStatus.Pending;
+
         void IValueTaskSource<T>.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         void IValueTaskSource.OnCompleted(Action<object?> continuation, object? state, short token, ValueTaskSourceOnCompletedFlags flags) => _core.OnCompleted(continuation, state, token, flags);
+
         public void Reset() => _core.Reset();
+
         public short Token => _core.Version;
+
         public void SetResult(T result) => _core.SetResult(result);
     }
 
@@ -49,7 +65,7 @@ namespace BenchmarkDotNet.IntegrationTests
             InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
             InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
             InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-            Job.Default.GetToolchain()
+            Job.Default.GetToolchain(),
         ];
 
         public static TheoryData<IToolchain, bool> GetToolchainsWithConsumeTasksSynchronously()
@@ -60,6 +76,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 data.Add(toolchain, false);
                 data.Add(toolchain, true);
             }
+
             return data;
         }
 
@@ -108,10 +125,15 @@ namespace BenchmarkDotNet.IntegrationTests
             public void GlobalCleanup() { }
 
             [Benchmark] public Task ReturningTask() => Task.CompletedTask;
+
             [Benchmark] public ValueTask ReturningValueTask() => default;
+
             [Benchmark] public Task<int> ReturningGenericTask() => Task.FromResult(0);
+
             [Benchmark] public ValueTask<int> ReturningGenericValueTask() => new(0);
+
             [Benchmark] public async Task AwaitingTask() => await Task.Yield();
+
             [Benchmark] public async ValueTask AwaitingValueTask() => await Task.Yield();
         }
 
@@ -182,7 +204,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public Task ReturningTask() => Task.CompletedTask;
 
             [Benchmark]
-            public ValueTask ReturningValueTask() => new ValueTask();
+            public ValueTask ReturningValueTask() => default(ValueTask);
 
             [Benchmark]
             public ValueTask ReturningValueTaskBackByIValueTaskSource()

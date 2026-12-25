@@ -1,7 +1,7 @@
-using JetBrains.Annotations;
-using Perfolizer.Horology;
 using System.ComponentModel;
 using System.Threading.Tasks.Sources;
+using JetBrains.Annotations;
+using Perfolizer.Horology;
 
 namespace BenchmarkDotNet.Engines;
 

@@ -1,7 +1,7 @@
+using System.ComponentModel;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Running;
-using System.ComponentModel;
 
 namespace BenchmarkDotNet.Tests
 {

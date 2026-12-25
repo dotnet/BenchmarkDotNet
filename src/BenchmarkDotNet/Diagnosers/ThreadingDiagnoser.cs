@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Engines;
@@ -9,8 +11,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Diagnosers
 {
@@ -33,7 +33,7 @@ namespace BenchmarkDotNet.Diagnosers
         public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.ExtraIteration;
 
         [MethodImpl(CodeGenHelper.AggressiveOptimizationOption)]
-        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
@@ -84,6 +84,7 @@ namespace BenchmarkDotNet.Diagnosers
             public string Unit => "Count";
             public bool TheGreaterTheBetter => false;
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric)
                 => config?.DisplayCompletedWorkItemCountWhenZero == true || metric.Value > 0;
         }
@@ -98,6 +99,7 @@ namespace BenchmarkDotNet.Diagnosers
             public string Unit => "Count";
             public bool TheGreaterTheBetter => false;
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric)
                 => config?.DisplayLockContentionWhenZero == true || metric.Value > 0;
         }
@@ -111,6 +113,7 @@ namespace BenchmarkDotNet.Diagnosers
         // BDN targets .NET Standard 2.0, these properties are not part of .NET Standard 2.0, were added in .NET Core 3.0
         private static readonly Func<long> GetCompletedWorkItemCountDelegate = CreateGetterDelegate(typeof(ThreadPool), nameof(CompletedWorkItemCount));
         private static readonly Func<long> GetLockContentionCountDelegate = CreateGetterDelegate(typeof(Monitor), nameof(LockContentionCount));
+
 #endif
         public long CompletedWorkItemCount { get; set; }
         public long LockContentionCount { get; set; }
@@ -127,7 +130,8 @@ namespace BenchmarkDotNet.Diagnosers
                     ReadFinal();
                     break;
             }
-            return new();
+
+            return default;
         }
 
         void IInProcessDiagnoserHandler.Initialize(string? serializedConfig) { }

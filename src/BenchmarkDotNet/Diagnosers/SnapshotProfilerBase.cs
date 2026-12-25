@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
@@ -6,7 +7,6 @@ using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Diagnosers;
 
@@ -17,13 +17,19 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
     public abstract string ShortName { get; }
 
     protected abstract void InitTool(Progress progress);
+
     protected abstract void AttachToCurrentProcess(string snapshotFile);
+
     protected abstract void AttachToProcessByPid(int pid, string snapshotFile);
+
     protected abstract void TakeSnapshot();
+
     protected abstract void Detach();
 
     protected abstract string CreateSnapshotFilePath(DiagnoserActionParameters parameters);
+
     protected abstract string GetRunnerPath();
+
     internal abstract bool IsSupported(Runtime runtime);
 
     private readonly List<string> snapshotFilePaths = [];
@@ -37,7 +43,6 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             ? RunMode.None
             : ProfileSingleIteration ? RunMode.ExtraIteration : RunMode.ExtraRun;
 
-
     public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken)
     {
         var logger = parameters.Config.GetCompositeLogger();
@@ -47,7 +52,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
         if (!IsSupported(runtime))
         {
             logger.WriteLineError($"Runtime '{runtime}' is not supported by dotMemory");
-            return new();
+            return default;
         }
 
         switch (signal)
@@ -65,7 +70,8 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
                 Stop(logger);
                 break;
         }
-        return new();
+
+        return default;
     }
 
     public async IAsyncEnumerable<ValidationError> ValidateAsync(ValidationParameters validationParameters)
@@ -110,6 +116,7 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             logger.WriteLineError(ex.ToString());
             return;
         }
+
         // Following exceptions are expected to be thrown.
         // https://github.com/JetBrains/profiler-self-api/blob/02f8410d26c184cb50ddaead6fcce89d7f34517c/JetBrains.Profiler.SelfApi/src/Impl/PrerequisiteBase.cs#L188-L202
         catch (Exception ex)
@@ -186,7 +193,6 @@ public abstract class SnapshotProfilerBase(bool profileSingleIteration = false) 
             logger.WriteLineError(e.ToString());
         }
     }
-
 
     private void Attach(DiagnoserActionParameters parameters, string snapshotFile)
     {

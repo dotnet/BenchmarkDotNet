@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -5,13 +6,13 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
 using Perfolizer.Horology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Analysers
 {
     public class OutliersAnalyser : AnalyserBase
     {
         public override string Id => "Outliers";
+
         public static readonly IAnalyser Default = new OutliersAnalyser();
 
         private OutliersAnalyser() { }
@@ -40,7 +41,8 @@ namespace BenchmarkDotNet.Analysers
         /// <param name="upperOutliers">All upper outliers</param>
         /// <param name="cultureInfo">CultureInfo</param>
         /// <returns>The message</returns>
-        [PublicAPI, Pure]
+        [PublicAPI]
+        [Pure]
         public static string GetMessage(double[] actualOutliers, double[] allOutliers, double[] lowerOutliers, double[] upperOutliers, CultureInfo cultureInfo)
         {
             if (allOutliers.Length == 0)
@@ -74,7 +76,7 @@ namespace BenchmarkDotNet.Analysers
                 0 => null,
                 1 => Format(values.First()),
                 2 => Format(values.Min()) + ", " + Format(values.Max()),
-                _ => Format(values.Min()) + ".." + Format(values.Max())
+                _ => Format(values.Min()) + ".." + Format(values.Max()),
             };
         }
     }

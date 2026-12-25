@@ -16,17 +16,22 @@ namespace BenchmarkDotNet.Columns
         }
 
         public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => false;
+
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase) =>
             benchmarkCase.Parameters.Items.FirstOrDefault(item => item.Name == ColumnName)?.ToDisplayText(summary.Style) ??
             ParameterInstance.NullParameterTextRepresentation;
 
         public bool IsAvailable(Summary summary) => true;
+
         public bool AlwaysShow => true;
         public ColumnCategory Category => ColumnCategory.Params;
         public int PriorityInCategory { get; private set; }
+
         public override string ToString() => ColumnName;
+
         public bool IsNumeric => false;
         public UnitType UnitType => UnitType.Dimensionless;
+
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase, SummaryStyle style) => GetValue(summary, benchmarkCase);
 
         public string Legend => $"Value of the '{ColumnName}' parameter";

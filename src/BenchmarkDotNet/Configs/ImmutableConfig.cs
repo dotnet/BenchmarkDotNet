@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Diagnosers;
@@ -10,8 +12,6 @@ using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Collections.Immutable;
-using System.Globalization;
 using RunMode = BenchmarkDotNet.Diagnosers.RunMode;
 
 namespace BenchmarkDotNet.Configs
@@ -94,22 +94,37 @@ namespace BenchmarkDotNet.Configs
         public WakeLockType WakeLock { get; }
 
         public IEnumerable<IColumnProvider> GetColumnProviders() => columnProviders;
+
         public IEnumerable<IExporter> GetExporters() => exporters;
+
         public IEnumerable<ILogger> GetLoggers() => loggers;
+
         public IEnumerable<IDiagnoser> GetDiagnosers() => diagnosers;
+
         public IEnumerable<IAnalyser> GetAnalysers() => analysers;
+
         public IEnumerable<Job> GetJobs() => jobs;
+
         public IEnumerable<IValidator> GetValidators() => validators;
+
         public IEnumerable<HardwareCounter> GetHardwareCounters() => hardwareCounters;
+
         public IEnumerable<IFilter> GetFilters() => filters;
+
         public IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules() => rules;
+
         public IEnumerable<EventProcessor> GetEventProcessors() => eventProcessors;
+
         public IEnumerable<IColumnHidingRule> GetColumnHidingRules() => columnHidingRules;
 
         public ILogger GetCompositeLogger() => new CompositeLogger(loggers);
+
         public IExporter GetCompositeExporter() => new CompositeExporter(exporters);
+
         public IValidator GetCompositeValidator() => new CompositeValidator(validators);
+
         public IAnalyser GetCompositeAnalyser() => new CompositeAnalyser(analysers);
+
         public IDiagnoser GetCompositeDiagnoser() => new CompositeDiagnoser(diagnosers);
 
         public bool HasMemoryDiagnoser() => diagnosers.OfType<MemoryDiagnoser>().Any();

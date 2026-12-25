@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
@@ -14,7 +15,6 @@ using BenchmarkDotNet.Tests.Infra;
 using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Tests.Reports;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {
@@ -39,11 +39,11 @@ namespace BenchmarkDotNet.Tests.Exporters
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
                         ]),
                     new BenchmarkReport(
                         success: true,
@@ -57,11 +57,11 @@ namespace BenchmarkDotNet.Tests.Exporters
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
                         ]),
                     new BenchmarkReport(
                         success: true,
@@ -75,12 +75,12 @@ namespace BenchmarkDotNet.Tests.Exporters
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
-                        ])
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
+                        ]),
                 ],
                 HostEnvironmentInfo.GetCurrent(),
                 "",
@@ -102,9 +102,9 @@ namespace BenchmarkDotNet.Tests.Exporters
         public async Task ParametrizedBenchmarks_LabelExpansion()
         {
             var summary = new Summary(
-                            "SingleBenchmarkSummary",
-                            [
-                                new BenchmarkReport(
+                "SingleBenchmarkSummary",
+                [
+                    new BenchmarkReport(
                         success: true,
                         benchmarkCase: new BenchmarkCase(
                             new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),
@@ -112,17 +112,17 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new ParameterInstances([
                                 new ParameterInstance(new ParameterDefinition("param1", isStatic: false, isArgument: true, typeof(string), 0), "value1", SummaryStyle.Default),
                                 new ParameterInstance(new ParameterDefinition("param2", isStatic: false, isArgument: true, typeof(string), 0), "value1", SummaryStyle.Default),
-                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value1", SummaryStyle.Default)
+                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value1", SummaryStyle.Default),
                             ]),
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
                         ]),
                     new BenchmarkReport(
                         success: true,
@@ -132,16 +132,17 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new ParameterInstances([
                                 new ParameterInstance(new ParameterDefinition("param1", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
                                 new ParameterInstance(new ParameterDefinition("param2", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
-                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default)                            ]),
+                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default),
+                            ]),
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
                         ]),
                     new BenchmarkReport(
                         success: true,
@@ -151,25 +152,26 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new ParameterInstances([
                                 new ParameterInstance(new ParameterDefinition("param1", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
                                 new ParameterInstance(new ParameterDefinition("param2", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
-                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default)                            ]),
+                                new ParameterInstance(new ParameterDefinition("param3", isStatic: false, isArgument: true, typeof(string), 0), "value3", SummaryStyle.Default),
+                            ]),
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
-                        ])
-                            ],
-                            HostEnvironmentInfo.GetCurrent(),
-                            "",
-                            "",
-                            TimeSpan.Zero,
-                            CultureInfo.InvariantCulture,
-                            [],
-                            []);
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
+                        ]),
+                ],
+                HostEnvironmentInfo.GetCurrent(),
+                "",
+                "",
+                TimeSpan.Zero,
+                CultureInfo.InvariantCulture,
+                [],
+                []);
             var logger = new AccumulationLogger();
 
             await ((ExporterBase) OpenMetricsExporter.Default).ExportToLogAsync(summary, logger, CancellationToken.None);
@@ -194,8 +196,8 @@ namespace BenchmarkDotNet.Tests.Exporters
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 10, 1),
+                            ]),
                         ],
                         [
                             new(new FakeMetricDescriptor("label_with_underscore", "label with underscore"), 42.0),
@@ -204,8 +206,8 @@ namespace BenchmarkDotNet.Tests.Exporters
                             new(new FakeMetricDescriptor("label.with.dot", "label with dot"), 168.0),
                             new(new FakeMetricDescriptor("label with special chars !@#$%^&*()", "label with special chars !@#$%^&*()"), 210.0),
                             new(new FakeMetricDescriptor("label with special !@#$%^&*() chars", "label with special !@#$%^&*() chars"), 210.0),
-                            new(new FakeMetricDescriptor("label with special !@#$%^&*()chars in the middle", "label with special !@#$%^&*()chars in the middle"), 210.0)
-                        ])
+                            new(new FakeMetricDescriptor("label with special !@#$%^&*()chars in the middle", "label with special !@#$%^&*()chars in the middle"), 210.0),
+                        ]),
                 ],
                 HostEnvironmentInfo.GetCurrent(),
                 "",
@@ -243,10 +245,10 @@ namespace BenchmarkDotNet.Tests.Exporters
                             null!,
                             [
                                 new ExecuteResult([
-                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10.5)
-                                ])
+                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10.5),
+                                ]),
                             ],
-                            [])
+                            []),
                     ],
                     HostEnvironmentInfo.GetCurrent(),
                     "",
@@ -291,14 +293,14 @@ namespace BenchmarkDotNet.Tests.Exporters
                         [
                             new ExecuteResult(
                                 [
-                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 4, 4, 40)
+                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 4, 4, 40),
                                 ],
-                                GcStats.Parse("// GC: 1 2 3 65536 4"))
+                                GcStats.Parse("// GC: 1 2 3 65536 4")),
                         ],
                         [
                             new Metric(AllocatedMemoryMetricDescriptor.Instance, 16384),
-                            new(new FakeMetricDescriptor("label", "label"), 42.0)
-                        ])
+                            new(new FakeMetricDescriptor("label", "label"), 42.0),
+                        ]),
                 ],
                 HostEnvironmentInfo.GetCurrent(),
                 "",
@@ -334,13 +336,13 @@ namespace BenchmarkDotNet.Tests.Exporters
                         [
                             new ExecuteResult(
                                 [
-                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10)
+                                    new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10),
                                 ],
-                                GcStats.Empty)
+                                GcStats.Empty),
                         ],
                         [
-                            new Metric(AllocatedMemoryMetricDescriptor.Instance, double.NaN)
-                        ])
+                            new Metric(AllocatedMemoryMetricDescriptor.Instance, double.NaN),
+                        ]),
                 ],
                 HostEnvironmentInfo.GetCurrent(),
                 "",
@@ -375,12 +377,12 @@ namespace BenchmarkDotNet.Tests.Exporters
                         null!,
                         [
                             new ExecuteResult([
-                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10)
-                            ])
+                                new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, 10),
+                            ]),
                         ],
                         [
-                            new(new FakeMetricDescriptor("allocated_bytes", "allocated bytes"), 42.0)
-                        ])
+                            new(new FakeMetricDescriptor("allocated_bytes", "allocated bytes"), 42.0),
+                        ]),
                 ],
                 HostEnvironmentInfo.GetCurrent(),
                 "",

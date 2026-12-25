@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Engines;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -77,7 +77,7 @@ namespace BenchmarkDotNet.IntegrationTests
         [
             InProcessEmitToolchain.Default,
             InProcessNoEmitToolchain.Default,
-            Job.Default.GetToolchain()
+            Job.Default.GetToolchain(),
         ];
 
         // https://github.com/dotnet/BenchmarkDotNet/issues/1120
@@ -102,6 +102,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     throw new Exception($"Stack trace is different between benchmark invocations!\n\n{_stacktrace}\n\n{stacktrace}");
                 }
+
                 _stacktrace = stacktrace;
             }
         }

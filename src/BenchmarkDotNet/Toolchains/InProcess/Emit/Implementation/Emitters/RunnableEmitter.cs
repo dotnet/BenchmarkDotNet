@@ -1,3 +1,7 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -8,10 +12,6 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Properties;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Diagnostics;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 #if NET9_0_OR_GREATER
 using System.Runtime.Loader;
 #endif
@@ -229,6 +229,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                     (workloadTypeAttributes & ~TypeAttributes.NestedPublic)
                     | TypeAttributes.Public;
             }
+
             var result = moduleBuilder.DefineType(
                 GetRunnableTypeName(benchmark),
                 workloadTypeAttributes | TypeAttributes.Sealed,
@@ -286,6 +287,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
             {
                 nestedTypeBuilder.CreateTypeInfo();
             }
+
             runnableBuilder.CreateTypeInfo();
         }
 
@@ -465,7 +467,6 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                 .SetNoInliningImplementationFlag()
                 .SetNoOptimizationImplementationFlag();
 
-
             var ilBuilder = trickTheJitMethod.GetILGenerator();
 
             /*
@@ -542,6 +543,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                 {
                     ilBuilder.Emit(OpCodes.Ldarg_0);
                 }
+
                 EmitLoadArgFieldsForCall(ilBuilder, null);
                 ilBuilder.Emit(OpCodes.Call, workloadMethod);
                 if (BenchmarkReturnType != typeof(void))
@@ -549,6 +551,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation
                     ilBuilder.Emit(OpCodes.Pop);
                 }
             }
+
             ilBuilder.MarkLabel(notElevenLabel);
             /*
                 IL_0018: ret

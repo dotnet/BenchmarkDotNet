@@ -19,6 +19,6 @@ namespace BenchmarkDotNet.Toolchains.Wasm
         /// <summary>
         /// Use file+stdout IPC. Works for shell engines.
         /// </summary>
-        FileStdOut
+        FileStdOut,
     }
 }
