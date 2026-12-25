@@ -1,30 +1,19 @@
-// TODO: Remove #if directive when migrated to xunit.v3 or migrated to AsmArm64 based implementation.
-#if NET
 using AsmArm64;
-using AwesomeAssertions;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Disassemblers;
-using Iced.Intel;
-using static AsmArm64.Arm64RegisterW;
-using static AsmArm64.Arm64RegisterX;
+
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
 public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
 {
-    private static readonly FormatterOptions DefaultFormatterOptions = new()
+    private static readonly Iced.Intel.FormatterOptions IcedDefaultFormatterOptions = new()
     {
         FirstOperandCharIndex = 10, // Use DisassemblyDiagnoserConfig default config value.
     };
 
-    private static readonly Arm64InstructionFormattingOptions AsmArm64FormattingOptions = new()
-    {
-        AliasMode = Arm64InstructionAliasMode.BaseInstruction,
-        UseUppercaseText = false,
-        UseUppercaseHex = false,
-        ImmediateFormat = Arm64NumericFormat.Hexadecimal,
-        MemoryOffsetFormat = Arm64NumericFormat.Hexadecimal,
-        LabelOffsetFormat = Arm64NumericFormat.Auto,
-    };
+    private static readonly Iced.Intel.FormatterOptions IcedEmptyFormatterOptions = new();
+
+    private static readonly Arm64InstructionFormattingOptions FormattingOptions = Arm64InstructionFormatter.DefaultFormattingOptions;
 
     public Arm64InstructionFormatterTests(ITestOutputHelper output)
         : base(output)
@@ -117,6 +106,10 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
     }
 
     private static Arm64Asm[] GetArm64Asms(uint[] rawInstructions, ulong baseAddress, Dictionary<ulong, string> symbols)
+    private static Arm64Asm[] Decode(
+        uint[] rawInstructions,
+        ulong baseAddress,
+        Dictionary<ulong, string> symbols)
     {
         using var clrRuntime = CreateMockClrRuntime();
         var state = new State(clrRuntime, DummyTargetFrameworkVersion);
@@ -130,38 +123,11 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
         return helper.Decode(bytes, baseAddress, state, depth: 0, DummyCurrentMethod, DisassemblySyntax.Masm);
     }
 
-    public static class TestData
-    {
-        public static TheoryData<uint, string> TestData01 => new()
-        {
-            { Arm64InstructionFactory.B(0x8),                     "b #8"}, // Label value that lower than 0x10 use decimal format.
-            { Arm64InstructionFactory.B(0x100),                   "b #0x100"},
-            { Arm64InstructionFactory.MOVZ(W0, 0x8),              "movz w0, #0x8"},
-            { Arm64InstructionFactory.MOVZ(X0, 0x100),            "movz x0, #0x100"},
-            { Arm64InstructionFactory.MOVZ(X0, 0xFFF),            "movz x0, #0xfff"},
-            { Arm64InstructionFactory.MOVZ(X0, 0x100, amount:16), "movz x0, #0x100, lsl #16"},
-
-            // TODO: `Gee.External.Capstone` seems not support negative label offset and wrong text is outputted.
-            // { Arm64InstructionFactory.B(-8),                      "b #-8"}, // Gee.External.Capstone don't support minus label offset.
-
-            { Arm64InstructionFactory.NOP(), "nop"},
-        };
-    }
-}
-
-file static class ExtensionMethods
-{
-    public static string Format(
-        this Arm64Asm asm,
-        FormatterOptions options,
-        bool printInstructionAddresses = false,
-        Dictionary<ulong, string>? addressMappings = null)
-    {
-        uint pointerSize = 8;
-        return Arm64InstructionFormatter.Format(asm, options, printInstructionAddresses, pointerSize, addressMappings ?? []);
-    }
-
-    public static Arm64Asm ToArm64Asm(this uint rawInstruction, ulong address, ulong? referencedAddress = null, bool isReferencedAddressIndirect = false)
+    private static Arm64Asm ToArm64Asm(
+        uint rawInstruction,
+        ulong address,
+        ulong? referencedAddress = null,
+        bool isReferencedAddressIndirect = false)
     {
         if (referencedAddress <= ushort.MaxValue)
             referencedAddress = null;
@@ -169,11 +135,20 @@ file static class ExtensionMethods
         return new Arm64Asm
         {
             InstructionPointer = address,
-            InstructionLength = 4,
+            RawInstruction = rawInstruction,
             ReferencedAddress = referencedAddress,
             IsReferencedAddressIndirect = isReferencedAddressIndirect,
-            Instruction = rawInstruction.ToCapstoneArm64Instruction(address),
+            DisassembleSyntax = DisassembleSyntax.Gas,
         };
     }
+
+    private static string Format(
+        Arm64Asm asm,
+        Iced.Intel.FormatterOptions? formatterOptions = null,
+        bool printInstructionAddresses = false,
+        Dictionary<ulong, string>? addressMappings = null)
+    {
+        formatterOptions ??= IcedEmptyFormatterOptions;
+        return Arm64InstructionFormatter.Format(asm, formatterOptions, printInstructionAddresses, pointerSize: 8, addressMappings ?? []);
+    }
 }
-#endif
