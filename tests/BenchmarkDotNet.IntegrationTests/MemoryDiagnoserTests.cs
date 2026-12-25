@@ -12,18 +12,13 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
-using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.Mono;
-using BenchmarkDotNet.Toolchains.NativeAot;
-using BenchmarkDotNet.Toolchains.Wasm;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
-    [Collection(Constants.FlakyTests)]
     public class MemoryDiagnoserTests
     {
         private readonly ITestOutputHelper output;
@@ -32,10 +27,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public static IEnumerable<object[]> GetToolchains()
         {
-            // xunit v2 allocates every 100ms on a background timer that makes the tests flaky on Mac/Linux (MSTestEnableParentProcessQuery).
-            // TODO: remove the guard when the test framework is updated.
-            if (OsDetector.IsWindows())
-                yield return [InProcessEmitToolchain.Default];
+            // `InProcessEmitToolchain` tests are moved to `IntegrationTests.ManualRunning` project. Because it's flaky tests.
 
             if (ContinuousIntegration.IsGitHubDraftPR())
                 yield break;
