@@ -1332,5 +1332,14 @@ namespace BenchmarkDotNet.Analyzers {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to BenchmarkDotNet does not support IDisposable on benchmark classes. Dispose owned resources from a [GlobalCleanup] method instead.
+        /// </summary>
+        internal static string Ca1001_BenchmarkClassOwnsDisposableFields_Justification {
+            get {
+                return ResourceManager.GetString("Ca1001_BenchmarkClassOwnsDisposableFields_Justification", resourceCulture);
+            }
+        }
+
     }
 }
