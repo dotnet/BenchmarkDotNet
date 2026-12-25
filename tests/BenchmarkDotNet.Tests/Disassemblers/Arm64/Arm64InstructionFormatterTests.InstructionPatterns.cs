@@ -1,5 +1,6 @@
 using AsmArm64;
 using AwesomeAssertions;
+using BenchmarkDotNet.Disassemblers;
 using static AsmArm64.Arm64InstructionFactory;
 using static AsmArm64.Arm64RegisterSP;
 using static AsmArm64.Arm64RegisterW;
@@ -21,6 +22,20 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
 
         // Assert
         result.Should().Be(expected);
+    }
+
+    [Fact]
+    public void Format_WithLeadingZeroesAndPointerSize4_ShouldPadInstructionAddress()
+    {
+        // Arrange
+        var asm = ToArm64Asm(NOP(), address: 0xABCD);
+        var formatterOptions = new Iced.Intel.FormatterOptions { LeadingZeroes = true };
+
+        // Act
+        var result = Arm64InstructionFormatter.Format(asm, formatterOptions, printInstructionAddresses: true, pointerSize: 4, new Dictionary<ulong, string>());
+
+        // Assert
+        result.Should().Be("0000ABCD nop");
     }
 
     public static partial class TestData
@@ -49,8 +64,7 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             { ADRP(X0, -0x1000),   "adrp x0, #-0x1000"},
 
             // Test case to validate instruction aliases.
-            { CMP(X0, 0x00),        "cmp x0, #0"},
-            { SUBS(XZR, X0, 0x00), "cmp x0, #0"}, // Resolved to CMP alias
+            { CMP(X0, 0x00),        "cmp x0, #0"}, // SUBS(XZR, X0, 0) encodes the same instruction.
 
             // Others
             { NOP(), "nop"},

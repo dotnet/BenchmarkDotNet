@@ -242,6 +242,52 @@ public partial class Arm64DisassemblerTests
     }
 
     [Fact]
+    public void TryGetReferencedAddress_With_BLR_DifferentRegister_ShouldReturnFalse()
+    {
+        // Arrange
+        using var clrRuntime = CreateMockClrRuntime();
+        var valueAccumulator = CreateValueAccumulator(clrRuntime, trackedRegister: X0, initialValue: 0x100);
+        var instruction = BLR(X1).ToArm64Instruction();
+
+        // Act
+        var result = Arm64Disassembler.TryGetReferencedAddress(
+            instruction,
+            DummyBaseAddress,
+            valueAccumulator,
+            pointerSize: 0,
+            out var referencedAddress,
+            out var isReferencedAddressIndirect);
+
+        // Assert
+        result.Should().BeFalse();
+        referencedAddress.Should().Be(0);
+        isReferencedAddressIndirect.Should().BeFalse();
+    }
+
+    [Fact]
+    public void TryGetReferencedAddress_With_BR_WithoutValue_ShouldReturnFalse()
+    {
+        // Arrange
+        using var clrRuntime = CreateMockClrRuntime();
+        var valueAccumulator = CreateValueAccumulator(clrRuntime, trackedRegister: X0, initialValue: 0);
+        var instruction = BR(X0).ToArm64Instruction();
+
+        // Act
+        var result = Arm64Disassembler.TryGetReferencedAddress(
+            instruction,
+            DummyBaseAddress,
+            valueAccumulator,
+            pointerSize: 0,
+            out var referencedAddress,
+            out var isReferencedAddressIndirect);
+
+        // Assert
+        result.Should().BeFalse();
+        referencedAddress.Should().Be(0);
+        isReferencedAddressIndirect.Should().BeFalse();
+    }
+
+    [Fact]
     public void TryGetReferencedAddress_With_TBZ_ResolvesLabelOffset()
     {
         // Arrange

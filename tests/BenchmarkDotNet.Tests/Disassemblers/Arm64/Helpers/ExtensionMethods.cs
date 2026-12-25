@@ -2,7 +2,7 @@ using AsmArm64;
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 
-namespace BenchmarkDotNet.Tests.Disassemblers;
+namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
 internal static class ExtensionMethods
 {

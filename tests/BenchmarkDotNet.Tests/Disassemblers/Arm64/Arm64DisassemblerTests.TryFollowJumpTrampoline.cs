@@ -242,4 +242,51 @@ public partial class Arm64DisassemblerTests : Arm64DisassemblerTestBase
         // Assert
         result.Should().BeFalse();
     }
+
+    [Fact]
+    public void TryFollowJumpTrampoline_ShortRead_ShouldReturnFalse()
+    {
+        // Arrange
+        const ulong BaseAddress = DummyBaseAddress;
+        using var clrRuntime = new MockMemory()
+           .AddBytes(BaseAddress, new byte[] { 0x00, 0x00 })
+           .ToMockClrRuntime();
+        var state = new State(clrRuntime, DummyTargetFrameworkVersion);
+
+        // Act
+        var helper = new Arm64DisassemblerHelper();
+        var result = helper.TryFollowJumpTrampoline(state, BaseAddress, out var target);
+
+        // Assert
+        result.Should().BeFalse();
+        target.Should().Be(0);
+    }
+
+    [Fact]
+    public void TryFollowJumpTrampoline_StubPrecode_UnreadableTarget_ShouldReturnFalse()
+    {
+        // Arrange
+        var rawInstructions = new[]
+        {
+            Arm64InstructionFactory.DMB(Arm64BarrierOperationLimitKind.ISHLD), // dmb ishld
+            Arm64InstructionFactory.LDR(X10, 0x10000), // ldr x10, #0x10000
+            Arm64InstructionFactory.LDR(X12, 0x20000), // ldr x12, #0x20000
+            Arm64InstructionFactory.BR(X10),           // br x10
+        };
+        PrintInstructions(rawInstructions);
+
+        const ulong BaseAddress = DummyBaseAddress;
+        using var clrRuntime = new MockMemory()
+           .AddInstructions(BaseAddress, rawInstructions)
+           .ToMockClrRuntime();
+        var state = new State(clrRuntime, DummyTargetFrameworkVersion);
+
+        // Act
+        var helper = new Arm64DisassemblerHelper();
+        var result = helper.TryFollowJumpTrampoline(state, BaseAddress, out var target);
+
+        // Assert
+        result.Should().BeFalse();
+        target.Should().Be(0);
+    }
 }

@@ -46,8 +46,7 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             { "movk", false, MOVK(X0, 0) },
 
             // Folowing instructions are resolved to `mov` alias by default.
-            { "movn", true,  MOVN(X0, 0) },
-            { "movn", true,  MOV_MOVN(X0, new Arm64InvertedShiftedImmediate64(0, 0)) },
+            { "movn", true,  MOVN(X0, 0) }, // MOV_MOVN(X0, Arm64InvertedShiftedImmediate64(0, 0)) encodes the same instruction.
             { "movz", true,  MOVZ(X0, 0) },
 
             // Folowing instructions are resolved to `subs` by default.

@@ -92,4 +92,43 @@ public partial class Arm64DisassemblerTests : Arm64DisassemblerTestBase
             [ExpectedResultAddress] = DummyTargetMethod.MethodName,
         });
     }
+
+    [Fact]
+    public void Decode_EmptyCode_ShouldReturnEmpty()
+    {
+        // Arrange
+        using var clrRuntime = CreateMockClrRuntime();
+        var state = new State(clrRuntime, DummyTargetFrameworkVersion);
+        var helper = new Arm64DisassemblerHelper();
+
+        // Act
+        var results = helper.Decode([], DummyBaseAddress, state, depth: 0, DummyCurrentMethod, DisassemblySyntax.Masm);
+
+        // Assert
+        results.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Decode_TrailingPartialBytes_ShouldIgnoreIncompleteInstruction()
+    {
+        // Arrange
+        var rawInstructions = new[]
+        {
+            Arm64InstructionFactory.NOP(), // nop
+        };
+        var bytes = rawInstructions.ToLittleEndianBytes()
+            .Concat(new byte[] { 0xFF, 0xFF })
+            .ToArray();
+        using var clrRuntime = CreateMockClrRuntime();
+        var state = new State(clrRuntime, DummyTargetFrameworkVersion);
+        var helper = new Arm64DisassemblerHelper();
+
+        // Act
+        var results = helper.Decode(bytes, DummyBaseAddress, state, depth: 0, DummyCurrentMethod, DisassemblySyntax.Masm);
+
+        // Assert
+        results.Length.Should().Be(1);
+        results[0].RawInstruction.Should().Be(rawInstructions[0]);
+        results[0].InstructionPointer.Should().Be(DummyBaseAddress);
+    }
 }

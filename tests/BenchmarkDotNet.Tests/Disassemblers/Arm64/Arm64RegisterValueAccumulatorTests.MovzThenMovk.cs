@@ -100,6 +100,28 @@ public partial class Arm64RegisterValueAccumulatorTests
     }
 
     [Fact]
+    public void MovzThenMovk_WithShift48_ShouldAccumulateValue()
+    {
+        // Arrange
+        var accumulator = CreateValueAccumulator();
+        var rawInstructions = new[]
+        {
+            MOVZ(X0, 0x1234),            // movz x0, #0x1234
+            MOVK(X0, 0x5678, amount: 48) // movk x0, #0x5678, lsl #48
+        };
+        var instructions = rawInstructions.ToArm64Instructions();
+
+        // Act
+        accumulator.Feed(instructions[0]);
+        accumulator.Feed(instructions[1]);
+
+        // Assert
+        accumulator.HasValue.Should().BeTrue();
+        accumulator.Value.Should().Be(0x5678_0000_0000_1234UL);
+        accumulator.TrackedRegister.Should().Be(X0);
+    }
+
+    [Fact]
     public void MovzThenMovk_DifferentRegister_ShouldHaveValue()
     {
         // Arrange

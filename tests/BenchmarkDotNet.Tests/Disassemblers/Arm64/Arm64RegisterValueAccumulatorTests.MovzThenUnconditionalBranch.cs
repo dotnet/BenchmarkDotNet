@@ -1,5 +1,4 @@
 using AwesomeAssertions;
-using BenchmarkDotNet.Disassemblers;
 using static AsmArm64.Arm64InstructionFactory;
 using static AsmArm64.Arm64RegisterX;
 
@@ -50,11 +49,8 @@ public partial class Arm64RegisterValueAccumulatorTests
 
         // Assert
         accumulator.HasValue.Should().BeTrue();
-        accumulator.Value.Should().Be(0x1000UL); // TBZ is a conditional branch that does not overwrite the tracked register,
+        accumulator.Value.Should().Be(0x1000UL);
         accumulator.TrackedRegister.Should().Be(X0);
-
-        instructions[1].BelongsToGroup(Arm64InstructionGroupId.ARM64_GRP_JUMP).Should().BeTrue();
-        instructions[1].BelongsToGroup(Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE).Should().BeTrue();
     }
 
     [Fact]
@@ -76,7 +72,7 @@ public partial class Arm64RegisterValueAccumulatorTests
 
         // Assert
         accumulator.HasValue.Should().BeFalse();
-        // accumulator.RegisterId.Should().Be(Arm64RegisterId.Invalid);
+        accumulator.TrackedRegister.Should().Be(default);
     }
 
     [Fact]

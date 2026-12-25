@@ -8,18 +8,11 @@ using static AsmArm64.Arm64RegisterX;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
-public partial class BelongsToGroupTests
+public partial class Arm64InstructionExtensionsTests
 {
-    private readonly ITestOutputHelper Output;
-
-    public BelongsToGroupTests(ITestOutputHelper output)
-    {
-        Output = output;
-    }
-
     [Theory]
     [MemberData(nameof(TestData.JumpInstructions), MemberType = typeof(TestData))]
-    public void BelongToGroup_Jump(uint rawInstruction)
+    public void BelongsToGroup_Jump(uint rawInstruction)
     {
         // Arrange
         var groupId = Arm64InstructionGroupId.ARM64_GRP_JUMP;
@@ -34,7 +27,7 @@ public partial class BelongsToGroupTests
 
     [Theory]
     [MemberData(nameof(TestData.CallInstructions), MemberType = typeof(TestData))]
-    public void BelongToGroup_Call(uint rawInstruction)
+    public void BelongsToGroup_Call(uint rawInstruction)
     {
         // Arrange
         var groupId = Arm64InstructionGroupId.ARM64_GRP_CALL;
@@ -47,10 +40,24 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
+    [Theory]
+    [MemberData(nameof(TestData.RetInstructions), MemberType = typeof(TestData))]
+    public void BelongsToGroup_Ret(uint rawInstruction)
+    {
+        // Arrange
+        var groupId = Arm64InstructionGroupId.ARM64_GRP_RET;
+        var instruction = Arm64Instruction.Decode(rawInstruction);
+
+        // Act
+        var result = instruction.BelongsToGroup(groupId);
+
+        // Assert
+        result.Should().BeTrue();
+    }
 
     [Theory]
     [MemberData(nameof(TestData.BranchRelativeInstructions), MemberType = typeof(TestData))]
-    public void BelongToGroup_BranchRelative(uint rawInstruction)
+    public void BelongsToGroup_BranchRelative(uint rawInstruction)
     {
         // Arrange
         var groupId = Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE;
@@ -63,7 +70,41 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
-    public static class TestData
+    [Theory]
+    [MemberData(nameof(TestData.NonMemberInstructions), MemberType = typeof(TestData))]
+    public void BelongsToGroup_NonMember_ShouldReturnFalse(uint rawInstruction, Arm64InstructionGroupId groupId)
+    {
+        // Arrange
+        var instruction = Arm64Instruction.Decode(rawInstruction);
+
+        // Act
+        var result = instruction.BelongsToGroup(groupId);
+
+        // Assert
+        result.Should().BeFalse();
+    }
+
+    [Theory]
+    [InlineData(Arm64InstructionGroupId.Invalid)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_INT)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_PRIVILEGE)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_CRYPTO)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_FPARMV8)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_NEON)]
+    [InlineData(Arm64InstructionGroupId.ARM64_GRP_CRC)]
+    public void BelongsToGroup_UnsupportedGroup_ShouldThrow(Arm64InstructionGroupId groupId)
+    {
+        // Arrange
+        var instruction = Arm64Instruction.Decode(B(0x100));
+
+        // Act
+        System.Action act = () => instruction.BelongsToGroup(groupId);
+
+        // Assert
+        act.Should().Throw<NotSupportedException>();
+    }
+
+    public static partial class TestData
     {
         // Following instructions is based on
         // Capstone's group mapping at https://github.com/capstone-engine/capstone/blob/6.0.0-Alpha10/arch/AArch64/AArch64GenCSMappingInsn.inc
@@ -109,6 +150,21 @@ public partial class BelongsToGroupTests
             SVC(0x100),    // SVC_ex_exception
         ];
 
+        public static readonly TheoryData<uint> RetInstructions =
+        [
+            DRPS(),            // DRPS_64e_branch_reg:
+            ERET(),            // ERET_64e_branch_reg:
+            ERETAA(),          // ERETAA_64e_branch_reg:
+            ERETAB(),          // ERETAB_64e_branch_reg:
+            RET(X0),           // RET_64r_branch_reg:
+            RETAA(),           // RETAA_64e_branch_reg:
+            RETAASPPCR(X0),    // RETAASPPCR_64m_branch_reg:
+            RETAASPPC(-0x100), // RETAASPPC_only_miscbranch:
+            RETAB(),           // RETAB_64e_branch_reg:
+            RETABSPPCR(X0),    // RETABSPPCR_64m_branch_reg:
+            RETABSPPC(-0x100), // RETABSPPC_only_miscbranch:
+        ];
+
         public static readonly TheoryData<uint> BranchRelativeInstructions =
         [
             B(0x100),                        // B_only_branch_imm
@@ -124,5 +180,17 @@ public partial class BelongsToGroupTests
             TBNZ(X0, imm:0x10, label: 0x20), // TBNZ_only_testbranch
             TBZ(X0, imm:0x10, label: 0x20),  // TBZ_only_testbranch
         ];
+
+        public static readonly TheoryData<uint, Arm64InstructionGroupId> NonMemberInstructions = new()
+        {
+            { ADD(X0, X0, 1), Arm64InstructionGroupId.ARM64_GRP_JUMP },
+            { ADD(X0, X0, 1), Arm64InstructionGroupId.ARM64_GRP_CALL },
+            { ADD(X0, X0, 1), Arm64InstructionGroupId.ARM64_GRP_RET },
+            { ADD(X0, X0, 1), Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE },
+            { BL(0x100), Arm64InstructionGroupId.ARM64_GRP_JUMP },
+            { B(0x100), Arm64InstructionGroupId.ARM64_GRP_CALL },
+            { RET(X0), Arm64InstructionGroupId.ARM64_GRP_CALL },
+            { RET(X0), Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE },
+        };
     }
 }

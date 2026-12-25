@@ -4,7 +4,7 @@ using static AsmArm64.Arm64RegisterX;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 
-// ADPR->ADD tests.
+// ADRP->ADD tests.
 public partial class Arm64RegisterValueAccumulatorTests
 {
     [Fact]
