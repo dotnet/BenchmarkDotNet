@@ -104,7 +104,7 @@ internal class DefaultCpuDetector : ICpuDetector
         private static unsafe CpuData ParseData(byte[] buffer)
         {
             // GROUP_RELATIONSHIP { WORD MaximumGroupCount; WORD ActiveGroupCount; BYTE Reserved[20]; PROCESSOR_GROUP_INFO GroupInfo[]; }
-            const int groupInfoOffset = LogicalProcessorInformation.HeaderSize + 2 * sizeof(ushort) + 20;
+            const int groupInfoOffset = LogicalProcessorInformation.HeaderSize + (2 * sizeof(ushort)) + 20;
 
             int processorPackageCount = 0;
             int physicalProcessorCoreCount = 0;
@@ -124,7 +124,7 @@ internal class DefaultCpuDetector : ICpuDetector
 
                     case LOGICAL_PROCESSOR_RELATIONSHIP.RelationGroup:
                         ref GROUP_RELATIONSHIP group = ref info->Group;
-                        if (info->Size < groupInfoOffset + group.ActiveGroupCount * sizeof(PROCESSOR_GROUP_INFO))
+                        if (info->Size < groupInfoOffset + (group.ActiveGroupCount * sizeof(PROCESSOR_GROUP_INFO)))
                             break; // malformed entry
 
                         for (int i = 0; i < group.ActiveGroupCount; i++)

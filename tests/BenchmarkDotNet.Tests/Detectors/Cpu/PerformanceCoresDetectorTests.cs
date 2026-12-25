@@ -242,7 +242,7 @@ public class PerformanceCoresDetectorTests
         // Relationship (4) + Size (4) + PROCESSOR_RELATIONSHIP { Flags (1), EfficiencyClass (1), Reserved (20), GroupCount (2), GROUP_AFFINITY[] }
         // GROUP_AFFINITY { KAFFINITY Mask (pointer sized), WORD Group, WORD Reserved[3] }
         const int groupMaskOffset = 32;
-        int size = groupMaskOffset + IntPtr.Size + 4 * sizeof(ushort);
+        int size = groupMaskOffset + IntPtr.Size + (4 * sizeof(ushort));
         var entry = new byte[size];
         BitConverter.GetBytes(0).CopyTo(entry, 0); // RelationProcessorCore
         BitConverter.GetBytes(size).CopyTo(entry, 4);
