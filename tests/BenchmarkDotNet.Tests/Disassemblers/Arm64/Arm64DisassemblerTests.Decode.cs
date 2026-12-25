@@ -94,6 +94,54 @@ public partial class Arm64DisassemblerTests : Arm64DisassemblerTestBase
     }
 
     [Fact]
+    public void Decode_AuthenticatedBranch()
+    {
+        // Arrange
+        var rawInstructions = new[]
+        {
+            Arm64InstructionFactory.MOVZ(X1, 0x1234),             // movz x1, #0x1234
+            Arm64InstructionFactory.MOVK(X1, 0x5678, amount: 16), // movk x1, #0x5678, lsl #16
+            Arm64InstructionFactory.BLRAA(X1, X17),               // blraa x1, x17
+        };
+        PrintInstructions(rawInstructions);
+
+        byte[] bytes = rawInstructions.ToLittleEndianBytes();
+
+        const ulong MdSlotAddress = 0x5678_1234 + 8 + 0x20000;
+
+        using var clrRuntime = new MockMemory()
+            .AddInstructions(0x5678_1234,
+            [
+                Arm64InstructionFactory.DMB(Arm64BarrierOperationLimitKind.ISHLD), // dmb ishld
+                Arm64InstructionFactory.LDR(X10, 0x10000), // ldr x10, #0x10000
+                Arm64InstructionFactory.LDR(X12, 0x20000), // ldr x12, #0x20000
+                Arm64InstructionFactory.BR(X10),           // br x10
+            ])
+            .AddPointer(MdSlotAddress, ExpectedResultAddress)
+            .AddJitHelperFunctionName(ExpectedResultAddress, "")
+            .AddMethodByInstructionPointer(ExpectedResultAddress, DummyTargetMethod)
+            .ToMockClrRuntime();
+        var state = new State(clrRuntime, DummyTargetFrameworkVersion);
+
+        ulong baseAddress = DummyBaseAddress;
+
+        // Act
+        var helper = new Arm64DisassemblerHelper();
+        var results = helper.Decode(bytes, baseAddress, state, depth: 0, DummyCurrentMethod, DisassemblySyntax.Masm);
+
+        // Assert
+        results.Length.Should().Be(rawInstructions.Length);
+        results[2].Should().BeEquivalentTo(new Arm64Asm
+        {
+            InstructionPointer = baseAddress + 8,
+            RawInstruction = rawInstructions[2],
+            DisassembleSyntax = DisassembleSyntax.Gas,
+            ReferencedAddress = ExpectedResultAddress,
+            IsReferencedAddressIndirect = true,
+        }, ConfigureCustomEquivalency);
+    }
+
+    [Fact]
     public void Decode_EmptyCode_ShouldReturnEmpty()
     {
         // Arrange

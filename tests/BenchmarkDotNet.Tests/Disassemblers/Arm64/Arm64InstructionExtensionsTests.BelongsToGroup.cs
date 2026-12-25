@@ -191,6 +191,12 @@ public partial class Arm64InstructionExtensionsTests
             { B(0x100), Arm64InstructionGroupId.ARM64_GRP_CALL },
             { RET(X0), Arm64InstructionGroupId.ARM64_GRP_CALL },
             { RET(X0), Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE },
+            { BRAA(X0, X1), Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE },
+            { BLRAA(X0, X1), Arm64InstructionGroupId.ARM64_GRP_JUMP },
+            { PACIASP(), Arm64InstructionGroupId.ARM64_GRP_JUMP },
+            { PACIASP(), Arm64InstructionGroupId.ARM64_GRP_CALL },
+            { PACIASP(), Arm64InstructionGroupId.ARM64_GRP_RET },
+            { PACIASP(), Arm64InstructionGroupId.ARM64_GRP_BRANCH_RELATIVE },
         };
     }
 }

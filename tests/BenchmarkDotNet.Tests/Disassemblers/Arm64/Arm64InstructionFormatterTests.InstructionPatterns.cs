@@ -66,6 +66,17 @@ public partial class Arm64InstructionFormatterTests : Arm64DisassemblerTestBase
             // Test case to validate instruction aliases.
             { CMP(X0, 0x00),        "cmp x0, #0"}, // SUBS(XZR, X0, 0) encodes the same instruction.
 
+            // Pointer authentication (PAC) instructions emitted by RyuJIT when DOTNET_JitPacEnabled=1,
+            // and authenticated branches that can appear in native code.
+            { PACIASP(), "paciasp"},
+            { PACIBSP(), "pacibsp"},
+            { 0xD50323BF, "autiasp"}, // autiasp (hint form)
+            { 0xD50323FF, "autibsp"}, // autibsp (hint form)
+            { XPACLRI(), "xpaclri"},
+            { PACIA(X0, X1), "pacia x0, x1"},
+            { BRAA(X0, X1), "braa x0, x1"},
+            { BLRAAZ(X0), "blraaz x0"},
+
             // Others
             { NOP(), "nop"},
         };

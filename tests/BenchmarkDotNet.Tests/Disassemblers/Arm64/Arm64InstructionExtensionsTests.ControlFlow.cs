@@ -96,6 +96,8 @@ public partial class Arm64InstructionExtensionsTests
             B(AL, 0x100),
             ADD(X0, X0, 1),
             RET(),
+            PACIASP(),
+            0xD503245F, // bti c
         ];
 
         public static readonly TheoryData<uint> UnconditionalControlFlowInstructions =
@@ -105,6 +107,9 @@ public partial class Arm64InstructionExtensionsTests
             BLR(X0),
             BR(X0),
             RET(),
+            BRAA(X0, X1),
+            BLRAAZ(X0),
+            RETAA(),
         ];
 
         public static readonly TheoryData<uint> NonControlFlowInstructions =
@@ -112,6 +117,8 @@ public partial class Arm64InstructionExtensionsTests
             ADD(X0, X0, 1),
             MOVZ(X0, 0x1234),
             NOP(),
+            PACIASP(),
+            XPACLRI(),
         ];
 
         public static readonly TheoryData<uint, bool> LdrFromTrackedRegisterInstructions = new()

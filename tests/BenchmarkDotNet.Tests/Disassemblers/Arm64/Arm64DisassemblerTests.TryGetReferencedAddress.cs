@@ -287,6 +287,53 @@ public partial class Arm64DisassemblerTests
         isReferencedAddressIndirect.Should().BeFalse();
     }
 
+    [Theory]
+    [MemberData(nameof(TestData.AuthenticatedBranchInstructions), MemberType = typeof(TestData))]
+    public void TryGetReferencedAddress_WithAuthenticatedBranch(uint rawInstruction)
+    {
+        // Arrange
+        using var clrRuntime = CreateMockClrRuntime();
+        var valueAccumulator = CreateValueAccumulator(clrRuntime, trackedRegister: X0, initialValue: 0x100);
+        var instruction = Arm64Instruction.Decode(rawInstruction);
+
+        // Act
+        var result = Arm64Disassembler.TryGetReferencedAddress(
+            instruction,
+            DummyBaseAddress,
+            valueAccumulator,
+            pointerSize: 0, // This parameter is not used.
+            out var referencedAddress,
+            out var isReferencedAddressIndirect);
+
+        // Assert
+        result.Should().BeTrue();
+        referencedAddress.Should().Be(0x100);
+        isReferencedAddressIndirect.Should().BeTrue();
+    }
+
+    [Fact]
+    public void TryGetReferencedAddress_With_BLRAA_DifferentRegister_ShouldReturnFalse()
+    {
+        // Arrange
+        using var clrRuntime = CreateMockClrRuntime();
+        var valueAccumulator = CreateValueAccumulator(clrRuntime, trackedRegister: X0, initialValue: 0x100);
+        var instruction = BLRAA(X1, X0).ToArm64Instruction();
+
+        // Act
+        var result = Arm64Disassembler.TryGetReferencedAddress(
+            instruction,
+            DummyBaseAddress,
+            valueAccumulator,
+            pointerSize: 0,
+            out var referencedAddress,
+            out var isReferencedAddressIndirect);
+
+        // Assert
+        result.Should().BeFalse();
+        referencedAddress.Should().Be(0);
+        isReferencedAddressIndirect.Should().BeFalse();
+    }
+
     [Fact]
     public void TryGetReferencedAddress_With_TBZ_ResolvesLabelOffset()
     {
@@ -334,5 +381,22 @@ public partial class Arm64DisassemblerTests
         result.Should().BeTrue();
         referencedAddress.Should().Be(DummyBaseAddress + 0x200);
         isReferencedAddressIndirect.Should().BeFalse();
+    }
+
+    public static partial class TestData
+    {
+        // Pointer-authenticated branches: target register is the first operand,
+        // the second operand (where present) is the modifier register.
+        public static readonly TheoryData<uint> AuthenticatedBranchInstructions =
+        [
+            BRAA(X0, X1),
+            BRAAZ(X0),
+            BRAB(X0, X1),
+            BRABZ(X0),
+            BLRAA(X0, X1),
+            BLRAAZ(X0),
+            BLRAB(X0, X1),
+            BLRABZ(X0),
+        ];
     }
 }

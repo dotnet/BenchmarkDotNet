@@ -212,10 +212,23 @@ namespace BenchmarkDotNet.Disassemblers
 
             switch (instruction.Mnemonic)
             {
-                // TODO: Add support for BRAA/BRAB/BRAAZ/BRABZ/BLRAA/BLRAB/BLRAAZ/BLRABZ instructions. Currently .NET JIT don't emit these instructions.
-                // See: https://github.com/dotnet/runtime/blob/v11.0.0-rc.3.26522.148/src/coreclr/jit/instrsarm64.h
+                // Pointer-authenticated branches (BRAA/BRAB/BRAAZ/BRABZ/BLRAA/BLRAB/BLRAAZ/BLRABZ)
+                // share the BR/BLR operand layout: the target register is the first operand.
+                // Hardware authenticates (strips the PAC from) the target register before branching,
+                // so the tracked register value resolves the same way as BR/BLR.
+                // RyuJIT itself only emits the hint-space PACIASP/AUTIASP (PACIBSP/AUTIBSP on Windows)
+                // for return-address signing, but authenticated branches can appear in native code
+                // (e.g. NativeAOT/clang-compiled code with branch protection enabled).
                 case Arm64Mnemonic.BR:
                 case Arm64Mnemonic.BLR:
+                case Arm64Mnemonic.BRAA:
+                case Arm64Mnemonic.BRAB:
+                case Arm64Mnemonic.BRAAZ:
+                case Arm64Mnemonic.BRABZ:
+                case Arm64Mnemonic.BLRAA:
+                case Arm64Mnemonic.BLRAB:
+                case Arm64Mnemonic.BLRAAZ:
+                case Arm64Mnemonic.BLRABZ:
                     if (instruction.TryGetOperand(0, out Arm64RegisterOperand register) && register.Value == accumulator.TrackedRegister)
                     {
                         if (accumulator.HasValue)
