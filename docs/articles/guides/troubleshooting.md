@@ -49,6 +49,17 @@ The recommended order of solving build issues:
 3. Implement your own `IToolchain` and generate and build all the right things in your way (you can use existing Builders and Generators and just override some methods to change specific behaviour).
 4. Report a bug in BenchmarkDotNet repository.
 
+### Restore fails with 401 Unauthorized on a private NuGet feed
+
+A successful build in Visual Studio doesn't guarantee that the `dotnet` CLI can authenticate to the same feed.
+BenchmarkDotNet uses the CLI to build the generated project, and the CLI restores packages non-interactively by default.
+
+1. Run with `--keepFiles --logBuildOutput` and open the generated project directory printed by BenchmarkDotNet.
+2. Run `dotnet nuget list source` as the same user that runs the benchmarks. Check that the feed URL in the error matches an enabled source. If it doesn't, check which [NuGet.Config files](https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior) apply in this directory.
+3. If the source is correct, configure a [credential provider for the .NET SDK](https://learn.microsoft.com/en-us/nuget/consume-packages/consuming-packages-authenticated-feeds#credential-providers), such as the [Azure Artifacts Credential Provider](https://github.com/microsoft/artifacts-credprovider) for Azure Artifacts.
+4. On a developer machine, run `dotnet restore gen.csproj --interactive` to allow the provider to prompt for sign-in. In CI, configure non-interactive authentication before running the benchmarks.
+5. Verify that `dotnet restore gen.csproj` succeeds without prompting, then rerun the benchmarks.
+
 ## Debugging Benchmarks
 
 ## In the same process
