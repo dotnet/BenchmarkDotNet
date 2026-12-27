@@ -142,7 +142,7 @@ namespace BenchmarkDotNet.Diagnosers
                 }
                 else if (runtime is not (CoreRuntime or R2RRuntime or ClrRuntime or LegacyMonoRuntime))
                 {
-                    yield return new ValidationError(true, $"{nameof(DisassemblyDiagnoser)}  does not support {runtime}", benchmark);
+                    yield return new ValidationError(true, $"{nameof(DisassemblyDiagnoser)} does not support {runtime}", benchmark);
                 }
                 else if (ShouldUseClrMdDisassembler(benchmark))
                 {
