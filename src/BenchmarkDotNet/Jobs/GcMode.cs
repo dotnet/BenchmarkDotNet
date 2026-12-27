@@ -117,11 +117,13 @@ namespace BenchmarkDotNet.Jobs
                 && other.Concurrent == Concurrent
                 && other.CpuGroups == CpuGroups
                 && other.Force == Force
+                && other.HeapAffinitizeMask == HeapAffinitizeMask
+                && other.HeapCount == HeapCount
                 && other.NoAffinitize == NoAffinitize
                 && other.RetainVm == RetainVm
                 && other.Server == Server;
 
         public override int GetHashCode()
-            => HashCode.Combine(AllowVeryLargeObjects, Concurrent, CpuGroups, Force, NoAffinitize, RetainVm, Server);
+            => HashCode.Combine(HashCode.Combine(AllowVeryLargeObjects, Concurrent, CpuGroups, Force, NoAffinitize, RetainVm, Server), HeapAffinitizeMask, HeapCount);
     }
 }

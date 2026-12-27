@@ -60,6 +60,29 @@ namespace BenchmarkDotNet.IntegrationTests
             CanExecute<AvoidForcingGarbageCollection>(config);
         }
 
+#if NET5_0_OR_GREATER // GC.GetConfigurationVariables is not available in .NET Framework
+        [Fact]
+        public void CanSetHeapCount()
+        {
+            var config = CreateConfig(new GcMode { Server = true, HeapCount = 1 });
+            CanExecute<HeapCountIsOne>(config);
+        }
+
+        [Fact]
+        public void CanSetHeapAffinitizeMask()
+        {
+            var config = CreateConfig(new GcMode { Server = true, HeapAffinitizeMask = 1 });
+            CanExecute<HeapAffinitizeMaskIsOne>(config);
+        }
+
+        [Fact]
+        public void CanDisableAffinity()
+        {
+            var config = CreateConfig(new GcMode { Server = true, NoAffinitize = true });
+            CanExecute<NoAffinitizeEnabled>(config);
+        }
+#endif
+
 #if NETFRAMEWORK // not supported by project.json so far
         [Fact]
         public void CanAllowToCreateVeryLargeObjectsFor64Bit()
@@ -129,6 +152,46 @@ namespace BenchmarkDotNet.IntegrationTests
             }
         }
     }
+
+#if NET5_0_OR_GREATER
+    public class HeapCountIsOne
+    {
+        [Benchmark]
+        public void Benchmark()
+        {
+            var actual = GC.GetConfigurationVariables()["HeapCount"];
+            if (Convert.ToInt64(actual) != 1)
+            {
+                throw new InvalidOperationException($"Did not set the heap count, it was {actual}");
+            }
+        }
+    }
+
+    public class HeapAffinitizeMaskIsOne
+    {
+        [Benchmark]
+        public void Benchmark()
+        {
+            var actual = GC.GetConfigurationVariables()["GCHeapAffinitizeMask"];
+            if (Convert.ToInt64(actual) != 1)
+            {
+                throw new InvalidOperationException($"Did not set the heap affinitize mask, it was {actual}");
+            }
+        }
+    }
+
+    public class NoAffinitizeEnabled
+    {
+        [Benchmark]
+        public void Benchmark()
+        {
+            if (!Convert.ToBoolean(GC.GetConfigurationVariables()["NoAffinitize"]))
+            {
+                throw new InvalidOperationException("Did not disable affinity");
+            }
+        }
+    }
+#endif
 
     public class AvoidForcingGarbageCollection
     {
