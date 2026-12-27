@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Characteristics;
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
@@ -95,9 +96,12 @@ namespace BenchmarkDotNet.Toolchains.CoreRun
                 || IsSet("CORE_ROOT")
                 || IsSet("CORE_LIBRARIES");
 
+            // Env var names are case-insensitive on Windows, so corerun would see a job's Core_Root there too.
             bool IsSet(string name)
                 => Environment.GetEnvironmentVariable(name).IsNotBlank()
-                || benchmarkCase.Job.Environment.EnvironmentVariables.Any(variable => variable.Key == name);
+                || benchmarkCase.Job.Environment.EnvironmentVariables.Any(variable =>
+                    string.Equals(variable.Key, name, OsDetector.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)
+                    && variable.Value.IsNotBlank());
         }
 
         private static FileInfo GetShadowCopyPath(FileInfo coreRunPath)
