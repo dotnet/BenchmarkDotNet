@@ -237,15 +237,15 @@ To do that you can use following predefined job mutator attributes:
 So following example:
 
 ```cs
-[ClrJob, CoreJob]
+[SimpleJob(RuntimeMoniker.Net48), SimpleJob(RuntimeMoniker.Net90)]
 [GcServer(true)]
 public class MyBenchmarkClass
 ```
 
 Is going to be merged to a config with two jobs:
 
-* CoreJob with `GcServer=true`
-* ClrJob with `GcServer=true`
+* .NET Framework 4.8 job with `GcServer=true`
+* .NET 9 job with `GcServer=true`
 
 #### Custom attributes
 

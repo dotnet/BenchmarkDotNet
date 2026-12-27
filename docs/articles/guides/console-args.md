@@ -177,7 +177,7 @@ static void Main(string[] args)
 
 static IConfig GetGlobalConfig()
     => DefaultConfig.Instance
-        .With(Job.Default
+        .AddJob(Job.Default
             .WithWarmupCount(1)
             .AsDefault()); // the KEY to get it working
 ```

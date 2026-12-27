@@ -14,11 +14,11 @@ namespace _BenchmarkProjectName_
         public BenchmarkConfig()
         {
             // Configure your benchmarks, see for more details: https://benchmarkdotnet.org/articles/configs/configs.html.
-            //Add(Job.Dry);
-            //Add(ConsoleLogger.Default);
-            //Add(TargetMethodColumn.Method, StatisticColumn.Max);
-            //Add(RPlotExporter.Default, CsvExporter.Default);
-            //Add(EnvironmentAnalyser.Default);
+            //AddJob(Job.Dry);
+            //AddLogger(ConsoleLogger.Default);
+            //AddColumn(TargetMethodColumn.Method, StatisticColumn.Max);
+            //AddExporter(RPlotExporter.Default, CsvExporter.Default);
+            //AddAnalyser(EnvironmentAnalyser.Default);
         }
     }
 }
