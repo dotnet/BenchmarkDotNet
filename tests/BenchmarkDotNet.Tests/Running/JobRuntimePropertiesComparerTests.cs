@@ -70,6 +70,25 @@ namespace BenchmarkDotNet.Tests.Running
         }
 
         [Fact]
+        public void JobsWithDifferentGcHeapSettingsAreNotGrouped()
+        {
+            var config = ManualConfig.CreateEmpty()
+                .AddJob(Job.Default.WithHeapCount(2))
+                .AddJob(Job.Default.WithHeapCount(3))
+                .AddJob(Job.Default.WithHeapAffinitizeMask(1))
+                .AddJob(Job.Default.WithHeapAffinitizeMask(3));
+
+            var grouped = BenchmarkConverter.TypeToBenchmarks(typeof(Plain1), config).BenchmarksCases
+                .GroupBy(benchmark => benchmark, new BenchmarkPartitioner.BenchmarkRuntimePropertiesComparer())
+                .ToArray();
+
+            Assert.Equal(4, grouped.Length);
+
+            foreach (var grouping in grouped)
+                Assert.Equal(3, grouping.Count()); // M1 + M2 + M3
+        }
+
+        [Fact]
         public void CustomTargetPlatformJobsAreGroupedByTargetFrameworkMoniker()
         {
             var net5Config = ManualConfig.Create(DefaultConfig.Instance)

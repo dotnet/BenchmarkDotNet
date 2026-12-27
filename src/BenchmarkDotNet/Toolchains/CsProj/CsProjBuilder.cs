@@ -7,6 +7,7 @@ using BenchmarkDotNet.Toolchains.DotNetCli;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Xml.Linq;
@@ -352,7 +353,23 @@ namespace BenchmarkDotNet.Toolchains.CsProj
                 gcMode.HasValue(GcMode.RetainVmCharacteristic)
                     ? new XElement("RetainVMGarbageCollection", gcMode.ResolveValue(GcMode.RetainVmCharacteristic, resolver).ToLowerCase())
                     : null));
+
+            // These have no MSBuild property, so they reach runtimeconfig.json as runtime options.
+            if (gcMode.HasValue(GcMode.NoAffinitizeCharacteristic))
+                AddRuntimeOption(project, "System.GC.NoAffinitize", gcMode.NoAffinitize.ToLowerCase());
+            if (gcMode.HasValue(GcMode.HeapAffinitizeMaskCharacteristic))
+                AddRuntimeOption(project, "System.GC.HeapAffinitizeMask", gcMode.HeapAffinitizeMask.ToString(CultureInfo.InvariantCulture));
+            if (gcMode.HasValue(GcMode.HeapCountCharacteristic))
+                AddRuntimeOption(project, "System.GC.HeapCount", gcMode.HeapCount.ToString(CultureInfo.InvariantCulture));
         }
+
+        /// <summary>
+        /// The same option may have been copied from the benchmarks project, so that one is removed first.
+        /// </summary>
+        private static void AddRuntimeOption(XElement project, string name, string value)
+            => project.Add(new XElement("ItemGroup",
+                new XElement("RuntimeHostConfigurationOption", new XAttribute("Remove", name)),
+                new XElement("RuntimeHostConfigurationOption", new XAttribute("Include", name), new XAttribute("Value", value))));
 
         /// <summary>
         /// The gathering pass writes the references it resolved beside the project, and the real build imports
