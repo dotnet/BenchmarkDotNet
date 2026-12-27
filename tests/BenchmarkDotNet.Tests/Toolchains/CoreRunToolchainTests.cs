@@ -28,8 +28,8 @@ namespace BenchmarkDotNet.Tests.Toolchains
 
         public void Dispose()
         {
-            foreach (var (variable, value) in saved)
-                Environment.SetEnvironmentVariable(variable, value);
+            foreach (var pair in saved)
+                Environment.SetEnvironmentVariable(pair.Key, pair.Value);
             directory.Delete(recursive: true);
         }
 
