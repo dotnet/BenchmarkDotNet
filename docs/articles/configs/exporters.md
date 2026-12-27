@@ -57,8 +57,8 @@ public class Config : ManualConfig
 {
     public Config()
     {
-        Add(CsvMeasurementsExporter.Default);
-        Add(RPlotExporter.Default);
+        AddExporter(CsvMeasurementsExporter.Default);
+        AddExporter(RPlotExporter.Default);
     }
 }
 ```
@@ -77,8 +77,8 @@ open MyProjectUnderTest
 type MyConfig() as this =
     inherit ManualConfig()
     do
-        this.Add(CsvMeasurementsExporter.Default)
-        this.Add(RPlotExporter.Default)
+        this.AddExporter(CsvMeasurementsExporter.Default) |> ignore
+        this.AddExporter(RPlotExporter.Default) |> ignore
 
 [<
   MemoryDiagnoser; 
