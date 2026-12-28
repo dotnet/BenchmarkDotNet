@@ -45,49 +45,17 @@ namespace BenchmarkDotNet.Exporters
 
         [PublicAPI("used by the dotnet/performance repository")]
         public static string GetBenchmarkName(BenchmarkCase benchmarkCase)
-        {
-            var type = benchmarkCase.Descriptor.Type;
+            => $"{GetFullTypeName(benchmarkCase.Descriptor.Type)}.{GetMethodName(benchmarkCase)}";
 
-            // we can't just use type.FullName because we need sth different for generics (it reports SimpleGeneric`1[[System.Int32, mscorlib, Version=4.0.0.0)
-            var name = new StringBuilder();
+        private static string GetFullTypeName(Type type) => type.GetCorrectCSharpTypeName(
+            includeNamespace: true,
+            includeGenericArgumentsNamespace: false,
+            prefixWithGlobal: false,
+            nestedTypeSeparator: "+",
+            usePublicBaseType: false,
+            useCSharpSyntax: false);
 
-            if (type.Namespace.IsNotBlank())
-                name.Append(type.Namespace).Append('.');
-
-            name.Append(GetNestedTypes(type));
-
-            name.Append(GetTypeName(type)).Append('.');
-
-            name.Append(GetMethodName(benchmarkCase));
-
-            return name.ToString();
-        }
-
-        private static string GetNestedTypes(Type type)
-        {
-            string nestedTypes = "";
-            Type child = type, parent = type.DeclaringType!;
-            while (child.IsNested && parent != null)
-            {
-                nestedTypes = parent.Name + "+" + nestedTypes;
-
-                child = parent;
-                parent = parent.DeclaringType!;
-            }
-
-            return nestedTypes;
-        }
-
-        internal static string GetTypeName(Type type)
-        {
-            if (!type.IsGenericType)
-                return type.Name;
-
-            string mainName = type.Name.Substring(0, type.Name.IndexOf('`'));
-            string args = string.Join(", ", type.GetGenericArguments().Select(GetTypeName).ToArray());
-
-            return $"{mainName}<{args}>";
-        }
+        internal static string GetTypeName(Type type) => type.GetDisplayName();
 
         internal static string GetMethodName(BenchmarkCase benchmarkCase)
         {
@@ -187,10 +155,7 @@ namespace BenchmarkDotNet.Exporters
             if (type.IsNullable())
                 return $"{GetTypeArgumentName(Nullable.GetUnderlyingType(type)!)}?";
 
-            if (type.Namespace.IsNotBlank())
-                return $"{type.Namespace}.{GetTypeName(type)}";
-
-            return GetTypeName(type);
+            return GetFullTypeName(type);
         }
     }
 }
