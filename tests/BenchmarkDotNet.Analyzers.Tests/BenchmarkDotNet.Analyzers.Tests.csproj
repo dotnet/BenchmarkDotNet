@@ -31,6 +31,18 @@
     </PackageReference>
     <!-- TODO: Remove this item after `Microsoft.CodeAnalysis.CSharp.Analyzer.Testing` package dependencies are updated -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <!-- The real CA1001 analyzer. IncludeAssets=none keeps it from analyzing this project; suppressor tests reference the assembly. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>none</IncludeAssets>
+      <GeneratePathProperty>true</GeneratePathProperty>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis.NetAnalyzers">
+      <HintPath>$(PkgMicrosoft_CodeAnalysis_NetAnalyzers)/analyzers/dotnet/cs/Microsoft.CodeAnalysis.NetAnalyzers.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <!-- Analyzers and CodeFixers are included via Directory.Build.props, but we need them as regular references for testing -->

@@ -56,4 +56,7 @@ public static class DiagnosticIds
     public const string Attributes_SetupCleanup_MustNotReturnAsyncEnumerable = "BDN1700";
     public const string General_AwaitableAsyncEnumerable_AmbiguousReturnType = "BDN1701";
     public const string General_Job_RuntimeAndToolchainBothSet = "BDN1800";
+
+    // Not a diagnostic. The id of the suppressor that hides CA1001 on benchmark classes.
+    public const string Ca1001_BenchmarkClassOwnsDisposableFields = "BDNCA1001";
 }

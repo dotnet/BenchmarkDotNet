@@ -160,7 +160,7 @@ public class RunAnalyzer : DiagnosticAnalyzer
             return;
         }
 
-        if (!HasBenchmarkAttribute())
+        if (!AnalyzerHelper.HasBenchmarkMethod(benchmarkClassTypeSymbol, benchmarkAttributeTypeSymbol))
         {
             ReportDiagnostic(TypeArgumentClassMissingBenchmarkMethodsRule);
         }
@@ -187,35 +187,6 @@ public class RunAnalyzer : DiagnosticAnalyzer
         }
 
         return;
-
-        bool HasBenchmarkAttribute()
-        {
-            var baseType = benchmarkClassTypeSymbol;
-
-            while (baseType != null && baseType.SpecialType != SpecialType.System_Object)
-            {
-                foreach (var member in baseType.GetMembers())
-                {
-                    if (member is IMethodSymbol { MethodKind: MethodKind.Ordinary })
-                    {
-                        foreach (var attributeData in member.GetAttributes())
-                        {
-                            if (attributeData.AttributeClass != null)
-                            {
-                                if (AnalyzerHelper.IsOrDerivesFrom(attributeData.AttributeClass, benchmarkAttributeTypeSymbol))
-                                {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                baseType = baseType.OriginalDefinition.BaseType;
-            }
-
-            return false;
-        }
 
         void ReportDiagnostic(DiagnosticDescriptor diagnosticDescriptor)
             => context.ReportDiagnostic(Diagnostic.Create(diagnosticDescriptor, diagnosticLocation, AnalyzerHelper.NormalizeTypeName(benchmarkClassTypeSymbol)));
