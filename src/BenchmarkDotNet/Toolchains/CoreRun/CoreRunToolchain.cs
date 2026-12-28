@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Characteristics;
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
@@ -74,10 +75,33 @@ namespace BenchmarkDotNet.Toolchains.CoreRun
                     $"Provided CoreRun path does not exist, benchmark '{benchmarkCase.DisplayInfo}' will not be executed. Please remember that BDN expects path to CoreRun.exe (corerun on Unix), not to Core_Root folder.",
                     benchmarkCase);
             }
+            else if (!HasFrameworkLibraries(benchmarkCase))
+            {
+                yield return new ValidationError(true,
+                    $"There is no System.Runtime.dll next to the provided CoreRun ({SourceCoreRun.FullName}), benchmark '{benchmarkCase.DisplayInfo}' will not be executed. " +
+                    "The CoreRun in artifacts/bin/coreclr/<os>.<arch>.<config> comes without the libraries, please use the one in " +
+                    "artifacts/bin/testhost/<tfm>-<os>-<config>-<arch>/shared/Microsoft.NETCore.App/<version> instead.",
+                    benchmarkCase);
+            }
             else if (DotNetSdkValidator.IsCliPathInvalid(Settings.CliPath, benchmarkCase, out var invalidCliError))
             {
                 yield return invalidCliError;
             }
+        }
+
+        // CoreRun loads the framework from its own folder, unless CORE_ROOT or CORE_LIBRARIES point somewhere else.
+        private bool HasFrameworkLibraries(BenchmarkCase benchmarkCase)
+        {
+            return File.Exists(Path.Combine(SourceCoreRun.DirectoryName!, "System.Runtime.dll"))
+                || IsSet("CORE_ROOT")
+                || IsSet("CORE_LIBRARIES");
+
+            // Env var names are case-insensitive on Windows, so corerun would see a job's Core_Root there too.
+            bool IsSet(string name)
+                => Environment.GetEnvironmentVariable(name).IsNotBlank()
+                || benchmarkCase.Job.Environment.EnvironmentVariables.Any(variable =>
+                    string.Equals(variable.Key, name, OsDetector.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)
+                    && variable.Value.IsNotBlank());
         }
 
         private static FileInfo GetShadowCopyPath(FileInfo coreRunPath)
