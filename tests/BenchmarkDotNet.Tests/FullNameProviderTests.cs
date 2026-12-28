@@ -74,6 +74,10 @@ namespace BenchmarkDotNet.Tests
             => AssertBenchmarkName<WithBigArray>("BenchmarkDotNet.Tests.WithBigArray.Method(array: [0, 1, 2, 3, 4, ...])");
 
         [Fact]
+        public void ArraysWithSingleReferenceTypeElementAreSupported()
+            => AssertBenchmarkName<WithSingleVersionArray>("BenchmarkDotNet.Tests.WithSingleVersionArray.Method(array: 1.2)");
+
+        [Fact]
         public void ArraysWithNullsAreSupported()
             => AssertBenchmarkName<WithArrayOfNullStrings>("BenchmarkDotNet.Tests.WithArrayOfNullStrings.Method(array: [null, null])");
 
@@ -225,6 +229,18 @@ namespace BenchmarkDotNet.Tests
         {
             yield return Enumerable.Range(0, 100).ToArray();
         }
+    }
+
+    public class WithSingleVersionArray
+    {
+        public IEnumerable<Version[]> Data()
+        {
+            yield return [new Version(1, 2)];
+        }
+
+        [Benchmark]
+        [ArgumentsSource(nameof(Data))]
+        public int Method(Version[] array) => array.Length;
     }
 
     public class WithArrayOfNullStrings
