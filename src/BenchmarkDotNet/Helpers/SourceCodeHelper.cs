@@ -12,11 +12,22 @@ namespace BenchmarkDotNet.Helpers
         /// Renders a value as a C# expression, using <paramref name="declaredType"/> to disambiguate the value.
         /// An enum declared in F# is erased to its underlying type in attribute metadata, so the value alone
         /// would render as a plain number (dotnet/fsharp#995).
+        /// A boxed integer may need a cast to preserve its original type.
         /// </summary>
         public static string ToSourceCode(object? value, Type declaredType)
-            => value != null && declaredType.IsEnum && !value.GetType().IsEnum
-                ? ToSourceCode(Enum.ToObject(declaredType, value))
-                : ToSourceCode(value);
+        {
+            if (value != null && declaredType.IsEnum && !value.GetType().IsEnum)
+                return ToSourceCode(Enum.ToObject(declaredType, value));
+
+            if (value is sbyte or byte or short or ushort or uint or long or ulong)
+            {
+                var targetType = declaredType.WithoutRefModifier();
+                if (!targetType.IsValueType && targetType.IsInstanceOfType(value))
+                    return $"({value.GetType().GetCorrectCSharpTypeName()})({ToSourceCode(value)})";
+            }
+
+            return ToSourceCode(value);
+        }
 
         public static string ToSourceCode(object? value)
         {
@@ -45,12 +56,13 @@ namespace BenchmarkDotNet.Helpers
                 // Multi-dimensional arrays are more complex, we only need single-dimension support for now.
                 case Array { Rank: 1 } array:
                     {
+                        var elementType = array.GetType().GetElementType()!;
                         var elementsSourceCode = new string[array.Length];
                         for (int i = 0; i < array.Length; ++i)
                         {
-                            elementsSourceCode[i] = ToSourceCode(array.GetValue(i));
+                            elementsSourceCode[i] = ToSourceCode(array.GetValue(i), elementType);
                         }
-                        return $"new {array.GetType().GetElementType()!.GetCorrectCSharpTypeName()}[] {{ {string.Join(", ", elementsSourceCode)} }}";
+                        return $"new {elementType.GetCorrectCSharpTypeName()}[] {{ {string.Join(", ", elementsSourceCode)} }}";
                     }
             }
 

@@ -30,6 +30,30 @@ namespace BenchmarkDotNet.Tests
             Assert.Equal(expected, actual);
         }
 
+        [Theory]
+        [InlineData((sbyte) -1, typeof(object), "(global::System.SByte)(-1)")]
+        [InlineData((byte) 1, typeof(object), "(global::System.Byte)(1)")]
+        [InlineData((short) -1, typeof(object), "(global::System.Int16)(-1)")]
+        [InlineData((ushort) 1, typeof(object), "(global::System.UInt16)(1)")]
+        [InlineData(1U, typeof(object), "(global::System.UInt32)(1)")]
+        [InlineData(long.MinValue, typeof(IComparable), "(global::System.Int64)(-9223372036854775808)")]
+        [InlineData(3L, typeof(IFormattable), "(global::System.Int64)(3)")]
+        [InlineData(4UL, typeof(ValueType), "(global::System.UInt64)(4)")]
+        public void BoxedIntegerKeepsItsType(object original, Type declaredType, string expected)
+            => Assert.Equal(expected, SourceCodeHelper.ToSourceCode(original, declaredType));
+
+        [Fact]
+        public void BoxedIntegerPassedByReferenceKeepsItsType()
+            => Assert.Equal("(global::System.Int64)(3)", SourceCodeHelper.ToSourceCode(3L, typeof(object).MakeByRefType()));
+
+        [Fact]
+        public void BoxedIntegerInJaggedArrayKeepsItsType()
+        {
+            object[][] original = [[2L, BindingFlags.Public], [5]];
+            const string expected = "new global::System.Object[][] { new global::System.Object[] { (global::System.Int64)(2), (global::System.Reflection.BindingFlags)(16) }, new global::System.Object[] { 5 } }";
+            Assert.Equal(expected, SourceCodeHelper.ToSourceCode(original));
+        }
+
         [Fact]
         public void SupportsGuid()
         {
