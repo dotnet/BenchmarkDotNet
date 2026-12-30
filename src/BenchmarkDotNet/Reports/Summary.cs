@@ -64,7 +64,7 @@ namespace BenchmarkDotNet.Reports
             BenchmarksCases =
                 Orderer.GetSummaryOrder(reports.Select(report => report.BenchmarkCase).ToImmutableArray(), this).ToImmutableArray(); // we sort it first
             Reports = BenchmarksCases.Select(b => ReportMap[b]).ToImmutableArray(); // we use sorted collection to re-create reports list
-            BaseliningStrategy = BaseliningStrategy.Create(BenchmarksCases);
+            BaseliningStrategy = BaseliningStrategy.Create(BenchmarksCases, GetLogicalGroupKey);
             Style = (summaryStyle ?? GetConfiguredSummaryStyleOrDefaultOne(BenchmarksCases)).WithCultureInfo(cultureInfo);
             Table = GetTable(Style);
             AllRuntimes = BuildAllRuntimes(HostEnvironmentInfo, Reports);

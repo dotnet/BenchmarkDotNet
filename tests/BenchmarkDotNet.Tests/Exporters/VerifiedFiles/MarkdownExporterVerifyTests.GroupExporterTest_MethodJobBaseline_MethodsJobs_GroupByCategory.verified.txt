@@ -1,0 +1,26 @@
+﻿=== MethodJobBaseline_MethodsJobs_GroupByCategory ===
+
+BenchmarkDotNet v0.10.x-mock, Microsoft Windows NT 10.0.x.mock (Hyper-V)
+MockIntel Core i7-6700HQ CPU 2.60GHz (Max: 3.10GHz), 1 CPU, 8 logical and 4 physical cores
+Frequency: 2531248 Hz, Resolution: 395.062 ns, Timer: TSC
+  [Host] : Clr 4.0.x.mock, 64mock RyuJIT-v4.6.x.mock CONFIGURATION
+  Job1   : extra output line
+  Job2   : extra output line
+
+
+ Method | Job  | Mean       | Error   | StdDev  | Ratio | RatioSD | Rank | LogicalGroup           | Baseline |
+------- |----- |-----------:|--------:|--------:|------:|--------:|-----:|----------------------- |--------- |
+ A1     | Job1 |   114.5 ns | 5.88 ns | 8.80 ns |  1.00 |    0.00 |    1 | CatA-DistinctParamSet0 | Yes      |
+ A2     | Job1 |   214.5 ns | 5.88 ns | 8.80 ns |  1.88 |    0.16 |    2 | CatA-DistinctParamSet0 | No       |
+ A1     | Job2 |   314.5 ns | 5.88 ns | 8.80 ns |  2.76 |    0.22 |    3 | CatA-DistinctParamSet0 | No       |
+ A2     | Job2 |   414.5 ns | 5.88 ns | 8.80 ns |  3.64 |    0.29 |    4 | CatA-DistinctParamSet0 | No       |
+        |      |            |         |         |       |         |      |                        |          |
+ B1     | Job1 |   514.5 ns | 5.88 ns | 8.80 ns |     ? |       ? |    1 | CatB-DistinctParamSet0 | No       |
+ B2     | Job1 |   614.5 ns | 5.88 ns | 8.80 ns |     ? |       ? |    2 | CatB-DistinctParamSet0 | No       |
+ B1     | Job2 |   714.5 ns | 5.88 ns | 8.80 ns |     ? |       ? |    3 | CatB-DistinctParamSet0 | No       |
+ B2     | Job2 |   814.5 ns | 5.88 ns | 8.80 ns |     ? |       ? |    4 | CatB-DistinctParamSet0 | No       |
+        |      |            |         |         |       |         |      |                        |          |
+ C1     | Job1 |   914.5 ns | 5.88 ns | 8.80 ns |  1.00 |    0.00 |    1 | CatC-DistinctParamSet0 | Yes      |
+ C1     | Job2 | 1,014.5 ns | 5.88 ns | 8.80 ns |  1.11 |    0.01 |    2 | CatC-DistinctParamSet0 | No       |
+
+Errors: 0

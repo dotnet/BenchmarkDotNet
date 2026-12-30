@@ -227,6 +227,40 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Benchmark] public void Bar() { }
             }
 
+            [RankColumn, LogicalGroupColumn, BaselineColumn]
+            [SimpleJob(id: "Job1", baseline: true), SimpleJob(id: "Job2")]
+            [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByMethod)]
+            public class MethodJobBaseline_MethodsJobs_GroupByMethod
+            {
+                [Benchmark(Baseline = true)] public void Foo() { }
+                [Benchmark] public void Bar() { }
+            }
+
+            [RankColumn, LogicalGroupColumn, BaselineColumn]
+            [SimpleJob(id: "Job1", baseline: true), SimpleJob(id: "Job2")]
+            [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByJob)]
+            public class MethodJobBaseline_MethodsJobs_GroupByJob
+            {
+                [Benchmark(Baseline = true)] public void Foo() { }
+                [Benchmark] public void Bar() { }
+            }
+
+            [RankColumn, LogicalGroupColumn, BaselineColumn]
+            [SimpleJob(id: "Job1", baseline: true), SimpleJob(id: "Job2")]
+            [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
+            public class MethodJobBaseline_MethodsJobs_GroupByCategory
+            {
+                [Benchmark(Baseline = true), BenchmarkCategory("CatA")]
+                public void A1() { }
+
+                [Benchmark, BenchmarkCategory("CatA")] public void A2() { }
+
+                [Benchmark, BenchmarkCategory("CatB")] public void B1() { }
+                [Benchmark, BenchmarkCategory("CatB")] public void B2() { }
+
+                [Benchmark, BenchmarkCategory("CatC")] public void C1() { }
+            }
+
             /* Invalid */
 
 #pragma warning disable BDN1107
