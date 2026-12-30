@@ -67,7 +67,7 @@ namespace BenchmarkDotNet.Helpers
                 case TimeInterval interval:
                     return "new Perfolizer.Horology.TimeInterval(" + ToSourceCode(interval.Nanoseconds) + ")";
                 case IntPtr ptr:
-                    return $"new System.IntPtr({ptr})";
+                    return $"new System.IntPtr({ptr.ToInt64().ToString(CultureInfo.InvariantCulture)})";
                 case IFormattable formattable:
                     return formattable.ToString(null, CultureInfo.InvariantCulture);
             }
