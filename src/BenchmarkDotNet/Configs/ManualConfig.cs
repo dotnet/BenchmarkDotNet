@@ -293,9 +293,11 @@ namespace BenchmarkDotNet.Configs
         internal void RemoveAllDiagnosers() => diagnosers.Clear();
 
         private static TimeSpan GetBuildTimeout(TimeSpan current, TimeSpan other)
-            => current == DefaultConfig.Instance.BuildTimeout
-                ? other
-                : TimeSpan.FromMilliseconds(Math.Max(current.TotalMilliseconds, other.TotalMilliseconds));
+        {
+            if (current == DefaultConfig.Instance.BuildTimeout) { return other; }
+            if (other == DefaultConfig.Instance.BuildTimeout) { return current; }
+            return TimeSpan.FromMilliseconds(Math.Max(current.TotalMilliseconds, other.TotalMilliseconds));
+        }
 
         private static WakeLockType GetWakeLock(WakeLockType current, WakeLockType other)
         {
