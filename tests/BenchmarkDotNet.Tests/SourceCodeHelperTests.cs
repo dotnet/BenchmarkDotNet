@@ -1,9 +1,10 @@
 using BenchmarkDotNet.Helpers;
+using System.Globalization;
 using System.Reflection;
 
 namespace BenchmarkDotNet.Tests
 {
-    // TODO: add decimal, typeof, CreateInstance, TimeValue, IntPtr, IFormattable
+    // TODO: add decimal, typeof, CreateInstance, TimeValue, IFormattable
     public class SourceCodeHelperTests
     {
         private readonly ITestOutputHelper output;
@@ -28,6 +29,24 @@ namespace BenchmarkDotNet.Tests
             output.WriteLine("ACTUAL    : " + actual);
             output.WriteLine("EXPECTED  : " + expected);
             Assert.Equal(expected, actual);
+        }
+
+        [Fact]
+        public void IntPtrUsesInvariantNegativeSign()
+        {
+            var originalCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+                culture.NumberFormat.NegativeSign = "\u2212";
+                CultureInfo.CurrentCulture = culture;
+
+                Assert.Equal("new System.IntPtr(-42)", SourceCodeHelper.ToSourceCode(new IntPtr(-42)));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = originalCulture;
+            }
         }
 
         [Fact]
