@@ -179,6 +179,48 @@ namespace BenchmarkDotNet.Tests.Exporters
         }
 
         [Fact]
+        public async Task MultipleJobs_AreDistinguishedByLabel()
+        {
+            var summary = new Summary(
+                "MultipleJobsSummary",
+                [
+                    CreateReport(Job.Dry, 10),
+                    CreateReport(Job.ShortRun, 20)
+                ],
+                HostEnvironmentInfo.GetCurrent(),
+                "",
+                "",
+                TimeSpan.Zero,
+                CultureInfo.InvariantCulture,
+                [],
+                []);
+
+            var logger = new AccumulationLogger();
+
+            await ((ExporterBase) OpenMetricsExporter.Default).ExportToLogAsync(summary, logger, CancellationToken.None);
+
+            var log = logger.GetLog();
+            Assert.Contains("benchmark_execution_time_nanoseconds{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} 10", log);
+            Assert.Contains("benchmark_execution_time_nanoseconds{benchmark_job=\"ShortRun\", method=\"Foo\", type=\"MockBenchmarkClass\"} 20", log);
+
+            static BenchmarkReport CreateReport(Job job, double nanoseconds) =>
+                new(
+                    success: true,
+                    benchmarkCase: new BenchmarkCase(
+                        new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),
+                        job,
+                        ParameterInstances.Empty,
+                        ImmutableConfigBuilder.Create(new ManualConfig())),
+                    null!,
+                    [
+                        new ExecuteResult([
+                            new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, nanoseconds)
+                        ])
+                    ],
+                    []);
+        }
+
+        [Fact]
         public async Task LabelsAreEscapedCorrectly()
         {
             var summary = new Summary(
@@ -188,7 +230,7 @@ namespace BenchmarkDotNet.Tests.Exporters
                         true,
                         new BenchmarkCase(
                             new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),
-                            Job.Dry,
+                            Job.Dry.WithId("job \"with\" quotes"),
                             ParameterInstances.Empty,
                             ImmutableConfigBuilder.Create(new ManualConfig())),
                         null!,
@@ -356,7 +398,7 @@ namespace BenchmarkDotNet.Tests.Exporters
 
             var log = logger.GetLog();
             Assert.Contains("# HELP benchmark_allocated_bytes Allocated managed memory per single benchmark operation.", log);
-            Assert.Contains("benchmark_allocated_bytes{method=\"Foo\", type=\"MockBenchmarkClass\"} NaN", log);
+            Assert.Contains("benchmark_allocated_bytes{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} NaN", log);
         }
 
         [Fact]
@@ -396,7 +438,7 @@ namespace BenchmarkDotNet.Tests.Exporters
 
             var log = logger.GetLog();
             Assert.Contains("# HELP benchmark_allocated_bytes Additional metric allocated_bytes", log);
-            Assert.Contains("benchmark_allocated_bytes{method=\"Foo\", type=\"MockBenchmarkClass\"} 42", log);
+            Assert.Contains("benchmark_allocated_bytes{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} 42", log);
         }
     }
 }
