@@ -101,7 +101,7 @@ namespace BenchmarkDotNet.Tests.Toolchains
             {
                 SourceCoreRun = coreRun,
                 CreateCopy = false,
-                TargetFrameworkMoniker = "net11.0"
+                TargetFrameworkMoniker = "net11.0",
             });
             var config = ManualConfig.CreateEmpty().AddJob(job.WithToolchain(toolchain));
             var benchmarkCase = BenchmarkConverter.TypeToBenchmarks(typeof(Benchmarks), config).BenchmarksCases.Single();
