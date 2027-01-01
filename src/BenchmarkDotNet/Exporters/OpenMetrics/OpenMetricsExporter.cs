@@ -2,8 +2,8 @@ using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
+using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Mathematics;
-using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using System.Collections.Immutable;
@@ -23,13 +23,12 @@ public class OpenMetricsExporter : ExporterBase
     public override async ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken)
     {
         var metricsSet = new HashSet<OpenMetric>();
+        var sharedJobIds = GetSharedJobIds(summary);
 
         foreach (var report in summary.Reports)
         {
             var benchmark = report.BenchmarkCase;
             var gcStats = report.GcStats;
-            var descriptor = benchmark.Descriptor;
-            var parameters = benchmark.Parameters;
             bool hasMemoryDiagnoser = benchmark.Config.HasMemoryDiagnoser();
             double? allocatedBytesPerOperation = hasMemoryDiagnoser
                 ? gcStats.GetBytesAllocatedPerOperation(benchmark)
@@ -44,14 +43,15 @@ public class OpenMetricsExporter : ExporterBase
             if (stats == null)
                 continue;
 
-            AddCommonMetrics(metricsSet, descriptor, parameters, stats, gcStats, allocatedBytesPerOperation);
-            AddAdditionalMetrics(metricsSet, metrics, descriptor, parameters, skipAllocatedMemoryMetric: hasMemoryDiagnoser, reserveMemoryMetricNames: hasMemoryDiagnoser);
+            var labels = OpenMetric.BuildLabelDict(benchmark, GetJobLabel(benchmark.Job, sharedJobIds));
+            AddCommonMetrics(metricsSet, labels, stats, gcStats, allocatedBytesPerOperation);
+            AddAdditionalMetrics(metricsSet, metrics, labels, skipAllocatedMemoryMetric: hasMemoryDiagnoser, reserveMemoryMetricNames: hasMemoryDiagnoser);
         }
 
         await WriteMetricsAsync(writer, metricsSet, cancellationToken).ConfigureAwait(false);
     }
 
-    private static void AddCommonMetrics(HashSet<OpenMetric> metricsSet, Descriptor descriptor, ParameterInstances parameters, Statistics stats, GcStats gcStats, double? allocatedBytesPerOperation)
+    private static void AddCommonMetrics(HashSet<OpenMetric> metricsSet, ImmutableSortedDictionary<string, string> labels, Statistics stats, GcStats gcStats, double? allocatedBytesPerOperation)
     {
         metricsSet.AddRange([
             // Mean
@@ -60,8 +60,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Mean execution time in nanoseconds.",
                 "gauge",
                 "nanoseconds",
-                descriptor,
-                parameters,
+                labels,
                 stats.Mean),
             // Error
             OpenMetric.FromStatistics(
@@ -69,8 +68,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Standard error of the mean execution time in nanoseconds.",
                 "gauge",
                 "nanoseconds",
-                descriptor,
-                parameters,
+                labels,
                 stats.StandardError),
             // Standard Deviation
             OpenMetric.FromStatistics(
@@ -78,8 +76,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Standard deviation of execution time in nanoseconds.",
                 "gauge",
                 "nanoseconds",
-                descriptor,
-                parameters,
+                labels,
                 stats.StandardDeviation),
             // P90 - in nanoseconds
             OpenMetric.FromStatistics(
@@ -87,8 +84,7 @@ public class OpenMetricsExporter : ExporterBase
                 "90th percentile execution time in nanoseconds.",
                 "gauge",
                 "nanoseconds",
-                descriptor,
-                parameters,
+                labels,
                 stats.Percentiles.P90),
             // P95 - in nanoseconds
             OpenMetric.FromStatistics(
@@ -96,8 +92,7 @@ public class OpenMetricsExporter : ExporterBase
                 "95th percentile execution time in nanoseconds.",
                 "gauge",
                 "nanoseconds",
-                descriptor,
-                parameters,
+                labels,
                 stats.Percentiles.P95)
         ]);
 
@@ -109,8 +104,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Total number of Gen 0 garbage collections during the benchmark execution.",
                 "counter",
                 "",
-                descriptor,
-                parameters,
+                labels,
                 gcStats.Gen0Collections));
 
             // GC Stats Gen1
@@ -119,8 +113,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Total number of Gen 1 garbage collections during the benchmark execution.",
                 "counter",
                 "",
-                descriptor,
-                parameters,
+                labels,
                 gcStats.Gen1Collections));
 
             // GC Stats Gen2
@@ -129,8 +122,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Total number of Gen 2 garbage collections during the benchmark execution.",
                 "counter",
                 "",
-                descriptor,
-                parameters,
+                labels,
                 gcStats.Gen2Collections));
 
             // Total GC Operations
@@ -139,8 +131,7 @@ public class OpenMetricsExporter : ExporterBase
                 "Total number of garbage collection operations during the benchmark execution.",
                 "counter",
                 "",
-                descriptor,
-                parameters,
+                labels,
                 gcStats.TotalOperations));
 
             metricsSet.Add(OpenMetric.FromStatistics(
@@ -148,13 +139,12 @@ public class OpenMetricsExporter : ExporterBase
                 "Allocated managed memory per single benchmark operation.",
                 "gauge",
                 "bytes",
-                descriptor,
-                parameters,
+                labels,
                 allocatedBytesPerOperation.Value));
         }
     }
 
-    private static void AddAdditionalMetrics(HashSet<OpenMetric> metricsSet, IReadOnlyDictionary<string, Metric> metrics, Descriptor descriptor, ParameterInstances parameters, bool skipAllocatedMemoryMetric, bool reserveMemoryMetricNames)
+    private static void AddAdditionalMetrics(HashSet<OpenMetric> metricsSet, IReadOnlyDictionary<string, Metric> metrics, ImmutableSortedDictionary<string, string> labels, bool skipAllocatedMemoryMetric, bool reserveMemoryMetricNames)
     {
         var reservedMetricNames = new HashSet<string>
         {
@@ -189,8 +179,7 @@ public class OpenMetricsExporter : ExporterBase
                 fullMetricName,
                 metric,
                 "gauge", // Assuming all additional metrics are of type "gauge"
-                descriptor,
-                parameters));
+                labels));
         }
     }
 
@@ -244,6 +233,19 @@ public class OpenMetricsExporter : ExporterBase
         return result;
     }
 
+    // Jobs that differ but have the same id, e.g. Job.ShortRun with two runtimes.
+    private static HashSet<string> GetSharedJobIds(Summary summary) =>
+        new(summary.Reports
+            .Select(report => report.BenchmarkCase.Job)
+            .GroupBy(job => job.ResolvedId)
+            .Where(group => group.Select(JobIdGenerator.GenerateRandomId).Distinct().Count() > 1)
+            .Select(group => group.Key));
+
+    private static string GetJobLabel(Job job, HashSet<string> sharedJobIds) =>
+        sharedJobIds.Contains(job.ResolvedId)
+            ? $"{job.ResolvedId}-{JobIdGenerator.GenerateRandomId(job)}"
+            : job.ResolvedId;
+
     private class OpenMetric : IEquatable<OpenMetric>
     {
         internal string Name { get; }
@@ -266,16 +268,14 @@ public class OpenMetricsExporter : ExporterBase
             this.value = value;
         }
 
-        public static OpenMetric FromStatistics(string name, string help, string type, string unit, Descriptor descriptor, ParameterInstances parameters, double value)
+        public static OpenMetric FromStatistics(string name, string help, string type, string unit, ImmutableSortedDictionary<string, string> labels, double value)
         {
-            var labels = BuildLabelDict(descriptor, parameters);
             return new OpenMetric(name, help, type, unit, labels, value);
         }
 
-        public static OpenMetric FromMetric(string fullMetricName, KeyValuePair<string, Metric> metric, string type, Descriptor descriptor, ParameterInstances parameters)
+        public static OpenMetric FromMetric(string fullMetricName, KeyValuePair<string, Metric> metric, string type, ImmutableSortedDictionary<string, string> labels)
         {
             string help = $"Additional metric {metric.Key}";
-            var labels = BuildLabelDict(descriptor, parameters);
             return new OpenMetric(fullMetricName, help, type, "", labels, metric.Value.Value);
         }
 
@@ -288,16 +288,17 @@ public class OpenMetricsExporter : ExporterBase
             return normalized;
         }
 
-        private static ImmutableSortedDictionary<string, string> BuildLabelDict(Descriptor descriptor, ParameterInstances parameters)
+        public static ImmutableSortedDictionary<string, string> BuildLabelDict(BenchmarkCase benchmark, string jobLabel)
         {
             var dict = new SortedDictionary<string, string>
             {
-                ["method"] = descriptor.WorkloadMethod.Name,
-                ["type"] = descriptor.TypeInfo
+                ["benchmark_job"] = EscapeLabelValue(jobLabel),
+                ["method"] = benchmark.Descriptor.WorkloadMethod.Name,
+                ["type"] = benchmark.Descriptor.TypeInfo
             };
-            foreach (var param in parameters.Items)
+            foreach (var param in benchmark.Parameters.Items)
             {
-                string key = NormalizeLabelKey(param.Name);
+                string key = (param.IsArgument ? "arg_" : "param_") + NormalizeLabelKey(param.Name);
                 string value = EscapeLabelValue(param.Value?.ToString() ?? "");
                 dict[key] = value;
             }
