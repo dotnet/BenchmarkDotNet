@@ -181,19 +181,7 @@ namespace BenchmarkDotNet.Tests.Exporters
         [Fact]
         public async Task MultipleJobs_AreDistinguishedByLabel()
         {
-            var summary = new Summary(
-                "MultipleJobsSummary",
-                [
-                    CreateReport(Job.Dry, 10),
-                    CreateReport(Job.ShortRun, 20)
-                ],
-                HostEnvironmentInfo.GetCurrent(),
-                "",
-                "",
-                TimeSpan.Zero,
-                CultureInfo.InvariantCulture,
-                [],
-                []);
+            var summary = CreateSummary(CreateReport(Job.Dry, 10), CreateReport(Job.ShortRun, 20));
 
             var logger = new AccumulationLogger();
 
@@ -202,22 +190,42 @@ namespace BenchmarkDotNet.Tests.Exporters
             var log = logger.GetLog();
             Assert.Contains("benchmark_execution_time_nanoseconds{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} 10", log);
             Assert.Contains("benchmark_execution_time_nanoseconds{benchmark_job=\"ShortRun\", method=\"Foo\", type=\"MockBenchmarkClass\"} 20", log);
+        }
 
-            static BenchmarkReport CreateReport(Job job, double nanoseconds) =>
-                new(
-                    success: true,
-                    benchmarkCase: new BenchmarkCase(
-                        new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),
-                        job,
-                        ParameterInstances.Empty,
-                        ImmutableConfigBuilder.Create(new ManualConfig())),
-                    null!,
-                    [
-                        new ExecuteResult([
-                            new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, nanoseconds)
-                        ])
-                    ],
-                    []);
+        [Fact]
+        public async Task JobsWithTheSameId_AreDistinguishedByLabel()
+        {
+            var job80 = Job.ShortRun.WithRuntime(CoreRuntime.Core80);
+            var job90 = Job.ShortRun.WithRuntime(CoreRuntime.Core90);
+            var summary = CreateSummary(
+                CreateReport(job80, 10),
+                CreateReport(job90, 20),
+                CreateReport(Job.Dry, 30));
+
+            var logger = new AccumulationLogger();
+
+            await ((ExporterBase) OpenMetricsExporter.Default).ExportToLogAsync(summary, logger, CancellationToken.None);
+
+            var log = logger.GetLog();
+            Assert.Contains($"benchmark_execution_time_nanoseconds{{benchmark_job=\"ShortRun-{JobIdGenerator.GenerateRandomId(job80)}\", method=\"Foo\", type=\"MockBenchmarkClass\"}} 10", log);
+            Assert.Contains($"benchmark_execution_time_nanoseconds{{benchmark_job=\"ShortRun-{JobIdGenerator.GenerateRandomId(job90)}\", method=\"Foo\", type=\"MockBenchmarkClass\"}} 20", log);
+            Assert.Contains("benchmark_execution_time_nanoseconds{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} 30", log);
+        }
+
+        [Fact]
+        public async Task ParametersAndArguments_DoNotOverwriteBuiltInLabels()
+        {
+            var summary = CreateSummary(CreateReport(Job.Dry, 10,
+                new ParameterInstance(new ParameterDefinition("Type", isStatic: false, isArgument: false, typeof(string), 0), "value1", SummaryStyle.Default),
+                new ParameterInstance(new ParameterDefinition("type", isStatic: false, isArgument: true, typeof(string), 0), "value2", SummaryStyle.Default)));
+
+            var logger = new AccumulationLogger();
+
+            await ((ExporterBase) OpenMetricsExporter.Default).ExportToLogAsync(summary, logger, CancellationToken.None);
+
+            Assert.Contains(
+                "benchmark_execution_time_nanoseconds{arg_type=\"value2\", benchmark_job=\"Dry\", method=\"Foo\", param_type=\"value1\", type=\"MockBenchmarkClass\"} 10",
+                logger.GetLog());
         }
 
         [Fact]
@@ -440,5 +448,33 @@ namespace BenchmarkDotNet.Tests.Exporters
             Assert.Contains("# HELP benchmark_allocated_bytes Additional metric allocated_bytes", log);
             Assert.Contains("benchmark_allocated_bytes{benchmark_job=\"Dry\", method=\"Foo\", type=\"MockBenchmarkClass\"} 42", log);
         }
+
+        private static Summary CreateSummary(params BenchmarkReport[] reports) =>
+            new(
+                "Summary",
+                [.. reports],
+                HostEnvironmentInfo.GetCurrent(),
+                "",
+                "",
+                TimeSpan.Zero,
+                CultureInfo.InvariantCulture,
+                [],
+                []);
+
+        private static BenchmarkReport CreateReport(Job job, double nanoseconds, params ParameterInstance[] parameters) =>
+            new(
+                success: true,
+                benchmarkCase: new BenchmarkCase(
+                    new Descriptor(MockFactory.MockType, MockFactory.MockMethodInfo),
+                    job,
+                    new ParameterInstances(parameters),
+                    ImmutableConfigBuilder.Create(new ManualConfig())),
+                null!,
+                [
+                    new ExecuteResult([
+                        new Measurement(0, IterationMode.Workload, IterationStage.Result, 1, 1, nanoseconds)
+                    ])
+                ],
+                []);
     }
 }
