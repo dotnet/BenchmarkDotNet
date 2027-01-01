@@ -10,6 +10,11 @@ namespace BenchmarkDotNet.Attributes
         Linux,
         MacOS,
 
+#pragma warning disable SA1300 // Element should begin with upper-case letter
+        [Obsolete("Use MacOS instead.")]
+        macOS = MacOS,
+#pragma warning restore SA1300
+
         /// <summary>
         /// WebAssembly
         /// </summary>
