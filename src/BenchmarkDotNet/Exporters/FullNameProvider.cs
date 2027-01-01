@@ -146,8 +146,9 @@ namespace BenchmarkDotNet.Exporters
                     return $"typeof({GetTypeArgumentName(type)})";
             }
 
-            if (argumentType != null && argumentType.IsArray)
-                return GetArray((IEnumerable) argumentValue);
+            // The switch above unwraps an object[] with one element, so the value can be that element instead of a collection.
+            if (argumentType != null && argumentType.IsArray && argumentValue is IEnumerable collection)
+                return GetArray(collection);
 
             return argumentValue.ToString()!;
         }
