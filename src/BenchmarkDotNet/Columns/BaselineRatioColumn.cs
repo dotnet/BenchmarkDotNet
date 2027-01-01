@@ -9,7 +9,7 @@ namespace BenchmarkDotNet.Columns
         public enum RatioMetric
         {
             Mean,
-            StdDev
+            StdDev,
         }
 
         public static readonly IColumn RatioMean = new BaselineRatioColumn(RatioMetric.Mean);
@@ -78,6 +78,7 @@ namespace BenchmarkDotNet.Columns
                                 throw new ArgumentOutOfRangeException(nameof(summary), ratioStyle, "RatioStyle is not supported");
                         }
                     }
+
                 case RatioMetric.StdDev:
                     {
                         switch (ratioStyle)
@@ -102,6 +103,7 @@ namespace BenchmarkDotNet.Columns
                                 throw new ArgumentOutOfRangeException(nameof(summary), ratioStyle, "RatioStyle is not supported");
                         }
                     }
+
                 default:
                     throw new NotSupportedException();
             }

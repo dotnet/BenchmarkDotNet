@@ -1,6 +1,6 @@
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using Perfolizer.Horology;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 
@@ -20,13 +20,16 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 
 // DONTTOUCH: Be VERY CAREFUL when changing the code.
 // Please, ensure that the implementation is in sync with content of BenchmarkType.txt
+
 /// <summary>Base class that provides reusable API for final implementations.</summary>
 public abstract class BenchmarkActionBase : IBenchmarkAction
 {
     public required Func<ValueTask> InvokeSingle { get; init; }
     public required Func<long, IClock, ValueTask<ClockSpan>> InvokeUnroll { get; init; }
     public required Func<long, IClock, ValueTask<ClockSpan>> InvokeNoUnroll { get; init; }
+
     public virtual void Setup() { }
+
     public virtual void Cleanup() { }
 
     protected static TDelegate CreateWorkload<TDelegate>(object? targetInstance, MethodInfo workloadMethod) where TDelegate : Delegate
@@ -40,6 +43,7 @@ public abstract class BenchmarkActionBase : IBenchmarkAction
         {
             return instance == null ? OverheadStatic : OverheadInstance;
         }
+
         return method.IsStatic
             ? method.CreateDelegate<Action>()
             : method.CreateDelegate<Action>(instance);
@@ -64,5 +68,6 @@ public abstract class BenchmarkActionBase : IBenchmarkAction
 
     // must be kept in sync with Runnable_X.Overhead
     internal static void OverheadStatic() { }
+
     private void OverheadInstance() { }
 }

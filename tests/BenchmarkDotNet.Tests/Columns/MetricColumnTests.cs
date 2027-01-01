@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
@@ -7,9 +10,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Mocks;
 using Perfolizer.Horology;
-using System.Collections.Immutable;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Columns
 {
@@ -66,6 +66,7 @@ namespace BenchmarkDotNet.Tests.Columns
             public string Unit { get; }
             public bool TheGreaterTheBetter { get; }
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric) => true;
         }
     }

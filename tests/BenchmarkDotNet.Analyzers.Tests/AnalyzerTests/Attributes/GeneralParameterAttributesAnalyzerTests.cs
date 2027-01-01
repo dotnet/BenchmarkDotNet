@@ -1,9 +1,7 @@
-using BenchmarkDotNet.Analyzers;
+using System.Collections.ObjectModel;
 using BenchmarkDotNet.Analyzers.Attributes;
 using BenchmarkDotNet.Analyzers.Tests.Fixtures;
 using Microsoft.CodeAnalysis;
-using System.Collections.ObjectModel;
-using Xunit;
 
 namespace BenchmarkDotNet.Analyzers.Tests.AnalyzerTests.Attributes;
 
@@ -1610,7 +1608,6 @@ public class GeneralParameterAttributesAnalyzerTests
             await RunAsync();
         }
 
-
         // On the derived type the argument is fixed, so the constraint stops deciding anything.
         [Fact]
         public async Task A_source_closed_by_the_derived_type_to_a_value_type_does_not_report_error()
@@ -1865,7 +1862,7 @@ public class GeneralParameterAttributesAnalyzerTests
         {
             { "Params", "Params(3)" },
             { "ParamsSource", "ParamsSource(\"test\")" },
-            { "ParamsAllValues", "ParamsAllValues" }
+            { "ParamsAllValues", "ParamsAllValues" },
         };
 
     public static TheoryData<string, int, int[]> DuplicateSameAttributeUsagesTheoryData

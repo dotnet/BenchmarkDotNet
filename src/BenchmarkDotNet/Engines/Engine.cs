@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Helpers;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
 using Perfolizer.Horology;
-using System.Collections.Frozen;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Engines
 {
@@ -82,6 +82,7 @@ namespace BenchmarkDotNet.Engines
                 {
                     await Parameters.GlobalCleanupAction.Invoke().ConfigureAwait();
                 }
+
                 // We only catch if the benchmark threw to not overwrite the exception. #1045
                 catch (Exception e) when (didThrowNonCancellation && !ExceptionHelper.IsProperCancellation(e, Host.CancellationToken))
                 {
@@ -159,12 +160,14 @@ namespace BenchmarkDotNet.Engines
                         {
                             await iterationData.cleanupAction().ConfigureAwait();
                         }
+
                         // We only catch if the benchmark threw to not overwrite the exception. #1045
                         catch (Exception e) when (didThrowNonCancellation && !ExceptionHelper.IsProperCancellation(e, Host.CancellationToken))
                         {
                             Host.SendError($"Exception during IterationCleanup!{Environment.NewLine}{e}");
                         }
                     }
+
                     await YieldAndThrowIfCancellationRequested().ConfigureAwait();
 
                     if (randomizeMemory)
@@ -182,6 +185,7 @@ namespace BenchmarkDotNet.Engines
                     // Actual Workload is always the last stage, so we use the same data to run extra stats.
                     extraIterationData = iterationData;
                 }
+
                 measurements.AddRange(stageMeasurements);
 
                 Host.WriteLine();
@@ -288,7 +292,7 @@ namespace BenchmarkDotNet.Engines
             await Parameters.GlobalCleanupAction.Invoke().ConfigureAwait();
 
             var gen0object = new byte[random.Next(32)];
-            var lohObject = new byte[85 * 1024 + random.Next(32)];
+            var lohObject = new byte[(85 * 1024) + random.Next(32)];
 
             // we expect the key allocations to happen in global setup (not ctor)
             // so we call it while keeping the random-size objects alive
@@ -329,7 +333,7 @@ namespace BenchmarkDotNet.Engines
                 new(HostSignal.AfterActualRun, "// AfterActualRun"),
                 new(HostSignal.AfterAll, "// AfterAll"),
                 new(HostSignal.BeforeExtraIteration, "// BeforeExtraIteration"),
-                new(HostSignal.AfterExtraIteration, "// AfterExtraIteration")
+                new(HostSignal.AfterExtraIteration, "// AfterExtraIteration"),
             ]);
 
             private static readonly FrozenDictionary<string, HostSignal> MessagesToSignals

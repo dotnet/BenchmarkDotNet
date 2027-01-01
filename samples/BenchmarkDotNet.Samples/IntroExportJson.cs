@@ -15,6 +15,7 @@ namespace BenchmarkDotNet.Samples
     public class IntroExportJson
     {
         [Benchmark] public void Sleep10() => Thread.Sleep(10);
+
         [Benchmark] public void Sleep20() => Thread.Sleep(20);
     }
 
@@ -37,6 +38,7 @@ namespace BenchmarkDotNet.Samples
         }
 
         [Benchmark] public void Sleep10() => Thread.Sleep(10);
+
         [Benchmark] public void Sleep20() => Thread.Sleep(20);
     }
 }

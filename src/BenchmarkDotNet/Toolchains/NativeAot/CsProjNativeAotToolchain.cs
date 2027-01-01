@@ -8,14 +8,19 @@ public sealed class CsProjNativeAotToolchain : CsProjNetToolchain
 {
     /// <summary>compiled as net7.0</summary>
     public static readonly CsProjNativeAotToolchain Net70 = new(NativeAotRuntime.Net70, NativeAotSettings.Default);
+
     /// <summary>compiled as net8.0</summary>
     public static readonly CsProjNativeAotToolchain Net80 = new(NativeAotRuntime.Net80, NativeAotSettings.Default);
+
     /// <summary>compiled as net9.0</summary>
     public static readonly CsProjNativeAotToolchain Net90 = new(NativeAotRuntime.Net90, NativeAotSettings.Default);
+
     /// <summary>compiled as net10.0</summary>
     public static readonly CsProjNativeAotToolchain Net10_0 = new(NativeAotRuntime.Net10_0, NativeAotSettings.Default);
+
     /// <summary>compiled as net11.0</summary>
     public static readonly CsProjNativeAotToolchain Net11_0 = new(NativeAotRuntime.Net11_0, NativeAotSettings.Default);
+
     /// <summary>compiled as net12.0</summary>
     public static readonly CsProjNativeAotToolchain Net12_0 = new(NativeAotRuntime.Net12_0, NativeAotSettings.Default);
 

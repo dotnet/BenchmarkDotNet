@@ -8,5 +8,6 @@ namespace BenchmarkDotNet.Detectors.Cpu;
 public interface ICpuDetector
 {
     bool IsApplicable();
+
     CpuInfo? Detect();
 }

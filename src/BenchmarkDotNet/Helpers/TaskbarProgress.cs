@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Detectors;
 using System.Runtime.InteropServices;
-using Windows.Win32.System.Console;
+using BenchmarkDotNet.Detectors;
 using Windows.Win32;
+using Windows.Win32.System.Console;
 
 namespace BenchmarkDotNet.Helpers
 {
@@ -12,7 +12,7 @@ namespace BenchmarkDotNet.Helpers
         Normal = 0x2,
         Error = 0x4,
         Paused = 0x8,
-        Warning = Paused
+        Warning = Paused,
     }
 
     internal class TaskbarProgress : DisposeAtProcessTermination
@@ -41,11 +41,12 @@ namespace BenchmarkDotNet.Helpers
 
         internal void SetProgress(float progressValue)
         {
-            bool isValidRange = progressValue >= 0 & progressValue <= 1;
+            bool isValidRange = (progressValue >= 0) & (progressValue <= 1);
             if (!isValidRange)
             {
                 throw new ArgumentOutOfRangeException(nameof(progressValue), "progressValue must be between 0 and 1 inclusive.");
             }
+
             uint value = (uint) (progressValue * 100);
             com?.SetValue(value);
             terminal?.SetValue(value);
@@ -59,6 +60,7 @@ namespace BenchmarkDotNet.Helpers
                 com = null;
                 terminal = null;
             }
+
             base.Dispose(exiting);
         }
 
@@ -72,12 +74,16 @@ namespace BenchmarkDotNet.Helpers
                 // ITaskbarList
                 [PreserveSig]
                 void HrInit();
+
                 [PreserveSig]
                 void AddTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void DeleteTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void ActivateTab(IntPtr hwnd);
+
                 [PreserveSig]
                 void SetActiveAlt(IntPtr hwnd);
 
@@ -88,6 +94,7 @@ namespace BenchmarkDotNet.Helpers
                 // ITaskbarList3
                 [PreserveSig]
                 void SetProgressValue(IntPtr hwnd, ulong ullCompleted, ulong ullTotal);
+
                 [PreserveSig]
                 void SetProgressState(IntPtr hwnd, TaskbarProgressState state);
             }
@@ -115,10 +122,12 @@ namespace BenchmarkDotNet.Helpers
                     {
                         return null;
                     }
+
                     var com = new Com(handle);
                     com.SetState(initialTaskbarState);
                     return com;
                 }
+
                 // COM may be disabled, in which case this will throw (#2253).
                 // It could be NotSupportedException or COMException, we just catch all.
                 catch
@@ -152,6 +161,7 @@ namespace BenchmarkDotNet.Helpers
                 {
                     return null;
                 }
+
                 if (!PInvoke.GetConsoleMode(handle, out CONSOLE_MODE previousConsoleMode)
                     || !PInvoke.SetConsoleMode(handle, CONSOLE_MODE.ENABLE_VIRTUAL_TERMINAL_PROCESSING | CONSOLE_MODE.ENABLE_PROCESSED_OUTPUT))
                 {
@@ -160,6 +170,7 @@ namespace BenchmarkDotNet.Helpers
                     // If we try to write without VT mode, the sequence will be printed for the user to see, which clutters the output.
                     return null;
                 }
+
                 var terminal = new Terminal(handle);
                 terminal.WriteStateSequence(initialTaskbarState);
                 PInvoke.SetConsoleMode(handle, previousConsoleMode);

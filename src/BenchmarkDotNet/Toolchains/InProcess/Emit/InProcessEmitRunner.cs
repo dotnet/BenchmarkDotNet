@@ -1,10 +1,10 @@
+using System.Reflection;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
-using System.Reflection;
 using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Validators;
 using static BenchmarkDotNet.Code.RunnableConstants;
@@ -71,6 +71,7 @@ internal static class InProcessEmitRunner
         {
             host.WriteLine($"// {infoLine}");
         }
+
         var job = new Job().Apply(benchmarkCase.Job).Freeze();
         host.WriteLine($"// Job: {job.DisplayInfo}");
         host.WriteLine();
@@ -94,6 +95,7 @@ internal static class InProcessEmitRunner
             await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.SeparateLogic, host.CancellationToken).ConfigureAwait(false);
             return;
         }
+
         await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.BeforeEngine, host.CancellationToken).ConfigureAwait();
 
         var engineParameters = new EngineParameters()
@@ -112,7 +114,7 @@ internal static class InProcessEmitRunner
             OperationsPerInvoke = benchmarkCase.Descriptor.OperationsPerInvoke,
             RunExtraIteration = benchmarkCase.Config.HasExtraIterationDiagnoser(benchmarkCase),
             BenchmarkName = FullNameProvider.GetBenchmarkName(benchmarkCase),
-            InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler
+            InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler,
         };
 
         var results = await job

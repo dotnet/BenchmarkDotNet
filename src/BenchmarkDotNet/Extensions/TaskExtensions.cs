@@ -13,10 +13,12 @@ internal static class TaskExtensions
         {
             return Task.FromCanceled(cancellationToken);
         }
+
         if (task.IsCompleted)
         {
             return task;
         }
+
         return Core();
 
         async Task Core()
@@ -33,6 +35,7 @@ internal static class TaskExtensions
         {
             return task;
         }
+
         return Core();
 
         async Task Core()
@@ -50,10 +53,12 @@ internal static class TaskExtensions
         {
             return Task.FromCanceled(cancellationToken);
         }
+
         if (task.IsCompleted)
         {
             return task;
         }
+
         return Core();
 
         async Task Core()
@@ -72,10 +77,12 @@ internal static class TaskExtensions
         {
             return Task.FromCanceled<T>(cancellationToken);
         }
+
         if (task.IsCompleted)
         {
             return task;
         }
+
         return Core();
 
         async Task<T> Core()
@@ -92,6 +99,7 @@ internal static class TaskExtensions
         {
             return task;
         }
+
         return Core();
 
         async Task<T> Core()
@@ -109,10 +117,12 @@ internal static class TaskExtensions
         {
             return Task.FromCanceled<T>(cancellationToken);
         }
+
         if (task.IsCompleted)
         {
             return task;
         }
+
         return Core();
 
         async Task<T> Core()

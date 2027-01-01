@@ -1,20 +1,20 @@
 #if !NETFRAMEWORK
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Diagnosers;
+using BenchmarkDotNet.IntegrationTests.Xunit;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
+using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.NativeAot;
-using BenchmarkDotNet.Detectors;
-using BenchmarkDotNet.IntegrationTests.Xunit;
-using BenchmarkDotNet.Tests.XUnit;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -45,6 +45,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     yield return new object[] { TestDefaults.CsProjNativeAotToolchain };
             }
         }
+
         [TheoryEnvSpecific(EnvRequirement.NonGitHubDraftPR)]
         [MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
         public void CompletedWorkItemCountIsAccurate(IToolchain toolchain)
@@ -63,13 +64,14 @@ namespace BenchmarkDotNet.IntegrationTests
                     output.WriteLine(e.SkipMessage);
                     return;
                 }
+
                 throw;
             }
 
             AssertStats(summary, toolchain, new Dictionary<string, (string metricName, double expectedValue)>
             {
                 { nameof(CompletedWorkItemCount.DoNothing), ("CompletedWorkItemCount", 0.0) },
-                { nameof(CompletedWorkItemCount.CompleteOneWorkItem), ("CompletedWorkItemCount", 1.0) }
+                { nameof(CompletedWorkItemCount.CompleteOneWorkItem), ("CompletedWorkItemCount", 1.0) },
             });
         }
 
@@ -105,13 +107,14 @@ namespace BenchmarkDotNet.IntegrationTests
                     output.WriteLine(e.SkipMessage);
                     return;
                 }
+
                 throw;
             }
 
             AssertStats(summary, toolchain, new Dictionary<string, (string metricName, double expectedValue)>
             {
                 { nameof(LockContentionCount.DoNothing), ("LockContentionCount", 0.0) },
-                { nameof(LockContentionCount.RunIntoLockContention), ("LockContentionCount", 1.0) }
+                { nameof(LockContentionCount.RunIntoLockContention), ("LockContentionCount", 1.0) },
             });
         }
 

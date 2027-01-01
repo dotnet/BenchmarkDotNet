@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Columns;
@@ -19,9 +22,6 @@ using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Toolchains.Results;
 using BenchmarkDotNet.Validators;
 using Perfolizer.Horology;
-using System.Collections.Immutable;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using RunMode = BenchmarkDotNet.Jobs.RunMode;
 
 namespace BenchmarkDotNet.Running
@@ -581,9 +581,10 @@ namespace BenchmarkDotNet.Running
                     double overheadApprox = new Statistics(measurements.Where(m => m.Is(IterationMode.Overhead, IterationStage.Actual)).Select(m => m.Nanoseconds)).Median;
                     double workloadApprox = new Statistics(measurements.Where(m => m.Is(IterationMode.Workload, IterationStage.Actual)).Select(m => m.Nanoseconds)).Median;
                     double percent = overheadApprox / workloadApprox * 100;
-                    launchCount = (int) Math.Round(Math.Max(2, 2 + (percent - 1) / 3)); // an empirical formula
+                    launchCount = (int) Math.Round(Math.Max(2, 2 + ((percent - 1) / 3))); // an empirical formula
                 }
             }
+
             logger.WriteLine();
 
             // Do a "Diagnostic" run, but DISCARD the results, so that the overhead of Diagnostics doesn't skew the overall results
@@ -737,9 +738,8 @@ namespace BenchmarkDotNet.Running
                 }
 
                 runInfos.Add(benchmarkRunInfo.WithBenchmarks(validBenchmarks.ToArray()));
-
-
             }
+
             return (runInfos.ToArray(), validationErrors);
         }
 

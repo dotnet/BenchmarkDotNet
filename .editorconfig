@@ -51,8 +51,82 @@ dotnet_diagnostic.CS1998.severity = suggestion
 # CA2007: Consider calling ConfigureAwait on the awaited task
 dotnet_diagnostic.CA2007.severity = warning
 
-# SA1121: Use built-in type alias
-dotnet_diagnostic.SA1121.severity = none
+#------------------------------------------------------------------------------
+# StyleCopAnalyzer Rules
+#------------------------------------------------------------------------------
+dotnet_diagnostic.SA0001.severity = none # SA0001: XML comment analysis disabled
 
-# SA1143: Conditional expressions must be formatted consistently
-dotnet_diagnostic.SA1143.severity = none
+# StyleCop.CSharp.SpacingRules
+dotnet_diagnostic.SA1003.severity = none # SA1003: Symbols should be spaced correctly
+dotnet_diagnostic.SA1008.severity = none # SA1008: Opening parenthesis should be spaced correctly
+dotnet_diagnostic.SA1009.severity = none # SA1009: Closing parenthesis should be spaced correctly
+dotnet_diagnostic.SA1025.severity = none # SA1025: Code should not contain multiple whitespace in a row
+
+# StyleCop.CSharp.ReadabilityRules
+dotnet_diagnostic.SA1101.severity = none # SA1101: Prefix local calls with this
+dotnet_diagnostic.SA1108.severity = none # SA1108: Block statements should not contain embedded comments
+dotnet_diagnostic.SA1111.severity = none # SA1111: Closing parenthesis should be on line of last parameter
+dotnet_diagnostic.SA1116.severity = none # SA1116: Split parameters should start on line after declaration
+dotnet_diagnostic.SA1117.severity = none # SA1117: Parameters should be on same line or separate lines
+dotnet_diagnostic.SA1118.severity = none # SA1118: Parameter should not span multiple lines
+dotnet_diagnostic.SA1121.severity = none # SA1121: Use built-in type alias
+dotnet_diagnostic.SA1122.severity = none # SA1122: Use string.Empty for empty strings
+dotnet_diagnostic.SA1124.severity = none # SA1124: Do not use regions
+dotnet_diagnostic.SA1127.severity = none # SA1127: Generic type constraints should be on their own line
+dotnet_diagnostic.SA1128.severity = none # SA1128: Put constructor initializers on their own line
+dotnet_diagnostic.SA1133.severity = none # SA1133: Do not combine attributes
+dotnet_diagnostic.SA1134.severity = none # SA1134: Attributes should not share line
+dotnet_diagnostic.SA1143.severity = none # SA1143: Conditional expressions must be formatted consistently
+
+# StyleCop.CSharp.OrderingRules
+dotnet_diagnostic.SA1200.severity = none # SA1200: Using directives should be placed correctly
+dotnet_diagnostic.SA1201.severity = none # SA1201: Elements should appear in the correct order
+dotnet_diagnostic.SA1202.severity = none # SA1202: Elements should be ordered by access
+dotnet_diagnostic.SA1203.severity = none # SA1203: Constants should appear before fields
+dotnet_diagnostic.SA1204.severity = none # SA1204: Static elements should appear before instance elements
+dotnet_diagnostic.SA1214.severity = none # SA1214: Readonly fields should appear before non-readonly fields
+
+# StyleCop.CSharp.NamingRules
+dotnet_diagnostic.SA1304.severity = none # SA1304: Non-private readonly fields should begin with upper-case letter
+dotnet_diagnostic.SA1306.severity = none # SA1306: Field names should begin with lower-case letter
+dotnet_diagnostic.SA1307.severity = none # SA1307: Accessible fields should begin with upper-case letter
+dotnet_diagnostic.SA1308.severity = none # SA1308: Variable names should not be prefixed
+dotnet_diagnostic.SA1309.severity = none # SA1309: Field names should not begin with underscore
+dotnet_diagnostic.SA1310.severity = none # SA1310: Field names should not contain underscore
+dotnet_diagnostic.SA1311.severity = none # SA1311: Static readonly fields should begin with upper-case letter
+dotnet_diagnostic.SA1312.severity = none # SA1312: Variable names should begin with lower-case letter
+dotnet_diagnostic.SA1313.severity = none # SA1313: Parameter names should begin with lower-case letter
+dotnet_diagnostic.SA1316.severity = none # SA1316: Tuple element names should use correct casing
+
+# StyleCop.CSharp.MaintainabilityRules
+dotnet_diagnostic.SA1401.severity = none # SA1401: Fields should be private
+dotnet_diagnostic.SA1402.severity = none # SA1402: File may only contain a single type
+dotnet_diagnostic.SA1404.severity = none # SA1404: Code analysis suppression should have justification
+dotnet_diagnostic.SA1405.severity = none # SA1405: Debug.Assert should provide message text
+dotnet_diagnostic.SA1414.severity = none # SA1414: Tuple types in signatures should have element names
+
+# StyleCop.CSharp.LayoutRules
+dotnet_diagnostic.SA1500.severity = none # SA1500: Braces for multi-line statements should not share line
+dotnet_diagnostic.SA1502.severity = none # SA1502: Element should not be on a single line
+dotnet_diagnostic.SA1503.severity = none # SA1503: Braces should not be omitted
+dotnet_diagnostic.SA1504.severity = none # SA1504: All accessors should be single-line or multi-line
+dotnet_diagnostic.SA1512.severity = none # SA1512: Single-line comments should not be followed by blank line
+dotnet_diagnostic.SA1515.severity = none # SA1515: Single-line comment should be preceded by blank line
+dotnet_diagnostic.SA1519.severity = none # SA1519: Braces should not be omitted from multi-line child statement
+dotnet_diagnostic.SA1520.severity = none # SA1520: Use braces consistently
+
+# StyleCop.CSharp.DocumentationRules
+dotnet_diagnostic.SA1600.severity = none # SA1600: Elements should be documented
+dotnet_diagnostic.SA1601.severity = none # SA1601: Partial elements should be documented
+dotnet_diagnostic.SA1602.severity = none # SA1602: Enumeration items should be documented
+dotnet_diagnostic.SA1604.severity = none # SA1604: Element documentation should have summary
+dotnet_diagnostic.SA1606.severity = none # SA1606: Element documentation should have summary text
+dotnet_diagnostic.SA1611.severity = none # SA1611: Element parameters should be documented
+dotnet_diagnostic.SA1614.severity = none # SA1614: Element parameter documentation should have text
+dotnet_diagnostic.SA1615.severity = none # SA1615: Element return value should be documented
+dotnet_diagnostic.SA1618.severity = none # SA1618: Generic type parameters should be documented
+dotnet_diagnostic.SA1623.severity = none # SA1623: Property summary documentation should match accessors
+dotnet_diagnostic.SA1629.severity = none # SA1629: Documentation text should end with a period
+dotnet_diagnostic.SA1633.severity = none # SA1633: File should have header
+dotnet_diagnostic.SA1642.severity = none # SA1642: Constructor summary documentation should begin with standard text
+dotnet_diagnostic.SA1649.severity = none # SA1649: File name should match first type name

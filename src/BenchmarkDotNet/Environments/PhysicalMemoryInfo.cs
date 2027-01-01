@@ -1,12 +1,12 @@
-using BenchmarkDotNet.Detectors;
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Helpers;
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using BenchmarkDotNet.Detectors;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Helpers;
 using Windows.Win32;
 using Windows.Win32.System.SystemInformation;
 
@@ -52,6 +52,7 @@ namespace BenchmarkDotNet.Environments
                         sb.Append('-');
                     sb.Append($"{FrequencyMts}MT/s");
                 }
+
                 sb.Append(')');
             }
 
@@ -348,7 +349,7 @@ namespace BenchmarkDotNet.Environments
             0x24 => "HBM3",
             0x25 => "MRDIMM",
             0x26 => "LPDDR6",
-            _ => null
+            _ => null,
         };
 
         private static PhysicalMemoryInfo? GetMacMemory()

@@ -1,3 +1,6 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
@@ -5,9 +8,6 @@ using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Helpers.Reflection.Emit;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
@@ -201,6 +201,7 @@ internal partial class RunnableEmitter
                     {
                         ilBuilder.EmitLdloc(thisLocal!);
                     }
+
                     EmitLoadArgFieldsForCall(ilBuilder, thisLocal);
                     ilBuilder.Emit(OpCodes.Call, Descriptor.WorkloadMethod);
                     if (benchmarkAwaitableLocal == null)
@@ -213,6 +214,7 @@ internal partial class RunnableEmitter
                         ilBuilder.EmitLdloca(benchmarkAwaitableLocal);
                         ilBuilder.Emit(OpCodes.Call, awaitableInfo.GetAwaiterMethod);
                     }
+
                     // if (awaiter.IsCompleted) goto benchmarkContinuationGetResultLabel;
                     ilBuilder.EmitStloc(benchmarkAwaiterLocal);
                     ilBuilder.EmitLdloca(benchmarkAwaiterLocal);
@@ -353,6 +355,7 @@ internal partial class RunnableEmitter
                     ilBuilder.EmitSetFieldToDefault(startedClockField);
                     ilBuilder.Emit(OpCodes.Br, startClockLabel);
                 }
+
                 // end .try
                 ilBuilder.BeginCatchBlock(typeof(Exception));
                 {
@@ -458,6 +461,7 @@ internal partial class RunnableEmitter
                 {
                     ilBuilder.Emit(OpCodes.Ldarg_0);
                 }
+
                 EmitLoadArgFieldsForCall(ilBuilder, null);
                 ilBuilder.Emit(OpCodes.Call, Descriptor.WorkloadMethod);
                 EmitRuntimeAsyncAwait(ilBuilder, Descriptor.WorkloadMethod.ReturnType);
@@ -497,6 +501,7 @@ internal partial class RunnableEmitter
                 ilBuilder.MaybeEmitSetLocalToDefault(returnLocal);
                 ilBuilder.Emit(OpCodes.Leave, returnLabel);
             }
+
             ilBuilder.BeginCatchBlock(typeof(Exception));
             {
                 // workloadValueTaskSource.SetException(exception);
@@ -508,6 +513,7 @@ internal partial class RunnableEmitter
                 ilBuilder.MaybeEmitSetLocalToDefault(returnLocal);
                 ilBuilder.Emit(OpCodes.Leave, returnLabel);
             }
+
             ilBuilder.EndExceptionBlock();
 
             ilBuilder.MarkLabel(returnLabel);
@@ -515,6 +521,7 @@ internal partial class RunnableEmitter
             {
                 ilBuilder.EmitLdloc(returnLocal);
             }
+
             ilBuilder.Emit(OpCodes.Ret);
 
             return methodBuilder;

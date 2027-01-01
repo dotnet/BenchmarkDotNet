@@ -1,9 +1,9 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.IntegrationTests;
 
@@ -15,7 +15,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
         InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
         InProcessNoEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-        Job.Default.GetToolchain()
+        Job.Default.GetToolchain(),
     ];
 
     // InProcessNoEmitToolchain does not support custom async enumerables or [AsyncCallerType].
@@ -23,7 +23,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
     [
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = false }),
         InProcessEmitToolchain.From(new() { ExecuteOnSeparateThread = true }),
-        Job.Default.GetToolchain()
+        Job.Default.GetToolchain(),
     ];
 
     [Theory]
@@ -98,6 +98,7 @@ public class AsyncEnumerableBenchmarksTests(ITestOutputHelper output) : Benchmar
             {
                 await Task.Yield();
             }
+
             ranBody = true;
         }
 

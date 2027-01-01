@@ -1,3 +1,4 @@
+using System.Text;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
@@ -12,7 +13,6 @@ using Perfolizer.Helpers;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
 using Perfolizer.Models;
-using System.Text;
 
 namespace BenchmarkDotNet.Environments
 {
@@ -24,6 +24,7 @@ namespace BenchmarkDotNet.Environments
         public const string BenchmarkDotNetCaption = "BenchmarkDotNet";
 
         // TODO: API to GlobalSetup the logger.
+
         /// <summary>
         /// Logger to use when there's no config available.
         /// </summary>
@@ -82,7 +83,7 @@ namespace BenchmarkDotNet.Environments
             PhysicalMemory = new Lazy<PhysicalMemoryInfo?>(SystemMemory.GetPhysicalMemory);
         }
 
-        public new static HostEnvironmentInfo GetCurrent() => current ??= new HostEnvironmentInfo();
+        public static new HostEnvironmentInfo GetCurrent() => current ??= new HostEnvironmentInfo();
 
         public override IEnumerable<string> ToFormattedString()
         {
@@ -148,7 +149,7 @@ namespace BenchmarkDotNet.Environments
             Configuration = Configuration,
             DotNetSdkVersion = DotNetSdkVersion.Value,
             ChronometerFrequency = ChronometerFrequency.Hertz,
-            HardwareTimerKind = HardwareTimerKind.ToString()
+            HardwareTimerKind = HardwareTimerKind.ToString(),
         };
     }
 }

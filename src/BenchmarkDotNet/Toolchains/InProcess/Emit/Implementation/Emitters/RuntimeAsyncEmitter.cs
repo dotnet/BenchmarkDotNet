@@ -1,6 +1,6 @@
-using BenchmarkDotNet.Helpers.Reflection.Emit;
 using System.Reflection;
 using System.Reflection.Emit;
+using BenchmarkDotNet.Helpers.Reflection.Emit;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
@@ -68,6 +68,7 @@ internal partial class RunnableEmitter
                 return method.MakeGenericMethod(awaitableType.GetGenericArguments());
             }
         }
+
         throw new NotSupportedException($"AsyncHelpers has no Await overload for {awaitableType}.");
     }
 
@@ -90,6 +91,7 @@ internal partial class RunnableEmitter
         {
             EmitExtraGlobalCleanup(ilBuilder, null);
         }
+
         /*
             // await base.GlobalSetup();
             IL_0000: ldarg.0
@@ -100,15 +102,18 @@ internal partial class RunnableEmitter
         {
             ilBuilder.Emit(OpCodes.Ldarg_0);
         }
+
         ilBuilder.Emit(OpCodes.Call, methodToCall);
         if (EmitRuntimeAsyncAwait(ilBuilder, methodToCall.ReturnType) != typeof(void))
         {
             ilBuilder.Emit(OpCodes.Pop);
         }
+
         if (kind == SetupCleanupKind.GlobalSetup)
         {
             EmitExtraGlobalSetup(ilBuilder, null);
         }
+
         /*
             IL_0021: ret
          */

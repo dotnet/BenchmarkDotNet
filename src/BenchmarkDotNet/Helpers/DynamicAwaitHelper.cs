@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Extensions;
 using System.Reflection;
-using System.Runtime.ExceptionServices;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Helpers;
 
@@ -63,11 +63,13 @@ internal static class DynamicAwaitHelper
                 break;
             }
         }
+
         if (disposeAsyncMethod is null && typeof(IAsyncDisposable).IsAssignableFrom(asyncEnumerableInfo.EnumeratorType))
         {
             disposeAsyncMethod = typeof(IAsyncDisposable).GetMethod(nameof(IAsyncDisposable.DisposeAsync))!;
             disposeAsyncMethod.ReturnType.IsAwaitable(out disposeAwaitableInfo);
         }
+
         var disposeAsyncArgs = disposeAsyncMethod is null ? null : GetDefaultArgs(disposeAsyncMethod);
 
         try
@@ -80,6 +82,7 @@ internal static class DynamicAwaitHelper
                 {
                     break;
                 }
+
                 yield return Unwrapped(() => currentProperty.GetValue(enumerator));
             }
         }
@@ -103,11 +106,13 @@ internal static class DynamicAwaitHelper
         {
             return [];
         }
+
         var args = new object?[parameters.Length];
         for (int i = 0; i < parameters.Length; i++)
         {
             args[i] = parameters[i].GetDefaultArgumentValue();
         }
+
         return args;
     }
 

@@ -1,7 +1,7 @@
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Tests.Validators
 {
@@ -405,7 +405,7 @@ namespace BenchmarkDotNet.Tests.Validators
 
             public readonly struct SpanEnumerable
             {
-                public SpanEnumerator GetAsyncEnumerator(CancellationToken cancellationToken = default) => new();
+                public SpanEnumerator GetAsyncEnumerator(CancellationToken cancellationToken = default) => default;
             }
 
             public struct SpanEnumerator

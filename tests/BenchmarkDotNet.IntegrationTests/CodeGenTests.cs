@@ -1,10 +1,10 @@
+using System.Diagnostics;
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
-using System.Diagnostics;
-using System.Reflection;
 
 namespace BenchmarkDotNet.IntegrationTests;
 
@@ -13,7 +13,7 @@ public class CodeGenTests(ITestOutputHelper output) : BenchmarkTestExecutor(outp
     public static IEnumerable<object[]> GetToolchains() =>
     [
         [Job.Default.GetToolchain()],
-        [InProcessEmitToolchain.Default]
+        [InProcessEmitToolchain.Default],
     ];
 
     [TheoryEnvSpecific(".Net Framework JIT is not tiered", EnvRequirement.DotNetCoreOnly)]
@@ -43,10 +43,12 @@ public class CodeGenTests(ITestOutputHelper output) : BenchmarkTestExecutor(outp
                         {
                             return benchmarkType;
                         }
+
                         benchmarkType = benchmarkType.DeclaringType;
                     }
                     while (benchmarkType != null);
                 }
+
                 Assert.Fail("Runnable type not found");
                 return null; // unreachable
             }

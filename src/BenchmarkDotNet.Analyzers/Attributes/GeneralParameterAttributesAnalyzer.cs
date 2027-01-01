@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.Attributes;
 
@@ -354,7 +354,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             FieldDeclarationSyntax field => context.SemanticModel.GetDeclaredSymbol(field.Declaration.Variables[0]),
             PropertyDeclarationSyntax property => context.SemanticModel.GetDeclaredSymbol(property),
-            _ => null
+            _ => null,
         };
 
         if (symbol == null)
@@ -398,8 +398,10 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
                     sourceName = ExtractNameFromExpression(syntax.ArgumentList.Arguments[0].Expression, context.SemanticModel);
                 }
             }
+
             targetType = GetContainingType(attributeSyntax, context);
         }
+
         // [ParamsSource(typeof(OtherClass), nameof(OtherClass.Values))]
         else if (attributeData.ConstructorArguments.Length == 2)
         {
@@ -466,7 +468,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             IMethodSymbol method => method.ReturnType,
             IPropertySymbol property => property.Type,
-            _ => null
+            _ => null,
         };
 
         if (returnType == null || returnType.TypeKind == TypeKind.Error)
@@ -510,6 +512,7 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
         {
             return false;
         }
+
         int index = list.IndexOf(kind);
         return index >= 0 && !list[index].Modifiers.Any();
     }
@@ -527,10 +530,12 @@ public class GeneralParameterAttributesAnalyzer : DiagnosticAnalyzer
             {
                 return symbolInfo.Symbol.Name;
             }
+
             if (argumentExpression is IdentifierNameSyntax id)
             {
                 return id.Identifier.ValueText;
             }
+
             if (argumentExpression is MemberAccessExpressionSyntax memberAccess)
             {
                 return memberAccess.Name.Identifier.ValueText;

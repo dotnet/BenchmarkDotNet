@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Helpers;
 using System.Net;
 using System.Net.Sockets;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Engines;
 

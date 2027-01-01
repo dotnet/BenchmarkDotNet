@@ -1,10 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.DotNetCli
 {
@@ -67,7 +67,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                     BuildPartition = buildPartition,
                     EnvironmentVariables = EnvironmentVariables,
                     Timeout = buildPartition.Timeout,
-                    LogOutput = this.LogOutput
+                    LogOutput = this.LogOutput,
                 },
                 cancellationToken
             ).ConfigureAwait(false);

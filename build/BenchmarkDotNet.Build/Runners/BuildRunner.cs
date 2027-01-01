@@ -1,3 +1,6 @@
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using Cake.Common.Build;
 using Cake.Common.Diagnostics;
 using Cake.Common.IO;
@@ -8,9 +11,6 @@ using Cake.Common.Tools.DotNet.Restore;
 using Cake.Common.Tools.DotNet.Workload.Install;
 using Cake.Core;
 using Cake.Core.IO;
-using System.IO;
-using System.IO.Compression;
-using System.Linq;
 
 namespace BenchmarkDotNet.Build.Runners;
 

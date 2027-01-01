@@ -1,8 +1,8 @@
+using System.Diagnostics;
+using System.Xml.Linq;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
-using System.Diagnostics;
-using System.Xml.Linq;
 
 namespace BenchmarkDotNet.Toolchains
 {
@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.Toolchains
             "gcAllowVeryLargeObjects",
             "GCHeapCount",
             "GCNoAffinitize",
-            "GCHeapAffinitizeMask"
+            "GCHeapAffinitizeMask",
         ];
 
         internal static async ValueTask GenerateAsync(Job job, TextReader source, TextWriter destination, IResolver resolver, CancellationToken cancellationToken)
@@ -98,6 +98,7 @@ namespace BenchmarkDotNet.Toolchains
                     toRemove.Add(child);
                 }
             }
+
             toRemove?.ForEach(e => e.Remove());
         }
 

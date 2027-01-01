@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Validators
 {
@@ -24,12 +24,15 @@ namespace BenchmarkDotNet.Validators
                 .ToAsyncEnumerable();
 
         private bool IsBool(Type paramType) => paramType == typeof(bool);
+
         private bool IsEnum(Type paramType) => paramType.GetTypeInfo().IsEnum;
+
         private bool IsFlagsEnum(Type paramType)
         {
             var typeInfo = paramType.GetTypeInfo();
             return typeInfo.IsEnum && typeInfo.IsDefined(typeof(FlagsAttribute));
         }
+
         private bool IsNullable(Type paramType, [NotNullWhen(true)] out Type? underlyingType)
         {
             underlyingType = Nullable.GetUnderlyingType(paramType);

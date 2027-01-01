@@ -1,8 +1,7 @@
+using System.Collections.ObjectModel;
 using BenchmarkDotNet.Analyzers.Attributes;
 using BenchmarkDotNet.Analyzers.Tests.Fixtures;
 using Microsoft.CodeAnalysis.CSharp;
-using System.Collections.ObjectModel;
-using Xunit;
 
 namespace BenchmarkDotNet.Analyzers.Tests.AnalyzerTests.Attributes;
 
@@ -194,13 +193,13 @@ public class ParamsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             string[] attributeUsagesBase =
@@ -991,20 +990,20 @@ public class ParamsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             string[] attributeUsagesBase =
             [
                 "({0}new object[] {{ }}{1})",
                 "({0}new object[0]{1})",
-                "({0}[ ]{1})"
+                "({0}[ ]{1})",
             ];
 
             foreach (var attributeUsageBase in attributeUsagesBase)
@@ -1027,13 +1026,13 @@ public class ParamsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             List<string> arrayValuesContainers =
@@ -1045,7 +1044,7 @@ public class ParamsAttributeAnalyzerTests
                 "{0}new object[] {{{{ new {{1}}[] {{{{ }}}} }}}}{1}",         // new object[] { new int[] { } }
                 "{0}[ new {{1}}[] {{{{ }}}} ]{1}",                            // [ new int[] { } ]
                 "{0}new object[] {{{{ new {{1}}[0] }}}}{1}",                  // new object[] { new int[0] }
-                "{0}[ new {{1}}[0] ]{1}"                                      // [ new int[0] ]
+                "{0}[ new {{1}}[0] ]{1}",                                      // [ new int[0] ]
             ];
 
             foreach (var arrayValuesContainer in arrayValuesContainers)
@@ -1065,13 +1064,13 @@ public class ParamsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             (string, string)[] arrayValuesContainers =
@@ -1095,7 +1094,7 @@ public class ParamsAttributeAnalyzerTests
                         yield return new ValueTupleDouble<string, string>
                         {
                             Value1 = string.Format(arrayValuesContainer.Item1, nameColonUsage, priorityNamedParameterUsage),
-                            Value2 = arrayValuesContainer.Item2
+                            Value2 = arrayValuesContainer.Item2,
                         };
                     }
                 }
@@ -1148,7 +1147,7 @@ public class ParamsAttributeAnalyzerTests
               (object)"test_object"
               """, "string" ),
             ( "typeof(string)", "System.Type" ),
-            ( "DummyEnum.Value1", "DummyEnum" )
+            ( "DummyEnum.Value1", "DummyEnum" ),
         ];
 
         public static IEnumerable<ValueTupleDouble<string, string>> ConstantValuesAndTypes =>
@@ -1205,7 +1204,7 @@ public class ParamsAttributeAnalyzerTests
               "test"
               """, "string" ),
 
-            ( "DummyEnum.Value1", "DummyEnum" )
+            ( "DummyEnum.Value1", "DummyEnum" ),
         ];
     }
 
@@ -1276,6 +1275,7 @@ public class ParamsAttributeAnalyzerTests
             .Select(i => $"\"test{i}\"")
             .ToList()
             .AsReadOnly();
+
         public static IEnumerable<string> ScalarValuesContainerAttributeArgument
             => ScalarValuesContainerAttributeArgumentTheoryData();
 
@@ -1288,13 +1288,13 @@ public class ParamsAttributeAnalyzerTests
                 string[] nameColonUsages =
                 [
                     "",
-                    "values: "
+                    "values: ",
                 ];
 
                 string[] priorityNamedParameterUsages =
                 [
                     "",
-                    ", Priority = 1"
+                    ", Priority = 1",
                 ];
 
                 string[] attributeUsagesBase =
@@ -1329,20 +1329,20 @@ public class ParamsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             string[] attributeUsagesBase =
             [
                 "{{0}}{1}",
                 "{0}new object[] {{{{ {{0}} }}}}{1}",
-                "{0}[ {{0}} ]{1}"
+                "{0}[ {{0}} ]{1}",
             ];
 
             foreach (var attributeUsageBase in attributeUsagesBase)

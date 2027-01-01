@@ -41,10 +41,12 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     throw new InvalidOperationException("Auto-generated project has not enabled optimizations!");
                 }
+
                 if (typeof(CustomBuildConfiguration).Assembly.IsJitOptimizationDisabled().IsTrue())
                 {
                     throw new InvalidOperationException("Project that defines benchmarks has not enabled optimizations!");
                 }
+
                 if (RuntimeInformation.GetConfiguration() == RuntimeInformation.DebugConfigurationName)
                 {
                     throw new InvalidOperationException($"Configuration rezognized as {RuntimeInformation.DebugConfigurationName}!");

@@ -1,12 +1,12 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers.Reflection.Emit;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
-using System.Reflection;
-using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using static BenchmarkDotNet.Code.RunnableConstants;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
@@ -95,22 +95,26 @@ internal partial class RunnableEmitter
             {
                 return GetBuilderTypeFromUserSpecifiedAsyncType(asyncCallerTypeAttribute.AsyncCallerType);
             }
+
             // If the benchmark method overrode the builder, use the same builder.
             if (Descriptor.WorkloadMethod.GetAsyncMethodBuilderAttribute() is { } methodAttr
                 && methodAttr.GetType().GetProperty(nameof(AsyncMethodBuilderAttribute.BuilderType), BindingFlags.Public | BindingFlags.Instance)?.GetValue(methodAttr) is Type methodBuilderType)
             {
                 return GetConcreteBuilderType(methodBuilderType, returnType);
             }
+
             if (returnType.GetAsyncMethodBuilderAttribute() is { } typeAttr
                 && typeAttr.GetType().GetProperty(nameof(AsyncMethodBuilderAttribute.BuilderType), BindingFlags.Public | BindingFlags.Instance)?.GetValue(typeAttr) is Type typeBuilderType)
             {
                 return GetConcreteBuilderType(typeBuilderType, returnType);
             }
+
             // Task and Task<T> are not annotated with their builder type, the C# compiler special-cases them.
             if (returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(Task<>))
             {
                 return GetConcreteBuilderType(typeof(AsyncTaskMethodBuilder<>), returnType);
             }
+
             // Fallback to AsyncTaskMethodBuilder if the return type is Task or any awaitable type that is not a custom task-like type.
             return typeof(AsyncTaskMethodBuilder);
 
@@ -121,15 +125,18 @@ internal partial class RunnableEmitter
                 {
                     return GetConcreteBuilderType(typeBuilderType, asyncType);
                 }
+
                 // Task and Task<T> are not annotated with their builder type, the C# compiler special-cases them.
                 if (asyncType == typeof(Task))
                 {
                     return typeof(AsyncTaskMethodBuilder);
                 }
+
                 if (asyncType.IsGenericType && asyncType.GetGenericTypeDefinition() == typeof(Task<>))
                 {
                     return typeof(AsyncTaskMethodBuilder<>).MakeGenericType([asyncType.GetGenericArguments()[0]]);
                 }
+
                 throw new NotSupportedException($"AsyncMethodBuilderAttribute not found on type {asyncType.GetDisplayName()} from {Descriptor.DisplayInfo}");
             }
 
@@ -139,10 +146,12 @@ internal partial class RunnableEmitter
                 {
                     return builderType;
                 }
+
                 if (builderType.GetGenericArguments().Length != 1)
                 {
                     throw new NotSupportedException($"AsyncMethodBuilder {builderType.GetDisplayName()} has generic arity greater than 1.");
                 }
+
                 var resultType = forReturnType
                     .GetMethod(nameof(Task.GetAwaiter), BindingFlags.Public | BindingFlags.Instance)!
                     .ReturnType
@@ -176,7 +185,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         invokeCountArg,
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -213,6 +222,7 @@ internal partial class RunnableEmitter
                 EmitLoadArgFieldsForCall(ilBuilder, null);
                 ilBuilder.Emit(OpCodes.Call, overheadImplementationMethod);
             }
+
             ilBuilder.EmitLoopEndFromArgToZero(loopStartLabel, loopHeadLabel, invokeCountArg);
 
             /*
@@ -247,7 +257,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -292,7 +302,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();
@@ -336,7 +346,7 @@ internal partial class RunnableEmitter
                     EmitParameterInfo.CreateReturnParameter(typeof(ValueTask<ClockSpan>)),
                     [
                         new EmitParameterInfo(0, InvokeCountParamName, typeof(long)),
-                        new EmitParameterInfo(1, ClockParamName, typeof(IClock))
+                        new EmitParameterInfo(1, ClockParamName, typeof(IClock)),
                     ]
                 )
                 .SetAggressiveOptimizationImplementationFlag();

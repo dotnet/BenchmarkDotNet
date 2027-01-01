@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Diagnosers;
@@ -12,7 +13,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Configs
 {
@@ -25,7 +25,7 @@ namespace BenchmarkDotNet.Configs
         public override IEnumerable<Job> GetJobs() =>
         [
             Job.Default
-                .WithToolchain(InProcessEmitToolchain.Default)
+                .WithToolchain(InProcessEmitToolchain.Default),
         ];
     }
 
@@ -38,24 +38,34 @@ namespace BenchmarkDotNet.Configs
         public override IEnumerable<Job> GetJobs() =>
         [
             Job.Default
-                .WithCustomBuildConfiguration("Debug") // will do `-c Debug everywhere`
+                .WithCustomBuildConfiguration("Debug"), // will do `-c Debug everywhere`
         ];
     }
 
     public abstract class DebugConfig : IConfig
     {
-        private readonly static Conclusion[] emptyConclusion = [];
+        private static readonly Conclusion[] emptyConclusion = [];
+
         public abstract IEnumerable<Job> GetJobs();
 
         public IEnumerable<IValidator> GetValidators() => [];
+
         public IEnumerable<IColumnProvider> GetColumnProviders() => DefaultColumnProviders.Instance;
+
         public IEnumerable<IExporter> GetExporters() => [];
+
         public IEnumerable<ILogger> GetLoggers() => [ConsoleLogger.Default];
+
         public IEnumerable<IDiagnoser> GetDiagnosers() => [];
+
         public IEnumerable<IAnalyser> GetAnalysers() => [];
+
         public IEnumerable<HardwareCounter> GetHardwareCounters() => [];
+
         public IEnumerable<EventProcessor> GetEventProcessors() => [];
+
         public IEnumerable<IFilter> GetFilters() => [];
+
         public IEnumerable<IColumnHidingRule> GetColumnHidingRules() => [];
 
         public IOrderer Orderer => DefaultOrderer.Instance;
@@ -70,6 +80,7 @@ namespace BenchmarkDotNet.Configs
         public string? Title => null; // the title derived from the benchmarked types will be used if the user does not specify it in explicit way
 
         public CultureInfo? CultureInfo => null;
+
         public IEnumerable<BenchmarkLogicalGroupRule> GetLogicalGroupRules() => [];
 
         public ConfigOptions Options => ConfigOptions.KeepBenchmarkFiles | ConfigOptions.DisableOptimizationsValidator;

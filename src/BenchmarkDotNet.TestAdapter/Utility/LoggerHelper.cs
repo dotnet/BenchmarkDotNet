@@ -1,5 +1,5 @@
-using Microsoft.VisualStudio.TestPlatform.ObjectModel.Logging;
 using System.Diagnostics;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel.Logging;
 
 namespace BenchmarkDotNet.TestAdapter;
 

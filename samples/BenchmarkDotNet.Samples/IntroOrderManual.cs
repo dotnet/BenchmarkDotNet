@@ -1,9 +1,9 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Samples
 {

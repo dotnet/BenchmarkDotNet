@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
@@ -7,8 +9,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.CsProj;
 using BenchmarkDotNet.Toolchains.Results;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.DotNetCli
 {
@@ -227,7 +227,6 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
 
             var projectName = Path.GetFileNameWithoutExtension(projectPath);
 
-
             var extraName = isDllGatherer
                 ? "gather-"
                 : "";
@@ -292,7 +291,7 @@ namespace BenchmarkDotNet.Toolchains.DotNetCli
                         backslashCount++;
                         continue;
                     case '"':
-                        builder.Append('\\', backslashCount * 2 + 1);
+                        builder.Append('\\', (backslashCount * 2) + 1);
                         builder.Append('"');
                         break;
                     default:

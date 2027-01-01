@@ -19,6 +19,7 @@ namespace BenchmarkDotNet.Diagnosers
 
                 return speedscopeFileName;
             }
+
             // Below comment come from https://github.com/dotnet/diagnostics/blob/2c23d3265dd8f642a8d6cf4bb8a135a5ff8b00c2/src/Tools/dotnet-trace/TraceFileFormatConverter.cs#L42
             // TODO: On a broken/truncated trace, the exception we get from TraceEvent is a plain System.Exception type because it gets caught and rethrown inside TraceEvent.
             // We should probably modify TraceEvent to throw a better exception.
@@ -47,12 +48,12 @@ namespace BenchmarkDotNet.Diagnosers
             {
                 var stackSource = new MutableTraceEventStackSource(eventLog)
                 {
-                    OnlyManagedCodeStacks = true // EventPipe currently only has managed code stacks.
+                    OnlyManagedCodeStacks = true, // EventPipe currently only has managed code stacks.
                 };
 
                 var computer = new SampleProfilerThreadTimeComputer(eventLog, symbolReader)
                 {
-                    IncludeEventSourceEvents = false // SpeedScope handles only CPU samples, events are not supported
+                    IncludeEventSourceEvents = false, // SpeedScope handles only CPU samples, events are not supported
                 };
                 computer.GenerateThreadTimeStacks(stackSource);
 

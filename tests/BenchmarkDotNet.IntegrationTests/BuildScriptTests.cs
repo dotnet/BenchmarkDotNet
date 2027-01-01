@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Tests.XUnit;
-using BenchmarkDotNet.Toolchains.DotNetCli;
 using System.Diagnostics;
 using System.Text;
+using BenchmarkDotNet.Tests.XUnit;
+using BenchmarkDotNet.Toolchains.DotNetCli;
 
 namespace BenchmarkDotNet.IntegrationTests;
 

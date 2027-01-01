@@ -61,7 +61,7 @@ public partial class Arm64DisassemblerTests
         state.HandledMethods.Should().BeEmpty();
         state.Todo.Should().BeEquivalentTo(
         [
-            new MethodInfo(DummyTargetMethod, depth:1),
+            new MethodInfo(DummyTargetMethod, depth: 1),
         ]);
     }
 
@@ -143,7 +143,7 @@ public partial class Arm64DisassemblerTests
         state.HandledMethods.Should().BeEmpty();
         state.Todo.Should().BeEquivalentTo(
         [
-            new MethodInfo(DummyTargetMethod, depth:1),
+            new MethodInfo(DummyTargetMethod, depth: 1),
         ]);
     }
 
@@ -177,7 +177,7 @@ public partial class Arm64DisassemblerTests
         state.HandledMethods.Should().BeEmpty();
         state.Todo.Should().BeEquivalentTo(
         [
-            new MethodInfo(DummyTargetMethod, depth:1),
+            new MethodInfo(DummyTargetMethod, depth: 1),
         ]);
     }
 
@@ -224,7 +224,7 @@ public partial class Arm64DisassemblerTests
         state.HandledMethods.Should().BeEmpty();
         state.Todo.Should().BeEquivalentTo(
         [
-            new MethodInfo(DummyTargetMethod, depth:1),
+            new MethodInfo(DummyTargetMethod, depth: 1),
         ]);
     }
 
@@ -255,7 +255,7 @@ public partial class Arm64DisassemblerTests
         state.HandledMethods.Should().BeEmpty();
         state.Todo.Should().BeEquivalentTo(
         [
-            new MethodInfo(DummyTargetMethod, depth:1),
+            new MethodInfo(DummyTargetMethod, depth: 1),
         ]);
     }
 

@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
+using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System.Collections.Immutable;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Analyzers;
 
@@ -176,6 +176,7 @@ internal static class AnalyzerHelper
         {
             return false;
         }
+
         for (ITypeSymbol? current = type; current != null; current = current.BaseType)
         {
             if (SymbolEqualityComparer.Default.Equals(current, baseType))
@@ -183,6 +184,7 @@ internal static class AnalyzerHelper
                 return true;
             }
         }
+
         return false;
     }
 
@@ -315,6 +317,7 @@ internal static class AnalyzerHelper
                 return argumentList.Arguments[nameIndex].Expression.GetLocation();
             }
         }
+
         return attributeData.GetLocation();
     }
 
@@ -390,10 +393,12 @@ internal static class AnalyzerHelper
         // Int32 values fail the test to smaller types, but it's still valid in the generated code to assign the literal to a smaller integer type,
         // so test if the expression is implicitly assignable.
         var semanticModel = compilation.GetSemanticModel(expression.SyntaxTree);
+
         // Only enums use explicit casting, so we test with explicit cast only for enums. See BenchmarkConverter.Map(...).
         bool isEnum = targetType.TypeKind == TypeKind.Enum;
+
         // The existing implementation only checks for direct enum type, not Nullable<TEnum>, so we won't check it here either unless BenchmarkConverter gets updated to handle it.
-        //bool isNullableEnum =
+        // bool isNullableEnum =
         //    targetType.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T &&
         //    targetType is INamedTypeSymbol named &&
         //    named.TypeArguments.Length == 1 &&
@@ -403,6 +408,7 @@ internal static class AnalyzerHelper
         {
             return true;
         }
+
         return isEnum && conversion.IsExplicit;
     }
 
@@ -430,6 +436,7 @@ internal static class AnalyzerHelper
             {
                 return maybeArrayExpression;
             }
+
             Debug.Assert(index < arrayCreationExpressionSyntax.Initializer.Expressions.Count);
             return arrayCreationExpressionSyntax.Initializer.Expressions[index];
         }

@@ -1,14 +1,19 @@
-using BenchmarkDotNet.Extensions;
-using BenchmarkDotNet.Helpers.Reflection.Emit;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using BenchmarkDotNet.Extensions;
+using BenchmarkDotNet.Helpers.Reflection.Emit;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit.Implementation;
 
 internal partial class RunnableEmitter
 {
-    private enum SetupCleanupKind { Other, GlobalSetup, GlobalCleanup }
+    private enum SetupCleanupKind
+    {
+        Other,
+        GlobalSetup,
+        GlobalCleanup,
+    }
 
     private void EmitSetupCleanup(string methodName, MethodInfo? methodToCall, SetupCleanupKind kind)
     {
@@ -46,14 +51,17 @@ internal partial class RunnableEmitter
         {
             EmitExtraGlobalCleanup(ilBuilder, null);
         }
+
         if (methodToCall != null)
         {
             EmitNoArgsMethodCallPopReturn(methodBuilder, methodToCall, ilBuilder);
         }
+
         if (kind == SetupCleanupKind.GlobalSetup)
         {
             EmitExtraGlobalSetup(ilBuilder, null);
         }
+
         /*
             // return new ValueTask();
             IL_0000: ldloca.s 0
@@ -66,7 +74,6 @@ internal partial class RunnableEmitter
         ilBuilder.EmitLdloc(valueTaskLocal);
         ilBuilder.Emit(OpCodes.Ret);
     }
-
 
     private void EmitAsyncSetupCleanup(string methodName, MethodInfo methodToCall, SetupCleanupKind kind)
     {
@@ -81,5 +88,6 @@ internal partial class RunnableEmitter
     }
 
     protected virtual void EmitExtraGlobalCleanup(ILGenerator ilBuilder, LocalBuilder? thisLocal) { }
+
     protected virtual void EmitExtraGlobalSetup(ILGenerator ilBuilder, LocalBuilder? thisLocal) { }
 }

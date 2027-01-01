@@ -15,6 +15,6 @@ namespace BenchmarkDotNet.Exporters.Csv
         /// <summary>
         ///
         /// </summary>
-        CurrentCulture
+        CurrentCulture,
     }
 }

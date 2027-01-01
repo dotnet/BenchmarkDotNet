@@ -11,6 +11,7 @@ public abstract class ParameterValue
     public object? Value { get; }
 
     // #774
+
     /// <summary>
     /// The type the generated code writes this value as, and holds it in a field as, which is not always what the
     /// parameter is declared as - <see cref="ParameterDefinition.ParameterType"/> says that. A by-ref-like

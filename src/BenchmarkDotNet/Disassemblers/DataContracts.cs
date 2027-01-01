@@ -1,10 +1,10 @@
+using System.ComponentModel;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Gee.External.Capstone;
 using Gee.External.Capstone.Arm64;
 using Iced.Intel;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using System.ComponentModel;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace BenchmarkDotNet.Disassemblers;
 
@@ -123,6 +123,7 @@ public sealed class IntelAsm : Asm
             {
                 writer.WriteBase64String(BytesKey, codeWriter.Bytes.ToArray());
             }
+
             writer.WriteEndObject();
         }
 
@@ -251,10 +252,10 @@ public sealed class Arm64Asm : Asm
                 writer.WriteNumber(Arm64AddressKey, instruction.Address);
                 writer.WriteBase64String(Arm64BytesKey, instruction.Bytes);
             }
+
             writer.WriteEndObject();
         }
     }
-
 }
 
 public sealed class MonoCode : SourceCode
@@ -284,7 +285,7 @@ public sealed class DisassembledMethod
         {
             Name = fullSignature,
             NativeCode = nativeCode,
-            Problem = problem
+            Problem = problem,
         };
 }
 

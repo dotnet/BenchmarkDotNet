@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.General;
 
@@ -155,6 +155,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             key = initializer;
             kind = KindInitializer;
         }
@@ -183,6 +184,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
             group = new GroupInfo();
             groups[key] = group;
         }
+
         return group;
     }
 
@@ -197,6 +199,7 @@ public class RuntimeAndToolchainAnalyzer : DiagnosticAnalyzer
         {
             current = parentInvocation;
         }
+
         return current;
     }
 

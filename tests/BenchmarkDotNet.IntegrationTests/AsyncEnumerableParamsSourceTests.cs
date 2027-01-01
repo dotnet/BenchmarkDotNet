@@ -48,12 +48,14 @@ public class AsyncEnumerableParamsSourceTests(ITestOutputHelper output) : Benchm
                 Output.WriteLine(CodeGenerator.GetParamsInitializer(benchmarkCase));
             }
         }
+
         return CanExecute(type, config);
     }
 
     public class Item
     {
         public int Data { get; init; }
+
         public override string ToString() => "item" + Data;
     }
 

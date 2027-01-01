@@ -1,6 +1,6 @@
+using System.Buffers.Binary;
 using Microsoft.Diagnostics.Runtime;
 using Microsoft.Diagnostics.Runtime.Interfaces;
-using System.Buffers.Binary;
 
 namespace BenchmarkDotNet.Tests.Disassemblers.Arm64;
 

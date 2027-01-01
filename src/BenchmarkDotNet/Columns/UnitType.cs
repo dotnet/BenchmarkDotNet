@@ -6,6 +6,6 @@ namespace BenchmarkDotNet.Columns
         Dimensionless,
         Time,
         Size,
-        CodeSize
+        CodeSize,
     }
 }

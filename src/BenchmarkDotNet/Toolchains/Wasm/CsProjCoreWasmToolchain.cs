@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Environments;
 using System.ComponentModel;
+using BenchmarkDotNet.Environments;
 
 namespace BenchmarkDotNet.Toolchains.Wasm;
 

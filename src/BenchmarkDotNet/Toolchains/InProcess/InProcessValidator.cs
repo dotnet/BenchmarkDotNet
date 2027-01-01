@@ -51,7 +51,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
                 { AccuracyMode.OutlierModeCharacteristic, DontValidate },
                 { InfrastructureMode.ClockCharacteristic, DontValidate },
                 { InfrastructureMode.EngineFactoryCharacteristic, DontValidate },
-                { InfrastructureMode.ToolchainCharacteristic, ValidateToolchain }
+                { InfrastructureMode.ToolchainCharacteristic, ValidateToolchain },
             };
 
         // ReSharper restore HeapView.DelegateAllocation

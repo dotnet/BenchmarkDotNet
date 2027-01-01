@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.Attributes;
 
@@ -97,6 +97,7 @@ public class SetupCleanupAsyncEnumerableAnalyzer : DiagnosticAnalyzer
                     break;
                 }
             }
+
             if (matchedAttribute != null) break;
         }
 
@@ -131,5 +132,4 @@ public class SetupCleanupAsyncEnumerableAnalyzer : DiagnosticAnalyzer
             attributeShortName,
             methodSymbol.Name));
     }
-
 }

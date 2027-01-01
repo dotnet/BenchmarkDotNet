@@ -1,10 +1,10 @@
+using System.ComponentModel;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Loggers;
 using Microsoft.Win32.SafeHandles;
-using System.ComponentModel;
-using System.Runtime.Versioning;
 using Windows.Win32.System.Power;
 
 namespace BenchmarkDotNet.Running;
@@ -62,14 +62,17 @@ internal partial class WakeLock
                     {
                         PowerClearRequest(safePowerHandle, POWER_REQUEST_TYPE.PowerRequestDisplayRequired);
                     }
+
                     PowerClearRequest(safePowerHandle, POWER_REQUEST_TYPE.PowerRequestSystemRequired);
                 }
                 catch (Win32Exception ex)
                 {
                     logger.WriteLineError($"Unable to allow the system from entering sleep or turning off the display (error message: {ex.Message}).");
                 }
+
                 safePowerHandle.Dispose();
             }
+
             base.Dispose(exiting);
         }
     }

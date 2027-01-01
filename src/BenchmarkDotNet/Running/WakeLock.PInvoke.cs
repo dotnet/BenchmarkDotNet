@@ -1,7 +1,7 @@
-using Microsoft.Win32.SafeHandles;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Microsoft.Win32.SafeHandles;
 using Windows.Win32;
 using Windows.Win32.System.Power;
 using Windows.Win32.System.Threading;
@@ -23,7 +23,7 @@ internal partial class WakeLock
                 Flags = POWER_REQUEST_CONTEXT_FLAGS.POWER_REQUEST_CONTEXT_SIMPLE_STRING,
                 Reason = new REASON_CONTEXT._Reason_e__Union
                 {
-                    SimpleReasonString = new Windows.Win32.Foundation.PWSTR(reasonPtr)
+                    SimpleReasonString = new Windows.Win32.Foundation.PWSTR(reasonPtr),
                 },
             };
 

@@ -9,8 +9,8 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.Framework;
+using BenchmarkDotNet.Toolchains.InProcess.Emit;
 using BenchmarkDotNet.Toolchains.Roslyn;
 using JetBrains.Annotations;
 
@@ -288,7 +288,9 @@ namespace BenchmarkDotNet.IntegrationTests
 
         private static class Counters
         {
-            public static int SetupCounter, BenchmarkCounter, CleanupCounter;
+            public static int SetupCounter;
+            public static int BenchmarkCounter;
+            public static int CleanupCounter;
         }
 
         public class IterationSetupCleanup
@@ -353,7 +355,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public class GlobalSetupCleanupValueTaskSource
         {
-            private readonly static ValueTaskSource<int> valueTaskSource = new();
+            private static readonly ValueTaskSource<int> valueTaskSource = new();
 
             [GlobalSetup]
             public static ValueTask GlobalSetup()
@@ -408,7 +410,6 @@ namespace BenchmarkDotNet.IntegrationTests
                 Interlocked.Increment(ref Counters.BenchmarkCounter);
             }
         }
-
 
         [Fact]
         public void InProcessEmitRunsOnCallerThreadWhenConfigured()

@@ -79,13 +79,12 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public bool ExportCalled { get; private set; }
 
-
             public string Name => "TestBenchmarkExporter";
 
             public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken)
             {
                 ExportCalled = true;
-                return new();
+                return default;
             }
         }
     }

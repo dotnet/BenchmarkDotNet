@@ -1,6 +1,6 @@
-using BenchmarkDotNet.Portability;
 using System.Reflection;
 using System.Reflection.Emit;
+using BenchmarkDotNet.Portability;
 
 namespace BenchmarkDotNet.Helpers.Reflection.Emit
 {

@@ -8,9 +8,13 @@ namespace BenchmarkDotNet.Exporters.Xml
     internal interface IXmlWriter
     {
         void WriteStartDocument();
+
         void WriteEndDocument();
+
         void WriteStartElement(string localName);
+
         void WriteEndElement();
+
         void WriteElementString(string localName, string value);
     }
 }

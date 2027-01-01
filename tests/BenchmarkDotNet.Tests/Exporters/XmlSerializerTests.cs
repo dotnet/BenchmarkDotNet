@@ -1,7 +1,7 @@
-using BenchmarkDotNet.Exporters.Xml;
-using JetBrains.Annotations;
 using System.Globalization;
 using System.Text;
+using BenchmarkDotNet.Exporters.Xml;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {
@@ -163,9 +163,9 @@ namespace BenchmarkDotNet.Tests.Exporters
 
         private static readonly Dictionary<string, SerializeTestData> SerializeTestDataItems = new Dictionary<string, SerializeTestData>
         {
-            {"Null", new SerializeTestData(null!, null!, typeof(ArgumentNullException))},
-            {"MockSource", new SerializeTestData(null!, new MockSource(), typeof(ArgumentNullException))},
-            {"MockXmlWriter", new SerializeTestData(new MockXmlWriter(), null!, typeof(ArgumentNullException))}
+            { "Null", new SerializeTestData(null!, null!, typeof(ArgumentNullException)) },
+            { "MockSource", new SerializeTestData(null!, new MockSource(), typeof(ArgumentNullException)) },
+            { "MockXmlWriter", new SerializeTestData(new MockXmlWriter(), null!, typeof(ArgumentNullException)) },
         };
 
         [UsedImplicitly]
@@ -203,11 +203,13 @@ namespace BenchmarkDotNet.Tests.Exporters
             public double DoubleNumber { get; } = double.MaxValue;
             public long LongNumber { get; } = long.MaxValue;
             public string Name { get; } = "Source";
+
             public IEnumerable<MockCollectionItem> Items { get; } =
                 [
                     new MockCollectionItem("i1"),
                     new MockCollectionItem("i2"),
                 ];
+
             public double[] DoubleArray { get; } = [1, 2];
         }
 

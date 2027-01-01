@@ -58,7 +58,7 @@ namespace BenchmarkDotNet.IntegrationTests.ManualRunning
 
         public class PropertyDefine
         {
-            private const bool customPropWasSet =
+            private const bool CustomPropWasSet =
 #if CUSTOM_PROP
                 true;
 #else
@@ -68,7 +68,7 @@ namespace BenchmarkDotNet.IntegrationTests.ManualRunning
             [Benchmark]
             public void ThrowWhenWrong()
             {
-                if (Environment.GetEnvironmentVariable(CustomPropEnvVarName) != customPropWasSet.ToString())
+                if (Environment.GetEnvironmentVariable(CustomPropEnvVarName) != CustomPropWasSet.ToString())
                 {
                     throw new InvalidOperationException($"Custom property was not set properly, the expected value was {Environment.GetEnvironmentVariable(CustomPropEnvVarName)}");
                 }

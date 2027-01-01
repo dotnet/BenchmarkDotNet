@@ -1,11 +1,11 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Reports;
 using JetBrains.Annotations;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Running
 {
@@ -90,6 +90,7 @@ namespace BenchmarkDotNet.Running
             return context.ExecuteUntilComplete(
                 RunAsync(benchmarkRunInfos, cancellationToken));
         }
+
         [PublicAPI]
         public static ValueTask<Summary> RunAsync<T>(IConfig? config = null, string[]? args = null, CancellationToken cancellationToken = default)
             => RunAsync(typeof(T), config, args, cancellationToken);
@@ -129,6 +130,7 @@ namespace BenchmarkDotNet.Running
                 return await RunWithDirtyAssemblyResolveHelper(assembly, config, args, cancellationToken).ConfigureAwait(false);
             }
         }
+
         [PublicAPI]
         public static async ValueTask<Summary> RunAsync(
             BenchmarkRunInfo benchmarkRunInfo,

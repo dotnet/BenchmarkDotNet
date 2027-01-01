@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Reflection;
+using System.Text;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Loggers;
@@ -8,9 +11,6 @@ using JetBrains.Annotations;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Emit;
-using System.Globalization;
-using System.Reflection;
-using System.Text;
 using OurPlatform = BenchmarkDotNet.Environments.Platform;
 
 namespace BenchmarkDotNet.Toolchains.Roslyn
@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
             artifactsPaths.ProgramCodePath,
             artifactsPaths.AppConfigPath,
             artifactsPaths.BuildScriptFilePath,
-            artifactsPaths.ExecutablePath
+            artifactsPaths.ExecutablePath,
         ];
 
         protected override async ValueTask GenerateBuildScriptAsync(BuildPartition buildPartition, ArtifactsPaths artifactsPaths, CancellationToken cancellationToken)
@@ -136,12 +136,14 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
             {
                 emitResult = compilation.Emit(executable, cancellationToken: cancellationToken);
             }
+
             if (emitResult.Success)
             {
                 if (buildPartition.RepresentativeBenchmarkCase.Job.Environment.LargeAddressAware)
                 {
                     LargeAddressAware.SetLargeAddressAware(artifactsPaths.ExecutablePath);
                 }
+
                 return (BuildResult.Success(artifactsPaths), missingReference: []);
             }
 
@@ -194,7 +196,7 @@ namespace BenchmarkDotNet.Toolchains.Roslyn
                 Path.Combine(frameworkAssembliesDirectory, "mscorlib.dll"),
                 Path.Combine(frameworkAssembliesDirectory, "System.dll"),
                 Path.Combine(frameworkAssembliesDirectory, "System.Core.dll"),
-                Path.Combine(frameworkAssembliesDirectory, "System.Runtime.dll")
+                Path.Combine(frameworkAssembliesDirectory, "System.Runtime.dll"),
             ];
         }
 

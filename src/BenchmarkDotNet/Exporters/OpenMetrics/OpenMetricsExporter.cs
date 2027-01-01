@@ -1,3 +1,6 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Text;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
@@ -6,15 +9,13 @@ using BenchmarkDotNet.Mathematics;
 using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using System.Collections.Immutable;
-using System.Globalization;
-using System.Text;
 
 namespace BenchmarkDotNet.Exporters.OpenMetrics;
 
 public class OpenMetricsExporter : ExporterBase
 {
     private const string MetricPrefix = "benchmark_";
+
     protected override string FileExtension => "metrics";
     protected override string FileCaption => "openmetrics";
 
@@ -98,7 +99,7 @@ public class OpenMetricsExporter : ExporterBase
                 "nanoseconds",
                 descriptor,
                 parameters,
-                stats.Percentiles.P95)
+                stats.Percentiles.P95),
         ]);
 
         if (allocatedBytesPerOperation.HasValue)
@@ -162,7 +163,7 @@ public class OpenMetricsExporter : ExporterBase
             $"{MetricPrefix}error_nanoseconds",
             $"{MetricPrefix}stddev_nanoseconds",
             $"{MetricPrefix}p90_nanoseconds",
-            $"{MetricPrefix}p95_nanoseconds"
+            $"{MetricPrefix}p95_nanoseconds",
         };
 
         if (reserveMemoryMetricNames)
@@ -208,6 +209,7 @@ public class OpenMetricsExporter : ExporterBase
                 {
                     await writer.WriteLineAsync($"# UNIT {metric.Name} {metric.Unit}", cancellationToken).ConfigureAwait(false);
                 }
+
                 emittedHelpType.Add(metric.Name);
             }
 
@@ -250,6 +252,7 @@ public class OpenMetricsExporter : ExporterBase
         internal string Help { get; }
         internal string Type { get; }
         internal string Unit { get; }
+
         private readonly ImmutableSortedDictionary<string, string> labels;
         private readonly double value;
 
@@ -293,7 +296,7 @@ public class OpenMetricsExporter : ExporterBase
             var dict = new SortedDictionary<string, string>
             {
                 ["method"] = descriptor.WorkloadMethod.Name,
-                ["type"] = descriptor.TypeInfo
+                ["type"] = descriptor.TypeInfo,
             };
             foreach (var param in parameters.Items)
             {
@@ -301,6 +304,7 @@ public class OpenMetricsExporter : ExporterBase
                 string value = EscapeLabelValue(param.Value?.ToString() ?? "");
                 dict[key] = value;
             }
+
             return dict.ToImmutableSortedDictionary();
         }
 
@@ -328,7 +332,7 @@ public class OpenMetricsExporter : ExporterBase
 
         public override int GetHashCode()
         {
-            var hash = new HashCode();
+            HashCode hash = default;
             hash.Add(Name);
             hash.Add(value);
 

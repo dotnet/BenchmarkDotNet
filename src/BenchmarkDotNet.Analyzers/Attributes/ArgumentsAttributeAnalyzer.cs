@@ -1,8 +1,8 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.Attributes;
 
@@ -185,11 +185,13 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
                 {
                     context.ReportDiagnostic(Diagnostic.Create(RequiresBenchmarkAttributeRule, attr.GetLocation()));
                 }
+
                 if (methodHasZeroParams)
                 {
                     context.ReportDiagnostic(Diagnostic.Create(RequiresParametersRule, attr.GetLocation(), methodSymbol.Name));
                 }
             }
+
             return;
         }
 
@@ -226,6 +228,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
                         methodSymbol.Parameters[0].Type
                     );
                 }
+
                 continue;
             }
 
@@ -308,7 +311,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 IMethodSymbol method => method.ReturnType,
                 IPropertySymbol property => property.Type,
-                _ => null
+                _ => null,
             };
 
             if (returnType == null || returnType.TypeKind == TypeKind.Error)
@@ -463,6 +466,7 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             if (!AnalyzerHelper.IsAssignable(value, expression, parameterType, context.Compilation))
             {
                 context.ReportDiagnostic(Diagnostic.Create(MustHaveMatchingValueTypeRule,
@@ -474,7 +478,6 @@ public class ArgumentsAttributeAnalyzer : DiagnosticAnalyzer
             }
         }
     }
-
 
     // The element type the fixer retypes the source to, carried on the diagnostic so the fix does not have to
     // work it out a second time from a different starting point.

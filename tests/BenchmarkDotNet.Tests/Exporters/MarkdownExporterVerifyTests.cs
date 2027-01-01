@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
@@ -7,8 +9,6 @@ using BenchmarkDotNet.Tests.Infra;
 using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Tests.Exporters
 {
@@ -65,7 +65,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -77,7 +79,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -89,7 +93,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -101,7 +107,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark, BenchmarkCategory("CatA")] public void Base() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Foo() { }
+
                 [Benchmark, BenchmarkCategory("CatB")] public void Bar() { }
             }
 
@@ -151,7 +159,9 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class MethodBaseline_Methods
             {
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -161,7 +171,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -170,7 +182,9 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class MethodBaseline_MethodsJobs
             {
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -181,7 +195,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark(Baseline = true)] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -192,7 +208,9 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class JobBaseline_MethodsJobs
             {
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -203,7 +221,9 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark] public void Base() { }
+
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -214,6 +234,7 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class MethodJobBaseline_MethodsJobs
             {
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -224,6 +245,7 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Params(2, 10), UsedImplicitly] public int Param;
 
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -234,6 +256,7 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class Invalid_TwoMethodBaselines
             {
                 [Benchmark(Baseline = true)] public void Foo() { }
+
                 [Benchmark(Baseline = true)] public void Bar() { }
             }
 #pragma warning restore BDN1107
@@ -243,6 +266,7 @@ namespace BenchmarkDotNet.Tests.Exporters
             public class Invalid_TwoJobBaselines
             {
                 [Benchmark] public void Foo() { }
+
                 [Benchmark] public void Bar() { }
             }
 
@@ -255,6 +279,7 @@ namespace BenchmarkDotNet.Tests.Exporters
                 [Arguments('\t')]
                 [Arguments('\n')]
                 [Benchmark] public void Foo(char charArg) { }
+
                 [Benchmark] public void Bar() { }
             }
         }

@@ -48,13 +48,13 @@ public class ArgumentsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             string[] attributeUsagesBase =
@@ -162,7 +162,7 @@ public class ArgumentsAttributeAnalyzerTests
         [
             "Arguments",
             "Arguments()",
-            "Arguments(42, \"test\")"
+            "Arguments(42, \"test\")",
         ];
     }
 
@@ -323,26 +323,26 @@ public class ArgumentsAttributeAnalyzerTests
                 string[] nameColonUsages =
                 [
                     "",
-                    "values: "
+                    "values: ",
                 ];
 
                 string[] priorityNamedParameterUsages =
                 [
                     "",
-                    ", Priority = 1"
+                    ", Priority = 1",
                 ];
 
                 string[] attributeUsagesBase =
                 [
                     "[Arguments({1}{2})]",
                     "[Arguments({0}new object[] {{ {1} }}{2})]",
-                    "[Arguments({0}[ {1} ]{2})]"
+                    "[Arguments({0}[ {1} ]{2})]",
                 ];
 
                 string[] valueLists =
                 [
                     "42, \"test\"",
-                    "\"value\", 100"
+                    "\"value\", 100",
                 ];
 
                 foreach (var attributeUsageBase in attributeUsagesBase)
@@ -371,13 +371,13 @@ public class ArgumentsAttributeAnalyzerTests
                 string[] nameColonUsages =
                 [
                     "",
-                    "values: "
+                    "values: ",
                 ];
 
                 string[] priorityNamedParameterUsages =
                 [
                     "",
-                    ", Priority = 1"
+                    ", Priority = 1",
                 ];
 
                 string[] attributeUsagesBase =
@@ -405,26 +405,26 @@ public class ArgumentsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             string[] attributeUsagesBase =
             [
                 "Arguments({1}{2})",
                 "Arguments({0}new object[] {{ {1} }}{2})",
-                "Arguments({0}[ {1} ]{2})"
+                "Arguments({0}[ {1} ]{2})",
             ];
 
             string[] valueLists =
             [
                 "42, \"test\"",
-                "\"value\", 100, false"
+                "\"value\", 100, false",
             ];
 
             HashSet<string> hashSet = new();
@@ -1316,13 +1316,13 @@ public class ArgumentsAttributeAnalyzerTests
             string[] nameColonUsages =
             [
                 "",
-                "values: "
+                "values: ",
             ];
 
             string[] priorityNamedParameterUsages =
             [
                 "",
-                ", Priority = 1"
+                ", Priority = 1",
             ];
 
             List<string> arrayValuesContainers =
@@ -1334,7 +1334,7 @@ public class ArgumentsAttributeAnalyzerTests
                 "{0}new object[] {{{{ new {{1}}[] {{{{ }}}} }}}}{1}",         // new object[] { new int[] { } }
                 "{0}[ new {{1}}[] {{{{ }}}} ]{1}",                            // [ new int[] { } ]
                 "{0}new object[] {{{{ new {{1}}[0] }}}}{1}",                  // new object[] { new int[0] }
-                "{0}[ new {{1}}[0] ]{1}"                                      // [ new int[0] ]
+                "{0}[ new {{1}}[0] ]{1}",                                      // [ new int[0] ]
             ];
 
             foreach (var arrayValuesContainer in arrayValuesContainers)
@@ -1397,7 +1397,7 @@ public class ArgumentsAttributeAnalyzerTests
               (object)"test_object"
               """, "string" ),
             ( "typeof(string)", "System.Type" ),
-            ( "DummyEnum.Value1", "DummyEnum" )
+            ( "DummyEnum.Value1", "DummyEnum" ),
         ];
 
         public static IEnumerable<ValueTupleDouble<string, string>> ConstantValuesAndTypes =>
@@ -1454,7 +1454,7 @@ public class ArgumentsAttributeAnalyzerTests
               "test"
               """, "string" ),
 
-            ( "DummyEnum.Value1", "DummyEnum" )
+            ( "DummyEnum.Value1", "DummyEnum" ),
         ];
     }
 
@@ -1474,7 +1474,7 @@ public class ArgumentsAttributeAnalyzerTests
             [
                 "Arguments({{0}}{1})",
                 "Arguments({0}new object[] {{{{ {{0}} }}}}{1})",
-                "Arguments({0}[ {{0}} ]{1})"
+                "Arguments({0}[ {{0}} ]{1})",
             ];
 
             foreach (var attributeUsageBase in attributeUsagesBase)
@@ -1517,7 +1517,6 @@ public class ArgumentsAttributeAnalyzerTests
             DisableCompilerDiagnostics();
             await RunAsync();
         }
-
 
         // On the derived type the argument is fixed, so the constraint stops deciding anything.
         [Fact]
@@ -2284,5 +2283,4 @@ public class ArgumentsAttributeAnalyzerTests
             await RunAsync();
         }
     }
-
 }

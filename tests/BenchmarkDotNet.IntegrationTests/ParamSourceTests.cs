@@ -154,7 +154,7 @@ namespace BenchmarkDotNet.IntegrationTests
             }
 
             [ParamsSource(nameof(StringValues))]
-            public required string _ { get; set; }
+            public required string DummyProperty { get; set; }
 
             [Benchmark]
             public void Method() { }
@@ -174,6 +174,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     Output.WriteLine(CodeGenerator.GetParamsInitializer(benchmarkCase));
                 }
             }
+
             return CanExecute(type, config);
         }
 
@@ -185,7 +186,9 @@ namespace BenchmarkDotNet.IntegrationTests
         private class NonPublicSource : ITargetInterface
         {
             public int Data { get; }
+
             public NonPublicSource(int data) => Data = data;
+
             public override string ToString() => "src " + Data.ToString();
         }
 
@@ -232,7 +235,11 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             public IEnumerable<IEnumerable<ITargetInterface?>?> GetSource()
             {
-                static IEnumerable<ITargetInterface?> YieldNull() { yield return null; }
+                static IEnumerable<ITargetInterface?> YieldNull()
+                {
+                    yield return null;
+                }
+
                 yield return null;
                 yield return Enumerable.Empty<NonPublicSource>();
                 yield return YieldNull();
@@ -271,16 +278,21 @@ namespace BenchmarkDotNet.IntegrationTests
         public class PublicSource
         {
             public int Data { get; }
+
             public PublicSource(int data) => Data = data;
+
             // op_Implicit would be meaningless because codegen wouldn't have to do anything.
             public static explicit operator TargetType?(PublicSource @this) => @this != null ? new TargetType(@this.Data) : null;
+
             public override string ToString() => "src " + Data.ToString();
         }
 
         public class TargetType
         {
             public int Data { get; }
+
             public TargetType(int data) => Data = data;
+
             public override string ToString() => "target " + Data.ToString();
         }
 

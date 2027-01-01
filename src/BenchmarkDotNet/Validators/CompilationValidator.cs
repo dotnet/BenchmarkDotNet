@@ -1,9 +1,9 @@
+using System.Collections.Immutable;
+using System.Reflection;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains;
 using Microsoft.CodeAnalysis.CSharp;
-using System.Collections.Immutable;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators
 {
@@ -43,6 +43,7 @@ namespace BenchmarkDotNet.Validators
                            $"Benchmarked method `{benchmark.Descriptor.WorkloadMethod.Name}` is within a sealed class, Declaring type must be unsealed.",
                            benchmark));
                     }
+
                     if (!type.IsVisible)
                     {
                         errors.Add(new ValidationError(
@@ -50,6 +51,7 @@ namespace BenchmarkDotNet.Validators
                             $"Benchmarked method `{benchmark.Descriptor.WorkloadMethod.Name}` is within a non-visible class, all declaring types must be public.",
                             benchmark));
                     }
+
                     // TODO: Generics validation
                     return errors;
                 });

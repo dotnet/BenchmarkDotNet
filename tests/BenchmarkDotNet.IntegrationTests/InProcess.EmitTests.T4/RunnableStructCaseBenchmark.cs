@@ -7,10 +7,9 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-using BenchmarkDotNet.Attributes;
-
 using System;
 using System.Threading.Tasks;
+using BenchmarkDotNet.Attributes;
 
 namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 {

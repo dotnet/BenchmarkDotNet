@@ -197,6 +197,7 @@ namespace BenchmarkDotNet.Tests.Reports
                     firstMetricsUsed = true;
                     return [new Metric(new FakeMetricDescriptor("metric1", "some legend", "0.0"), 0.0)];
                 }
+
                 return [];
             });
             var table = new SummaryTable(summary);
@@ -210,7 +211,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DefaultExceptionDiagnoserConfig_WhenExceptionsIsNotZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var exceptionConfig = new ExceptionDiagnoserConfig();
@@ -232,8 +232,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DefaultExceptionDiagnoserConfig_WhenExceptionsIsZero()
         {
-
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var exceptionConfig = new ExceptionDiagnoserConfig();
@@ -276,8 +274,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideExceptionDiagnoserConfig_WhenExceptionsIsZero()
         {
-
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var exceptionConfig = new ExceptionDiagnoserConfig(displayExceptionsIfZeroValue: false);
@@ -299,7 +295,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DefaultThreadingDiagnoserConfig_WhenDescriptorValuesAreNotZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig();
@@ -326,7 +321,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DefaultThreadingDiagnoserConfig_WhenDescriptorValuesAreZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig();
@@ -353,7 +347,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideLockContentionCountThreadingDiagnoserConfig_WhenDescriptorValuesAreZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayLockContentionWhenZero: false);
@@ -380,7 +373,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideLockContentionCountThreadingDiagnoserConfig_WhenDescriptorValuesAreNotZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayLockContentionWhenZero: false);
@@ -407,7 +399,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideCompletedWorkItemCountThreadingDiagnoserConfig_WhenDescriptorValuesAreZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayCompletedWorkItemCountWhenZero: false);
@@ -434,7 +425,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideCompletedWorkItemCountThreadingDiagnoserConfig_WhenDescriptorValuesAreNotZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayCompletedWorkItemCountWhenZero: false);
@@ -461,7 +451,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void HideThreadingDiagnoserConfigs_WhenDescriptorValuesAreZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayCompletedWorkItemCountWhenZero: false, displayLockContentionWhenZero: false);
@@ -488,7 +477,6 @@ namespace BenchmarkDotNet.Tests.Reports
         [Fact]
         public void DisplayThreadingDiagnoserConfigs_WhenDescriptorValuesAreZero()
         {
-
             // arrange
             var config = ManualConfig.Create(DefaultConfig.Instance);
             var threadingConfig = new ThreadingDiagnoserConfig(displayCompletedWorkItemCountWhenZero: true, displayLockContentionWhenZero: true);

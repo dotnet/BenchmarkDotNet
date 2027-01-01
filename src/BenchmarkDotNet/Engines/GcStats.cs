@@ -1,10 +1,10 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.Engines
 {
@@ -100,7 +100,6 @@ namespace BenchmarkDotNet.Engines
         /// </summary>
         /// <param name="excludeAllocationQuantumSideEffects">Allocation quantum can affecting some of our nano-benchmarks in non-deterministic way.
         /// when this parameter is set to true and the number of all allocated bytes is less or equal AQ, we ignore AQ and put 0 to the results</param>
-        /// <returns></returns>
         public long? GetTotalAllocatedBytes(bool excludeAllocationQuantumSideEffects)
         {
             if (AllocatedBytes == null)
@@ -192,11 +191,13 @@ namespace BenchmarkDotNet.Engines
                 result = null;
                 return true;
             }
+
             if (long.TryParse(s, out long r))
             {
                 result = r;
                 return true;
             }
+
             result = null;
             return false;
         }
@@ -206,7 +207,6 @@ namespace BenchmarkDotNet.Engines
         /// <summary>
         /// code copied from https://github.com/rsdn/CodeJam/blob/71a6542b6e5c52ea8dd92c601adad11e62796a98/PerfTests/src/%5BL4_Configuration%5D/Metrics/%5BMetricValuesProvider%5D/GcMetricValuesProvider.cs#L63-L89
         /// </summary>
-        /// <returns></returns>
         private static long CalculateAllocationQuantumSize()
         {
             long result;

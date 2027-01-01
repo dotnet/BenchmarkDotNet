@@ -18,6 +18,6 @@ namespace BenchmarkDotNet.Engines
         /// A mode without overhead evaluating, with several target iterations.
         /// Perfect for macrobenchmarks without a steady state with high variance.
         /// </summary>
-        Monitoring
+        Monitoring,
     }
 }

@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Extensions;
 using System.Reflection;
+using BenchmarkDotNet.Extensions;
 
 namespace BenchmarkDotNet.Validators
 {
@@ -26,6 +26,7 @@ namespace BenchmarkDotNet.Validators
                 {
                     referencedAssemblies = [];
                 }
+
                 foreach (var referencedAssemblyName in referencedAssemblies)
                 {
                     var referencedAssembly = Assembly.Load(referencedAssemblyName);

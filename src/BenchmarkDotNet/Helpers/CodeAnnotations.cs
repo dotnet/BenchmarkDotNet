@@ -303,6 +303,7 @@ namespace JetBrains.Annotations
     internal sealed class NotifyPropertyChangedInvocatorAttribute : Attribute
     {
         public NotifyPropertyChangedInvocatorAttribute() { }
+
         public NotifyPropertyChangedInvocatorAttribute([NotNull] string parameterName)
         {
             ParameterName = parameterName;
@@ -519,15 +520,19 @@ namespace JetBrains.Annotations
     internal enum ImplicitUseKindFlags
     {
         Default = Access | Assign | InstantiatedWithFixedConstructorSignature,
+
         /// <summary>Only entity marked with attribute considered used.</summary>
         Access = 1,
+
         /// <summary>Indicates implicit assignment to a member.</summary>
         Assign = 2,
+
         /// <summary>
         /// Indicates implicit instantiation of a type with fixed constructor signature.
         /// That means any unused constructor parameters won't be reported as such.
         /// </summary>
         InstantiatedWithFixedConstructorSignature = 4,
+
         /// <summary>Indicates implicit instantiation of a type.</summary>
         InstantiatedNoFixedConstructorSignature = 8,
     }
@@ -541,12 +546,15 @@ namespace JetBrains.Annotations
     {
         Default = Itself,
         Itself = 1,
+
         /// <summary>Members of the type marked with the attribute are considered used.</summary>
         Members = 2,
+
         /// <summary> Inherited entities are considered used. </summary>
         WithInheritors = 4,
+
         /// <summary>Entity marked with the attribute and all its members considered used.</summary>
-        WithMembers = Itself | Members
+        WithMembers = Itself | Members,
     }
 
     /// <summary>
@@ -809,12 +817,15 @@ namespace JetBrains.Annotations
     {
         /// <summary>Method does not use or modify content of the collection.</summary>
         None = 0,
+
         /// <summary>Method only reads content of the collection but does not modify it.</summary>
         Read = 1,
+
         /// <summary>Method can change content of the collection but does not add new elements.</summary>
         ModifyExistingContent = 2,
+
         /// <summary>Method can add new elements to the collection.</summary>
-        UpdatedContent = ModifyExistingContent | 4
+        UpdatedContent = ModifyExistingContent | 4,
     }
 
     /// <summary>
@@ -849,10 +860,13 @@ namespace JetBrains.Annotations
     {
         /// <summary>Marked parameter should be evaluated to true.</summary>
         IS_TRUE = 0,
+
         /// <summary>Marked parameter should be evaluated to false.</summary>
         IS_FALSE = 1,
+
         /// <summary>Marked parameter should be evaluated to null value.</summary>
         IS_NULL = 2,
+
         /// <summary>Marked parameter should be evaluated to not null value.</summary>
         IS_NOT_NULL = 3,
     }
@@ -907,7 +921,7 @@ namespace JetBrains.Annotations
         HTML,
         JAVASCRIPT,
         JSON,
-        XML
+        XML,
     }
 
     /// <summary>
@@ -1661,6 +1675,7 @@ namespace JetBrains.Annotations
         {
             BaseType = baseType;
         }
+
         public RazorPageBaseTypeAttribute([NotNull] string baseType, string pageName)
         {
             BaseType = baseType;

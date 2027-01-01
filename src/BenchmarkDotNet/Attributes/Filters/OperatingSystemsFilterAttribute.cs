@@ -1,6 +1,6 @@
+using System.Runtime.InteropServices;
 using BenchmarkDotNet.Filters;
 using JetBrains.Annotations;
-using System.Runtime.InteropServices;
 
 namespace BenchmarkDotNet.Attributes
 {
@@ -8,11 +8,17 @@ namespace BenchmarkDotNet.Attributes
     {
         Windows,
         Linux,
-        macOS,
+        MacOS,
+
+#pragma warning disable SA1300 // Element should begin with upper-case letter
+        [Obsolete("Use MacOS instead.")]
+        macOS = MacOS,
+#pragma warning restore SA1300
+
         /// <summary>
         /// WebAssembly
         /// </summary>
-        Browser
+        Browser,
     }
 
     [PublicAPI]
@@ -44,7 +50,7 @@ namespace BenchmarkDotNet.Attributes
                     return OSPlatform.Windows;
                 case OS.Linux:
                     return OSPlatform.Linux;
-                case OS.macOS:
+                case OS.MacOS:
                     return OSPlatform.OSX;
                 case OS.Browser:
                     return browser;

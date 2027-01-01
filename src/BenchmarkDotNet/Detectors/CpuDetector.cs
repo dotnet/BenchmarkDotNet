@@ -1,6 +1,6 @@
 using BenchmarkDotNet.Detectors.Cpu;
 using BenchmarkDotNet.Detectors.Cpu.Linux;
-using BenchmarkDotNet.Detectors.Cpu.macOS;
+using BenchmarkDotNet.Detectors.Cpu.MacOS;
 using BenchmarkDotNet.Detectors.Cpu.Windows;
 using BenchmarkDotNet.Extensions;
 using Perfolizer.Models;
@@ -15,6 +15,7 @@ public class CpuDetector(params ICpuDetector[] detectors) : ICpuDetector
         new MacOsCpuDetector());
 
     private static readonly Lazy<CpuInfo?> LazyCpu = new(() => CrossPlatform.Detect());
+
     public static CpuInfo? Cpu => LazyCpu.Value;
 
     public bool IsApplicable() => detectors.Any(loader => loader.IsApplicable());

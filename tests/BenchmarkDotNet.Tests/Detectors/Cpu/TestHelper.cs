@@ -1,7 +1,7 @@
+using System.Reflection;
 using JetBrains.Annotations;
 using Perfolizer.Helpers;
 using Perfolizer.Models;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests.Detectors.Cpu;
 

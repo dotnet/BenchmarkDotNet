@@ -1,7 +1,7 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Code;
 using BenchmarkDotNet.Extensions;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Validators
 {
@@ -21,7 +21,7 @@ namespace BenchmarkDotNet.Validators
         {
             FieldInfo field => field.IsStatic,
             PropertyInfo property => (property.GetMethod ?? property.SetMethod)!.IsStatic,
-            _ => false
+            _ => false,
         };
 
         private IEnumerable<ValidationError> ValidateAsync(Type type)
@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Validators
                     {
                         memberInfo.ResolveAttribute<ParamsAttribute>(),
                         memberInfo.ResolveAttribute<ParamsAllValuesAttribute>(),
-                        memberInfo.ResolveAttribute<ParamsSourceAttribute>()
+                        memberInfo.ResolveAttribute<ParamsSourceAttribute>(),
                     }
                     .WhereNotNull()
                     .ToList();

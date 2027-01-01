@@ -26,7 +26,7 @@ namespace BenchmarkDotNet.IntegrationTests.ManualRunning
 
         public class ValuePerTfm
         {
-            private const string moniker =
+            private const string Moniker =
 #if NET462
                 RuntimeMoniker.Net462;
 #elif NET48
@@ -42,9 +42,9 @@ namespace BenchmarkDotNet.IntegrationTests.ManualRunning
             [Benchmark]
             public void ThrowWhenWrong()
             {
-                if (Environment.GetEnvironmentVariable(TfmEnvVarName) != moniker)
+                if (Environment.GetEnvironmentVariable(TfmEnvVarName) != Moniker)
                 {
-                    throw new InvalidOperationException($"Has not been recompiled, the value was {moniker}, expected {Environment.GetEnvironmentVariable(TfmEnvVarName)}");
+                    throw new InvalidOperationException($"Has not been recompiled, the value was {Moniker}, expected {Environment.GetEnvironmentVariable(TfmEnvVarName)}");
                 }
             }
         }

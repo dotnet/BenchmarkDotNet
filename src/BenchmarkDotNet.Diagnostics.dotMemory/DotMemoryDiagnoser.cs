@@ -1,9 +1,11 @@
+using System.Reflection;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Helpers;
 using JetBrains.Profiler.SelfApi;
-using System.Reflection;
+
+#pragma warning disable SA1300 // Element should begin with upper-case letter
 
 namespace BenchmarkDotNet.Diagnostics.dotMemory;
 

@@ -49,7 +49,7 @@ namespace BenchmarkDotNet.Columns
                 ComparisonResult.Greater => "Slower",
                 ComparisonResult.Indistinguishable => "Same",
                 ComparisonResult.Lesser => "Faster",
-                _ => throw new ArgumentOutOfRangeException()
+                _ => throw new ArgumentOutOfRangeException(),
             };
         }
 

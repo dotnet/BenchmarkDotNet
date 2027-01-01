@@ -1,7 +1,7 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Analyzers.Attributes;
 
@@ -64,7 +64,7 @@ public class ParamsAttributeAnalyzer : DiagnosticAnalyzer
         {
             IFieldSymbol fieldSymbol => fieldSymbol.Type,
             IPropertySymbol propertySymbol => propertySymbol.Type,
-            _ => null
+            _ => null,
         };
         if (fieldOrPropertyType is null)
         {
@@ -141,6 +141,7 @@ public class ParamsAttributeAnalyzer : DiagnosticAnalyzer
             {
                 return;
             }
+
             if (!AnalyzerHelper.IsAssignable(value, expression, parameterType, context.Compilation))
             {
                 context.ReportDiagnostic(Diagnostic.Create(MustHaveMatchingValueTypeRule,

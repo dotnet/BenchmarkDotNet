@@ -1,7 +1,7 @@
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel.Adapter;
 
 namespace BenchmarkDotNet.TestAdapter;
 
@@ -136,7 +136,7 @@ internal class TestCaseFilter
                 }
 
                 ExceptionDispatchInfo.Capture(e.InnerException ?? e).Throw();
-                return default!;// It's required to suppress error CS0161.
+                return default!; // It's required to suppress error CS0161.
             }
         }
     }

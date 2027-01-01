@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Reflection;
 using BenchmarkDotNet.Detectors;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Extensions;
@@ -6,8 +8,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Toolchains.Results;
-using System.Diagnostics;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.Emit
 {
@@ -44,6 +44,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit
                     {
                         runThread.SetApartmentState(ApartmentState.STA);
                     }
+
                     runThread.IsBackground = true;
                     runThread.Start();
                 }
@@ -55,6 +56,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.Emit
             {
                 exitCode = await ExecuteCore(host, executeParameters).ConfigureAwait();
             }
+
             host.HandleInProcessDiagnoserResults(executeParameters.BenchmarkCase, executeParameters.CompositeInProcessDiagnoser);
 
             return ExecuteResult.FromRunResults(host.RunResults, exitCode, host.PrefixedLines);

@@ -1,6 +1,6 @@
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Samples
 {

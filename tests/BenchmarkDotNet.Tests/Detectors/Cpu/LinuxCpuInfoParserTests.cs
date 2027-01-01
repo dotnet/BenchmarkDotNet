@@ -38,11 +38,10 @@ public class LinuxCpuInfoParserTests(ITestOutputHelper output)
             PhysicalCoreCount = 6,
             LogicalCoreCount = 8,
             NominalFrequencyHz = 2_500_000_000,
-            MaxFrequencyHz = 2_500_000_000
+            MaxFrequencyHz = 2_500_000_000,
         };
         Output.AssertEqual(expected, actual);
     }
-
 
     [Fact]
     public void RealOneProcessorTwoCoresTest()
@@ -56,7 +55,7 @@ public class LinuxCpuInfoParserTests(ITestOutputHelper output)
             PhysicalCoreCount = 2,
             LogicalCoreCount = 4,
             NominalFrequencyHz = 2_300_000_000,
-            MaxFrequencyHz = 2_300_000_000
+            MaxFrequencyHz = 2_300_000_000,
         };
         Output.AssertEqual(expected, actual);
     }
@@ -73,7 +72,7 @@ public class LinuxCpuInfoParserTests(ITestOutputHelper output)
             PhysicalCoreCount = 4,
             LogicalCoreCount = 8,
             NominalFrequencyHz = 2_494_300_000,
-            MaxFrequencyHz = 2_500_000_000
+            MaxFrequencyHz = 2_500_000_000,
         };
         Output.AssertEqual(expected, actual);
     }
@@ -175,7 +174,7 @@ public class LinuxCpuInfoParserTests(ITestOutputHelper output)
             PhysicalCoreCount = 16,
             LogicalCoreCount = 32,
             NominalFrequencyHz = 400_000_000,
-            MaxFrequencyHz = 5_881_000_000
+            MaxFrequencyHz = 5_881_000_000,
         };
         Output.AssertEqual(expected, actual);
     }

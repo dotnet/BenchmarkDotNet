@@ -17,7 +17,7 @@ namespace BenchmarkDotNet.IntegrationTests
             Platform wrongPlatform = RuntimeInformation.GetCurrentPlatform() switch
             {
                 Platform.X64 or Platform.X86 => Platform.Arm64,
-                _ => Platform.X64
+                _ => Platform.X64,
             };
 
             if (wrongPlatform == Platform.X64 && RuntimeInformation.IsFullFramework)

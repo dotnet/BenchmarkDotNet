@@ -1,9 +1,9 @@
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Reports;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Samples
 {
@@ -15,15 +15,13 @@ namespace BenchmarkDotNet.Samples
             public Config()
             {
                 // Configure the summary style here
-                var summaryStyle = new SummaryStyle
-                (
+                var summaryStyle = new SummaryStyle(
                     cultureInfo: CultureInfo.InvariantCulture,
                     printUnitsInHeader: true,
                     printUnitsInContent: false,
                     sizeUnit: SizeUnit.KB,
                     timeUnit: TimeUnit.Nanosecond,
                     maxParameterColumnWidth: 20
-
                 );
 
                 WithSummaryStyle(summaryStyle);

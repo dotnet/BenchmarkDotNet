@@ -1,6 +1,6 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Toolchains.DotNetCli;
 using Mono.Cecil;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.IntegrationTests;
 

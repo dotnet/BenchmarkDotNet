@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -56,6 +56,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     await exporter.ExportAsync(mockSummary, NullLogger.Instance, CancellationToken.None);
                     Assert.Equal(2, exporter.ExportCount);
                 }
+
                 var savedFiles = Directory.EnumerateFiles(Path.GetDirectoryName(filePath)!, Path.GetFileNameWithoutExtension(filePath) + "*");
                 Assert.Equal(2, savedFiles.Count());
             }
@@ -117,7 +118,7 @@ namespace BenchmarkDotNet.IntegrationTests
             public override ValueTask ExportAsync(Summary summary, CancelableStreamWriter writer, CancellationToken cancellationToken)
             {
                 ExportCount++;
-                return new();
+                return default;
             }
         }
 

@@ -64,8 +64,8 @@ namespace BenchmarkDotNet.Mathematics
             }
 
             double interquartileRange = q3 - q1;
-            double lowerFence = q1 - 1.5 * interquartileRange;
-            double upperFence = q3 + 1.5 * interquartileRange;
+            double lowerFence = q1 - (1.5 * interquartileRange);
+            double upperFence = q3 + (1.5 * interquartileRange);
 
             SumWithoutOutliers(outlierMode, measurements, lowerFence, upperFence, out sum, out n); // updates sum and N
             mean = sum / n;
@@ -130,7 +130,7 @@ namespace BenchmarkDotNet.Mathematics
         private static double GetQuartile(List<Measurement> measurements, int count)
         {
             if (count % 2 == 0)
-                return (measurements[count / 2 - 1].Nanoseconds + measurements[count / 2].Nanoseconds) / 2;
+                return (measurements[(count / 2) - 1].Nanoseconds + measurements[count / 2].Nanoseconds) / 2;
 
             return measurements[count / 2].Nanoseconds;
         }

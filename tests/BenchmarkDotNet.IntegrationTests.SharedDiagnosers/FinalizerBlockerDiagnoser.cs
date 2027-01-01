@@ -19,8 +19,11 @@ public sealed class FinalizerBlockerDiagnoser : IInProcessDiagnoser
     public IEnumerable<string> Ids => [nameof(FinalizerBlockerDiagnoser)];
     public IEnumerable<IExporter> Exporters => [];
     public IEnumerable<IAnalyser> Analysers => [];
+
     public void DeserializeResults(BenchmarkCase benchmarkCase, string serializedResults) { }
+
     public void DisplayResults(ILogger logger) { }
+
     // Not AsyncEnumerable.Empty: BenchmarkDotNet's polyfill for it is internal and compiled out of that assembly's
     // .NET 10 asset, so binding it from this netstandard2.0 project resolves against the netstandard asset and then
     // fails to load under a .NET 10 host.
@@ -29,9 +32,12 @@ public sealed class FinalizerBlockerDiagnoser : IInProcessDiagnoser
     {
         yield break;
     }
+
 #pragma warning restore CS1998
     public IEnumerable<Metric> ProcessResults(DiagnoserResults results) => [];
-    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+
+    public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
+
     public RunMode GetRunMode(BenchmarkCase benchmarkCase)
         // Wasm throws PlatformNotSupportedException from Monitor.Wait, and defers finalization to the JS event loop (single-threaded),
         // so it's impossible for us to prevent the finalizer from running. The good thing is that means it cannot run during our synchronous
@@ -39,6 +45,7 @@ public sealed class FinalizerBlockerDiagnoser : IInProcessDiagnoser
         => benchmarkCase.GetRuntime() is WasmRuntime
             ? RunMode.None
             : RunMode.ExtraIteration;
+
     public InProcessDiagnoserHandlerData GetHandlerData(BenchmarkCase benchmarkCase) => new(typeof(FinalizerBlockerDiagnoserHandler), null);
 }
 
@@ -101,9 +108,11 @@ public sealed class FinalizerBlockerDiagnoserHandler : IInProcessDiagnoserHandle
                 Stop();
                 break;
         }
-        return new();
+
+        return default;
     }
 
     public void Initialize(string? serializedConfig) { }
+
     public string SerializeResults() => string.Empty;
 }

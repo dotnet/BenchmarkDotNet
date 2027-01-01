@@ -339,6 +339,7 @@ namespace BenchmarkDotNet.Tests
         public class NullFromObjectToByRefLike
         {
             public static IEnumerable<object?> Values() { yield return null; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ReadOnlySpan<byte> a) => a.Length;
         }
 
@@ -357,6 +358,7 @@ namespace BenchmarkDotNet.Tests
         public class NullFromObjectToValueType
         {
             public static IEnumerable<object?> Values() { yield return null; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public int Run(int a) => a;
         }
 
@@ -373,6 +375,7 @@ namespace BenchmarkDotNet.Tests
         public class NullFromObjectToReferenceType
         {
             public static IEnumerable<object?> Values() { yield return null; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public int Run(string? a) => a?.Length ?? 0;
         }
 
@@ -385,6 +388,7 @@ namespace BenchmarkDotNet.Tests
         public class NullFromTypedSource
         {
             public static IEnumerable<int?> Values() { yield return null; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public int Run(int? a) => a ?? 0;
         }
 
@@ -425,6 +429,7 @@ namespace BenchmarkDotNet.Tests
         public class DerivedConvertedToByRefLike
         {
             public static IEnumerable<Convertible> Values() { yield return new DerivedConvertible(); }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ReadOnlySpan<byte> a) => a.Length;
         }
 
@@ -444,18 +449,21 @@ namespace BenchmarkDotNet.Tests
             public class ToReadOnlySpan
             {
                 public static IEnumerable<byte[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ReadOnlySpan<byte> a) => a.Length;
             }
 
             public class ToReadOnlyMemory
             {
                 public static IEnumerable<byte[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ReadOnlyMemory<byte> a) => a.Length;
             }
 
             public class ToMemory
             {
                 public static IEnumerable<byte[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(Memory<byte> a) => a.Length;
             }
 
@@ -463,6 +471,7 @@ namespace BenchmarkDotNet.Tests
             public class ToArraySegment
             {
                 public static IEnumerable<byte[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ArraySegment<byte> a) => a.Count;
             }
 #endif
@@ -470,6 +479,7 @@ namespace BenchmarkDotNet.Tests
             public class ToRefArray
             {
                 public static IEnumerable<byte[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(ref byte[] a) => a.Length;
             }
         }
@@ -567,7 +577,11 @@ namespace BenchmarkDotNet.Tests
             Assert.Contains("Green", benchmark.DisplayInfo);
         }
 
-        public enum Colour { Red = 1, Green = 2 }
+        public enum Colour
+        {
+            Red = 1,
+            Green = 2,
+        }
 
         public class MismatchedEnumSource
         {
@@ -594,12 +608,14 @@ namespace BenchmarkDotNet.Tests
             public class Declared
             {
                 public static IEnumerable<object[]> Values() { yield return [new Box(), new Box()]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(Box a, Box b) => 0;
             }
 
             public class DeclaredUnwrapped
             {
                 public static IEnumerable<object[]> Values() { yield return [new object[] { 1, 2 }]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(object[] a) => a.Length;
             }
 
@@ -608,42 +624,53 @@ namespace BenchmarkDotNet.Tests
             public class DeclaredUnrecognised
             {
                 public static IEnumerable<object[]> Values() { yield return [new BoxImpl()]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(IBox a) => 0;
             }
 
             public class DeclaredTooManyForOne
             {
                 public static IEnumerable<object[]> Values() { yield return [1, 2, 3]; }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(object[] a) => a.Length;
             }
 
             public class Implemented
             {
                 public static List<object[]> Values() => [[new Box(), new Box()]];
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(Box a, Box b) => 0;
             }
 
             public class WholeArray
             {
                 public static List<object[]> Values() => [[1, 2, 3]];
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(object[] a) => a.Length;
             }
 
             public class AsyncDeclared
             {
-                public static async IAsyncEnumerable<object[]> Values() { await Task.Yield(); yield return [new Box(), new Box()]; }
+                public static async IAsyncEnumerable<object[]> Values()
+                {
+                    await Task.Yield();
+                    yield return [new Box(), new Box()];
+                }
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(Box a, Box b) => 0;
             }
 
             public class AsyncImplemented
             {
                 public static ArrayRows Values() => new([new Box(), new Box()]);
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(Box a, Box b) => 0;
             }
 
             public class AsyncWholeArray
             {
                 public static ArrayRows Values() => new([1, 2, 3]);
+
                 [Benchmark][ArgumentsSource(nameof(Values))] public int Run(object[] a) => a.Length;
             }
 
@@ -795,12 +822,14 @@ namespace BenchmarkDotNet.Tests
         public class RefParameterFromT<T, U>
         {
             public static IEnumerable<T> Values() { yield return default!; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public T Run(ref T a) => a;
         }
 
         public class InParameterFromT<T, U>
         {
             public static IEnumerable<T> Values() { yield return default!; }
+
             [Benchmark][ArgumentsSource(nameof(Values))] public T Run(in T a) => a;
         }
 
@@ -866,7 +895,9 @@ namespace BenchmarkDotNet.Tests
             {
                 private int index = -1;
                 private readonly int[] items = [10, 20];
+
                 public int Current => items[index];
+
                 public async ValueTask<bool> MoveNextAsync()
                 {
                     await Task.Yield();

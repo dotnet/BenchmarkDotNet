@@ -12,8 +12,7 @@ namespace BenchmarkDotNet.Diagnosers
         {
             CountersByProfileSourceId = hardwareCounters
                 .Select(factory)
-                .ToDictionary
-                (
+                .ToDictionary(
                     counter => counter.ProfileSourceId,
                     counter => counter
                 );

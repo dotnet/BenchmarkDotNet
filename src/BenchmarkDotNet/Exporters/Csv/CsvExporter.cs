@@ -8,6 +8,7 @@ namespace BenchmarkDotNet.Exporters.Csv
     {
         private readonly CsvSeparator separator;
         private readonly SummaryStyle? style;
+
         protected override string FileExtension => "csv";
 
         public static readonly IExporter Default = new CsvExporter(CsvSeparator.CurrentCulture);

@@ -47,12 +47,14 @@ public abstract class CsProjNetToolchain(string name, Runtime runtime, DotNetCli
                 $"{GetType().Name} supports only RyuJit, benchmark '{benchmarkCase.DisplayInfo}' will not be executed",
                 benchmarkCase);
         }
+
         if (benchmarkCase.Job.ResolveValue(GcMode.CpuGroupsCharacteristic, resolver))
         {
             yield return new ValidationError(true,
                 $"Currently {GetType().Name} does not support CpuGroups (app.config does), benchmark '{benchmarkCase.DisplayInfo}' will not be executed",
                 benchmarkCase);
         }
+
         if (benchmarkCase.Job.ResolveValue(GcMode.AllowVeryLargeObjectsCharacteristic, resolver))
         {
             yield return new ValidationError(true,

@@ -2,12 +2,12 @@ using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.EventProcessors;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.Results;
 using BenchmarkDotNet.Validators;
@@ -42,7 +42,7 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var benchmarkTypeAndMethods = new List<(Type Type, string[] MethodNames)>
             {
-                (typeof(ClassA), new[]{ nameof(ClassA.Method1), nameof(ClassA.Method2) })
+                (typeof(ClassA), new[] { nameof(ClassA.Method1), nameof(ClassA.Method2) }),
             };
 
             int eventIndex = 6;
@@ -84,8 +84,8 @@ namespace BenchmarkDotNet.IntegrationTests
 
             var benchmarkTypeAndMethods = new List<(Type Type, string[] MethodNames)>
             {
-                (typeof(ClassA), new[]{ nameof(ClassA.Method1), nameof(ClassA.Method2) }),
-                (typeof(ClassB), new[]{ nameof(ClassB.Method1), nameof(ClassB.Method2), nameof(ClassB.Method3), nameof(ClassB.Method4) })
+                (typeof(ClassA), new[] { nameof(ClassA.Method1), nameof(ClassA.Method2) }),
+                (typeof(ClassB), new[] { nameof(ClassB.Method1), nameof(ClassB.Method2), nameof(ClassB.Method3), nameof(ClassB.Method4) }),
             };
 
             int eventIndex = 6;
@@ -183,6 +183,7 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             [Benchmark]
             public void Method1() { }
+
             [Benchmark]
             public void Method2() { }
         }
@@ -191,10 +192,13 @@ namespace BenchmarkDotNet.IntegrationTests
         {
             [Benchmark]
             public void Method1() { }
+
             [Benchmark]
             public void Method2() { }
+
             [Benchmark]
             public void Method3() { }
+
             [Benchmark]
             public void Method4() { }
         }

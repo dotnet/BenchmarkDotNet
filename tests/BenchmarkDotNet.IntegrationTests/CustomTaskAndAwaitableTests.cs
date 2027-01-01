@@ -1,8 +1,8 @@
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Toolchains.InProcess.Emit;
-using System.Runtime.CompilerServices;
 
 namespace BenchmarkDotNet.IntegrationTests;
 
@@ -11,7 +11,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
     public static TheoryData<IToolchain> GetToolchains() => new(
     [
         Job.Default.GetToolchain(),
-        InProcessEmitToolchain.Default
+        InProcessEmitToolchain.Default,
     ]);
 
     public class BenchmarkCustomAwaitableSimple
@@ -97,7 +97,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         {
             // GlobalSetup runs before the engine starts the workload loop.
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [GlobalCleanup]
@@ -105,7 +105,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         {
             // GlobalCleanup runs after the engine has stopped the workload loop.
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [IterationSetup]
@@ -113,21 +113,21 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         {
             // The workload loop state machine is alive between iterations.
             Assert.Equal(1, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [IterationCleanup]
         public CustomTask IterationCleanup()
         {
             Assert.Equal(1, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [Benchmark]
         public async CustomTask Benchmark()
         {
             Assert.Equal(2, AsyncCustomTaskMethodBuilder.InUseCounter);
-            await new ValueTask();
+            await default(ValueTask);
         }
     }
 
@@ -145,28 +145,28 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         public CustomTask GlobalSetup()
         {
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [GlobalCleanup]
         public CustomTask GlobalCleanup()
         {
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [IterationSetup]
         public CustomTask IterationSetup()
         {
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [IterationCleanup]
         public CustomTask IterationCleanup()
         {
             Assert.Equal(0, AsyncCustomTaskMethodBuilder.InUseCounter);
-            return new();
+            return default;
         }
 
         [Benchmark]
@@ -174,7 +174,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         public async CustomTask Benchmark()
         {
             Assert.Equal(1, AsyncCustomTaskMethodBuilder.InUseCounter);
-            await new ValueTask();
+            await default(ValueTask);
         }
     }
 
@@ -223,7 +223,7 @@ public class CustomTaskAndAwaitableTests(ITestOutputHelper output) : BenchmarkTe
         public async Task Benchmark()
         {
             Assert.Equal(2, AsyncWrapperTaskMethodBuilder.InUseCounter);
-            await new ValueTask();
+            await default(ValueTask);
         }
     }
 

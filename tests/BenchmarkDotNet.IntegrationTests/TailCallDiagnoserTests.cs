@@ -9,8 +9,6 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -21,7 +19,6 @@ namespace BenchmarkDotNet.IntegrationTests
 
         public TailCallDiagnoserTests(ITestOutputHelper outputHelper) : base(outputHelper)
         {
-
         }
 
         public static IEnumerable<object[]> GetJits()

@@ -1,8 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Mathematics;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Columns
 {
@@ -36,14 +36,18 @@ namespace BenchmarkDotNet.Columns
             Statistics current, IReadOnlyDictionary<string, Metric> currentMetrics, bool isBaseline);
 
         public bool IsAvailable(Summary summary) => summary.HasBaselines();
+
         public bool AlwaysShow => true;
         public virtual ColumnCategory Category => ColumnCategory.Baseline;
         public abstract int PriorityInCategory { get; }
         public abstract bool IsNumeric { get; }
         public abstract UnitType UnitType { get; }
         public abstract string Legend { get; }
+
         public string GetValue(Summary summary, BenchmarkCase benchmarkCase, SummaryStyle style) => GetValue(summary, benchmarkCase);
+
         public override string ToString() => ColumnName;
+
         public bool IsDefault(Summary summary, BenchmarkCase benchmarkCase) => false;
 
         internal static bool ResultsAreInvalid(Summary summary, BenchmarkCase benchmarkCase, [NotNullWhen(false)] BenchmarkCase? baseline)

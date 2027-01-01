@@ -1,11 +1,11 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace BenchmarkDotNet.ConsoleArguments.ListBenchmarks;
 
@@ -40,8 +40,10 @@ internal class BenchmarkCaseJsonConverter : JsonConverter<BenchmarkCase>
                 writer.WriteString("value", CharacteristicPresenter.DefaultPresenter.ToPresentation(job, characteristic));
                 writer.WriteEndObject();
             }
+
             writer.WriteEndArray();
         }
+
         writer.WriteEndObject();
 
         // Write `location` object
@@ -57,7 +59,6 @@ internal class BenchmarkCaseJsonConverter : JsonConverter<BenchmarkCase>
     public override BenchmarkCase? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         => throw new NotSupportedException();
 }
-
 
 file static class ExtensionMethods
 {

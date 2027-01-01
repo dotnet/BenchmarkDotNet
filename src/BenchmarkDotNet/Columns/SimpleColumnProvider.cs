@@ -29,7 +29,7 @@ namespace BenchmarkDotNet.Columns
         public override int GetHashCode()
         {
             // Compute hashcode of each column.
-            var hash = new HashCode();
+            HashCode hash = default;
             foreach (var column in columns)
                 hash.Add(column);
             return hash.ToHashCode();

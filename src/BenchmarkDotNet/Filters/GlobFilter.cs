@@ -1,6 +1,6 @@
+using System.Text.RegularExpressions;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Running;
-using System.Text.RegularExpressions;
 
 namespace BenchmarkDotNet.Filters
 {

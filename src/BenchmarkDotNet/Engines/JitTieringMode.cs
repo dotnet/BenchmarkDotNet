@@ -21,5 +21,5 @@ public enum JitTieringMode
     /// <summary>
     /// Forces the JIT stage to skip tier promotion entirely, leaving the benchmark method at the tier following the initial invoke (usually tier0).
     /// </summary>
-    Skip
+    Skip,
 }

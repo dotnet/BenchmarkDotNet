@@ -27,21 +27,27 @@ namespace BenchmarkDotNet.Tests.Running
         public class Plain1
         {
             [Benchmark] public void M1() { }
+
             [Benchmark] public void M2() { }
+
             [Benchmark] public void M3() { }
         }
 
         public class Plain2
         {
             [Benchmark] public void M1() { }
+
             [Benchmark] public void M2() { }
+
             [Benchmark] public void M3() { }
         }
 
         public class Plain3
         {
             [Benchmark] public void M1() { }
+
             [Benchmark] public void M2() { }
+
             [Benchmark] public void M3() { }
         }
 
@@ -66,6 +72,7 @@ namespace BenchmarkDotNet.Tests.Running
         public class AllRuntimes
         {
             [Benchmark] public void M1() { }
+
             [Benchmark] public void M2() { }
         }
 

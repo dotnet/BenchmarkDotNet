@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Extensions;
 using BenchmarkDotNet.Jobs;
@@ -5,8 +7,6 @@ using BenchmarkDotNet.Parameters;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using JetBrains.Annotations;
-using System.Collections.Immutable;
-using System.Diagnostics.CodeAnalysis;
 
 namespace BenchmarkDotNet.Order
 {
@@ -96,11 +96,13 @@ namespace BenchmarkDotNet.Order
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByParams);
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByMethod);
             }
+
             if (hasDescriptorBaselines)
             {
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByParams);
                 implicitRules.Add(BenchmarkLogicalGroupRule.ByJob);
             }
+
             if (hasJobBaselines && hasDescriptorBaselines)
             {
                 implicitRules.Remove(BenchmarkLogicalGroupRule.ByMethod);
@@ -156,7 +158,7 @@ namespace BenchmarkDotNet.Order
                 BenchmarkLogicalGroupRule.ByCategory,
                 BenchmarkLogicalGroupRule.ByParams,
                 BenchmarkLogicalGroupRule.ByJob,
-                BenchmarkLogicalGroupRule.ByMethod
+                BenchmarkLogicalGroupRule.ByMethod,
             ];
 
             private readonly IComparer<string[]> categoryComparer;
@@ -197,11 +199,12 @@ namespace BenchmarkDotNet.Order
                         BenchmarkLogicalGroupRule.ByJob => jobComparer?.Compare(x.Job, y.Job) ?? 0,
                         BenchmarkLogicalGroupRule.ByParams => paramsComparer?.Compare(x.Parameters, y.Parameters) ?? 0,
                         BenchmarkLogicalGroupRule.ByCategory => categoryComparer?.Compare(x.Descriptor.Categories, y.Descriptor.Categories) ?? 0,
-                        _ => throw new ArgumentOutOfRangeException()
+                        _ => throw new ArgumentOutOfRangeException(),
                     };
                     if (compare != 0)
                         return compare;
                 }
+
                 return string.CompareOrdinal(x.DisplayInfo, y.DisplayInfo);
             }
         }

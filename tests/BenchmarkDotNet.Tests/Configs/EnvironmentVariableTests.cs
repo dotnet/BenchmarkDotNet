@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Jobs;
 using System.Diagnostics.CodeAnalysis;
+using BenchmarkDotNet.Jobs;
 
 namespace BenchmarkDotNet.Tests.Configs
 {

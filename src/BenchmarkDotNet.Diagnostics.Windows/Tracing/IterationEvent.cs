@@ -1,6 +1,6 @@
-using Microsoft.Diagnostics.Tracing;
 using System.Diagnostics;
 using System.Text;
+using Microsoft.Diagnostics.Tracing;
 
 namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 {
@@ -8,18 +8,18 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
     {
         public long TotalOperations => GetInt64At(0);
 
-        private event Action<IterationEvent>? target;
+        private event Action<IterationEvent>? TargetEvent;
 
         internal IterationEvent(Action<IterationEvent>? target, int eventId, int task, string taskName, Guid taskGuid, int opcode, string opcodeName, Guid providerGuid, string providerName)
             : base(eventId, task, taskName, taskGuid, opcode, opcodeName, providerGuid, providerName)
         {
-            this.target = target;
+            TargetEvent = target;
         }
 
         protected override Delegate? Target
         {
-            get => target;
-            set => target = (Action<IterationEvent>?) value;
+            get => TargetEvent;
+            set => TargetEvent = (Action<IterationEvent>?) value;
         }
 
         public override string[] PayloadNames => payloadNames ?? (payloadNames = [nameof(TotalOperations)]);
@@ -35,7 +35,7 @@ namespace BenchmarkDotNet.Diagnostics.Windows.Tracing
 
         public override object? PayloadValue(int index) => index == 0 ? TotalOperations : null;
 
-        protected override void Dispatch() => target?.Invoke(this);
+        protected override void Dispatch() => TargetEvent?.Invoke(this);
 
         protected override void Validate() => Debug.Assert(!(Version == 0 && GetInt64At(0) == 0));
     }

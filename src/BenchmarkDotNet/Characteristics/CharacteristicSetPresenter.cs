@@ -72,7 +72,7 @@ namespace BenchmarkDotNet.Characteristics
                 typeof(IReadOnlyCollection<HardwareCounter>), // we don't need to export this array to child process
                 typeof(IReadOnlyList<Argument>),
                 typeof(IReadOnlyList<EnvironmentVariable>),
-                typeof(Runtime) // there is no need to set runtime in child process, it was causing parameterless ctor requirement for all Runtime implementations
+                typeof(Runtime), // there is no need to set runtime in child process, it was causing parameterless ctor requirement for all Runtime implementations
             ];
 
             public override string ToPresentation(CharacteristicObject obj)

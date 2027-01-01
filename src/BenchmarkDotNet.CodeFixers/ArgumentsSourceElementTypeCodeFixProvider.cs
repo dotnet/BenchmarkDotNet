@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using System.Composition;
 using BenchmarkDotNet.Analyzers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
@@ -5,8 +7,6 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
-using System.Collections.Immutable;
-using System.Composition;
 
 namespace BenchmarkDotNet.CodeFixers;
 
@@ -15,7 +15,8 @@ namespace BenchmarkDotNet.CodeFixers;
 /// parameters actually take, which is what BDN1508 and BDN1509 suggest. Both shapes stay supported, so this is
 /// the whole of the fix: nothing is reported that has to be changed.
 /// </summary>
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(ArgumentsSourceElementTypeCodeFixProvider)), Shared]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(ArgumentsSourceElementTypeCodeFixProvider))]
+[Shared]
 public class ArgumentsSourceElementTypeCodeFixProvider : CodeFixProvider
 {
     // Mirrors the key on BenchmarkDotNet.Analyzers.Attributes.ArgumentsAttributeAnalyzer (that type isn't referenced here).

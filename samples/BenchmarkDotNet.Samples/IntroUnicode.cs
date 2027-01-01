@@ -1,8 +1,8 @@
+using System.Diagnostics;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
-using System.Diagnostics;
 
 namespace BenchmarkDotNet.Samples
 {
@@ -14,7 +14,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }
@@ -32,7 +35,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }
@@ -51,7 +57,10 @@ namespace BenchmarkDotNet.Samples
         public long Foo()
         {
             long waitUntil = Stopwatch.GetTimestamp() + 1000;
-            while (Stopwatch.GetTimestamp() < waitUntil) { }
+            while (Stopwatch.GetTimestamp() < waitUntil)
+            {
+            }
+
             return waitUntil;
         }
     }

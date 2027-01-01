@@ -1,3 +1,6 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
@@ -9,9 +12,6 @@ using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Runtime.ExceptionServices;
 
 namespace BenchmarkDotNet.Diagnosers
 {
@@ -34,7 +34,7 @@ namespace BenchmarkDotNet.Diagnosers
         public RunMode GetRunMode(BenchmarkCase benchmarkCase) => RunMode.ExtraIteration;
 
         [MethodImpl(CodeGenHelper.AggressiveOptimizationOption)]
-        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => new();
+        public ValueTask HandleAsync(HostSignal signal, DiagnoserActionParameters parameters, CancellationToken cancellationToken) => default;
 
         public IEnumerable<Metric> ProcessResults(DiagnoserResults results)
         {
@@ -63,6 +63,7 @@ namespace BenchmarkDotNet.Diagnosers
             public string Unit => "Count";
             public bool TheGreaterTheBetter => false;
             public int PriorityInCategory => 0;
+
             public bool GetIsAvailable(Metric metric)
                 => config?.DisplayExceptionsIfZeroValue == true || metric.Value > 0;
         }
@@ -86,7 +87,8 @@ namespace BenchmarkDotNet.Diagnosers
                     AppDomain.CurrentDomain.FirstChanceException -= OnFirstChanceException;
                     break;
             }
-            return new();
+
+            return default;
         }
 
         void IInProcessDiagnoserHandler.Initialize(string? serializedConfig) { }

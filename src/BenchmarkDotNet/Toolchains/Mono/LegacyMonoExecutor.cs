@@ -1,9 +1,9 @@
+using System.Diagnostics;
+using System.Text;
 using BenchmarkDotNet.Characteristics;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
-using System.Diagnostics;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.Mono;
 
@@ -20,6 +20,7 @@ internal sealed class LegacyMonoExecutor(LegacyMonoSettings settings) : Executor
         {
             start.EnvironmentVariables["MONO_PATH"] = settings.MonoBclPath.FullName;
         }
+
         return start;
     }
 

@@ -1,11 +1,11 @@
+using System.Diagnostics;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Tests.Loggers;
 using BenchmarkDotNet.Tests.XUnit;
-using System.Diagnostics;
-using System.Runtime.Versioning;
 
 namespace BenchmarkDotNet.IntegrationTests;
 
@@ -54,6 +54,7 @@ public class WakeLockTests : BenchmarkTestExecutor
             Assert.NotNull(wakeLock);
             Assert.Equal("SYSTEM", GetPowerRequests("WakeLockTests"));
         }
+
         Assert.Equal("", GetPowerRequests());
     }
 
@@ -65,6 +66,7 @@ public class WakeLockTests : BenchmarkTestExecutor
             Assert.NotNull(wakeLock);
             Assert.Equal("DISPLAY, SYSTEM", GetPowerRequests("WakeLockTests"));
         }
+
         Assert.Equal("", GetPowerRequests());
     }
 

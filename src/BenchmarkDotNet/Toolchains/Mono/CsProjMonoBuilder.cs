@@ -1,6 +1,6 @@
+using System.Xml.Linq;
 using BenchmarkDotNet.Portability;
 using BenchmarkDotNet.Running;
-using System.Xml.Linq;
 using BenchmarkDotNet.Toolchains.CsProj;
 
 namespace BenchmarkDotNet.Toolchains.Mono

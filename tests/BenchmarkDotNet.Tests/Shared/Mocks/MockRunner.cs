@@ -23,8 +23,8 @@ namespace BenchmarkDotNet.Tests.Mocks
             {
                 Infrastructure =
                 {
-                    Toolchain = new MockToolchain(measurer)
-                }
+                    Toolchain = new MockToolchain(measurer),
+                },
             }.Freeze();
 
             var logger = new AccumulationLogger();

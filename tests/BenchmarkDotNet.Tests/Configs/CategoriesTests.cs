@@ -1,7 +1,7 @@
+using System.Reflection;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Running;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Tests.Configs
 {
@@ -101,7 +101,7 @@ namespace BenchmarkDotNet.Tests.Configs
                     return
                     [
                         "PermanentCategory",
-                        method.Name.Substring(0, 1)
+                        method.Name.Substring(0, 1),
                     ];
                 }
             }
@@ -116,7 +116,6 @@ namespace BenchmarkDotNet.Tests.Configs
 
                 public IConfig Config { get; }
             }
-
 
             [CustomCategoryDiscoverer]
             public class Benchmarks

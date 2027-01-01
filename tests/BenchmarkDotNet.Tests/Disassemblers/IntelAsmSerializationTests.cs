@@ -59,6 +59,7 @@ public class IntelAsmSerializationTests
             decoder.Decode(out var instruction);
             instructions.Add(new IntelAsm { InstructionPointer = instruction.IP, InstructionLength = instruction.Length, Instruction = instruction });
         }
+
         return instructions.ToArray();
     }
 

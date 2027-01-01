@@ -27,7 +27,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 HtmlExporter.Default,
                 PlainExporter.Default,
                 JsonExporter.Default,
-                XmlExporter.Default
+                XmlExporter.Default,
             ];
 
         [Fact]

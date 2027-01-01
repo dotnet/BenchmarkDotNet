@@ -1,3 +1,4 @@
+using System.Globalization;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Mathematics;
@@ -7,9 +8,6 @@ using JetBrains.Annotations;
 using Perfolizer.Horology;
 using Perfolizer.Mathematics.Common;
 using Perfolizer.Mathematics.Multimodality;
-using Perfolizer.Metrology;
-using Pragmastat.Metrology;
-using System.Globalization;
 
 namespace BenchmarkDotNet.Columns
 {
@@ -25,7 +23,7 @@ namespace BenchmarkDotNet.Columns
             Main,
             Quartile,
             Percentiles,
-            Additional
+            Additional,
         }
 
         public static readonly IStatisticColumn Mean = new StatisticColumn(Column.Mean, "Arithmetic mean of all measurements",
@@ -98,12 +96,13 @@ namespace BenchmarkDotNet.Columns
             $"CI{level} Margin", $"Half of {level} confidence interval",
             s => new ConfidenceInterval(s.Mean, s.StandardError, s.N, level).Margin, Priority.Additional);
 
-
         public static readonly IColumn[] AllStatistics = [Mean, StdErr, StdDev, OperationsPerSecond, Min, Q1, Median, Q3, Max];
 
         private readonly Func<Statistics, double> calc;
+
         public string Id => nameof(StatisticColumn) + "." + ColumnName;
         public string ColumnName { get; }
+
         private readonly Priority priority;
         private readonly IStatisticColumn? parentColumn;
 
@@ -125,6 +124,7 @@ namespace BenchmarkDotNet.Columns
             => Format(summary, benchmarkCase.Config, summary[benchmarkCase]?.ResultStatistics, style);
 
         public bool IsAvailable(Summary summary) => true;
+
         public bool AlwaysShow => true;
         public ColumnCategory Category => ColumnCategory.Statistics;
         public int PriorityInCategory => (int) priority;

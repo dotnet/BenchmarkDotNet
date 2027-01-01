@@ -1,10 +1,10 @@
+using System.Text;
 using AwesomeAssertions;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Helpers;
 using BenchmarkDotNet.Helpers.Hashing;
 using BenchmarkDotNet.Running;
-using System.Text;
 
 namespace BenchmarkDotNet.Tests.Helpers;
 

@@ -5,11 +5,11 @@ using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Tests.XUnit;
+using BenchmarkDotNet.Toolchains;
 using BenchmarkDotNet.Validators;
 
 namespace BenchmarkDotNet.Tests.Configs
@@ -458,7 +458,8 @@ namespace BenchmarkDotNet.Tests.Configs
             }
 
             public string Name => nameof(TestExporter);
-            public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => new();
+
+            public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => default;
         }
 
         public class TestExporterDependency : IExporter
@@ -466,7 +467,8 @@ namespace BenchmarkDotNet.Tests.Configs
             public static readonly TestExporterDependency Default = new TestExporterDependency();
 
             public string Name => nameof(TestExporterDependency);
-            public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => new();
+
+            public ValueTask ExportAsync(Summary summary, ILogger logger, CancellationToken cancellationToken) => default;
         }
 
         [Fact]
@@ -481,6 +483,7 @@ namespace BenchmarkDotNet.Tests.Configs
                 ct.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
                 ct.CurrentUICulture = System.Globalization.CultureInfo.InvariantCulture;
             }
+
             try
             {
                 var mutable = ManualConfig.CreateEmpty();
@@ -496,9 +499,7 @@ namespace BenchmarkDotNet.Tests.Configs
                 var ct = System.Threading.Thread.CurrentThread;
                 ct.CurrentCulture = currentCulture;
                 ct.CurrentUICulture = currentUICulture;
-
             }
-
         }
     }
 }

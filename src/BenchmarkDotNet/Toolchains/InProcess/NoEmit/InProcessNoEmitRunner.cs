@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Exporters;
@@ -8,8 +10,6 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.Parameters;
 using BenchmarkDotNet.Validators;
 using JetBrains.Annotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
 
 namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
 {
@@ -176,6 +176,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
                     await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.SeparateLogic, host.CancellationToken).ConfigureAwait(false);
                     return;
                 }
+
                 await compositeInProcessDiagnoserHandler.HandleAsync(BenchmarkSignal.BeforeEngine, host.CancellationToken).ConfigureAwait();
 
                 var engineParameters = new EngineParameters
@@ -204,7 +205,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess.NoEmit
                     OperationsPerInvoke = target.OperationsPerInvoke,
                     RunExtraIteration = benchmarkCase.Config.HasExtraIterationDiagnoser(benchmarkCase),
                     BenchmarkName = FullNameProvider.GetBenchmarkName(benchmarkCase),
-                    InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler
+                    InProcessDiagnoserHandler = compositeInProcessDiagnoserHandler,
                 };
 
                 var results = await job

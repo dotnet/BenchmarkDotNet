@@ -15,16 +15,16 @@ namespace BenchmarkDotNet.Tests
             {
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 5, summaryStyle: null!)
+                    new ParameterInstance(sharedDefinition, 5, summaryStyle: null!),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 1, null)
+                    new ParameterInstance(sharedDefinition, 1, null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 3, null)
-                ])
+                    new ParameterInstance(sharedDefinition, 3, null),
+                ]),
             };
             var sortedData = originalData.OrderBy(d => d, comparer).ToArray();
 
@@ -44,26 +44,26 @@ namespace BenchmarkDotNet.Tests
                 [
                     new ParameterInstance(sharedDefinition, 5, null),
                     new ParameterInstance(sharedDefinition, "z", null),
-                    new ParameterInstance(sharedDefinition, 1.0, null)
+                    new ParameterInstance(sharedDefinition, 1.0, null),
                 ]),
                 new ParameterInstances(
                 [
                     new ParameterInstance(sharedDefinition, 5, null),
                     new ParameterInstance(sharedDefinition, "a", null),
-                    new ParameterInstance(sharedDefinition, 0.0, null)
+                    new ParameterInstance(sharedDefinition, 0.0, null),
                 ]),
                 new ParameterInstances(
                 [
                     new ParameterInstance(sharedDefinition, 5, null),
                     new ParameterInstance(sharedDefinition, "a", null),
-                    new ParameterInstance(sharedDefinition, 1.0, null)
+                    new ParameterInstance(sharedDefinition, 1.0, null),
                 ]),
                 new ParameterInstances(
                 [
                     new ParameterInstance(sharedDefinition, 3, null),
                     new ParameterInstance(sharedDefinition, "a", null),
-                    new ParameterInstance(sharedDefinition, 97.5, null)
-                ])
+                    new ParameterInstance(sharedDefinition, 97.5, null),
+                ]),
             };
 
             // We should sort by the parameters in order, i.e. first by 5/3, then if they match by "z"/"a"
@@ -95,20 +95,20 @@ namespace BenchmarkDotNet.Tests
             {
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 100, null)
+                    new ParameterInstance(sharedDefinition, 100, null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 1000, null)
+                    new ParameterInstance(sharedDefinition, 1000, null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 2000, null)
+                    new ParameterInstance(sharedDefinition, 2000, null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, 500, null)
-                ])
+                    new ParameterInstance(sharedDefinition, 500, null),
+                ]),
             };
 
             var sortedData = originalData.OrderBy(d => d, comparer).ToArray();
@@ -129,20 +129,20 @@ namespace BenchmarkDotNet.Tests
             {
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, new ComplexParameter(1, "first"), null)
+                    new ParameterInstance(sharedDefinition, new ComplexParameter(1, "first"), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, new ComplexParameter(3, "third"), null)
+                    new ParameterInstance(sharedDefinition, new ComplexParameter(3, "third"), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, new ComplexParameter(2, "second"), null)
+                    new ParameterInstance(sharedDefinition, new ComplexParameter(2, "second"), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, new ComplexParameter(4, "fourth"), null)
-                ])
+                    new ParameterInstance(sharedDefinition, new ComplexParameter(4, "fourth"), null),
+                ]),
             };
 
             var sortedData = originalData.OrderBy(d => d, comparer).ToArray();
@@ -162,20 +162,20 @@ namespace BenchmarkDotNet.Tests
             {
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 1), null)
+                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 1), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 3), null)
+                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 3), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 2), null)
+                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 2), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 4), null)
-                ])
+                    new ParameterInstance(sharedDefinition, (new ComplexNonIComparableParameter(), 4), null),
+                ]),
             };
 
             var sortedData = originalData.OrderBy(d => d, comparer).ToArray();
@@ -194,20 +194,20 @@ namespace BenchmarkDotNet.Tests
             {
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 1), null)
+                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 1), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 3), null)
+                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 3), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 2), null)
+                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 2), null),
                 ]),
                 new ParameterInstances(
                 [
-                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 4), null)
-                ])
+                    new ParameterInstance(sharedDefinition, Tuple.Create(new ComplexNonIComparableParameter(), 4), null),
+                ]),
             };
 
             var sortedData = originalData.OrderBy(d => d, comparer).ToArray();

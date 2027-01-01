@@ -1,3 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
@@ -12,11 +16,6 @@ using BenchmarkDotNet.Tests.Mocks;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using JetBrains.Annotations;
 using Perfolizer.Horology;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq.Expressions;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-
 
 namespace BenchmarkDotNet.IntegrationTests
 {
@@ -166,7 +165,7 @@ namespace BenchmarkDotNet.IntegrationTests
                     await benchmarkAction.InvokeUnroll(0, clock);
                     Assert.Equal(1, BenchmarkAllCases.Counter);
                     await benchmarkAction.InvokeUnroll(11, clock);
-                    Assert.Equal(BenchmarkAllCases.Counter, 1 + unrollFactor * 11);
+                    Assert.Equal(BenchmarkAllCases.Counter, 1 + (unrollFactor * 11));
                 }
             }
             finally
@@ -321,7 +320,6 @@ namespace BenchmarkDotNet.IntegrationTests
 #endif
         }
 
-
         [Fact]
         public void InProcessNoEmitRunsOnCallerThreadWhenConfigured()
         {
@@ -428,6 +426,7 @@ namespace BenchmarkDotNet.IntegrationTests
                 {
                     await callback();
                 }
+
                 return startedClock.GetElapsed();
             }
 

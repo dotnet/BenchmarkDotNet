@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BenchmarkDotNet.Analysers;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Exporters;
@@ -7,7 +8,6 @@ using BenchmarkDotNet.Order;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Collections.Immutable;
 
 namespace BenchmarkDotNet.Configs
 {
@@ -31,7 +31,7 @@ namespace BenchmarkDotNet.Configs
             ParamsValidator.FailOnError,
             RequiredMemberValidator.FailOnError,
             SourceReturnTypeValidator.FailOnError,
-            BenchmarkCancellationValidator.FailOnError
+            BenchmarkCancellationValidator.FailOnError,
         };
 
         /// <summary>
@@ -107,7 +107,6 @@ namespace BenchmarkDotNet.Configs
             ImmutableHashSet<IDiagnoser> uniqueDiagnosers,
             IList<Conclusion> configAnalyse)
         {
-
             void AddWarning(string message)
             {
                 var conclusion = Conclusion.CreateWarning("Configuration", message);
@@ -123,9 +122,9 @@ namespace BenchmarkDotNet.Configs
                 {
                     AddWarning($"The exporter {exporterName} is already present in configuration. There may be unexpected results.");
                 }
+
                 mergeDictionary[exporterName] = exporter;
             }
-
 
             foreach (var diagnoser in uniqueDiagnosers)
                 foreach (var exporter in diagnoser.Exporters)
@@ -135,11 +134,11 @@ namespace BenchmarkDotNet.Configs
                     {
                         AddWarning($"The exporter {exporterName} of {diagnoser.GetType().Name} is already present in configuration. There may be unexpected results.");
                     }
+
                     mergeDictionary[exporterName] = exporter;
                 }
 
             var result = mergeDictionary.Values.ToList();
-
 
             var hardwareCounterDiagnoser = uniqueDiagnosers.OfType<IHardwareCountersDiagnoser>().SingleOrDefault();
             var disassemblyDiagnoser = uniqueDiagnosers.OfType<DisassemblyDiagnoser>().SingleOrDefault();

@@ -1,8 +1,8 @@
+using System.Globalization;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Tests.XUnit;
 using BenchmarkDotNet.Toolchains.Framework;
-using System.Globalization;
 
 namespace BenchmarkDotNet.IntegrationTests
 {

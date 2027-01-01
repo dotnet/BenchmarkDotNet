@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text;
 using BenchmarkDotNet.Attributes.CompilerServices;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
@@ -5,8 +7,6 @@ using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Validators;
-using System.Diagnostics;
-using System.Text;
 
 namespace BenchmarkDotNet.Toolchains.InProcess
 {
@@ -32,7 +32,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
                     benchmarkCase,
                     benchmarkId)
                 {
-                    InProcessRunnableType = runnableType
+                    InProcessRunnableType = runnableType,
                 };
         }
 
@@ -76,7 +76,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
         public ValueTask SendSignalAsync(HostSignal hostSignal)
             => diagnoser.HandleAsync(hostSignal, diagnoserActionParameters!, CancellationToken);
 
-        public ValueTask Yield() => new();
+        public ValueTask Yield() => default;
 
         // Keep in sync with Broker.
         internal void HandleInProcessDiagnoserResults(BenchmarkCase benchmarkCase, CompositeInProcessDiagnoser compositeInProcessDiagnoser)
@@ -102,6 +102,7 @@ namespace BenchmarkDotNet.Toolchains.InProcess
                         resultsStringBuilder.AppendLine();
                     }
                 }
+
                 compositeInProcessDiagnoser.DeserializeResults(diagnoserIndex, benchmarkCase, resultsStringBuilder.ToString());
             }
         }

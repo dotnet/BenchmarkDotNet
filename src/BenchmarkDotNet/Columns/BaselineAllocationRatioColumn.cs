@@ -81,7 +81,7 @@ namespace BenchmarkDotNet.Columns
             return metric?.Value;
         }
 
-        public override ColumnCategory Category => ColumnCategory.Metric; //it should be displayed after Allocated column
+        public override ColumnCategory Category => ColumnCategory.Metric; // it should be displayed after Allocated column
         public override int PriorityInCategory => AllocatedMemoryMetricDescriptor.Instance.PriorityInCategory + 1;
         public override bool IsNumeric => true;
         public override UnitType UnitType => UnitType.Dimensionless;

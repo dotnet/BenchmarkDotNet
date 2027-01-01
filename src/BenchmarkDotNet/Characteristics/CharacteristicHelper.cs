@@ -1,7 +1,7 @@
-using JetBrains.Annotations;
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Characteristics
 {

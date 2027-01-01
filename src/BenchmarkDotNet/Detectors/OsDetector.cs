@@ -1,8 +1,8 @@
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using BenchmarkDotNet.Helpers;
 using Microsoft.Win32;
 using Perfolizer.Models;
-using System.Runtime.Versioning;
-using System.Runtime.InteropServices;
 
 #if NETSTANDARD
 using BenchmarkDotNet.Extensions;
@@ -13,12 +13,14 @@ namespace BenchmarkDotNet.Detectors;
 public class OsDetector
 {
     public static readonly OsDetector Instance = new();
+
     private OsDetector() { }
 
     internal static string ExecutableExtension => IsWindows() ? ".exe" : string.Empty;
     internal static string ScriptFileExtension => IsWindows() ? ".bat" : ".sh";
 
     private readonly Lazy<OsInfo> os = new(ResolveOs);
+
     public static OsInfo GetOs() => Instance.os.Value;
 
     private static OsInfo ResolveOs()
@@ -31,7 +33,7 @@ public class OsDetector
             {
                 Name = "macOS",
                 Version = systemVersion,
-                KernelVersion = kernelVersion
+                KernelVersion = kernelVersion,
             };
         }
 
@@ -45,7 +47,7 @@ public class OsDetector
                 {
                     Name = "Linux",
                     Version = version,
-                    Container = wsl ? "WSL" : null
+                    Container = wsl ? "WSL" : null,
                 };
             }
             catch (Exception)
@@ -72,7 +74,7 @@ public class OsDetector
         return new OsInfo
         {
             Name = operatingSystem,
-            Version = operatingSystemVersion
+            Version = operatingSystemVersion,
         };
     }
 
@@ -91,11 +93,11 @@ public class OsDetector
     }
 
     // TODO: Introduce a common util API for registry calls, use it also in BenchmarkDotNet.Toolchains.CsProj.GetCurrentVersionBasedOnWindowsRegistry
+
     /// <summary>
     /// On Windows, this method returns UBR (Update Build Revision) based on Registry.
     /// Returns null if the value is not available
     /// </summary>
-    /// <returns></returns>
     private static int? GetWindowsUbr()
     {
         if (IsWindows())
@@ -116,6 +118,7 @@ public class OsDetector
                 return null;
             }
         }
+
         return null;
     }
 

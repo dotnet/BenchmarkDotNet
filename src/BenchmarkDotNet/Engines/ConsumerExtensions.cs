@@ -1,5 +1,5 @@
-using JetBrains.Annotations;
 using System.Collections;
+using JetBrains.Annotations;
 
 namespace BenchmarkDotNet.Engines
 {

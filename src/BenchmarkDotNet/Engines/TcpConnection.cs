@@ -1,5 +1,5 @@
-using BenchmarkDotNet.Helpers;
 using System.Net.Sockets;
+using BenchmarkDotNet.Helpers;
 
 namespace BenchmarkDotNet.Engines;
 

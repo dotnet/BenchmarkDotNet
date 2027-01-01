@@ -6,6 +6,6 @@ namespace BenchmarkDotNet.Engines
 
         Workload,
 
-        Unknown
+        Unknown,
     }
 }

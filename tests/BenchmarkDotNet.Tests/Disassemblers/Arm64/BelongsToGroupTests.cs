@@ -50,7 +50,6 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
-
     [Theory]
     [MemberData(nameof(TestData.BranchRelative), MemberType = typeof(TestData))]
     public void BelongToGroup_BranchRelative(InstructionTestData testData)
@@ -66,7 +65,6 @@ public partial class BelongsToGroupTests
         result.Should().BeTrue();
     }
 
-
     public record struct InstructionTestData(
         Arm64Mnemonic Nemonic,
         AsmArm64.Arm64InstructionId InstructionId,
@@ -77,8 +75,7 @@ public partial class BelongsToGroupTests
         public AsmArm64.Arm64Instruction GetInstruction() => AsmArm64.Arm64Instruction.Decode(RawInstruction);
 
         public Gee.External.Capstone.Arm64.Arm64Instruction GetCapstoneInstruction() => RawInstruction.ToCapstoneArm64Instruction();
-    };
-
+    }
 
     public static class TestData
     {
@@ -153,8 +150,8 @@ public partial class BelongsToGroupTests
             Arm64InstructionFactory.CBZ(X0, 0x100),                        // CBZ_64_compbranch
             // Arm64InstructionFactory.RETAASPPC(0x100),                   // RETAASPPC_only_miscbranch
             // Arm64InstructionFactory.RETABSPPC(0x100),                   // RETAASPPC_only_miscbranch
-            Arm64InstructionFactory.TBNZ(X0, imm:0x10, label: 0x20),       // TBNZ_only_testbranch
-            Arm64InstructionFactory.TBZ(X0, imm:0x10, label: 0x20),        // TBZ_only_testbranch
+            Arm64InstructionFactory.TBNZ(X0, imm: 0x10, label: 0x20),      // TBNZ_only_testbranch
+            Arm64InstructionFactory.TBZ(X0, imm: 0x10, label: 0x20),       // TBZ_only_testbranch
         ];
 
         private static InstructionTestData ToInstructionTestData(uint rawInstruction)

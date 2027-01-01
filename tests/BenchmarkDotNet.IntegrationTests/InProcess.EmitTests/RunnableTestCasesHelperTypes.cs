@@ -9,9 +9,8 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public enum CustomEnumConsumable
     {
-        Default = 0
+        Default = 0,
     }
-
 
     public struct CustomStructNonConsumable
     {
@@ -38,7 +37,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public struct CustomAwaitableStruct
     {
-        public CustomAwaiterStruct GetAwaiter() => new CustomAwaiterStruct();
+        public CustomAwaiterStruct GetAwaiter() => default(CustomAwaiterStruct);
     }
 
     public struct CustomAwaitableStruct2
@@ -48,7 +47,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
 
     public struct CustomAwaitableClass
     {
-        public CustomAwaiterStruct GetAwaiter() => new CustomAwaiterStruct();
+        public CustomAwaiterStruct GetAwaiter() => default(CustomAwaiterStruct);
     }
 
     public struct CustomAwaitableClass2
@@ -59,6 +58,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
     public struct CustomAwaiterStruct : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public double GetResult() => 0;
 
         public void OnCompleted(Action continuation)
@@ -69,6 +69,7 @@ namespace BenchmarkDotNet.IntegrationTests.InProcess.EmitTests
     public class CustomAwaiterClass : INotifyCompletion
     {
         public bool IsCompleted => true;
+
         public double GetResult() => 0;
 
         public void OnCompleted(Action continuation)
