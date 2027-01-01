@@ -542,6 +542,36 @@ namespace BenchmarkDotNet.IntegrationTests
         }
 
         [Theory, MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
+        public void BoxedIntegersKeepTheirTypes(IToolchain toolchain) => CanExecute<WithBoxedIntegers>(toolchain);
+
+        public class WithBoxedIntegers
+        {
+            [Params(3L)]
+            public object? Param { get; set; }
+
+            [Benchmark]
+            [Arguments((byte) 1, new object[] { 2L, 5 })]
+            public void FromAttribute(object number, object[] numbers)
+            {
+                if (number is not (byte) 1 || numbers[0] is not 2L || Param is not 3L)
+                    throw new InvalidOperationException($"Incorrect types for the argument, array element and parameter: {number.GetType()}, {numbers[0].GetType()}, {Param?.GetType()}");
+            }
+
+            public IEnumerable<object> GetNumbers()
+            {
+                yield return 4UL;
+            }
+
+            [Benchmark]
+            [ArgumentsSource(nameof(GetNumbers))]
+            public void FromSource(object number)
+            {
+                if (number is not 4UL)
+                    throw new InvalidOperationException($"Incorrect type for the source argument: {number.GetType()}");
+            }
+        }
+
+        [Theory, MemberData(nameof(GetToolchains), DisableDiscoveryEnumeration = true)]
         public void AnArrayCanBePassedToBenchmarkAsSpan(IToolchain toolchain) => CanExecute<WithArrayToSpan>(toolchain);
 
         public class WithArrayToSpan
