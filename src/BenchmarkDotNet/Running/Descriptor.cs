@@ -54,7 +54,7 @@ namespace BenchmarkDotNet.Running
             IterationSetupMethod = iterationSetupMethod;
             IterationCleanupMethod = iterationCleanupMethod;
             OperationsPerInvoke = operationsPerInvoke;
-            WorkloadMethodDisplayInfo = FormatDescription(description) ?? workloadMethod?.Name ?? "Untitled";
+            WorkloadMethodDisplayInfo = description ?? workloadMethod?.Name ?? "Untitled";
             Baseline = baseline;
             Categories = categories ?? [];
             MethodIndex = methodIndex;
@@ -77,14 +77,6 @@ namespace BenchmarkDotNet.Running
         }
 
         public override string ToString() => DisplayInfo;
-
-        private static string? FormatDescription(string? description)
-        {
-            char[] specialSymbols = [' ', '\'', '[', ']'];
-            return description != null && specialSymbols.Any(description.Contains)
-                ? "'" + description + "'"
-                : description;
-        }
 
         public bool HasCategory(string category) => Categories.Any(c => c.EqualsWithIgnoreCase(category));
 
