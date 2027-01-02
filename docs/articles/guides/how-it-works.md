@@ -17,6 +17,34 @@ but not between operations. We have the following type of iterations:
     * A set of files that contains summary in human-readable and machine-readable formats.
     * A set of plots.
 
+For general advice on writing benchmarks that produce meaningful results, see the
+[Microbenchmark Design Guidelines](https://github.com/dotnet/performance/blob/main/docs/microbenchmark-design-guidelines.md#benchmarkdotnet).
+
+## How the iteration count is chosen
+
+The number of operations and iterations is not fixed: BenchmarkDotNet adjusts it automatically so that
+each iteration is long enough to be measured accurately, while the whole run stays as short as possible.
+The most important job settings are:
+
+* `InvocationCount` and `UnrollFactor` — how many times the workload method is invoked per iteration and how the invocation loop is unrolled. When unset, the `Pilot` stage picks the invocation count so that one iteration takes about `IterationTime` (500 ms by default).
+* `MinIterationCount` and `MaxIterationCount` — the lower and upper bounds for `ActualWorkload` iterations (15 and 100 by default).
+* `MinWarmupIterationCount` and `MaxWarmupIterationCount` — the lower and upper bounds for `ActualWarmup` iterations (6 and 50 by default).
+* `MaxRelativeError` — the target accuracy of the mean (2% by default).
+
+After the minimum number of workload iterations has been measured, BenchmarkDotNet computes the confidence
+interval of the mean over the iterations collected so far and stops when the confidence interval margin is
+smaller than `MaxRelativeError` of the mean. If that accuracy is not reached, it keeps measuring until
+`MaxIterationCount` is reached. Warmup iterations work similarly: the warmup keeps running while the
+iteration times are still fluctuating and stops once they stabilize, or when `MaxWarmupIterationCount` is
+reached. If a single workload invocation already takes about two thirds of `IterationTime`, the `Pilot`
+stage is skipped and every iteration performs a single invocation.
+
+The `Error` column in the result table is the half-width of the 99.9% confidence interval of the mean, the
+same value used by the stopping condition, so it directly shows whether the target accuracy was reached.
+
+The iteration count is recalculated for every benchmark and every launch; it is not shared between
+benchmarks or jobs.
+
 ## Pseudocode
 
 If you don't understand our "count terminology", then you might find following pseudocode useful:
